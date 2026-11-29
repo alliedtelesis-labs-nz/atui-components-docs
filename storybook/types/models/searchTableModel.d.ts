@@ -8,6 +8,12 @@ export interface AtITableColumnDef extends ColDef {
      * itself which columns it matches.
      */
     excludeFromGlobalSearch?: boolean;
+    /**
+     * Hides the header title visually while keeping it for screen readers, the header
+     * tooltip and the column manager. Use for a column too narrow to show its title,
+     * such as a health dot.
+     */
+    hideHeaderText?: boolean;
     filterOptions?: {
         exclude?: boolean;
         dropdownKeys?: AtIDropdownKey[];

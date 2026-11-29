@@ -24,6 +24,7 @@ function paginationLocaleText(labels) {
 }
 /** The menu cell's icon button plus the cell's padding. */
 const MENU_COLUMN_WIDTH = 56;
+const HIDDEN_HEADER_TEXT_CLASS = 'at-header-text-hidden';
 /**
  * @category Data Tables
  * @description A comprehensive data table component with sorting, filtering, pagination, and selection capabilities. Features responsive design, customizable columns, and accessibility support.
@@ -199,20 +200,33 @@ export class AtTableComponent {
             })),
         });
     }
+    withHiddenHeaderText(headerClass) {
+        if (typeof headerClass === 'function') {
+            return (params) => [headerClass(params), HIDDEN_HEADER_TEXT_CLASS].flat();
+        }
+        return [headerClass ?? [], HIDDEN_HEADER_TEXT_CLASS].flat();
+    }
     /**
      * Gives every named column its name as a header tooltip, so a header cut off by a
-     * narrow column can still be read. Also sizes a menu column to its button when the
+     * narrow column can still be read. Hides the title of a column that sets
+     * `hideHeaderText`. Also sizes a menu column to its button when the
      * column defs leave it unsized, since otherwise it is ag-grid's default 200px once a
      * flex column stops the fit.
      */
     withColumnDefaults(colDefs) {
         return (colDefs ?? []).map((colDef) => {
-            const withTooltip = colDef.headerName
+            const named = colDef.headerName
                 ? {
                     ...colDef,
                     headerTooltip: colDef.headerTooltip ?? colDef.headerName,
                 }
                 : colDef;
+            const withTooltip = colDef.hideHeaderText
+                ? {
+                    ...named,
+                    headerClass: this.withHiddenHeaderText(colDef.headerClass),
+                }
+                : named;
             const isSized = [
                 colDef.width,
                 colDef.initialWidth,
@@ -452,7 +466,7 @@ export class AtTableComponent {
         return this.agGrid;
     }
     render() {
-        return (h(Host, { key: '340f22db10575469dde04a6c071a4a3e9d89faa4', class: {
+        return (h(Host, { key: 'f9795408121c0053a9194ae3a80bcbdef620f972', class: {
                 'ag-theme-atui': true,
                 'ag-theme-atui--has-rows': this.hasDisplayedRows,
             }, style: this.emptyStateHeight

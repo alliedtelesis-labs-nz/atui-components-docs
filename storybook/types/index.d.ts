@@ -31,6 +31,7 @@ export { AtChartColorPalette } from './types/chart-color';
 export { AtChartSparklineMode, AtChartSparklineStatus, } from './components/at-chart-sparkline/at-chart-sparkline';
 export { AtChartGaugeStatus, AtChartGaugePalette, } from './components/at-chart-gauge/at-chart-gauge';
 export { AtITableColumnDef, AtITableEmptyState, } from './models/searchTableModel';
+export { AtTableColumnWidth, AtTableFlexMinWidth, } from './types/table-column-width';
 export { AtITab } from './components/at-tabs/at-tabs';
 export { AtStepperStep } from './components/at-stepper/at-stepper';
 export { AtStepperItemState, AtStepperOrientation, } from './components/at-stepper/at-stepper-item/at-stepper-item';

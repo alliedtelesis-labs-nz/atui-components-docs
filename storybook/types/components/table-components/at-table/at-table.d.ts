@@ -119,9 +119,11 @@ export declare class AtTableComponent {
      * with a flex column would stop that column filling the table.
      */
     private fitColumnsToGrid;
+    private withHiddenHeaderText;
     /**
      * Gives every named column its name as a header tooltip, so a header cut off by a
-     * narrow column can still be read. Also sizes a menu column to its button when the
+     * narrow column can still be read. Hides the title of a column that sets
+     * `hideHeaderText`. Also sizes a menu column to its button when the
      * column defs leave it unsized, since otherwise it is ag-grid's default 200px once a
      * flex column stops the fit.
      */

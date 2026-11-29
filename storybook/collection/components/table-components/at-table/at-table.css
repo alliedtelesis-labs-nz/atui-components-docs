@@ -66,6 +66,18 @@ atui-menu atui-checkbox[aria-checked] {
   font-weight: var(--token-font-weight-med);
 }
 
+.ag-header-cell.at-header-text-hidden .ag-header-cell-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .ag-header-cell[col-id=colorStatusCell],
 .ag-cell[col-id=colorStatusCell] {
   padding-left: 0 !important;

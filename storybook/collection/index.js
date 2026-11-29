@@ -12,6 +12,7 @@ export * from './icons/atui-icons';
 export { AtPromptResponseScore, } from './types/prompt';
 export { ToasterService } from './utils/toaster.service';
 export { AtChartColorPalette } from './types/chart-color';
+export { AtTableColumnWidth, AtTableFlexMinWidth, } from './types/table-column-width';
 export { AtTimeDateUtil } from './utils/at-time-date.util';
 export { atGetRelativeTime } from './utils/relative-time.util';
 export { AT_DEFAULT_TIME_PRESETS, } from './models/at-time-range.models';

@@ -49135,7 +49135,7 @@ class AtTableEmptyStateOverlay {
     }
 }
 
-const atTableCss = () => `.ag-header-cell{height:48px}.ag-cell,.ag-header-cell{padding-left:13px !important;padding-right:13px !important}.ag-cell-wrapper,.ag-cell-value{min-width:0}.ag-cell:has(at-checkbox-cell),.ag-cell:has([data-name=selection-cell]),.ag-cell:has([data-name=selection-radio-cell]),.ag-header-cell:has(at-checkbox-header),.ag-header-cell:has([data-name=selection-header]){padding-left:6px !important;padding-right:6px !important}.ag-cell:has(at-checkbox-cell) at-checkbox,.ag-cell:has([data-name=selection-cell]) at-checkbox,.ag-header-cell:has(at-checkbox-header) at-checkbox,.ag-header-cell:has([data-name=selection-header]) at-checkbox{width:auto}.ag-cell-wrapper:has(at-checkbox-cell),.ag-cell-value:has(at-checkbox-cell),.ag-cell-wrapper:has([data-name=selection-cell]),.ag-cell-value:has([data-name=selection-cell]),.ag-cell-wrapper:has([data-name=selection-radio-cell]),.ag-cell-value:has([data-name=selection-radio-cell]){width:100%;min-width:0;overflow:visible}.ag-cell:has(at-checkbox-cell) at-checkbox-cell{justify-content:center}.ag-header-cell:has(at-checkbox-header) .ag-header-cell-comp-wrapper,.ag-header-cell:has(at-checkbox-header) .ag-header-cell-label{width:100%;justify-content:center}.ag-cell:has(at-chip-list-cell){height:100% !important;align-items:center !important}.ag-header-cell atui-checkbox[aria-checked],.ag-cell atui-checkbox[aria-checked],atui-menu atui-checkbox[aria-checked]{background-color:transparent}.ag-header-cell-text{font-size:var(--token-font-size-xs);font-weight:var(--token-font-weight-med)}.ag-header-cell[col-id=colorStatusCell],.ag-cell[col-id=colorStatusCell]{padding-left:0 !important;padding-right:0 !important;width:var(--colorStatusColWidth) !important;border:none !important}.ag-theme-atui--has-rows .ag-layout-auto-height .ag-center-cols-container,.ag-theme-atui--has-rows .ag-layout-auto-height .ag-center-cols-viewport{min-height:unset !important}.ag-theme-atui:not(.ag-theme-atui--has-rows) .ag-layout-auto-height .ag-center-cols-container,.ag-theme-atui:not(.ag-theme-atui--has-rows) .ag-layout-auto-height .ag-center-cols-viewport{min-height:var(--at-table-empty-state-height, 150px)}.ag-row.atui-row-selected,.ag-row.atui-row-selected .ag-cell{background-color:var(--token-state-active-background)}`;
+const atTableCss = () => `.ag-header-cell{height:48px}.ag-cell,.ag-header-cell{padding-left:13px !important;padding-right:13px !important}.ag-cell-wrapper,.ag-cell-value{min-width:0}.ag-cell:has(at-checkbox-cell),.ag-cell:has([data-name=selection-cell]),.ag-cell:has([data-name=selection-radio-cell]),.ag-header-cell:has(at-checkbox-header),.ag-header-cell:has([data-name=selection-header]){padding-left:6px !important;padding-right:6px !important}.ag-cell:has(at-checkbox-cell) at-checkbox,.ag-cell:has([data-name=selection-cell]) at-checkbox,.ag-header-cell:has(at-checkbox-header) at-checkbox,.ag-header-cell:has([data-name=selection-header]) at-checkbox{width:auto}.ag-cell-wrapper:has(at-checkbox-cell),.ag-cell-value:has(at-checkbox-cell),.ag-cell-wrapper:has([data-name=selection-cell]),.ag-cell-value:has([data-name=selection-cell]),.ag-cell-wrapper:has([data-name=selection-radio-cell]),.ag-cell-value:has([data-name=selection-radio-cell]){width:100%;min-width:0;overflow:visible}.ag-cell:has(at-checkbox-cell) at-checkbox-cell{justify-content:center}.ag-header-cell:has(at-checkbox-header) .ag-header-cell-comp-wrapper,.ag-header-cell:has(at-checkbox-header) .ag-header-cell-label{width:100%;justify-content:center}.ag-cell:has(at-chip-list-cell){height:100% !important;align-items:center !important}.ag-header-cell atui-checkbox[aria-checked],.ag-cell atui-checkbox[aria-checked],atui-menu atui-checkbox[aria-checked]{background-color:transparent}.ag-header-cell-text{font-size:var(--token-font-size-xs);font-weight:var(--token-font-weight-med)}.ag-header-cell.at-header-text-hidden .ag-header-cell-text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0}.ag-header-cell[col-id=colorStatusCell],.ag-cell[col-id=colorStatusCell]{padding-left:0 !important;padding-right:0 !important;width:var(--colorStatusColWidth) !important;border:none !important}.ag-theme-atui--has-rows .ag-layout-auto-height .ag-center-cols-container,.ag-theme-atui--has-rows .ag-layout-auto-height .ag-center-cols-viewport{min-height:unset !important}.ag-theme-atui:not(.ag-theme-atui--has-rows) .ag-layout-auto-height .ag-center-cols-container,.ag-theme-atui:not(.ag-theme-atui--has-rows) .ag-layout-auto-height .ag-center-cols-viewport{min-height:var(--at-table-empty-state-height, 150px)}.ag-row.atui-row-selected,.ag-row.atui-row-selected .ag-cell{background-color:var(--token-state-active-background)}`;
 
 const PAGINATION_PAGE_SIZE_SELECTOR = [5, 10, 20, 50, 100];
 function paginationLocaleText(labels) {
@@ -49154,6 +49154,7 @@ function paginationLocaleText(labels) {
 }
 /** The menu cell's icon button plus the cell's padding. */
 const MENU_COLUMN_WIDTH = 56;
+const HIDDEN_HEADER_TEXT_CLASS = 'at-header-text-hidden';
 const AtTableComponent = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
@@ -49331,20 +49332,33 @@ const AtTableComponent = class {
             })),
         });
     }
+    withHiddenHeaderText(headerClass) {
+        if (typeof headerClass === 'function') {
+            return (params) => [headerClass(params), HIDDEN_HEADER_TEXT_CLASS].flat();
+        }
+        return [headerClass ?? [], HIDDEN_HEADER_TEXT_CLASS].flat();
+    }
     /**
      * Gives every named column its name as a header tooltip, so a header cut off by a
-     * narrow column can still be read. Also sizes a menu column to its button when the
+     * narrow column can still be read. Hides the title of a column that sets
+     * `hideHeaderText`. Also sizes a menu column to its button when the
      * column defs leave it unsized, since otherwise it is ag-grid's default 200px once a
      * flex column stops the fit.
      */
     withColumnDefaults(colDefs) {
         return (colDefs ?? []).map((colDef) => {
-            const withTooltip = colDef.headerName
+            const named = colDef.headerName
                 ? {
                     ...colDef,
                     headerTooltip: colDef.headerTooltip ?? colDef.headerName,
                 }
                 : colDef;
+            const withTooltip = colDef.hideHeaderText
+                ? {
+                    ...named,
+                    headerClass: this.withHiddenHeaderText(colDef.headerClass),
+                }
+                : named;
             const isSized = [
                 colDef.width,
                 colDef.initialWidth,
@@ -49584,7 +49598,7 @@ const AtTableComponent = class {
         return this.agGrid;
     }
     render() {
-        return (h(Host, { key: '340f22db10575469dde04a6c071a4a3e9d89faa4', class: {
+        return (h(Host, { key: 'f9795408121c0053a9194ae3a80bcbdef620f972', class: {
                 'ag-theme-atui': true,
                 'ag-theme-atui--has-rows': this.hasDisplayedRows,
             }, style: this.emptyStateHeight
