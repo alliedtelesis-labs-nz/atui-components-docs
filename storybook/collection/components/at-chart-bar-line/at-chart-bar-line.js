@@ -99,6 +99,8 @@ export class AtChartBarLine {
      * 'categorical' : For charts with data that have distinct labels and no natural order
      * 'sequential' : For charts with data that is numeric or is naturally ordered.
      * 'alert' : For charts that relate to health state. Note that data requires a specific order.
+     * 'device-status' : For device state breakdowns (online, offline, etc.).
+     * 'onboarding-status' : For onboarding state breakdowns.
      * 'custom' : Use colors defined in data. If none are provided, the ChartJS default will be used.
      */
     color_palette = AtChartColorPalette.CATEGORICAL;
@@ -108,6 +110,11 @@ export class AtChartBarLine {
      * so colors and text are re-read from the current CSS variables.
      */
     refresh_theme;
+    /**
+     * Text alternative for the chart, read by screen readers in place of the canvas. Summarise
+     * what the chart shows, e.g. "Throughput over the last 24 hours, peaking at 2 Gbps at 14:00".
+     */
+    aria_label;
     /**
      * Getter method for the chart's configuration object
      * @returns Configuration of the chart
@@ -145,13 +152,7 @@ export class AtChartBarLine {
     initChart() {
         this.setLegendTooltip(false);
         Chart.register(LinearScale, BarController, CategoryScale, BarElement, TimeScale, LineController, LineElement, PointElement, Colors, Legend, Tooltip, Filler);
-        const colors = getChartColors(this.color_palette);
-        if (colors) {
-            this.applyPresetPalette(colors);
-        }
-        if (this.point_styles) {
-            this.pointStylesSetup();
-        }
+        const datasets = this.styledDatasets();
         const textColors = readChartTextColors();
         const defaultAxisConfig = {
             ticks: { color: textColors.label },
@@ -191,7 +192,7 @@ export class AtChartBarLine {
             type: this.type,
             data: {
                 labels: this.data.labels,
-                datasets: [...this.data.datasets, ...this.formatThresholds()],
+                datasets: [...datasets, ...this.formatThresholds()],
             },
             options: {
                 devicePixelRatio: 2,
@@ -356,27 +357,19 @@ export class AtChartBarLine {
         this.ensureTooltipEl();
         this.drawGate?.requestDraw();
     }
-    pointStylesSetup() {
-        this.data.datasets = this.data.datasets.map((dataset) => {
-            return {
-                ...dataset,
-                ...this.point_styles,
-            };
-        });
-    }
-    applyPresetPalette(colors) {
-        if (this.color_palette === AtChartColorPalette.CUSTOM) {
-            return;
-        }
-        const seriesColors = resolveSeriesColors(colors, this.data.datasets.length, this.color_palette);
-        this.data.datasets = this.data.datasets.map((dataset, index) => {
-            const color = seriesColors[index];
-            return {
-                ...dataset,
-                backgroundColor: color,
-                borderColor: color,
-            };
-        });
+    styledDatasets() {
+        const colors = getChartColors(this.color_palette);
+        const seriesColors = colors && this.color_palette !== AtChartColorPalette.CUSTOM
+            ? resolveSeriesColors(colors, this.data.datasets.length, this.color_palette)
+            : undefined;
+        return this.data.datasets.map((dataset, index) => ({
+            ...dataset,
+            ...(seriesColors && {
+                backgroundColor: seriesColors[index],
+                borderColor: seriesColors[index],
+            }),
+            ...this.point_styles,
+        }));
     }
     getMinMaxDateStrings(timeRange) {
         const timeWithUnit = timeRange.selected;
@@ -418,11 +411,11 @@ export class AtChartBarLine {
         }
     }
     render() {
-        return (h(Host, { key: 'a98beb61ae8e05f0741a37a60fc91d0613e6abcf', style: {
+        return (h(Host, { key: '16d1f1693398edd66ebd0078edf37a3d076de442', style: {
                 display: 'block',
                 height: heightVariants[this.height],
                 width: '100%',
-            } }, h("canvas", { key: 'ae90589af522794b97f8ee9812650131aa551bfe', ref: (el) => (this.canvasEl = el), class: "min-w-100" })));
+            } }, h("canvas", { key: '95ddef2aa4ce151568dccf6848dad2c1b4137a9f', ref: (el) => (this.canvasEl = el), class: "min-w-100", "data-name": "chart-canvas", role: this.aria_label ? 'img' : undefined, "aria-label": this.aria_label })));
     }
     static get is() { return "at-chart-bar-line"; }
     static get properties() {
@@ -448,7 +441,7 @@ export class AtChartBarLine {
             },
             "data": {
                 "type": "unknown",
-                "mutable": true,
+                "mutable": false,
                 "complexType": {
                     "original": "{\n        labels: string[];\n        datasets: ChartDataset[];\n    }",
                     "resolved": "{ labels: string[]; datasets: ChartDataset[]; }",
@@ -671,7 +664,7 @@ export class AtChartBarLine {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "Colour palette to use for the chart. Preset options are provided ChartColourPalette:\n'categorical' : For charts with data that have distinct labels and no natural order\n'sequential' : For charts with data that is numeric or is naturally ordered.\n'alert' : For charts that relate to health state. Note that data requires a specific order.\n'custom' : Use colors defined in data. If none are provided, the ChartJS default will be used."
+                    "text": "Colour palette to use for the chart. Preset options are provided ChartColourPalette:\n'categorical' : For charts with data that have distinct labels and no natural order\n'sequential' : For charts with data that is numeric or is naturally ordered.\n'alert' : For charts that relate to health state. Note that data requires a specific order.\n'device-status' : For device state breakdowns (online, offline, etc.).\n'onboarding-status' : For onboarding state breakdowns.\n'custom' : Use colors defined in data. If none are provided, the ChartJS default will be used."
                 },
                 "getter": false,
                 "setter": false,
@@ -697,6 +690,25 @@ export class AtChartBarLine {
                 "setter": false,
                 "reflect": false,
                 "attribute": "refresh_theme"
+            },
+            "aria_label": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Text alternative for the chart, read by screen readers in place of the canvas. Summarise\nwhat the chart shows, e.g. \"Throughput over the last 24 hours, peaking at 2 Gbps at 14:00\"."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "aria_label"
             }
         };
     }

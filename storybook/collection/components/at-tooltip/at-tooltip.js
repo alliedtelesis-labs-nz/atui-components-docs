@@ -24,7 +24,7 @@ export class AtTooltip {
      */
     disabled = false;
     /**
-     * Maximum width constraint for the tooltip in pixels. Defaults to 300px for readability.
+     * Maximum width constraint for the tooltip in pixels. Defaults to 200px for readability.
      */
     width = '200px';
     /**
@@ -36,7 +36,7 @@ export class AtTooltip {
      */
     delay = 0;
     /**
-     * Target an external element to use as the trigger. When provided, clicking an element with a matching data-tooltip attribute value will toggle the side panel.
+     * Target an external element to use as the trigger. When provided, hovering or focusing an element with a matching data-tooltip attribute value shows the tooltip.
      * */
     trigger_id;
     /**
@@ -83,6 +83,7 @@ export class AtTooltip {
             this.tooltipEl.hidePopover();
             this.isOpen = false;
         }
+        this.cleanupFloatingUI();
         this.updateAriaExpanded();
     }
     /**
@@ -116,13 +117,23 @@ export class AtTooltip {
         else {
             this.triggerEl = this.el.querySelector('[data-name="tooltip-trigger"]');
         }
-        await this.setupFloatingUI();
-        setTimeout(() => this.setupPopoverEventListeners(), 0);
+        this.popoverListenerTimeout = setTimeout(() => this.setupPopoverEventListeners(), 0);
+        if (this.trigger_id && this.triggerEls.length) {
+            this.setupExternalTriggerListeners();
+        }
+    }
+    connectedCallback() {
+        if (!this.tooltipEl)
+            return;
+        this.setupPopoverEventListeners();
         if (this.trigger_id && this.triggerEls.length) {
             this.setupExternalTriggerListeners();
         }
     }
     disconnectedCallback() {
+        clearTimeout(this.popoverListenerTimeout);
+        this.listenedTooltipEl?.removeEventListener('toggle', this.handlePopoverToggle);
+        this.listenedTooltipEl = undefined;
         this.cleanupFloatingUI();
         this.cleanupExternalTriggerListeners();
         if (this.showTimeout) {
@@ -141,22 +152,27 @@ export class AtTooltip {
         });
         this.externalTriggerListeners = [];
     }
-    async setupPopoverEventListeners() {
-        if (this.tooltipEl) {
-            this.tooltipEl.addEventListener('toggle', (event) => {
-                const customEvent = event;
-                this.isOpen = customEvent.newState === 'open';
-                if (this.isOpen) {
-                    requestAnimationFrame(() => {
-                        this.tooltipEl.style.opacity = '1';
-                        this.updatePosition();
-                    });
-                }
-                else {
-                    this.tooltipEl.style.opacity = '0';
-                }
+    popoverListenerTimeout;
+    listenedTooltipEl;
+    handlePopoverToggle = (event) => {
+        this.isOpen = event.newState === 'open';
+        if (this.isOpen) {
+            requestAnimationFrame(() => {
+                this.tooltipEl.style.opacity = '1';
+                this.updatePosition();
             });
         }
+        else {
+            this.tooltipEl.style.opacity = '0';
+            this.cleanupFloatingUI();
+        }
+    };
+    setupPopoverEventListeners() {
+        if (!this.tooltipEl)
+            return;
+        this.listenedTooltipEl?.removeEventListener('toggle', this.handlePopoverToggle);
+        this.tooltipEl.addEventListener('toggle', this.handlePopoverToggle);
+        this.listenedTooltipEl = this.tooltipEl;
     }
     setupExternalTriggerListeners() {
         if (!this.triggerEls || this.triggerEls.length === 0)
@@ -327,9 +343,9 @@ export class AtTooltip {
         return `${position}-${align}`;
     }
     render() {
-        return (h(Host, { key: '4229462bdc8bf71357abe695fb86bdf63a8475c0', class: "relative" }, !this.trigger_id && (h("div", { key: '9e6d654cd43179ffac9cb5c03d41fc7a609ab3d6', "aria-haspopup": "true", "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), "aria-expanded": `${this.isOpen ? 'true' : 'false'}`, "aria-describedby": this.popoverId, class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
+        return (h(Host, { key: '950b5a6533e827b7c2fb99d9166e09333fcc180c', class: "relative" }, !this.trigger_id && (h("div", { key: '4a8b408b9f53545de99e40222bbab342b4aa0fb5', "aria-haspopup": "true", "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), "aria-expanded": `${this.isOpen ? 'true' : 'false'}`, "aria-describedby": this.popoverId, class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
                 ? this.showHandler()
-                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, h("slot", { key: '702feaad6e4789e0f6b18d94d3b37672c2a95b8e', name: "tooltip-trigger" }))), h("div", { key: 'a99bf3eefa91867835a00195985d3df5d26bce74', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, h("slot", { key: 'f572cb458df4aa730eb5836a742ceb7bf4b61077' }))));
+                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, h("slot", { key: '961757f6f21e3a16b49add49709d7ddc0ca5eb7d', name: "tooltip-trigger" }))), h("div", { key: '558ee0c9679231e68f961e827d7435152ebbc396', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, h("slot", { key: 'a9df878eab8c7d761718aed328b41f37b023301d' }))));
     }
     static get is() { return "at-tooltip"; }
     static get properties() {
@@ -418,7 +434,7 @@ export class AtTooltip {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Maximum width constraint for the tooltip in pixels. Defaults to 300px for readability."
+                    "text": "Maximum width constraint for the tooltip in pixels. Defaults to 200px for readability."
                 },
                 "getter": false,
                 "setter": false,
@@ -478,7 +494,7 @@ export class AtTooltip {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Target an external element to use as the trigger. When provided, clicking an element with a matching data-tooltip attribute value will toggle the side panel."
+                    "text": "Target an external element to use as the trigger. When provided, hovering or focusing an element with a matching data-tooltip attribute value shows the tooltip."
                 },
                 "getter": false,
                 "setter": false,

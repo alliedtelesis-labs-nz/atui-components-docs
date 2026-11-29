@@ -66,6 +66,15 @@ const AtCheckboxGroup = class {
      * Disables interaction with the checkbox
      */
     disabled;
+    syncSlottedDisabled() {
+        if (this.options)
+            return;
+        this.el
+            ?.querySelectorAll('at-checkbox')
+            .forEach((checkboxEl) => {
+            checkboxEl.disabled = this.disabled;
+        });
+    }
     /**
      * Shows the error text
      */
@@ -79,15 +88,21 @@ const AtCheckboxGroup = class {
      */
     options;
     updateSelected() {
-        this.options.forEach((option) => {
-            if (option.checked === true && !this.value.includes(option.value)) {
-                this.value.push(option.value);
+        if (!this.options)
+            return;
+        const current = this.value ?? [];
+        const next = this.options.reduce((selected, option) => {
+            if (option.checked === true && !selected.includes(option.value)) {
+                return [...selected, option.value];
             }
-            else if (option.checked === false &&
-                this.value.includes(option.value)) {
-                this.value = this.value.filter((selection) => selection !== option.value);
+            if (option.checked === false && selected.includes(option.value)) {
+                return selected.filter((value) => value !== option.value);
             }
-        });
+            return selected;
+        }, current);
+        if (next !== current) {
+            this.value = next;
+        }
     }
     /**
      * Sets the layout of the checkbox-group
@@ -157,10 +172,13 @@ const AtCheckboxGroup = class {
         const classname = getLayoutClassname({
             layout: this.layout,
         });
-        return (index.h(index.Host, { key: '900dd551fbdf99dcddd81d7fa94d1c2b8a567cc1', role: "group", "aria-label": this.label, "aria-description": this.info_text, class: "flex w-full flex-col" }, index.h("div", { key: '2df8620cd1b2d0eede75ae112ca0633f03661b65', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '1056cdda81347130e89d5aa44350e5a666cf30af', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: '08e85304d59e3437ac7c0338491124c5d262f32d', label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '7f4d3532b52741ac088b4d1baca1b1b4fecb218c', class: "text-muted inline-block text-xs leading-tight", "data-name": "checkbox-group-hint" }, this.hint_text))), index.h("ul", { key: 'c141d779bf1538f95cd56a15dcc82d18fc3611c9', class: classname, "data-name": "checkbox-group-options" }, index.h("slot", { key: '54cf85316c9486c4b9a47c8e314654f857cf41b4' }), this.getCheckBoxes &&
-            this.getCheckBoxes.map((checkbox) => (index.h("li", { class: "flex" }, checkbox)))), this.error_text && this.invalid && (index.h("span", { key: '587f494689aee9b6c0b79e2211552bfa1ba4b70d', class: "text-error text-sm", "data-name": "checkbox-group-error-text" }, this.error_text))));
+        return (index.h(index.Host, { key: 'da9493b2c173ba263dc218d8e5a7247ef213f030', role: "group", "aria-label": this.label, "aria-description": this.info_text, class: "flex w-full flex-col" }, index.h("div", { key: 'e5224301b924f5ce355389a6903f9d9c378cade0', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '371779699bddb0b53450d93c8a58afee3eedb4d6', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: 'f2b3deb30376a4ceab9c5ed11a8cefd8ee084cf3', label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (index.h("span", { key: 'b8b026822ef8cba6a5a7fcb794eae73e12638933', class: "text-muted inline-block text-xs leading-tight", "data-name": "checkbox-group-hint" }, this.hint_text))), index.h("div", { key: '6bc1eb76d5634beba457f2cf928896ac0eda43a3', class: classname, "data-name": "checkbox-group-options" }, index.h("slot", { key: '833b34fd0027f7f997eae1be434e98c41323c137' }), this.getCheckBoxes &&
+            this.getCheckBoxes.map((checkbox) => (index.h("div", { class: "flex" }, checkbox)))), this.error_text && this.invalid && (index.h("span", { key: 'f8c3420d5a2a36e8be9bb9405e634f51f88b6d60', class: "text-error text-sm", "data-name": "checkbox-group-error-text" }, this.error_text))));
     }
     static get watchers() { return {
+        "disabled": [{
+                "syncSlottedDisabled": 1
+            }],
         "options": [{
                 "updateSelected": 1
             }],

@@ -40,6 +40,7 @@ export declare class AtCheckboxGroup {
      * Disables interaction with the checkbox
      */
     disabled?: boolean;
+    syncSlottedDisabled(): void;
     /**
      * Shows the error text
      */

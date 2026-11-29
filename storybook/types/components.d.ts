@@ -524,7 +524,11 @@ export namespace Components {
      */
     interface AtChartBarLine {
         /**
-          * Colour palette to use for the chart. Preset options are provided ChartColourPalette: 'categorical' : For charts with data that have distinct labels and no natural order 'sequential' : For charts with data that is numeric or is naturally ordered. 'alert' : For charts that relate to health state. Note that data requires a specific order. 'custom' : Use colors defined in data. If none are provided, the ChartJS default will be used.
+          * Text alternative for the chart, read by screen readers in place of the canvas. Summarise what the chart shows, e.g. "Throughput over the last 24 hours, peaking at 2 Gbps at 14:00".
+         */
+        "aria_label"?: string;
+        /**
+          * Colour palette to use for the chart. Preset options are provided ChartColourPalette: 'categorical' : For charts with data that have distinct labels and no natural order 'sequential' : For charts with data that is numeric or is naturally ordered. 'alert' : For charts that relate to health state. Note that data requires a specific order. 'device-status' : For device state breakdowns (online, offline, etc.). 'onboarding-status' : For onboarding state breakdowns. 'custom' : Use colors defined in data. If none are provided, the ChartJS default will be used.
           * @default AtChartColorPalette.CATEGORICAL
          */
         "color_palette": AtChartColorPalette;
@@ -3969,11 +3973,11 @@ export namespace Components {
          */
         "position": AtTooltipPosition;
         /**
-          * Target an external element to use as the trigger. When provided, clicking an element with a matching data-tooltip attribute value will toggle the side panel.
+          * Target an external element to use as the trigger. When provided, hovering or focusing an element with a matching data-tooltip attribute value shows the tooltip.
          */
         "trigger_id"?: string;
         /**
-          * Maximum width constraint for the tooltip in pixels. Defaults to 300px for readability.
+          * Maximum width constraint for the tooltip in pixels. Defaults to 200px for readability.
           * @default '200px'
          */
         "width"?: string;
@@ -6656,7 +6660,11 @@ declare namespace LocalJSX {
      */
     interface AtChartBarLine {
         /**
-          * Colour palette to use for the chart. Preset options are provided ChartColourPalette: 'categorical' : For charts with data that have distinct labels and no natural order 'sequential' : For charts with data that is numeric or is naturally ordered. 'alert' : For charts that relate to health state. Note that data requires a specific order. 'custom' : Use colors defined in data. If none are provided, the ChartJS default will be used.
+          * Text alternative for the chart, read by screen readers in place of the canvas. Summarise what the chart shows, e.g. "Throughput over the last 24 hours, peaking at 2 Gbps at 14:00".
+         */
+        "aria_label"?: string;
+        /**
+          * Colour palette to use for the chart. Preset options are provided ChartColourPalette: 'categorical' : For charts with data that have distinct labels and no natural order 'sequential' : For charts with data that is numeric or is naturally ordered. 'alert' : For charts that relate to health state. Note that data requires a specific order. 'device-status' : For device state breakdowns (online, offline, etc.). 'onboarding-status' : For onboarding state breakdowns. 'custom' : Use colors defined in data. If none are provided, the ChartJS default will be used.
           * @default AtChartColorPalette.CATEGORICAL
          */
         "color_palette"?: AtChartColorPalette;
@@ -10155,11 +10163,11 @@ declare namespace LocalJSX {
          */
         "position"?: AtTooltipPosition;
         /**
-          * Target an external element to use as the trigger. When provided, clicking an element with a matching data-tooltip attribute value will toggle the side panel.
+          * Target an external element to use as the trigger. When provided, hovering or focusing an element with a matching data-tooltip attribute value shows the tooltip.
          */
         "trigger_id"?: string;
         /**
-          * Maximum width constraint for the tooltip in pixels. Defaults to 300px for readability.
+          * Maximum width constraint for the tooltip in pixels. Defaults to 200px for readability.
           * @default '200px'
          */
         "width"?: string;
@@ -10307,6 +10315,7 @@ declare namespace LocalJSX {
         "height": AtChartHeight;
         "color_palette": AtChartColorPalette;
         "refresh_theme": string;
+        "aria_label": string;
     }
     interface AtChartBreakdownAttributes {
         "height": AtChartHeight;

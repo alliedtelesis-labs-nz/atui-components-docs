@@ -112,6 +112,8 @@ export declare class AtChartBarLine {
      * 'categorical' : For charts with data that have distinct labels and no natural order
      * 'sequential' : For charts with data that is numeric or is naturally ordered.
      * 'alert' : For charts that relate to health state. Note that data requires a specific order.
+     * 'device-status' : For device state breakdowns (online, offline, etc.).
+     * 'onboarding-status' : For onboarding state breakdowns.
      * 'custom' : Use colors defined in data. If none are provided, the ChartJS default will be used.
      */
     color_palette: AtChartColorPalette;
@@ -121,6 +123,11 @@ export declare class AtChartBarLine {
      * so colors and text are re-read from the current CSS variables.
      */
     refresh_theme?: string;
+    /**
+     * Text alternative for the chart, read by screen readers in place of the canvas. Summarise
+     * what the chart shows, e.g. "Throughput over the last 24 hours, peaking at 2 Gbps at 14:00".
+     */
+    aria_label?: string;
     /**
      * Getter method for the chart's configuration object
      * @returns Configuration of the chart
@@ -151,8 +158,7 @@ export declare class AtChartBarLine {
      * to the component where it will run componentDidUpdtae.
      */
     componentDidLoad(): void;
-    pointStylesSetup(): void;
-    applyPresetPalette(colors: string[]): void;
+    private styledDatasets;
     getMinMaxDateStrings(timeRange: AtSelectedTimeRangeExtended): {
         min: string;
         max: string;

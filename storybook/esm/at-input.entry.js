@@ -104,6 +104,9 @@ const AtInputComponent = class {
         if (this.type === 'number' && !this.isNumericText(input.value)) {
             input.value = '';
         }
+        if (event.type === 'change' && input.value === this.value) {
+            return;
+        }
         this.value = input.value;
         this.atuiChange.emit(this.value);
     }
@@ -151,15 +154,15 @@ const AtInputComponent = class {
             disabled: this.disabled,
             readonly: this.readonly,
         });
-        return (h(Host, { key: '456f21c96cc961c272b978df7dd34c9d0216b7f5' }, h("div", { key: 'ce10cde05eb8b8eadeb264e2b48a103134a02571', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: 'ba3b50bf56dca90fef215f39eb35e4ba40c2ab2e', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: '7a0f900d5334809dcd08dad2d53d56f1c1acdb05', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: 'eea2d76c862662aa487404b6c38bcf88f3f54587', class: "text-muted mb-2 inline-block text-xs leading-tight", "data-name": "input-hint" }, this.hint_text))), h("div", { key: 'fe3a2da9db05cef08a7dd69652e48c97d9f2e207', class: classname }, h("input", { key: '3eeed0918881b510a894208bc29c251d79f8fa73', class: "py-input-y pl-input-x flex w-full min-w-0 text-ellipsis outline-0", id: this.inputId, "aria-label": this.aria_label ?? undefined, readonly: this.readonly ? true : undefined, disabled: this.disabled ? true : undefined, required: this.required, type: this.type, placeholder: `${this.placeholder}`, autocomplete: this.autocomplete, autocapitalize: "none", step: this.hasDecimalLimit
+        return (h(Host, { key: 'b46c1657e95f5df031db98d7a0211dab52a94ddf' }, h("div", { key: '6b364d2a7e9e662d78b4dd9118b6fcba7a790b03', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: '4399c2eae58a110601e60a1852d1f4f682cc7447', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: 'c01e002b9f15f228e697691940266fb5146e1d03', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: '36c720200a0543ed2c4424a452f68e8aab07f6cc', class: "text-muted mb-2 inline-block text-xs leading-tight", "data-name": "input-hint" }, this.hint_text))), h("div", { key: '61f552d93a7ce409dc95a1232e7f70a6922adbf0', class: classname }, h("input", { key: '884c5c990bbb6430f8c1eabf0a2d063120dff729', class: "py-input-y pl-input-x flex w-full min-w-0 text-ellipsis outline-0", id: this.inputId, "aria-label": this.aria_label ?? undefined, readonly: this.readonly ? true : undefined, disabled: this.disabled ? true : undefined, required: this.required, type: this.type, placeholder: `${this.placeholder}`, autocomplete: this.autocomplete, autocapitalize: "none", step: this.hasDecimalLimit
                 ? String(10 ** -Math.max(0, this.decimal_places))
                 : undefined, onKeyDown: (event) => this.handleKeyDown(event), onInput: (event) => this.handleChange(event), onChange: (event) => this.handleChange(event), value: this.type === 'number' &&
                 !this.isNumericText(this.value)
                 ? ''
-                : this.value, ref: (el) => (this.inputEl = el), "data-name": "input" }), h("div", { key: '6d60428e8c58b8b5c75203cc8bcb99f575f41513', class: "flex items-center py-4 pr-4" }, h("slot", { key: '6aa8653de4972c8c779d85b0b33ee9e524279bcd', name: "input-actions" }), this.clearable &&
+                : this.value, ref: (el) => (this.inputEl = el), "data-name": "input" }), h("div", { key: '0fd5f4a571e6de809ef8d468c5e35b9905a1daa7', class: "flex items-center py-4 pr-4" }, h("slot", { key: 'a63f83b38d8195d70d8c45faee0ded58420c931f', name: "input-actions" }), this.clearable &&
             !this.readonly &&
             !this.disabled &&
-            this.value && (h("at-button", { key: '19ab6e85bd62b386b8082e3ddad2ec1054d8f9d0', class: `transition-[opacity,transform] duration-150 ease-in-out ${this.clearable &&
+            this.value && (h("at-button", { key: 'd10ecdeb732254e2f0a46adb282e839093130720', class: `transition-[opacity,transform] duration-150 ease-in-out ${this.clearable &&
                 !this.readonly &&
                 !this.disabled &&
                 this.value
@@ -167,7 +170,7 @@ const AtInputComponent = class {
                 : 'pointer-events-none scale-90 opacity-0'}`, size: "sm", type: "secondaryText", onClick: (event) => {
                 event.stopPropagation();
                 this.handleClear();
-            }, "data-name": "input-clear" }, h("at-icon", { key: '6deb7a49e39bdb019891c58514d4bf6839e98b98', slot: "icon", name: "cancel" }))))), this.error_text && this.invalid && (h("span", { key: 'e0b9d6780f44195a4aeaa0b93447aafd762b2071', class: "text-error text-sm", "data-name": "input-error" }, this.error_text))));
+            }, "data-name": "input-clear" }, h("at-icon", { key: '1a1b3bae45723b34bba17f475d893c6381d401a9', slot: "icon", name: "cancel" }))))), this.error_text && this.invalid && (h("span", { key: '19c618d1a03f514886ae102a1fbecab7a00b6fe1', class: "text-error text-sm", "data-name": "input-error" }, this.error_text))));
     }
 };
 

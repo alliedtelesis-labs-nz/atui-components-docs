@@ -22,7 +22,7 @@ export declare class AtTooltip {
      */
     disabled: boolean;
     /**
-     * Maximum width constraint for the tooltip in pixels. Defaults to 300px for readability.
+     * Maximum width constraint for the tooltip in pixels. Defaults to 200px for readability.
      */
     width?: string;
     /**
@@ -34,7 +34,7 @@ export declare class AtTooltip {
      */
     delay?: number;
     /**
-     * Target an external element to use as the trigger. When provided, clicking an element with a matching data-tooltip attribute value will toggle the side panel.
+     * Target an external element to use as the trigger. When provided, hovering or focusing an element with a matching data-tooltip attribute value shows the tooltip.
      * */
     trigger_id?: string;
     /**
@@ -68,9 +68,13 @@ export declare class AtTooltip {
     closeOnEscape(event: KeyboardEvent): void;
     private updateAriaExpanded;
     componentDidLoad(): Promise<void>;
+    connectedCallback(): void;
     disconnectedCallback(): void;
     private externalTriggerListeners;
     private cleanupExternalTriggerListeners;
+    private popoverListenerTimeout?;
+    private listenedTooltipEl?;
+    private handlePopoverToggle;
     private setupPopoverEventListeners;
     private setupExternalTriggerListeners;
     private showHandler;
