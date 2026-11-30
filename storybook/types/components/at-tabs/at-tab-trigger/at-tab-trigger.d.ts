@@ -27,6 +27,8 @@ export declare class AtTabTrigger {
      */
     fill: boolean;
     el: HTMLElement;
+    componentDidRender(): void;
+    private syncPanelReference;
     handleKeyDown(event: KeyboardEvent): void;
     render(): any;
 }

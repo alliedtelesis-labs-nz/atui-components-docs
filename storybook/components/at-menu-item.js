@@ -1,1 +1,1 @@
-import{A as o,d as s}from"./p-Clgjt7kE.js";const t=o,p=s;export{t as AtMenuItem,p as defineCustomElement}
+import{A as o,d as s}from"./p-BfJvGSfT.js";const f=o,p=s;export{f as AtMenuItem,p as defineCustomElement}

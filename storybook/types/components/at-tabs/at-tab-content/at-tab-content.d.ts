@@ -33,6 +33,7 @@ export declare class AtTabContent {
     componentDidLoad(): Promise<void>;
     disconnectedCallback(): void;
     private attachToTabSelector;
+    private linkTriggers;
     handleActivated(isActivated: boolean, wasActivated: boolean): void;
     setIsActive(id: string): void;
     updateActiveState: (event: Event) => void;

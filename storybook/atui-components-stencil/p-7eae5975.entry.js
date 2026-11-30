@@ -1,0 +1,1 @@
+import{r as e,h as a,H as r}from"./p-CV_ruOkk.js";const s=class{constructor(a){e(this,a)}render(){return a(r,{key:"7ab7dac45ba121c73396e93fd2720b9348a1eba9",role:"menu","data-name":"sidebar-menu"})}};s.style=".sc-at-sidebar-menu-h{display:flex;min-width:0;flex:1;flex-direction:column}";export{s as at_sidebar_menu}

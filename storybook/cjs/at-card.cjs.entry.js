@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CGs3szDe.js');
+var index = require('./index-nAdgHa5m.js');
 var classlist = require('./classlist-BPb95vgj.js');
 
 const validTitleSizes = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];

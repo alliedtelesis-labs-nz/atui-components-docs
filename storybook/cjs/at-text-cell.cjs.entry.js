@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CGs3szDe.js');
+var index = require('./index-nAdgHa5m.js');
 
 const LINK_CLASSES = 'text-active cursor-pointer font-medium hover:underline';
 const EMPTY_TEXT = '-';

@@ -1,1 +1,1 @@
-import{A as o,d as r}from"./p-DhcRGr8N.js";const s=o,p=r;export{s as AtAccordionItem,p as defineCustomElement}
+import{A as o,d as s}from"./p-DTSOjhnW.js";const p=o,r=s;export{p as AtAccordionItem,r as defineCustomElement}

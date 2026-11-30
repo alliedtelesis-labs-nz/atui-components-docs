@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CGs3szDe.js');
+var index = require('./index-nAdgHa5m.js');
 var classlist = require('./classlist-BPb95vgj.js');
 
 const avatarVariantsConfig = {

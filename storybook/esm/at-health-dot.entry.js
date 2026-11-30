@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-Dir2OHX6.js';
+import { r as registerInstance, h, H as Host } from './index-CV_ruOkk.js';
 
 const sizePx = {
     sm: 10,

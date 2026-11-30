@@ -1,5 +1,5 @@
-import { p as promiseResolve, g as globalScripts, b as bootstrapLazy } from './index-Dir2OHX6.js';
-export { s as setNonce } from './index-Dir2OHX6.js';
+import { p as promiseResolve, g as globalScripts, b as bootstrapLazy } from './index-CV_ruOkk.js';
+export { s as setNonce } from './index-CV_ruOkk.js';
 
 /*
  Stencil Client Patch Browser v4.43.4 | MIT Licensed | https://stenciljs.com

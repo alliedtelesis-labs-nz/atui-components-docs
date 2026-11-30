@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CGs3szDe.js');
+var index = require('./index-nAdgHa5m.js');
 var slottedLabelId = require('./slotted-label-id-D9J5SVli.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var translation = require('./translation-CqbnzICQ.js');
@@ -986,17 +986,18 @@ const AtSelectComponent = class {
     get hiddenOptionCount() {
         return (this.filteredOptions?.length ?? 0) - this.visibleOptions.length;
     }
+    get rendersListbox() {
+        return !this.disabled && !this.readonly;
+    }
     render() {
-        return (index.h(index.Host, { key: '65708c84fa225b0bd4fa1c36b992d1fab049e213', class: "group/select", onFocusout: async (event) => {
+        return (index.h(index.Host, { key: '91f5dc4c8d9cbdd84383bf9939458e1a2f6919ce', class: "group/select", onFocusout: async (event) => {
                 const relatedTarget = event.relatedTarget;
                 if (!relatedTarget || !this.el.contains(relatedTarget)) {
                     setTimeout(async () => {
                         await this.menuRef?.closeMenu();
                     }, 100);
                 }
-            } }, this.renderLabel(), index.h("at-menu", { key: 'a5a76a7397b43bbd6887763605f2ce6a430d5ed7', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
-            ? this.renderOptions()
-            : null), index.h("div", { key: 'c6a11a339e90b372c0a27c04ae4588e28b6e3adf' }, this.error_text && this.invalid && (index.h("span", { key: '95c6363ba89c796ed0a487c5c6ef58f24c9b7871', class: "text-error", "data-name": "select-error" }, this.error_text)))));
+            } }, this.renderLabel(), index.h("at-menu", { key: 'd6532b961c367a9994c432aa958599261b9909ed', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), this.rendersListbox ? this.renderOptions() : null), index.h("div", { key: 'f796e3acfd50711fd8f0e455749e3b019b7355d2' }, this.error_text && this.invalid && (index.h("span", { key: 'b5e7b2ce72a7596cc17da0f56e7f35660dcfdf1a', class: "text-error", "data-name": "select-error" }, this.error_text)))));
     }
     renderLabel() {
         return (index.h("div", { class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { for: this.inputId, label: this.label, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (index.h("span", { class: "text-muted inline-block text-xs leading-tight", "data-name": "select-hint" }, this.hint_text))));
@@ -1015,7 +1016,7 @@ const AtSelectComponent = class {
             disabled: this.disabled,
             readonly: this.readonly,
         })} ${trailingPaddingClass}`;
-        return (index.h("div", { class: "h-input min-h-input relative flex items-center gap-4", slot: "menu-trigger", "data-name": "select-input-container" }, index.h("input", { id: this.inputId, class: classname, role: "combobox", "aria-label": this.aria_label ?? undefined, "aria-haspopup": "listbox", "aria-expanded": this.isOpen, "aria-controls": this.menuId, "aria-autocomplete": this.isEditable ? 'list' : undefined, autoComplete: "off", type: "text", readonly: !this.isEditable, "aria-disabled": this.disabled, disabled: this.disabled, placeholder: this.placeholder, value: this.inputValue, "data-name": "select-input", onInput: (event) => this.handleSearchInput(event), onClick: (event) => {
+        return (index.h("div", { class: "h-input min-h-input relative flex items-center gap-4", slot: "menu-trigger", "data-name": "select-input-container" }, index.h("input", { id: this.inputId, class: classname, role: "combobox", "aria-label": this.aria_label ?? undefined, "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": this.rendersListbox ? this.menuId : undefined, "aria-autocomplete": this.isEditable ? 'list' : undefined, autoComplete: "off", type: "text", readonly: !this.isEditable, "aria-disabled": this.disabled ? 'true' : undefined, disabled: this.disabled, placeholder: this.placeholder, value: this.inputValue, "data-name": "select-input", onInput: (event) => this.handleSearchInput(event), onClick: (event) => {
                 if (this.isEditable && this.isOpen) {
                     event.stopPropagation();
                 }

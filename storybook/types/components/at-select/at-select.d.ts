@@ -169,6 +169,7 @@ export declare class AtSelectComponent {
     private get customEntryText();
     private get visibleOptions();
     private get hiddenOptionCount();
+    private get rendersListbox();
     render(): any;
     renderLabel(): any;
     renderInput(): any;

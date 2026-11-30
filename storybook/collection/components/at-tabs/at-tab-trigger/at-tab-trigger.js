@@ -52,6 +52,21 @@ export class AtTabTrigger {
      */
     fill = false;
     el;
+    componentDidRender() {
+        this.syncPanelReference();
+    }
+    syncPanelReference() {
+        const tabset = this.el.closest('at-tabs');
+        const hasPanel = !!tabset &&
+            Array.from(tabset.querySelectorAll('at-tab-content')).some((panel) => panel.closest('at-tabs') === tabset &&
+                panel.tab_id === this.tab_id);
+        if (hasPanel) {
+            this.el.setAttribute('aria-controls', `panel-${this.tab_id}`);
+        }
+        else {
+            this.el.removeAttribute('aria-controls');
+        }
+    }
     handleKeyDown(event) {
         if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
@@ -64,7 +79,7 @@ export class AtTabTrigger {
             layout: this.layout,
             active: this.is_active,
         });
-        return (h(Host, { key: '9235b877837c2b52da2b7dcbd72d9a7b68de7535', role: "tab", id: `tab-${this.tab_id}`, "aria-controls": `panel-${this.tab_id}`, tabindex: "0", "aria-selected": this.is_active ? 'true' : 'false', "data-active": this.is_active ? 'true' : 'false', "data-name": `tab-${this.tab_id}`, onKeyDown: (event) => this.handleKeyDown(event), class: `${classname} ${this.fill ? 'flex-1' : ''}` }, this.tab_title, h("slot", { key: '01634ce5b9680e1436722c139c5c8f86ec344783' })));
+        return (h(Host, { key: '994418d0e9cab5fcfaced0466d414900561ec6ac', role: "tab", id: `tab-${this.tab_id}`, tabindex: "0", "aria-selected": this.is_active ? 'true' : 'false', "data-active": this.is_active ? 'true' : 'false', "data-name": `tab-${this.tab_id}`, onKeyDown: (event) => this.handleKeyDown(event), class: `${classname} ${this.fill ? 'flex-1' : ''}` }, this.tab_title, h("slot", { key: '8652526b91e108ceb0aaa0af684f78ebc4909ca1' })));
     }
     static get is() { return "at-tab-trigger"; }
     static get properties() {

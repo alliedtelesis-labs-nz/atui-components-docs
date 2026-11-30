@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h } from './index-Dir2OHX6.js';
+import { r as registerInstance, c as createEvent, a as getElement, h } from './index-CV_ruOkk.js';
 import { f as fetchTranslations } from './translation-BXuxI7YU.js';
 
 /**

@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h } from './index-Dir2OHX6.js';
+import { r as registerInstance, c as createEvent, a as getElement, h } from './index-CV_ruOkk.js';
 
 const AtTabContent = class {
     constructor(hostRef) {
@@ -41,6 +41,7 @@ const AtTabContent = class {
         await this.attachToTabSelector();
     }
     disconnectedCallback() {
+        this.linkTriggers(false);
         this.tabSelector?.removeEventListener('atuiTabChange', this.updateActiveState);
         this.tabSelector = undefined;
     }
@@ -49,7 +50,23 @@ const AtTabContent = class {
         if (!this.tabSelector)
             return;
         this.tabSelector.addEventListener('atuiTabChange', this.updateActiveState);
+        this.linkTriggers(true);
         this.setIsActive(await this.tabSelector.getActiveTab());
+    }
+    linkTriggers(isLinked) {
+        if (!this.tabSelector)
+            return;
+        Array.from(this.tabSelector.querySelectorAll('at-tab-trigger'))
+            .filter((trigger) => trigger.closest('at-tabs') === this.tabSelector &&
+            trigger.tab_id === this.tab_id)
+            .forEach((trigger) => {
+            if (isLinked) {
+                trigger.setAttribute('aria-controls', `panel-${this.tab_id}`);
+            }
+            else {
+                trigger.removeAttribute('aria-controls');
+            }
+        });
     }
     handleActivated(isActivated, wasActivated) {
         if (isActivated && !wasActivated) {
@@ -69,7 +86,7 @@ const AtTabContent = class {
         this.setIsActive(event.detail);
     };
     render() {
-        return (h("div", { key: '80480de7643e53ecb53b1eede4f1a38ea6334116', class: `${this.isActive ? 'flex flex-col focus-visible:outline-none' : 'hidden'}`, role: "tabpanel", id: `panel-${this.tab_id}`, "aria-labelledby": `tab-${this.tab_id}`, tabIndex: this.isActive ? 0 : -1, "aria-hidden": !this.isActive }, h("slot", { key: '7db34169bb8fe12db36c5694c6b795f712a42375' })));
+        return (h("div", { key: '35b70466ed66c3fe2bfbae5fd0fd85c60bef73fa', class: `${this.isActive ? 'flex flex-col focus-visible:outline-none' : 'hidden'}`, role: "tabpanel", id: `panel-${this.tab_id}`, "aria-labelledby": `tab-${this.tab_id}`, tabIndex: this.isActive ? 0 : -1, "aria-hidden": !this.isActive }, h("slot", { key: 'bc73b05e595216f94f313d92ae89fef38bbddb01' })));
     }
     static get watchers() { return {
         "has_activated": [{

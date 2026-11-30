@@ -1046,6 +1046,7 @@
   --token-button-height-md: calc(2 * var(--token-button-py-md) + 16px);
   --token-button-height-lg: calc(2 * var(--token-button-py-lg) + 16px);
   --token-button-foreground-inv: var(--token-text-inv);
+  --token-button-primary-background: var(--token-color-base-blue-800);
   /*
     Tables
     Source: ag-grid
@@ -3846,6 +3847,12 @@ at-dialog :where([data-name=card-content]) > at-card {
   background-color: color-mix(in srgb, var(--token-state-active-foreground) calc(var(--tw-bg-opacity, 1) * 100%), transparent);
 }
 
+.bg-button-primary-background {
+  --tw-bg-opacity:
+      1;
+  background-color: color-mix(in srgb, var(--token-button-primary-background) calc(var(--tw-bg-opacity, 1) * 100%), transparent);
+}
+
 .bg-card-background {
   --tw-bg-opacity:
       1;
@@ -5286,8 +5293,8 @@ at-dialog :where([data-name=card-content]) > at-card {
   background-color: color-mix(in srgb, var(--token-state-active-accent) 20%, transparent);
 }
 
-.group:active .group-active\:bg-active-accent\/70 {
-  background-color: color-mix(in srgb, var(--token-state-active-accent) 70%, transparent);
+.group:active .group-active\:bg-button-primary-background\/70 {
+  background-color: color-mix(in srgb, var(--token-button-primary-background) 70%, transparent);
 }
 
 .group:active .group-active\:bg-error-accent\/20 {

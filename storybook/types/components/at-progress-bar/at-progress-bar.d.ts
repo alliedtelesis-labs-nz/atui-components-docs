@@ -24,10 +24,16 @@ export declare class AtProgressBar {
      */
     size?: AtProgressBarSize;
     /**
-     * Accessible name for the progress bar, e.g. "Firmware upload". Required unless the page
-     * names it another way, since a progressbar without a name is announced only as a number.
+     * Accessible name for the progress bar, e.g. "Firmware upload". Required unless content in
+     * the `label-before` slot names it, since a progressbar without a name is announced only as
+     * a number. Takes precedence over the slotted label.
      */
     aria_label?: string;
+    el: HTMLElement;
+    private progressBarId;
+    private labelledBy?;
+    componentWillRender(): void;
+    private slottedLabelId;
     private get clamped();
     get statusBarClass(): string;
     get segments(): string;
