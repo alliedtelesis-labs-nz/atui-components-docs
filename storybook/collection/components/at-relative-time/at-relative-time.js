@@ -30,7 +30,16 @@ export class AtRelativeTimeComponent {
     datetimeAttr;
     titleText;
     refreshTimer;
+    hasLoaded = false;
+    connectedCallback() {
+        if (this.hasLoaded) {
+            this.updateRelativeTime();
+        }
+    }
     componentDidLoad() {
+        this.hasLoaded = true;
+        if (!this.el.isConnected)
+            return;
         this.updateRelativeTime();
     }
     disconnectedCallback() {
@@ -92,7 +101,7 @@ export class AtRelativeTimeComponent {
         }
     }
     render() {
-        return (h(Host, { key: '5a6967e9b2362962b8a46b44a28aa1fb719f3405', class: "inline-flex" }, h("at-tooltip", { key: '641d06b5e9cc8da6a53e5568a9b18bb2d6d5fa50', position: "top", disabled: !this.titleText }, h("time", { key: '4b5292164150e717e282416578fdff9d0f570201', slot: "tooltip-trigger", part: "time", "data-name": "relative-time", dateTime: this.datetimeAttr }, this.relativeTimeText), this.titleText)));
+        return (h(Host, { key: 'cb773d68f42af0fbc8c5264575aa4a1e122dfe49', class: "inline-flex" }, h("at-tooltip", { key: 'fa71e3f402e90922d2aec9f5306c4b6e619f2022', position: "top", disabled: !this.titleText }, h("time", { key: '84718d0c5ea0b973c28f601b46566c1b22690122', slot: "tooltip-trigger", part: "time", "data-name": "relative-time", dateTime: this.datetimeAttr }, this.relativeTimeText), this.titleText)));
     }
     static get is() { return "at-relative-time"; }
     static get encapsulation() { return "shadow"; }

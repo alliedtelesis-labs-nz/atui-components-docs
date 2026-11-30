@@ -9,7 +9,10 @@ const AtResizablePanelComponent = class {
         this.atuiCollapse = createEvent(this, "atuiCollapse", 7);
     }
     get el() { return getElement(this); }
-    /** Initial flex-basis percentage. Omit to let the panel size itself to its content instead of participating in the resize percentages. */
+    /**
+     * Initial flex-basis percentage. Omit to let the panel size itself to its content instead of participating in the resize percentages.
+     * A panel that leaves its group and rejoins with the same `id` comes back at the size it left with instead. Set an `id` on a panel a framework re-creates (an Angular `@if`): a generated id changes with each new element.
+     */
     default_size;
     /** Minimum flex-basis percentage a drag or keyboard nudge can shrink this panel to. */
     min_size = 10;
@@ -27,34 +30,76 @@ const AtResizablePanelComponent = class {
     group = null;
     currentSize = null;
     groupOwner;
+    hasLoaded = false;
+    joinAttempt = 0;
     async componentWillLoad() {
         if (!this.el.id) {
             this.el.id = `resizable-panel-${Math.random().toString(36).substring(2, 11)}`;
         }
-        this.group = this.el.parentElement?.closest('at-resizable-group');
-        if (!this.group)
-            return;
-        this.groupOwner = await this.group.registerPanel(this.el.id, this.el, {
-            defaultSize: this.default_size,
-            minSize: this.min_size,
-            maxSize: this.max_size,
-            collapsible: this.collapsible,
-            collapsedSize: this.collapsed_size,
-        });
-        const state = await this.group.getPanelState(this.el.id);
-        if (state) {
-            this.currentSize = state.size;
-            this.isCollapsed = state.isCollapsed;
-        }
+        await this.joinGroup();
     }
-    componentDidLoad() {
-        this.group?.addEventListener('atuiResizableChange', this.handleGroupChange);
+    async componentDidLoad() {
+        this.hasLoaded = true;
+        // A panel removed and re-inserted while it was still loading abandoned its first join.
+        if (!this.group && this.el.isConnected) {
+            await this.joinGroup();
+        }
+        this.listenToGroup();
+    }
+    async connectedCallback() {
+        if (!this.hasLoaded)
+            return;
+        await this.joinGroup();
+        this.listenToGroup();
     }
     disconnectedCallback() {
         this.group?.removeEventListener('atuiResizableChange', this.handleGroupChange);
         if (this.groupOwner) {
             this.group?.unregisterPanel(this.el.id, this.groupOwner);
         }
+        this.group = null;
+        this.groupOwner = undefined;
+        this.joinAttempt++;
+    }
+    async joinGroup() {
+        const attempt = ++this.joinAttempt;
+        const group = this.el.parentElement?.closest('at-resizable-group');
+        this.group = group;
+        if (!group)
+            return;
+        const owner = await group.registerPanel(this.el.id, this.el, {
+            defaultSize: this.default_size,
+            minSize: this.min_size,
+            maxSize: this.max_size,
+            collapsible: this.collapsible,
+            collapsedSize: this.collapsed_size,
+        });
+        // The panel was removed (or removed and re-inserted) while registerPanel was pending,
+        // so disconnectedCallback had no owner token to unregister this registration with.
+        if (attempt !== this.joinAttempt) {
+            await group.unregisterPanel(this.el.id, owner);
+            return;
+        }
+        this.groupOwner = owner;
+        const state = await group.getPanelState(this.el.id);
+        if (state && attempt === this.joinAttempt) {
+            this.applyGroupState(state);
+        }
+    }
+    applyGroupState(entry) {
+        const hasResized = entry.size !== this.currentSize;
+        const hasToggledCollapse = entry.isCollapsed !== this.isCollapsed;
+        this.currentSize = entry.size;
+        this.isCollapsed = entry.isCollapsed;
+        if (!this.hasLoaded)
+            return;
+        if (hasResized)
+            this.atuiResize.emit(entry.size);
+        if (hasToggledCollapse)
+            this.atuiCollapse.emit(entry.isCollapsed);
+    }
+    listenToGroup() {
+        this.group?.addEventListener('atuiResizableChange', this.handleGroupChange);
     }
     /** Collapses this panel, if collapsible. No-op otherwise. */
     async collapse() {
@@ -70,19 +115,11 @@ const AtResizablePanelComponent = class {
     }
     handleGroupChange = (event) => {
         const entry = event.detail.find((candidate) => candidate.id === this.el.id);
-        if (!entry)
-            return;
-        if (entry.size !== this.currentSize) {
-            this.currentSize = entry.size;
-            this.atuiResize.emit(entry.size);
-        }
-        if (entry.isCollapsed !== this.isCollapsed) {
-            this.isCollapsed = entry.isCollapsed;
-            this.atuiCollapse.emit(entry.isCollapsed);
-        }
+        if (entry)
+            this.applyGroupState(entry);
     };
     render() {
-        return (h(Host, { key: '3dee9334150e3d395394d53824f5a42d3ff0d77b', "data-name": "resizable-panel", "data-collapsed": this.isCollapsed ? 'true' : 'false', role: "group" }, h("slot", { key: 'b937d327d639db8883fd476f17463231bf357a86' })));
+        return (h(Host, { key: '99b653c592f3aa740c967a79260c97293d17333b', "data-name": "resizable-panel", "data-collapsed": this.isCollapsed ? 'true' : 'false', role: "group" }, h("slot", { key: 'f84628306c994132a83add9c8f162abfe22320e5' })));
     }
 };
 AtResizablePanelComponent.style = atResizablePanelCss();

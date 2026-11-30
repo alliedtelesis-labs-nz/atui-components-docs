@@ -2579,7 +2579,7 @@ export namespace Components {
          */
         "collapsible": boolean;
         /**
-          * Initial flex-basis percentage. Omit to let the panel size itself to its content instead of participating in the resize percentages.
+          * Initial flex-basis percentage. Omit to let the panel size itself to its content instead of participating in the resize percentages. A panel that leaves its group and rejoins with the same `id` comes back at the size it left with instead. Set an `id` on a panel a framework re-creates (an Angular `@if`): a generated id changes with each new element.
          */
         "default_size"?: number;
         /**
@@ -8757,7 +8757,7 @@ declare namespace LocalJSX {
          */
         "collapsible"?: boolean;
         /**
-          * Initial flex-basis percentage. Omit to let the panel size itself to its content instead of participating in the resize percentages.
+          * Initial flex-basis percentage. Omit to let the panel size itself to its content instead of participating in the resize percentages. A panel that leaves its group and rejoins with the same `id` comes back at the size it left with instead. Set an `id` on a panel a framework re-creates (an Angular `@if`): a generated id changes with each new element.
          */
         "default_size"?: number;
         /**

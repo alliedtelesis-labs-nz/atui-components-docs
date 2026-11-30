@@ -6,6 +6,7 @@ at-resizable-handle {
   flex: 0 0 auto;
   background: transparent;
   outline: none;
+  touch-action: none;
 }
 at-resizable-handle::before {
   content: "";

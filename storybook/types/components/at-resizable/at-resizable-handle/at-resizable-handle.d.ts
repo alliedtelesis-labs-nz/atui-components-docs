@@ -10,20 +10,27 @@ export declare class AtResizableHandleComponent {
     private prevState?;
     private direction;
     private group;
-    private handleIndex;
     private prevId?;
     private nextId?;
-    private directionObserver?;
+    private resolvedForIndex?;
+    private groupObserver?;
+    private hasLoaded;
+    private cachedHandleIndex?;
+    private get handleIndex();
     componentWillLoad(): void;
     componentDidLoad(): Promise<void>;
+    connectedCallback(): Promise<void>;
+    private findGroup;
+    private attachToGroup;
     private syncDirection;
     /**
      * The panels on either side of this handle can still be registering (each awaits an
      * @Method() call on the group) when this handle's own componentDidLoad runs, so the very
      * first lookup can legitimately come back empty. handleGroupChange retries this on every
-     * subsequent broadcast until it resolves, rather than giving up after one attempt.
+     * subsequent broadcast until it resolves, and again whenever the handle's index moves.
      */
     private resolveAdjacentPanels;
+    private isStillAt;
     disconnectedCallback(): void;
     private clearBodyDragStyles;
     private handleGroupChange;

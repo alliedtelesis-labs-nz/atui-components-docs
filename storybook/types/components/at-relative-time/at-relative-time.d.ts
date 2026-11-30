@@ -28,6 +28,8 @@ export declare class AtRelativeTimeComponent {
     private datetimeAttr?;
     private titleText?;
     private refreshTimer?;
+    private hasLoaded;
+    connectedCallback(): void;
     componentDidLoad(): void;
     disconnectedCallback(): void;
     onInputChange(): void;

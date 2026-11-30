@@ -45,6 +45,7 @@ export declare class ResizeController {
     private onChange;
     private panels;
     private persisted;
+    private unregistered;
     private drag;
     constructor(options: ResizeControllerOptions);
     getPanel(id: string): ResizablePanelState | undefined;

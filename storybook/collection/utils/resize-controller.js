@@ -13,6 +13,7 @@ export class ResizeController {
     onChange;
     panels = new Map();
     persisted;
+    unregistered = new Map();
     drag = null;
     constructor(options) {
         this.direction = options.direction;
@@ -45,30 +46,49 @@ export class ResizeController {
         const maxSize = config.maxSize ?? DEFAULT_MAX_SIZE;
         const collapsedSize = config.collapsedSize ?? 0;
         const persistedSize = this.persisted?.[id];
-        const rawSize = persistedSize ?? config.defaultSize ?? null;
+        // A panel that leaves and rejoins (a DOM move, a conditional re-render) resumes the size
+        // it left with: its siblings kept the shares they had, so default_size would no longer
+        // add up to 100 with them.
+        const resumed = this.unregistered.get(id);
+        this.unregistered.delete(id);
+        const collapsible = config.collapsible ?? false;
+        const resumesCollapsed = !!resumed?.isCollapsed && collapsible;
+        const rawSize = resumed
+            ? resumed.size
+            : (persistedSize ?? config.defaultSize ?? null);
         // A persisted size survives across sessions; if the caller has since narrowed minSize/
         // maxSize (or the CSS length they resolve from changed), the stored value can fall
         // outside the bounds being registered right now — clamp it so panel.size, the emitted
         // atuiSidebarResize pixel value, and aria-valuenow never start out-of-bounds.
-        const size = rawSize !== null
+        const size = rawSize !== null && !resumesCollapsed
             ? Math.min(maxSize, Math.max(minSize, rawSize))
-            : null;
+            : rawSize;
         this.panels.set(id, {
             id,
             size,
             defaultSize: config.defaultSize ?? null,
             minSize,
             maxSize,
-            collapsible: config.collapsible ?? false,
+            collapsible,
             collapsedSize,
-            isCollapsed: persistedSize !== undefined
-                ? persistedSize <= collapsedSize
-                : false,
-            preCollapseSize: null,
+            isCollapsed: resumed
+                ? resumesCollapsed
+                : persistedSize !== undefined
+                    ? persistedSize <= collapsedSize
+                    : false,
+            preCollapseSize: resumesCollapsed ? resumed.preCollapseSize : null,
         });
         this.onChange();
     }
     unregisterPanel(id) {
+        const panel = this.panels.get(id);
+        if (panel) {
+            this.unregistered.set(id, {
+                size: panel.size,
+                isCollapsed: panel.isCollapsed,
+                preCollapseSize: panel.preCollapseSize,
+            });
+        }
         this.panels.delete(id);
         this.onChange();
     }

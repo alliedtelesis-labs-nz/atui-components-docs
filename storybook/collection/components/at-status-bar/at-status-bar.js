@@ -37,12 +37,14 @@ export class AtStatusBar {
     segment_gap = 0;
     el;
     themeObserver;
-    componentDidLoad() {
+    connectedCallback() {
+        this.themeObserver?.disconnect();
         this.themeObserver = new MutationObserver(() => this.applyContrast());
         this.themeObserver.observe(document.documentElement, {
             attributes: true,
             attributeFilter: ['class', 'data-theme'],
         });
+        this.applyContrast();
     }
     componentDidRender() {
         this.applyContrast();
@@ -87,14 +89,17 @@ export class AtStatusBar {
         return (h("div", { class: "bg-surface-0 min-w-0 flex-1", "data-name": "status-bar-remainder", "aria-hidden": "true" }));
     }
     segmentBasis(percentage) {
+        const share = this.coveredPercentage > 100
+            ? (percentage / this.coveredPercentage) * 100
+            : percentage;
         if (!this.segment_gap) {
-            return `${percentage}%`;
+            return `${share}%`;
         }
         const totalGap = this.segment_gap * (this.flexItemCount - 1);
-        return `calc((100% - ${totalGap}px) * ${percentage / 100})`;
+        return `calc((100% - ${totalGap}px) * ${share / 100})`;
     }
-    renderSummarySegment(segment) {
-        return (h("div", { class: "h-full min-w-0 overflow-hidden", role: "img", "data-name": "status-bar-segment", "aria-label": this.segmentSummary(segment), style: {
+    renderSummarySegment(segment, index) {
+        return (h("div", { key: index, class: "h-full min-w-0 overflow-hidden", role: "img", "data-name": "status-bar-segment", "aria-label": this.segmentSummary(segment), style: {
                 flex: `0 0 ${this.segmentBasis(segment.percentage)}`,
                 background: segment.backgroundColor,
             } }, this.show_internal_value && this.renderInternalValue(segment)));
@@ -103,13 +108,13 @@ export class AtStatusBar {
         return (h("div", { class: "flex h-full flex-col justify-center overflow-hidden px-8 py-4 text-left", "data-name": "status-bar-segment-value" }, h("span", { class: "truncate text-xs" }, segment.label), h("span", { class: "truncate text-sm font-bold" }, segment.percentage, "%")));
     }
     renderSummaryTooltip() {
-        return (h("ul", { class: "flex flex-col gap-4 py-4", "data-name": "status-bar-tooltip" }, this.status_bar.map((segment) => (h("li", { class: "flex items-center gap-8", "data-name": "status-bar-tooltip-item" }, h("span", { class: "h-[10px] w-[10px] shrink-0 rounded-sm", "data-name": "status-bar-tooltip-swatch", "aria-hidden": "true", style: { background: segment.backgroundColor } }), segment.label && (h("span", { class: "flex-1" }, segment.label)), h("span", { class: "font-medium" }, this.segmentValue(segment)))))));
+        return (h("ul", { class: "flex flex-col gap-4 py-4", "data-name": "status-bar-tooltip" }, this.status_bar.map((segment, index) => (h("li", { key: index, class: "flex items-center gap-8", "data-name": "status-bar-tooltip-item" }, h("span", { class: "h-[10px] w-[10px] shrink-0 rounded-sm", "data-name": "status-bar-tooltip-swatch", "aria-hidden": "true", style: { background: segment.backgroundColor } }), segment.label && (h("span", { class: "flex-1" }, segment.label)), h("span", { class: "font-medium" }, this.segmentValue(segment)))))));
     }
     renderSummary() {
-        return (h("at-tooltip", { position: "top", class: "flex flex-1 items-stretch [&>[data-name=tooltip-trigger]]:flex [&>[data-name=tooltip-trigger]]:w-full", disabled: !this.show_tooltip }, h("div", { slot: "tooltip-trigger", class: "flex w-full items-stretch justify-start", "data-name": "status-bar-track", style: { gap: `${this.segment_gap}px` } }, this.status_bar.map((segment) => this.renderSummarySegment(segment)), this.hasRemainder && this.renderRemainder()), this.renderSummaryTooltip()));
+        return (h("at-tooltip", { position: "top", class: "flex flex-1 items-stretch [&>[data-name=tooltip-trigger]]:flex [&>[data-name=tooltip-trigger]]:w-full", disabled: !this.show_tooltip }, h("div", { slot: "tooltip-trigger", class: "flex w-full items-stretch justify-start", "data-name": "status-bar-track", style: { gap: `${this.segment_gap}px` } }, this.status_bar.map((segment, index) => this.renderSummarySegment(segment, index)), this.hasRemainder && this.renderRemainder()), this.renderSummaryTooltip()));
     }
     get segments() {
-        return this.status_bar.map((segment) => (h("at-tooltip", { position: "top", class: `flex items-stretch justify-center ${this.show_internal_value
+        return this.status_bar.map((segment, index) => (h("at-tooltip", { key: index, position: "top", class: `flex items-stretch justify-center ${this.show_internal_value
                 ? '[&>[data-name=tooltip-trigger]]:w-full'
                 : ''}`, disabled: !this.show_tooltip, style: {
                 flex: `0 0 ${this.segmentBasis(segment.percentage)}`,

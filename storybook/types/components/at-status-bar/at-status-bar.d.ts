@@ -43,7 +43,7 @@ export declare class AtStatusBar {
     segment_gap: number;
     el: HTMLElement;
     private themeObserver?;
-    componentDidLoad(): void;
+    connectedCallback(): void;
     componentDidRender(): void;
     disconnectedCallback(): void;
     private applyContrast;

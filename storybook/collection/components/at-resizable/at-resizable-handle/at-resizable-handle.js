@@ -13,26 +13,55 @@ export class AtResizableHandleComponent {
     prevState;
     direction = 'horizontal';
     group = null;
-    handleIndex = -1;
     prevId;
     nextId;
-    directionObserver;
+    resolvedForIndex;
+    groupObserver;
+    hasLoaded = false;
+    cachedHandleIndex;
+    get handleIndex() {
+        this.cachedHandleIndex ??= Array.from(this.el.parentElement?.children ?? [])
+            .filter((child) => child.tagName.toLowerCase() === 'at-resizable-handle')
+            .indexOf(this.el);
+        return this.cachedHandleIndex;
+    }
     componentWillLoad() {
-        this.group = this.el.parentElement?.closest('at-resizable-group');
-        const siblingHandles = Array.from(this.el.parentElement?.children ?? []).filter((child) => child.tagName.toLowerCase() === 'at-resizable-handle');
-        this.handleIndex = siblingHandles.indexOf(this.el);
+        this.findGroup();
     }
     async componentDidLoad() {
+        this.hasLoaded = true;
+        if (!this.el.isConnected)
+            return;
+        await this.attachToGroup();
+    }
+    async connectedCallback() {
+        if (!this.hasLoaded)
+            return;
+        this.findGroup();
+        await this.attachToGroup();
+    }
+    findGroup() {
+        this.group = this.el.parentElement?.closest('at-resizable-group');
+    }
+    async attachToGroup() {
         if (!this.group)
             return;
         this.syncDirection();
         // direction is reflected on the group (see at-resizable-group.tsx), so a runtime change
         // is observable as an attribute mutation — @State keeps clientPos/cursor/keyboard
         // mapping/aria-orientation from getting stuck on whatever direction was set at mount.
-        this.directionObserver = new MutationObserver(() => this.syncDirection());
-        this.directionObserver.observe(this.group, {
+        // A childList mutation can move this handle's position among its sibling handles.
+        this.groupObserver = new MutationObserver((mutations) => {
+            this.syncDirection();
+            if (mutations.some((mutation) => mutation.type === 'childList')) {
+                this.cachedHandleIndex = undefined;
+                void this.resolveAdjacentPanels();
+            }
+        });
+        this.groupObserver.observe(this.group, {
             attributes: true,
             attributeFilter: ['direction'],
+            childList: true,
         });
         this.group.addEventListener('atuiResizableChange', this.handleGroupChange);
         await this.resolveAdjacentPanels();
@@ -44,27 +73,44 @@ export class AtResizableHandleComponent {
      * The panels on either side of this handle can still be registering (each awaits an
      * @Method() call on the group) when this handle's own componentDidLoad runs, so the very
      * first lookup can legitimately come back empty. handleGroupChange retries this on every
-     * subsequent broadcast until it resolves, rather than giving up after one attempt.
+     * subsequent broadcast until it resolves, and again whenever the handle's index moves.
      */
     async resolveAdjacentPanels() {
+        const index = this.handleIndex;
         if (!this.group ||
-            (this.prevId !== undefined && this.nextId !== undefined))
+            (this.resolvedForIndex === index &&
+                this.prevId !== undefined &&
+                this.nextId !== undefined))
             return;
-        const ids = await this.group.getAdjacentPanelIds(this.handleIndex);
-        if (!ids)
+        const group = this.group;
+        const ids = await group.getAdjacentPanelIds(index);
+        if (!ids || !this.isStillAt(group, index))
             return;
         this.prevId = ids.prevId;
         this.nextId = ids.nextId;
-        this.prevState = await this.group.getPanelState(ids.prevId);
+        this.resolvedForIndex = index;
+        const prevState = await group.getPanelState(ids.prevId);
+        if (this.isStillAt(group, index))
+            this.prevState = prevState;
+    }
+    isStillAt(group, index) {
+        return this.group === group && this.handleIndex === index;
     }
     disconnectedCallback() {
         this.group?.removeEventListener('atuiResizableChange', this.handleGroupChange);
-        this.directionObserver?.disconnect();
+        this.groupObserver?.disconnect();
         // Unmounting mid-drag (route change, conditional removal) means pointerup/pointercancel
-        // never fire — clear the body styles here too, or they'd be stuck until a full reload.
+        // never fire, so the drag is ended here or the group and body stay in drag mode.
         if (this.isDragging) {
+            this.isDragging = false;
+            this.group?.endDrag();
             this.clearBodyDragStyles();
         }
+        this.prevId = undefined;
+        this.nextId = undefined;
+        this.resolvedForIndex = undefined;
+        this.cachedHandleIndex = undefined;
+        this.group = null;
         document.removeEventListener('pointermove', this.handlePointerMove);
         document.removeEventListener('pointerup', this.handlePointerEnd);
         document.removeEventListener('pointercancel', this.handlePointerEnd);
@@ -74,7 +120,9 @@ export class AtResizableHandleComponent {
         document.body.style.removeProperty('cursor');
     }
     handleGroupChange = (event) => {
-        if (this.prevId === undefined || this.nextId === undefined) {
+        if (this.prevId === undefined ||
+            this.nextId === undefined ||
+            this.resolvedForIndex !== this.handleIndex) {
             this.resolveAdjacentPanels();
             return;
         }
@@ -144,8 +192,7 @@ export class AtResizableHandleComponent {
                 break;
         }
     };
-    // Queries the group fresh rather than trusting this.prevState (or a nextState — deliberately
-    // not cached, since nothing else needs it) — those are populated by resolveAdjacentPanels
+    // Queries the group fresh: this.prevState is populated by resolveAdjacentPanels
     // asynchronously and may not have settled yet if Enter is pressed immediately after mount.
     async toggleAdjacentCollapse() {
         if (!this.group)
@@ -175,9 +222,9 @@ export class AtResizableHandleComponent {
         this.group?.resetPair(this.handleIndex);
     };
     render() {
-        return (h(Host, { key: '710e1500360bcebe878dec303a07f4be184c45df', "data-name": "resizable-handle", "data-dragging": this.isDragging ? 'true' : 'false', role: "separator", "aria-orientation": this.direction, "aria-controls": [this.prevId, this.nextId]
+        return (h(Host, { key: '40d1f1ae15090ab5020dd96fef0a1e4c8adea618', "data-name": "resizable-handle", "data-dragging": this.isDragging ? 'true' : 'false', role: "separator", "aria-orientation": this.direction, "aria-controls": [this.prevId, this.nextId]
                 .filter(Boolean)
-                .join(' '), "aria-valuenow": this.prevState?.size ?? undefined, "aria-valuemin": this.prevState?.minSize ?? 0, "aria-valuemax": this.prevState?.maxSize ?? 100, tabindex: 0, onPointerDown: this.handlePointerDown, onKeyDown: this.handleKeyDown, onDblClick: this.handleDoubleClick }, this.has_grip && (h("div", { key: '4e7d5eba718150890a310a62436f511fca52d62d', class: "grip", "aria-hidden": "true" }))));
+                .join(' '), "aria-valuenow": this.prevState?.size ?? undefined, "aria-valuemin": this.prevState?.minSize ?? 0, "aria-valuemax": this.prevState?.maxSize ?? 100, tabindex: 0, onPointerDown: this.handlePointerDown, onKeyDown: this.handleKeyDown, onDblClick: this.handleDoubleClick }, this.has_grip && (h("div", { key: 'e327e61dcbd6b2908dd943623735988e6bf2acfa', class: "grip", "aria-hidden": "true" }))));
     }
     static get is() { return "at-resizable-handle"; }
     static get originalStyleUrls() {

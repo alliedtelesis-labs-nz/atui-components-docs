@@ -366,6 +366,7 @@ export declare class AtSearchTable {
      * @returns {Promise<GridApi>} Promise resolving to the grid API.
      */
     getGridApi(): Promise<GridApi>;
+    connectedCallback(): void;
     disconnectedCallback(): void;
     private initGrid;
     /**
