@@ -66,7 +66,9 @@ export declare class AtTooltip {
      * what tells those layers to stay open.
      */
     closeOnEscape(event: KeyboardEvent): void;
-    private updateAriaExpanded;
+    private describedTriggerEl?;
+    private syncSlottedTriggerDescription;
+    private clearSlottedTriggerDescription;
     componentDidLoad(): Promise<void>;
     connectedCallback(): void;
     disconnectedCallback(): void;

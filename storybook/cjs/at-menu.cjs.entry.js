@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-CGs3szDe.js');
-var floatingUi_dom = require('./floating-ui.dom-BZk7Blsu.js');
+var slottedTriggerTarget = require('./slotted-trigger-target-em1lTJcf.js');
 
 const AtMenu = class {
     constructor(hostRef) {
@@ -123,8 +123,31 @@ const AtMenu = class {
         }
     }
     updateAriaExpanded() {
-        if (this.trigger_id && this.triggerEl) {
-            this.triggerEl.setAttribute('aria-expanded', this.isOpen ? 'true' : 'false');
+        if (this.trigger_id) {
+            this.triggerEl?.setAttribute('aria-expanded', this.isOpen ? 'true' : 'false');
+            return;
+        }
+        this.syncSlottedTriggerAria();
+    }
+    popupTriggerEl;
+    syncSlottedTriggerAria() {
+        const target = slottedTriggerTarget.resolveTriggerTarget(slottedTriggerTarget.findSlottedTrigger(this.el, 'menu-trigger'));
+        if (target !== this.popupTriggerEl) {
+            this.clearSlottedTriggerAria();
+            const declaresOwnPopupState = target?.hasAttribute('aria-haspopup') ||
+                target?.hasAttribute('aria-expanded');
+            this.popupTriggerEl = declaresOwnPopupState ? undefined : target;
+        }
+        if (this.popupTriggerEl) {
+            this.popupTriggerEl.setAttribute('aria-haspopup', 'true');
+            this.popupTriggerEl.setAttribute('aria-expanded', this.isOpen ? 'true' : 'false');
+        }
+    }
+    clearSlottedTriggerAria() {
+        if (this.popupTriggerEl) {
+            this.popupTriggerEl.removeAttribute('aria-haspopup');
+            this.popupTriggerEl.removeAttribute('aria-expanded');
+            this.popupTriggerEl = undefined;
         }
     }
     static FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -165,6 +188,7 @@ const AtMenu = class {
         }
         else {
             this.triggerEl = this.el.querySelector('[data-name="menu-trigger"]');
+            this.syncSlottedTriggerAria();
         }
         await this.setupFloatingUI();
         setTimeout(() => this.setupPopoverEventListeners(), 0);
@@ -336,6 +360,7 @@ const AtMenu = class {
     disconnectedCallback() {
         this.cleanupFloatingUI();
         this.cleanupExternalTriggerListeners();
+        this.clearSlottedTriggerAria();
         if (this.trigger === 'click') {
             this.removeOutsideListeners();
         }
@@ -373,28 +398,28 @@ const AtMenu = class {
                 }
             }, { threshold: 0 });
             observer.observe(this.triggerEl);
-            this.cleanupAutoUpdate = floatingUi_dom.autoUpdate(this.triggerEl, this.menuEl, () => {
+            this.cleanupAutoUpdate = slottedTriggerTarget.autoUpdate(this.triggerEl, this.menuEl, () => {
                 if (this.isOpen) {
                     const placement = this.getFloatingUIPlacement();
                     const strategy = 'fixed';
                     const maxHeightProp = this.max_height;
-                    floatingUi_dom.computePosition(this.triggerEl, this.menuEl, {
+                    slottedTriggerTarget.computePosition(this.triggerEl, this.menuEl, {
                         placement,
                         strategy,
                         middleware: [
-                            floatingUi_dom.offset(this.position === 'bottom' ||
+                            slottedTriggerTarget.offset(this.position === 'bottom' ||
                                 this.position === 'top'
                                 ? this.offset_y
                                 : this.offset_x),
-                            floatingUi_dom.flip({
+                            slottedTriggerTarget.flip({
                                 fallbackStrategy: 'bestFit',
                                 padding: 8,
                             }),
                             // No crossAxis shift: it slides a menu that fits on
                             // neither side over its own trigger. size shrinks it
                             // to the side flip chose instead.
-                            floatingUi_dom.shift({ padding: 8 }),
-                            floatingUi_dom.size({
+                            slottedTriggerTarget.shift({ padding: 8 }),
+                            slottedTriggerTarget.size({
                                 padding: 8,
                                 apply({ availableWidth, availableHeight, elements, }) {
                                     const maxHeightValue = maxHeightProp
@@ -464,14 +489,14 @@ const AtMenu = class {
         return `${position}-${align}`;
     }
     render() {
-        return (index.h(index.Host, { key: 'b766df77dc8823f85231eb5d5aa3213c6359402b', class: "relative", onBlur: (e) => {
+        return (index.h(index.Host, { key: '8f6f5d4a2df881cb579bd855066df67d9ecbb7ea', class: "relative", onBlur: (e) => {
                 if (this.disabled || !this.isOpen || this.is_persistent)
                     return;
                 const related = e.relatedTarget;
                 if (!this.menuEl?.contains(related)) {
                     this.closeMenu();
                 }
-            } }, !this.trigger_id && (index.h("div", { key: '9a56516c068724db059ad813a6d65d2d0237beae', "aria-haspopup": "true", "data-name": "menu-trigger", ref: (el) => (this.triggerEl = el), "aria-expanded": `${this.isOpen ? 'true' : 'false'}`, onMouseEnter: () => this.trigger === 'hover' && !this.disabled
+            } }, !this.trigger_id && (index.h("div", { key: '4df9e6fcdbccd5a56d46cb15abfc120cf4fa484a', "data-name": "menu-trigger", ref: (el) => (this.triggerEl = el), onMouseEnter: () => this.trigger === 'hover' && !this.disabled
                 ? this.mouseEnterHandler()
                 : null, onKeyDown: async (event) => {
                 switch (event.key) {
@@ -499,7 +524,7 @@ const AtMenu = class {
                         await this.openMenu();
                     }
                 }
-            }, class: this.disabled ? 'contents' : '' }, index.h("slot", { key: '8cce2244629334894ef83af4de57177bc5e0d841', name: "menu-trigger" }))), index.h("div", { key: 'a5283b3d0f46dc1852fe826d596b7939e25ab0be', role: this.role, "data-position": this.position, "data-align": this.align, ref: (el) => (this.menuEl = el), "aria-hidden": `${this.isOpen ? 'false' : 'true'}`, popover: "manual", tabindex: -1, id: this.popoverId, onMouseEnter: () => this.trigger === 'hover' &&
+            }, class: this.disabled ? 'contents' : '' }, index.h("slot", { key: '98db35a695ffa0ad60c6055c1e275f14cb192a83', name: "menu-trigger" }))), index.h("div", { key: '682a2e1c7855c54a29d3a77ca5cfa90433229bb4', role: this.role, "data-position": this.position, "data-align": this.align, ref: (el) => (this.menuEl = el), "aria-hidden": `${this.isOpen ? 'false' : 'true'}`, popover: "manual", tabindex: -1, id: this.popoverId, onMouseEnter: () => this.trigger === 'hover' &&
                 !this.disabled &&
                 this.mouseEnterHandler(), onMouseLeave: () => this.trigger === 'hover' &&
                 !this.disabled &&
@@ -511,7 +536,7 @@ const AtMenu = class {
                         await this.mouseLeaveHandler();
                     }
                 }
-            }, onClick: () => this.autoclose && this.mouseLeaveHandler(), class: `bg-menu border-muted rounded-menu w-max min-w-0 flex-none border p-4 shadow-lg transition-opacity duration-150 ${this.isOpen ? 'opacity-100' : 'opacity-0'}`, "data-name": "menu-content-wrapper" }, index.h("slot", { key: 'a262042c5e9a48b9bcd5c3f0834c9bd3f8c98b6e' }))));
+            }, onClick: () => this.autoclose && this.mouseLeaveHandler(), class: `bg-menu border-muted rounded-menu w-max min-w-0 flex-none border p-4 shadow-lg transition-opacity duration-150 ${this.isOpen ? 'opacity-100' : 'opacity-0'}`, "data-name": "menu-content-wrapper" }, index.h("slot", { key: '194348def1adb8806717474309b0428da6b3664e' }))));
     }
     static get watchers() { return {
         "disabled": [{

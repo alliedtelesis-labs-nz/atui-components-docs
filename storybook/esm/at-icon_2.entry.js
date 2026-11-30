@@ -1,5 +1,5 @@
 import { r as registerInstance, f as forceUpdate, h, a as getElement, H as Host } from './index-Dir2OHX6.js';
-import { a as autoUpdate, c as computePosition, o as offset, f as flip, s as shift, b as size } from './floating-ui.dom-DDtwbwIl.js';
+import { r as resolveTriggerTarget, f as findSlottedTrigger, e as addIdRef, g as removeIdRef, a as autoUpdate, c as computePosition, o as offset, b as flip, s as shift, d as size } from './slotted-trigger-target-DyWXV3xW.js';
 
 const ICON_REGISTERED_EVENT = 'atuiIconRegistered';
 const announcesRegistrations = Symbol('announcesRegistrations');
@@ -161,12 +161,12 @@ const AtTooltip = class {
     async openTooltip() {
         if (this.disabled)
             return;
+        this.syncSlottedTriggerDescription();
         if (this.tooltipEl) {
             this.tooltipEl.showPopover();
             this.isOpen = true;
         }
         await this.updatePosition();
-        this.updateAriaExpanded();
     }
     /**
      * Closes the tooltip.
@@ -177,7 +177,6 @@ const AtTooltip = class {
             this.isOpen = false;
         }
         this.cleanupFloatingUI();
-        this.updateAriaExpanded();
     }
     /**
      * Capture phase on the document so an open tooltip spends the Escape
@@ -194,12 +193,27 @@ const AtTooltip = class {
         event.preventDefault();
         this.closeTooltip();
     }
-    updateAriaExpanded() {
-        if (this.trigger_id && this.triggerEl) {
-            this.triggerEl.setAttribute('aria-expanded', this.isOpen ? 'true' : 'false');
+    describedTriggerEl;
+    syncSlottedTriggerDescription() {
+        if (this.trigger_id)
+            return;
+        const target = resolveTriggerTarget(findSlottedTrigger(this.el, 'tooltip-trigger'));
+        if (target === this.describedTriggerEl)
+            return;
+        this.clearSlottedTriggerDescription();
+        if (target) {
+            addIdRef(target, 'aria-describedby', this.popoverId);
+            this.describedTriggerEl = target;
+        }
+    }
+    clearSlottedTriggerDescription() {
+        if (this.describedTriggerEl) {
+            removeIdRef(this.describedTriggerEl, 'aria-describedby', this.popoverId);
+            this.describedTriggerEl = undefined;
         }
     }
     async componentDidLoad() {
+        this.syncSlottedTriggerDescription();
         if (this.trigger_id) {
             this.triggerEls = Array.from(document.querySelectorAll(`[data-tooltip="${this.trigger_id}"]`));
             if (this.triggerEls.length === 0) {
@@ -229,6 +243,7 @@ const AtTooltip = class {
         this.listenedTooltipEl = undefined;
         this.cleanupFloatingUI();
         this.cleanupExternalTriggerListeners();
+        this.clearSlottedTriggerDescription();
         if (this.showTimeout) {
             clearTimeout(this.showTimeout);
             this.showTimeout = undefined;
@@ -308,12 +323,11 @@ const AtTooltip = class {
                 event: 'focusout',
                 handler: hideHandler,
             });
-            el.setAttribute('aria-haspopup', 'true');
-            el.setAttribute('aria-expanded', 'false');
             el.setAttribute('aria-describedby', this.popoverId);
         });
     }
     async showHandler() {
+        this.syncSlottedTriggerDescription();
         if (this.hideTimeout) {
             clearTimeout(this.hideTimeout);
             this.hideTimeout = undefined;
@@ -436,9 +450,9 @@ const AtTooltip = class {
         return `${position}-${align}`;
     }
     render() {
-        return (h(Host, { key: 'fba471c0de8b4dacf4b906eb4cb4a34d275287c0', class: "relative" }, !this.trigger_id && (h("div", { key: 'cf5c5c3ff38e75034ebeebebf363fc67a44acb22', "aria-haspopup": "true", "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), "aria-expanded": `${this.isOpen ? 'true' : 'false'}`, "aria-describedby": this.popoverId, class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
+        return (h(Host, { key: 'cf2c02d6fa352ff2f86ae0cfd98f3bd6524edf99', class: "relative" }, !this.trigger_id && (h("div", { key: '02d64474bc8797177d3d70fa02b6c1daf9d1e47d', "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
                 ? this.showHandler()
-                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, h("slot", { key: '0ac8e533f269084bb50472fc3a804b2512695666', name: "tooltip-trigger" }))), h("div", { key: '87b9afa4d15e8ca739e47a399e378ad36d2bcf30', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, h("slot", { key: '643877fda298ff06d50c57e5bd23f7f163d70c93' }))));
+                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, h("slot", { key: '93704af5e4f0fb32d4e8ee9b30ab59222231890c', name: "tooltip-trigger" }))), h("div", { key: '8879d08d00eac58f823fd478fd9de8c463ff25c8', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, h("slot", { key: 'b63a708aed23e748d7f707a32311df4eee346004' }))));
     }
     static get watchers() { return {
         "disabled": [{

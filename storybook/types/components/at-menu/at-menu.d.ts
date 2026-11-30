@@ -82,6 +82,9 @@ export declare class AtMenu {
      */
     closeMenu(): Promise<void>;
     private updateAriaExpanded;
+    private popupTriggerEl?;
+    private syncSlottedTriggerAria;
+    private clearSlottedTriggerAria;
     private static readonly FOCUSABLE_SELECTOR;
     private focusIntoMenu;
     private returnFocusToTrigger;
