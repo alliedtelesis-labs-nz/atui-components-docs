@@ -138,7 +138,7 @@ const AtTableExportMenu = class {
      */
     atChange;
     renderTrigger(tooltip, slot, onClick) {
-        return (index.h("at-tooltip", { slot: slot, position: "top" }, index.h("at-button", { slot: "tooltip-trigger", type: "secondaryText", "data-name": "export-trigger", onAtuiClick: onClick }, index.h("at-icon", { slot: "icon", name: "download" })), index.h("span", null, tooltip)));
+        return (index.h("at-tooltip", { slot: slot, position: "top" }, index.h("at-button", { slot: "tooltip-trigger", type: "secondaryText", "data-name": "export-trigger", "aria-label": tooltip, onAtuiClick: onClick }, index.h("at-icon", { slot: "icon", name: "download" })), index.h("span", null, tooltip)));
     }
     render() {
         if (!this.show_csv && !this.show_pdf) {
@@ -222,7 +222,7 @@ const AtTableFilterMenu = class {
     };
     render() {
         return (index.h(index.Host, { key: 'd972165f55190e8195e9f6c9409f5ce0c4900736' }, index.h("at-menu", { key: '2ffa0aa0eead1c42d86b895347e26818073b864b', ref: (el) => (this.menuEl = el), autoclose: false, width: "fit-content", class: "self-start", align: "start" }, index.h("div", { key: 'e55e837cb9cb9a1dd8360dd4033298e1f0ec989d', class: "relative", slot: "menu-trigger", "data-tooltip": "table-filter-menu" }, this.filters &&
-            filterTree_util.countFilterConditions(this.filters) > 0 && (index.h("at-badge", { key: 'bf7d2f42273f88e1426ce13bffe2f1ca7f8fa4e7', class: "absolute top-[-8px] left-[-6px] z-50", type: "info", size: "sm", label: filterTree_util.countFilterConditions(this.filters).toString() })), index.h("at-button", { key: '25b264f9d2c069ba3e7196ab8adc114461351484', slot: "tooltip-trigger", type: "secondaryOutline", class: "h-input", "data-name": "filter-menu-trigger" }, index.h("at-icon", { key: 'f3ecd169a32838143cbe594d77b9ac71826c6ba9', slot: "icon", name: "edit_filters" }))), index.h("at-tooltip", { key: '833d9ce2d749ed5812748287d2bda5f3aee4eb87', "trigger-id": "table-filter-menu", position: "top" }, this.translations.ATUI.TABLE.FILTER_DATA), index.h("at-filter-form", { key: '87b2bace07d62b87da61f4df852868619ef2d8f2', filter_config: this.filterConfig, active_filters: this.filters, onAtSearch: this.handleSearch, onAtCancel: this.handleCancel }))));
+            filterTree_util.countFilterConditions(this.filters) > 0 && (index.h("at-badge", { key: 'bf7d2f42273f88e1426ce13bffe2f1ca7f8fa4e7', class: "absolute top-[-8px] left-[-6px] z-50", type: "info", size: "sm", label: filterTree_util.countFilterConditions(this.filters).toString() })), index.h("at-button", { key: 'bcc214e461725e439a35432eecf56cfdd0638d9e', slot: "tooltip-trigger", type: "secondaryOutline", class: "h-input", "data-name": "filter-menu-trigger", "aria-label": this.translations.ATUI.TABLE.FILTER_DATA }, index.h("at-icon", { key: 'cc552a8fcde6539366c474d400ca91673c6878a6', slot: "icon", name: "edit_filters" }))), index.h("at-tooltip", { key: 'ed9ff75a9e876ae82f8418eef40d345824e3a9ce', "trigger-id": "table-filter-menu", position: "top" }, this.translations.ATUI.TABLE.FILTER_DATA), index.h("at-filter-form", { key: '607f388f7e8b6375337227a0b5fad01bfe93b42f', filter_config: this.filterConfig, active_filters: this.filters, onAtSearch: this.handleSearch, onAtCancel: this.handleCancel }))));
     }
 };
 

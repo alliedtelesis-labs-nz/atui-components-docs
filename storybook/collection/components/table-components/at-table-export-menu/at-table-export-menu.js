@@ -24,7 +24,7 @@ export class AtTableExportMenu {
      */
     atChange;
     renderTrigger(tooltip, slot, onClick) {
-        return (h("at-tooltip", { slot: slot, position: "top" }, h("at-button", { slot: "tooltip-trigger", type: "secondaryText", "data-name": "export-trigger", onAtuiClick: onClick }, h("at-icon", { slot: "icon", name: "download" })), h("span", null, tooltip)));
+        return (h("at-tooltip", { slot: slot, position: "top" }, h("at-button", { slot: "tooltip-trigger", type: "secondaryText", "data-name": "export-trigger", "aria-label": tooltip, onAtuiClick: onClick }, h("at-icon", { slot: "icon", name: "download" })), h("span", null, tooltip)));
     }
     render() {
         if (!this.show_csv && !this.show_pdf) {

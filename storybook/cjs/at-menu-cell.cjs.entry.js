@@ -1,6 +1,7 @@
 'use strict';
 
 var index = require('./index-CGs3szDe.js');
+var translation = require('./translation-CqbnzICQ.js');
 
 const AtMenuCell = class {
     constructor(hostRef) {
@@ -8,6 +9,10 @@ const AtMenuCell = class {
     }
     get el() { return index.getElement(this); }
     params;
+    translations;
+    async componentWillLoad() {
+        this.translations = await translation.fetchTranslations(this.el);
+    }
     init(params) {
         this.params = params;
     }
@@ -31,7 +36,7 @@ const AtMenuCell = class {
         const actions = typeof this.params.actions === 'function'
             ? this.params.actions(this.params)
             : this.params.actions;
-        return (index.h(index.Host, { key: '96667e152f464b64de095e815ffef4697a685a11', class: "flex h-full items-center gap-4" }, index.h("at-menu", { key: '691a03834141d97fd7464d2402665b575c8378ce', width: "fit-content", position: "left" }, index.h("at-button", { key: 'c2ebb4a273cd9f1bae846b70c0a4568158e25066', type: "secondaryText", slot: "menu-trigger" }, !this.params.icon && (index.h("at-icon", { key: '148545a72627bcc329ff9775d14ce3b6fcb2a816', slot: "icon", name: "overflow_menu" }))), index.h("div", { key: '80d76916a88d417abe714eb10f10ff2af76e3e52', class: "flex flex-col" }, actions &&
+        return (index.h(index.Host, { key: '2b237a4c4fe449be6257d2fb8ff7554456e8f209', class: "flex h-full items-center gap-4" }, index.h("at-menu", { key: '3ff80f5f1d9e546eafaad5c7ad34362d5136bb79', width: "fit-content", position: "left" }, index.h("at-button", { key: 'd45c0452203d76400badd78d4a1f1822309b02a2', type: "secondaryText", slot: "menu-trigger", "aria-label": this.translations?.ATUI?.TABLE?.ROW_ACTIONS }, !this.params.icon && (index.h("at-icon", { key: 'bcf6e4d6465c37a06a7495c6ad700bdf31235b12', slot: "icon", name: "overflow_menu" }))), index.h("div", { key: '3031daf4409ec008b2a14e067aae52e6a7569b99', class: "flex flex-col" }, actions &&
             actions.map((action) => typeof action === 'object' &&
                 (action.disabled &&
                     action.disabled(this.params.data) &&
