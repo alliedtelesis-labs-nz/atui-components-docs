@@ -3192,6 +3192,11 @@ export namespace Components {
      * @description A sidebar trigger component for the sidebar. Nested inside an at-sidebar, it addresses its closest ancestor; given a `data-sidebar` attribute matching a target at-sidebar's `trigger_id`, it addresses that sidebar remotely instead.
      */
     interface AtSidebarTrigger {
+        /**
+          * Accessible name of the trigger. Its expanded state is announced separately through aria-expanded.
+          * @default 'Toggle sidebar'
+         */
+        "aria_label": string;
     }
     /**
      * @category Feedback
@@ -9341,6 +9346,11 @@ declare namespace LocalJSX {
      * @description A sidebar trigger component for the sidebar. Nested inside an at-sidebar, it addresses its closest ancestor; given a `data-sidebar` attribute matching a target at-sidebar's `trigger_id`, it addresses that sidebar remotely instead.
      */
     interface AtSidebarTrigger {
+        /**
+          * Accessible name of the trigger. Its expanded state is announced separately through aria-expanded.
+          * @default 'Toggle sidebar'
+         */
+        "aria_label"?: string;
     }
     /**
      * @category Feedback
@@ -10810,6 +10820,9 @@ declare namespace LocalJSX {
         "is_active": boolean;
         "default_open": boolean;
     }
+    interface AtSidebarTriggerAttributes {
+        "aria_label": string;
+    }
     interface AtSignalStrengthAttributes {
         "rssi": number;
         "variant": AtSignalStrengthVariant;
@@ -11039,7 +11052,7 @@ declare namespace LocalJSX {
         "at-sidebar-menuitem": Omit<AtSidebarMenuitem, keyof AtSidebarMenuitemAttributes> & { [K in keyof AtSidebarMenuitem & keyof AtSidebarMenuitemAttributes]?: AtSidebarMenuitem[K] } & { [K in keyof AtSidebarMenuitem & keyof AtSidebarMenuitemAttributes as `attr:${K}`]?: AtSidebarMenuitemAttributes[K] } & { [K in keyof AtSidebarMenuitem & keyof AtSidebarMenuitemAttributes as `prop:${K}`]?: AtSidebarMenuitem[K] };
         "at-sidebar-provider": AtSidebarProvider;
         "at-sidebar-submenu": Omit<AtSidebarSubmenu, keyof AtSidebarSubmenuAttributes> & { [K in keyof AtSidebarSubmenu & keyof AtSidebarSubmenuAttributes]?: AtSidebarSubmenu[K] } & { [K in keyof AtSidebarSubmenu & keyof AtSidebarSubmenuAttributes as `attr:${K}`]?: AtSidebarSubmenuAttributes[K] } & { [K in keyof AtSidebarSubmenu & keyof AtSidebarSubmenuAttributes as `prop:${K}`]?: AtSidebarSubmenu[K] } & OneOf<"label", AtSidebarSubmenu["label"], AtSidebarSubmenuAttributes["label"]>;
-        "at-sidebar-trigger": AtSidebarTrigger;
+        "at-sidebar-trigger": Omit<AtSidebarTrigger, keyof AtSidebarTriggerAttributes> & { [K in keyof AtSidebarTrigger & keyof AtSidebarTriggerAttributes]?: AtSidebarTrigger[K] } & { [K in keyof AtSidebarTrigger & keyof AtSidebarTriggerAttributes as `attr:${K}`]?: AtSidebarTriggerAttributes[K] } & { [K in keyof AtSidebarTrigger & keyof AtSidebarTriggerAttributes as `prop:${K}`]?: AtSidebarTrigger[K] };
         "at-signal-strength": Omit<AtSignalStrength, keyof AtSignalStrengthAttributes> & { [K in keyof AtSignalStrength & keyof AtSignalStrengthAttributes]?: AtSignalStrength[K] } & { [K in keyof AtSignalStrength & keyof AtSignalStrengthAttributes as `attr:${K}`]?: AtSignalStrengthAttributes[K] } & { [K in keyof AtSignalStrength & keyof AtSignalStrengthAttributes as `prop:${K}`]?: AtSignalStrength[K] };
         "at-signal-strength-cell": AtSignalStrengthCell;
         "at-src-dest": Omit<AtSrcDest, keyof AtSrcDestAttributes> & { [K in keyof AtSrcDest & keyof AtSrcDestAttributes]?: AtSrcDest[K] } & { [K in keyof AtSrcDest & keyof AtSrcDestAttributes as `attr:${K}`]?: AtSrcDestAttributes[K] } & { [K in keyof AtSrcDest & keyof AtSrcDestAttributes as `prop:${K}`]?: AtSrcDest[K] };

@@ -6,6 +6,10 @@ const AtSidebarTriggerComponent = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
     }
+    /**
+     * Accessible name of the trigger. Its expanded state is announced separately through aria-expanded.
+     */
+    aria_label = 'Toggle sidebar';
     get el() { return getElement(this); }
     isOpen = false;
     provider;
@@ -86,7 +90,7 @@ const AtSidebarTriggerComponent = class {
         this.isOpen = event.detail;
     };
     render() {
-        return (h(Host, { key: '6170db734efbe9aed3c62b3370a26486b1d4bf74', role: "button", "data-name": "sidebar-trigger", tabIndex: 0, onKeyDown: this.handleKeyDown, onClick: () => this.toggleSidebar() }, this.isOpen !== undefined && (h("at-icon", { key: '18ac37108c32298542efd1e4de10842f328f40f3', name: this.isOpen ? 'menu_collapse' : 'menu_expand', size: "22" })), h("div", { key: '4b2f6ca055c0a539f0f28e1e51e61be8cbd5eab6', class: "focus-indicator", "data-name": "focus-indicator", role: "presentation" })));
+        return (h(Host, { key: 'e3f967adcbcf29f0f27af4e99e6678031afa3219', role: "button", "data-name": "sidebar-trigger", tabIndex: 0, "aria-label": this.aria_label, onKeyDown: this.handleKeyDown, onClick: () => this.toggleSidebar() }, this.isOpen !== undefined && (h("at-icon", { key: '473097460d2c3a1affc1279b4f7f71a2744b5d71', name: this.isOpen ? 'menu_collapse' : 'menu_expand', size: "22" })), h("div", { key: '7eda4c5f710590270f78c0d9eb14f14c4ab4ae0e', class: "focus-indicator", "data-name": "focus-indicator", role: "presentation" })));
     }
 };
 AtSidebarTriggerComponent.style = atSidebarTriggerCss();

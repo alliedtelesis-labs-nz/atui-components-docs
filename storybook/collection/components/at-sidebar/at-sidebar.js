@@ -681,9 +681,8 @@ export class AtSidebarComponent {
         }
     };
     render() {
-        const nav = (h("nav", { ref: (el) => (this.sidebarEl = el), id: this.panelId, "data-name": "sidebar", "data-open": this.isOpen, class: `sidebar collapse-${this.collapsible} w-${this.width}`, "aria-hidden": !this.isOpen && this.collapsible === 'offcanvas'
-                ? 'true'
-                : 'false', role: "navigation", "aria-label": "Sidebar navigation" }, h("div", { class: "sidebar-header", "data-name": "sidebar-header" }, h("slot", { name: "sidebar-header" })), h("div", { class: "sidebar-content", "data-name": "sidebar-content" }, h("slot", { name: "sidebar-content" })), h("div", { class: `sidebar-footer`, "data-name": "sidebar-footer" }, h("slot", { name: "sidebar-footer" })), this.resizable && (h("div", { ref: (el) => (this.resizeHandleEl = el), class: "resize-handle", "data-name": "resize-handle", role: "separator", "aria-orientation": "vertical", "aria-label": "Resize sidebar", tabindex: 0, onPointerDown: this.handleResizePointerDown, onKeyDown: this.handleResizeKeyDown }))));
+        const isOffscreen = !this.isOpen && this.collapsible === 'offcanvas';
+        const nav = (h("nav", { ref: (el) => (this.sidebarEl = el), id: this.panelId, "data-name": "sidebar", "data-open": this.isOpen, class: `sidebar collapse-${this.collapsible} w-${this.width}`, "aria-hidden": isOffscreen ? 'true' : 'false', inert: isOffscreen, role: "navigation", "aria-label": "Sidebar navigation" }, h("div", { class: "sidebar-header", "data-name": "sidebar-header" }, h("slot", { name: "sidebar-header" })), h("div", { class: "sidebar-content", "data-name": "sidebar-content" }, h("slot", { name: "sidebar-content" })), h("div", { class: `sidebar-footer`, "data-name": "sidebar-footer" }, h("slot", { name: "sidebar-footer" })), this.resizable && (h("div", { ref: (el) => (this.resizeHandleEl = el), class: "resize-handle", "data-name": "resize-handle", role: "separator", "aria-orientation": "vertical", "aria-label": "Resize sidebar", tabindex: 0, onPointerDown: this.handleResizePointerDown, onKeyDown: this.handleResizeKeyDown }))));
         // Nested in at-sidebar-provider: render only the panel itself. The
         // provider owns the shared backdrop and at-sidebar-inset owns
         // page-content, so two nested panels never fight over the same
