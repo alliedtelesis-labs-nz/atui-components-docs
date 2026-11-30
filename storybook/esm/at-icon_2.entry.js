@@ -1,5 +1,30 @@
-import { r as registerInstance, h, a as getElement, H as Host } from './index-DTCxn2cp.js';
+import { r as registerInstance, f as forceUpdate, h, a as getElement, H as Host } from './index-DTCxn2cp.js';
 import { a as autoUpdate, c as computePosition, o as offset, f as flip, s as shift, b as size } from './floating-ui.dom-DDtwbwIl.js';
+
+const ICON_REGISTERED_EVENT = 'atuiIconRegistered';
+const announcesRegistrations = Symbol('announcesRegistrations');
+function getIcon(name) {
+    return window.__atIconRegistry?.get(name);
+}
+/**
+ * Apps fill `window.__atIconRegistry` with plain `Map.set` calls, so an icon
+ * registered after an `at-icon` rendered would otherwise never reach it.
+ */
+function announceIconRegistrations() {
+    const host = window;
+    host.__atIconRegistry ??= new Map();
+    const registry = host.__atIconRegistry;
+    if (registry[announcesRegistrations]) {
+        return;
+    }
+    const set = registry.set.bind(registry);
+    registry.set = (name, icon) => {
+        set(name, icon);
+        window.dispatchEvent(new CustomEvent(ICON_REGISTERED_EVENT, { detail: name }));
+        return registry;
+    };
+    registry[announcesRegistrations] = true;
+}
 
 const AtIcon = class {
     constructor(hostRef) {
@@ -13,8 +38,37 @@ const AtIcon = class {
      * The size of the icon accepts number (in px), string with CSS units (e.g. "1.5rem"), or one of "xs", "sm", "md", or "lg".
      */
     size = 16;
-    getIcon() {
-        return window.__atIconRegistry?.get(this.name);
+    isAwaitingRegistration = false;
+    componentDidRender() {
+        if (!this.name || getIcon(this.name)) {
+            this.stopAwaitingRegistration();
+            return;
+        }
+        if (!this.isAwaitingRegistration) {
+            announceIconRegistrations();
+            window.addEventListener(ICON_REGISTERED_EVENT, this.handleIconRegistered);
+            this.isAwaitingRegistration = true;
+        }
+    }
+    disconnectedCallback() {
+        this.stopAwaitingRegistration();
+    }
+    connectedCallback() {
+        if (this.name && !getIcon(this.name)) {
+            forceUpdate(this);
+        }
+    }
+    handleIconRegistered = (event) => {
+        if (event.detail === this.name) {
+            this.stopAwaitingRegistration();
+            forceUpdate(this);
+        }
+    };
+    stopAwaitingRegistration() {
+        if (this.isAwaitingRegistration) {
+            window.removeEventListener(ICON_REGISTERED_EVENT, this.handleIconRegistered);
+            this.isAwaitingRegistration = false;
+        }
     }
     getSize() {
         if (this.size === 'xs')
@@ -35,7 +89,7 @@ const AtIcon = class {
         });
     };
     render() {
-        const icon = this.getIcon();
+        const icon = getIcon(this.name);
         const size = this.getSize();
         if (!icon)
             return null;

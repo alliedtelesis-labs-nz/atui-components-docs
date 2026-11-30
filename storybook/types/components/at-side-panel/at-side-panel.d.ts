@@ -77,7 +77,14 @@ export declare class AtSidePanelComponent {
      * Target an external element to use as the trigger. When provided, clicking an element wia matching data-sidepanel attribute value will toggle the side panel.
      */
     trigger_id?: string;
+    /**
+     * Accessible name for the panel. Leave unset when `panel_title` or the
+     * `title` slot carries a title; that title is used as the name instead.
+     */
+    aria_label?: string;
     isExpanded: boolean;
+    private labelledById?;
+    private translations;
     isOpen: boolean;
     hasFooter: boolean;
     /**
@@ -94,6 +101,7 @@ export declare class AtSidePanelComponent {
     private confinementMutationObserver?;
     private railMutationObserver?;
     private hasLoaded;
+    private panelId;
     private triggerEls;
     private externalTriggerListeners;
     /**
@@ -111,6 +119,7 @@ export declare class AtSidePanelComponent {
      * @returns Promise that resolves when the panel is closed
      */
     closeSidePanel(): Promise<void>;
+    private resolveLabelledBy;
     /**
      * Getter method for the open state of the side panel
      * @returns The current open state of the side panel
@@ -131,7 +140,10 @@ export declare class AtSidePanelComponent {
      */
     private handleCancel;
     offClickHandler(event: any): void;
+    componentWillLoad(): Promise<void>;
     componentDidLoad(): Promise<void>;
+    private observeFooter;
+    private attachExternalTriggers;
     connectedCallback(): void;
     disconnectedCallback(): void;
     private get needsConfinement();

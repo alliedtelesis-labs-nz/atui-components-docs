@@ -1,4 +1,5 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DTCxn2cp.js';
+import { f as fetchTranslations } from './translation-BTrmt4Pb.js';
 
 const atSidePanelCss = () => `@keyframes fadeIn{from{opacity:0}to{opacity:1}}.fade-in.sc-at-side-panel{animation:fadeIn 0.2s ease-in}@keyframes fadeOut{from{opacity:1}to{opacity:0}}.fade-out.sc-at-side-panel{animation:fadeOut 0.2s ease-out forwards}@keyframes fadeInBackdrop{from{background-color:rgba(0, 0, 0, 0)}to{background-color:var(--token-surface-backdrop, rgba(0, 0, 0, 0.1))}}@keyframes animInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes animOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(0.95)}}dialog.backdrop.sc-at-side-panel::backdrop{margin:0;inset:0;background:var(--token-surface-backdrop, rgba(0, 0, 0, 0.1));animation:fadeInBackdrop 0.3s ease forwards;transition:opacity var(--token-transition-time) ease-in-out allow-discrete}dialog.backdrop.sc-at-side-panel::backdrop{z-index:var(--z-backdrop, 1000)}.sc-at-side-panel-h{display:contents}.sc-at-side-panel-h dialog.sc-at-side-panel{position:static}.sc-at-side-panel-h dialog.backdrop.position-absolute.sc-at-side-panel::before{content:"";position:absolute;inset:0;z-index:var(--token-z-index-nav);background:var(--token-surface-backdrop, rgba(0, 0, 0, 0.1));animation:fadeInBackdrop 0.3s ease forwards}.sc-at-side-panel-h .container.sc-at-side-panel{position:fixed;display:flex;flex-direction:column;z-index:var(--token-z-index-nav);min-width:var(--token-width-panel-xs);max-width:100%;background-color:var(--token-surface-foreground);box-shadow:var(--token-shadow-md);overflow-x:hidden;overflow-y:auto;height:calc(100% - var(--at-side-panel-confine-top, 0px));opacity:0;transition:transform 300ms ease, opacity 300ms ease;will-change:transform, opacity}.sc-at-side-panel-h .container.width-xs.sc-at-side-panel{width:var(--token-width-panel-xs)}.sc-at-side-panel-h .container.width-sm.sc-at-side-panel{width:var(--token-width-panel-sm)}.sc-at-side-panel-h .container.width-md.sc-at-side-panel{width:var(--token-width-panel-md)}.sc-at-side-panel-h .container.width-lg.sc-at-side-panel{width:var(--token-width-panel-lg)}.sc-at-side-panel-h .container.width-xl.sc-at-side-panel{width:var(--token-width-panel-xl)}.sc-at-side-panel-h .container.origin-left.sc-at-side-panel{left:var(--at-side-panel-confine-left, 0px);top:var(--at-side-panel-confine-top, 0px);transform:translateX(-100%)}.sc-at-side-panel-h .container.origin-right.sc-at-side-panel{right:var(--at-side-panel-confine-right, 0px);top:var(--at-side-panel-confine-top, 0px);transform:translateX(100%)}.sc-at-side-panel-h .container.position-absolute.sc-at-side-panel{position:absolute;bottom:0;height:auto}.sc-at-side-panel-h .container.sc-at-side-panel:not([data-scrollable]){overflow-y:hidden}.sc-at-side-panel-h .container[data-open].sc-at-side-panel{opacity:1;visibility:visible;transform:translateX(0)}.sc-at-side-panel-h .header.sc-at-side-panel{z-index:var(--token-z-index-nav);position:sticky;top:0;padding:12px 8px 12px 16px;display:flex;justify-content:space-between;align-items:center;background-color:rgba(var(--token-surface-background), 0.8);backdrop-filter:blur(10px)}.sc-at-side-panel-h .header.sc-at-side-panel div.sc-at-side-panel{display:flex;flex-direction:column;gap:2px}.sc-at-side-panel-h .header.sc-at-side-panel div.sc-at-side-panel .title.sc-at-side-panel{font-size:var(--token-font-size-h4);font-weight:var(--token-font-weight-med);color:var(--token-text-foreground);line-height:1}.sc-at-side-panel-h .header.sc-at-side-panel div.sc-at-side-panel .subtitle.sc-at-side-panel{font-size:var(--token-font-size-sm);color:var(--token-text-foreground);line-height:1}.sc-at-side-panel-h .content.sc-at-side-panel{display:flex;flex-direction:column;flex-grow:1;width:100%}.sc-at-side-panel-h .content.padded.sc-at-side-panel{padding:16px}.sc-at-side-panel-h .footer.sc-at-side-panel{z-index:var(--token-z-index-nav);position:sticky;bottom:0;display:none;width:100%;padding:12px 16px;background-color:rgba(var(--token-surface-background), 0.8);backdrop-filter:blur(10px)}.sc-at-side-panel-h .footer.sc-at-side-panel>*.sc-at-side-panel{width:100%}.sc-at-side-panel-h .container[data-has-footer].sc-at-side-panel .footer.sc-at-side-panel{display:block}.sc-at-side-panel-h .container[data-has-footer].sc-at-side-panel .content.sc-at-side-panel{flex-grow:0}`;
 
@@ -67,7 +68,14 @@ const AtSidePanelComponent = class {
      * Target an external element to use as the trigger. When provided, clicking an element wia matching data-sidepanel attribute value will toggle the side panel.
      */
     trigger_id;
+    /**
+     * Accessible name for the panel. Leave unset when `panel_title` or the
+     * `title` slot carries a title; that title is used as the name instead.
+     */
+    aria_label;
     isExpanded = false;
+    labelledById;
+    translations;
     isOpen = false;
     hasFooter = false;
     /**
@@ -84,6 +92,7 @@ const AtSidePanelComponent = class {
     confinementMutationObserver;
     railMutationObserver;
     hasLoaded = false;
+    panelId = `side-panel-${Math.random().toString(36).substring(2, 11)}`;
     triggerEls = [];
     externalTriggerListeners = [];
     /**
@@ -104,6 +113,7 @@ const AtSidePanelComponent = class {
      */
     async openSidePanel() {
         if (this.panelDialog && !this.panelDialog.open) {
+            this.resolveLabelledBy();
             // showModal() puts the dialog in the top layer, which ignores every
             // ancestor's positioning and overflow clipping, so a modal panel can
             // never be contained by the frame position="absolute" targets.
@@ -118,6 +128,8 @@ const AtSidePanelComponent = class {
             }
             // Use requestAnimationFrame to delay the state change and apply css
             requestAnimationFrame(() => {
+                if (!this.panelDialog?.open)
+                    return;
                 this.isExpanded = true;
                 this.isOpen = true;
                 this.atuiSidepanelChange.emit(this.isOpen);
@@ -136,6 +148,25 @@ const AtSidePanelComponent = class {
             this.atuiSidepanelChange.emit(this.isOpen);
             this.panelDialog.classList.remove('backdrop');
         }
+    }
+    resolveLabelledBy() {
+        if (this.aria_label) {
+            this.labelledById = undefined;
+            return;
+        }
+        if (this.panel_title) {
+            this.labelledById = `${this.panelId}-title`;
+            return;
+        }
+        const slottedTitle = this.el.querySelector('[slot="title"]');
+        if (!slottedTitle) {
+            this.labelledById = undefined;
+            return;
+        }
+        if (!slottedTitle.id) {
+            slottedTitle.id = `${this.panelId}-title`;
+        }
+        this.labelledById = slottedTitle.id;
     }
     /**
      * Getter method for the open state of the side panel
@@ -183,21 +214,35 @@ const AtSidePanelComponent = class {
     offClickHandler(event) {
         if (!this.close_backdrop || !this.panelDialog?.open)
             return;
+        if (this.triggerEls.some((trigger) => trigger.contains(event.target))) {
+            return;
+        }
         if (!this.sidePanelWrapper?.contains(event.target)) {
             this.handleClose();
         }
     }
+    async componentWillLoad() {
+        this.translations = await fetchTranslations(this.el);
+    }
     async componentDidLoad() {
+        this.observeFooter();
+        if (this.needsConfinement) {
+            this.setupConfinement();
+        }
+        this.hasLoaded = true;
+        this.attachExternalTriggers();
+    }
+    observeFooter() {
         this.syncHasFooter();
+        this.footerObserver?.disconnect();
         this.footerObserver = new MutationObserver(() => this.syncHasFooter());
         this.footerObserver.observe(this.el, {
             childList: true,
             subtree: true,
         });
-        if (this.needsConfinement) {
-            this.setupConfinement();
-        }
-        this.hasLoaded = true;
+    }
+    attachExternalTriggers() {
+        this.cleanupExternalTriggerListeners();
         if (this.trigger_id) {
             this.triggerEls = Array.from(document.querySelectorAll(`[data-sidepanel="${this.trigger_id}"]`));
             if (this.triggerEls.length === 0) {
@@ -208,7 +253,11 @@ const AtSidePanelComponent = class {
         }
     }
     connectedCallback() {
-        if (this.hasLoaded && this.needsConfinement) {
+        if (!this.hasLoaded)
+            return;
+        this.observeFooter();
+        this.attachExternalTriggers();
+        if (this.needsConfinement) {
             this.setupConfinement();
         }
     }
@@ -388,7 +437,7 @@ const AtSidePanelComponent = class {
         });
     }
     render() {
-        return (h(Host, { key: '03ca87c128ae958f5e3e32f7a6770939e34deda3', "data-open": this.isOpen }, h("dialog", { key: 'a4006aceb4f24e91f95dccdadfaa70593358460b', ref: (el) => (this.panelDialog = el), class: `${this.backdrop ? 'backdrop' : ''} position-${this.position}`, onClose: this.handleDialogClose, onCancel: this.handleCancel, onKeyDown: this.handleKeyDown }, h("div", { key: 'e510a7b7d222a8bc41f832f3b353bd52caff9714', "data-scrollable": this.has_scrollbar, "data-open": this.isOpen, "data-has-footer": this.hasFooter ? 'true' : null, class: `container origin-${this.origin} width-${this.size} size-${this.size} position-${this.position}`, ref: (el) => (this.sidePanelWrapper = el), "data-name": "container" }, h("header", { key: '6a92c4e9c981a7174b3ab773b9ba0838c486f49f', class: "header", "data-name": "header" }, h("div", { key: 'fa9dcf340df5f35d4fc2dac3ae8a11bb2b4c6829' }, h("slot", { key: '0980b2d68732403903d7c7cd1695c553a0d7e08c', name: "title" }), this.panel_title && (h("h3", { key: '2ed224ce8a425a63da86c958dc8b28c9d0f481c0', class: "title" }, this.panel_title)), this.panel_subtitle && (h("p", { key: '7181ff1d0eff7d517e5192e07d33b4c67c477b5e', class: "subtitle" }, this.panel_subtitle))), h("div", { key: '378d8b75d628839dc59a4f7921cdd4a9546fc026' }, h("slot", { key: 'c72f3bd74b88f5cdf4674f1fa49b98682f0b8295', name: "actions" }), this.has_close_button && (h("at-button", { key: 'ebefb6e9cbf526017dd69ccb80cfa261397cee90', size: "md", type: "secondaryText", "data-name": "panel-close", onClick: this.handleClose }, h("at-icon", { key: '5df3c840f8f3a8903294ab675a60b7bf377f6539', slot: "icon", name: "close" }))))), h("div", { key: 'e7ae4d68a244c89d49361d700a8a4767552d51f5', "data-name": "content", class: `content ${this.padding ? 'padded' : ''}` }, h("slot", { key: '7a7f6e8564b841c8f3404380b8a88361fca1a232' })), h("div", { key: '6dd2b70cf64d7d730294a07c146116d125a3bca5', "data-name": "footer", class: "footer" }, h("slot", { key: '0cece90020e0da89ba489f0d843e9f79026bbbbc', name: "footer" }))))));
+        return (h(Host, { key: '3acb8f7dbc4f3f5b3ba45d58aaef137a024b0719', "data-open": this.isOpen }, h("dialog", { key: 'd67165bb548a1da479671433606f48a110cecf54', ref: (el) => (this.panelDialog = el), class: `${this.backdrop ? 'backdrop' : ''} position-${this.position}`, onClose: this.handleDialogClose, onCancel: this.handleCancel, onKeyDown: this.handleKeyDown, "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label ? undefined : this.labelledById }, h("div", { key: '01566bc6b133463075bc1c8e08b2a8d8eccb05f0', "data-scrollable": this.has_scrollbar, "data-open": this.isOpen, "data-has-footer": this.hasFooter ? 'true' : null, class: `container origin-${this.origin} width-${this.size} size-${this.size} position-${this.position}`, ref: (el) => (this.sidePanelWrapper = el), "data-name": "container" }, h("header", { key: '57bee83d7b32a776a24dba4005dfa5671319d8b4', class: "header", "data-name": "header" }, h("div", { key: 'f4ff857bbea781a9036bdbc68c4b448eb653b5de' }, h("slot", { key: '8a286bc211575f57182608f17b0552fef8942a1c', name: "title" }), this.panel_title && (h("h3", { key: '9ec9b0f17282509732c35914fdef330f0c3398fb', class: "title", id: `${this.panelId}-title` }, this.panel_title)), this.panel_subtitle && (h("p", { key: '0739e8d9632225457c315cf3703cbdbea4ddc9b1', class: "subtitle" }, this.panel_subtitle))), h("div", { key: 'f19c58466345cd2519ce82c8ee94e53ff229b510' }, h("slot", { key: '4d2da211c2b0350c049e3ef0f40fd29f50c45602', name: "actions" }), this.has_close_button && (h("at-button", { key: '9ca0789b3b6d4e054ebd123a30cefea8c370a5df', size: "md", type: "secondaryText", "data-name": "panel-close", "aria-label": this.translations?.ATUI.CLOSE, onClick: this.handleClose }, h("at-icon", { key: '2b875317618dcbad06f8b88b7fbbbe4a78667f64', slot: "icon", name: "close" }))))), h("div", { key: 'f7e142597ae8d406d2af117a529509132651ea12', "data-name": "content", class: `content ${this.padding ? 'padded' : ''}` }, h("slot", { key: '8d48fdb8ad0c0dc134933d9d770cb50628376732' })), h("div", { key: 'c00fbdfeb19b30d7a4d665f956d4ab99e0117950', "data-name": "footer", class: "footer" }, h("slot", { key: '51cbddee6e2fc3036d50895fd8caca41d77d187b', name: "footer" }))))));
     }
 };
 AtSidePanelComponent.style = atSidePanelCss();

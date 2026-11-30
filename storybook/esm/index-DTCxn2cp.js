@@ -363,10 +363,6 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './at-input-numeric.entry.js').then(processMod, consoleError);
-                case 'at-icon_2':
-                    return import(
-                      /* webpackMode: "lazy" */
-                      './at-icon_2.entry.js').then(processMod, consoleError);
                 case 'at-button-group_3':
                     return import(
                       /* webpackMode: "lazy" */
@@ -383,6 +379,10 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
                     return import(
                       /* webpackMode: "lazy" */
                       './at-select_3.entry.js').then(processMod, consoleError);
+                case 'at-icon_2':
+                    return import(
+                      /* webpackMode: "lazy" */
+                      './at-icon_2.entry.js').then(processMod, consoleError);
                 case 'at-search-table':
                     return import(
                       /* webpackMode: "lazy" */

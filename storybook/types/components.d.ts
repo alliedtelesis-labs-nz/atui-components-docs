@@ -2942,6 +2942,10 @@ export namespace Components {
      */
     interface AtSidePanel {
         /**
+          * Accessible name for the panel. Leave unset when `panel_title` or the `title` slot carries a title; that title is used as the name instead.
+         */
+        "aria_label"?: string;
+        /**
           * Whether to show a backdrop behind the panel, prevents any interaction with background UI.
           * @default false
          */
@@ -9116,6 +9120,10 @@ declare namespace LocalJSX {
      */
     interface AtSidePanel {
         /**
+          * Accessible name for the panel. Leave unset when `panel_title` or the `title` slot carries a title; that title is used as the name instead.
+         */
+        "aria_label"?: string;
+        /**
           * Whether to show a backdrop behind the panel, prevents any interaction with background UI.
           * @default false
          */
@@ -10773,6 +10781,7 @@ declare namespace LocalJSX {
         "close_backdrop": boolean;
         "close_esc": boolean;
         "trigger_id": string;
+        "aria_label": string;
     }
     interface AtSidebarAttributes {
         "side": 'left' | 'right';

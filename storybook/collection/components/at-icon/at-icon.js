@@ -1,4 +1,5 @@
-import { h } from "@stencil/core";
+import { forceUpdate, h } from "@stencil/core";
+import { announceIconRegistrations, getIcon, ICON_REGISTERED_EVENT, } from "../../utils/icon-registry";
 /**
  * @category Decoration
  * @description An icon component that renders an SVG icon based on the provided name. The icon must be registered in the global icon registry to be used. You can use built-in icons included in `ATUI_ICONS` or register your own icons. Refer to the [icon documentation](../../documentation/development-guidelines/icons.md) for more details.
@@ -12,8 +13,37 @@ export class AtIcon {
      * The size of the icon accepts number (in px), string with CSS units (e.g. "1.5rem"), or one of "xs", "sm", "md", or "lg".
      */
     size = 16;
-    getIcon() {
-        return window.__atIconRegistry?.get(this.name);
+    isAwaitingRegistration = false;
+    componentDidRender() {
+        if (!this.name || getIcon(this.name)) {
+            this.stopAwaitingRegistration();
+            return;
+        }
+        if (!this.isAwaitingRegistration) {
+            announceIconRegistrations();
+            window.addEventListener(ICON_REGISTERED_EVENT, this.handleIconRegistered);
+            this.isAwaitingRegistration = true;
+        }
+    }
+    disconnectedCallback() {
+        this.stopAwaitingRegistration();
+    }
+    connectedCallback() {
+        if (this.name && !getIcon(this.name)) {
+            forceUpdate(this);
+        }
+    }
+    handleIconRegistered = (event) => {
+        if (event.detail === this.name) {
+            this.stopAwaitingRegistration();
+            forceUpdate(this);
+        }
+    };
+    stopAwaitingRegistration() {
+        if (this.isAwaitingRegistration) {
+            window.removeEventListener(ICON_REGISTERED_EVENT, this.handleIconRegistered);
+            this.isAwaitingRegistration = false;
+        }
     }
     getSize() {
         if (this.size === 'xs')
@@ -34,7 +64,7 @@ export class AtIcon {
         });
     };
     render() {
-        const icon = this.getIcon();
+        const icon = getIcon(this.name);
         const size = this.getSize();
         if (!icon)
             return null;
