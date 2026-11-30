@@ -36,6 +36,7 @@
             "WIDGET_ACTIONS": "ウィジェットの操作"
         },
         "TABLE": {
+            "ROW_ACTIONS": "行の操作",
             "LOADING_DATA": "データを読み込み中...",
             "NO_DATA": "データなし",
             "SEARCH_BY_KEYWORD": "キーワードで検索",
@@ -79,6 +80,19 @@
                 "SELECT_OPERATOR": "演算子を選択",
                 "SELECT_VALUE": "値を選択",
                 "ENTER_VALUE": "値を入力",
+                "ADD_CONDITION": "条件を追加",
+                "ADD_GROUP": "グループを追加",
+                "DELETE_GROUP": "グループを削除",
+                "MATCH": "",
+                "MATCH_SUFFIX": "の条件に一致",
+                "MATCH_LABEL": "条件の一致",
+                "MATCH_ALL": "すべて",
+                "MATCH_ANY": "いずれか",
+                "JOIN_AND": "かつ",
+                "JOIN_OR": "または",
+                "DELETE_CONDITION": "条件を削除",
+                "MAX_GROUP_DEPTH": "グループは3階層までです",
+                "CLEAR_ALL": "すべて消去",
                 "CONDITION": "{field}が{value}{operator}",
                 "OPERATORS": {
                     "IS": "と一致",

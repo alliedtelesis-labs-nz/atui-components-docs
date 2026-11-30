@@ -56,7 +56,7 @@ export class AtStaticTable {
         }
     }
     render() {
-        return (h(Host, { key: 'ab83c0362371a667e8c1e9145e2645b1ae80882d' }, this.show_column_manager && (h("at-table-actions", { key: '7c7237a98c655a0a66ce2377e56fa7b390b0100e', ag_grid: this.agGrid }, h("at-column-manager", { key: '88f1c430f75c5186e22caca2d05bbde1e380d21e', slot: "column-manager", col_defs: this.managerColDefs }))), h("at-table", { key: 'd931903050863c53b8b2c7f47f34ae647cb07336', ref: (el) => (this.tableEl = el), ag_grid: this.agGrid, table_data: this.table_data, col_defs: this.col_defs, page_size: this.page_size, use_custom_pagination: this.use_custom_pagination, can_auto_init: false, onAtColumnVisibilityChange: (event) => (this.hiddenFields = event.detail) })));
+        return (h(Host, { key: '4a813b0d6b33966f45a33fa81a593c3623c71c42' }, this.show_column_manager && (h("at-table-actions", { key: 'b0814f7ef727f6d393c4027eaa3a1102443c21ad', ag_grid: this.agGrid }, h("at-column-manager", { key: '9aa4fa3e17a2a91dd71741e447c9820e29a3d60b', slot: "column-manager", col_defs: this.managerColDefs }))), h("at-table", { key: '2f946b5ad954bdab3331b281a2636b157a7654b4', ref: (el) => (this.tableEl = el), ag_grid: this.agGrid, table_data: this.table_data, col_defs: this.col_defs, page_size: this.page_size, use_custom_pagination: this.use_custom_pagination, can_auto_init: false, onAtColumnVisibilityChange: (event) => (this.hiddenFields = event.detail) })));
     }
     static get is() { return "at-static-table"; }
     static get properties() {

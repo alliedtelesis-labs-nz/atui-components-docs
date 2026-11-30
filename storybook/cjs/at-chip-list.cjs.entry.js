@@ -1,7 +1,7 @@
 'use strict';
 
-var index = require('./index-GH7gxrjy.js');
-var translation = require('./translation-Cv_xtyw_.js');
+var index = require('./index-CGs3szDe.js');
+var translation = require('./translation-CqbnzICQ.js');
 
 const atChipListCss = () => `at-chip-list at-badge [data-name=badge-label]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`;
 
@@ -293,18 +293,18 @@ const AtChipList = class {
     }
     render() {
         const overflow = this.overflowChips;
-        return (index.h("div", { key: '04f0cecb5132b221f0dd5331959381c70967bcda', class: `flex h-full items-center gap-4 ${this.show_overflow_counter
+        return (index.h("div", { key: 'd4d708fafde910e49013287c552e670dd85f9eec', class: `flex h-full items-center gap-4 ${this.show_overflow_counter
                 ? 'flex-nowrap overflow-hidden'
-                : 'flex-wrap'}`, ref: (el) => (this.listEl = el) }, this.chips && this.getChips, overflow.length > 0 && (index.h("at-tooltip", { key: '514c0728935b9a03a871f2552f6e935954db1b92',
+                : 'flex-wrap'}`, ref: (el) => (this.listEl = el) }, this.chips && this.getChips, overflow.length > 0 && (index.h("at-tooltip", { key: '6c03265b10feaa1ac19ff4a8b30f44b65b5b1332',
             // Never shrinks: the counter is the only thing telling
             // the user that chips are missing.
-            class: "shrink-0", "data-name": "chip-overflow", position: "top" }, index.h("at-badge", { key: '3d3b25534092c394353dd4f9854693b195d1f033', slot: "tooltip-trigger", class: "flex items-center text-center", rounded: true, "data-name": "chip-overflow-counter", type: this.disabled ? 'disabled' : 'default', size: this.size, label: `+${overflow.length}` }), index.h("ul", { key: '55924efc9fa031ee1f68f97e4a7cf13118ba1506', class: "flex flex-col gap-2 text-left", "data-name": "chip-overflow-list" }, overflow.map((chip) => (index.h("li", null, chip)))))), !this.disabled &&
+            class: "shrink-0", "data-name": "chip-overflow", position: "top" }, index.h("at-badge", { key: '0c2d6ffa3c8493d84a4bb6e2344655b80b77eab1', slot: "tooltip-trigger", class: "flex items-center text-center", rounded: true, "data-name": "chip-overflow-counter", type: this.disabled ? 'disabled' : 'default', size: this.size, label: `+${overflow.length}` }), index.h("ul", { key: 'bc0759b5be5918e2c3cf9ad6db3b80921e1848bd', class: "flex flex-col gap-2 text-left", "data-name": "chip-overflow-list" }, overflow.map((chip) => (index.h("li", null, chip)))))), !this.disabled &&
             !this.readonly &&
             this.chips &&
             this.chips.length > 1 &&
-            this.show_clear_all && (index.h("at-button", { key: '49a2a85fc01a688d935e40d45a71f7330013be16', size: "sm", type: "secondaryText", "data-name": "clear-all", "aria-label": this.translations.ATUI.CHIP_LIST.CLEAR_ALL, onAtuiClick: () => {
+            this.show_clear_all && (index.h("at-button", { key: '6bf2fe7bf2473a3556521870c9811dab10c4a018', size: "sm", type: "secondaryText", "data-name": "clear-all", "aria-label": this.translations.ATUI.CHIP_LIST.CLEAR_ALL, onAtuiClick: () => {
                 this.removeChipHandler(this.chips);
-            } }, index.h("at-icon", { key: '23347379fe8894e3d6d533e8564df95516dff8a6', slot: "icon", name: "backspace" }))), index.h("slot", { key: '71396430a914038dca9d9bb7f9be2920a2e601a0' })));
+            } }, index.h("at-icon", { key: 'c4ed204a6f3700f60fb51d561cf702a1f90866d2', slot: "icon", name: "backspace" }))), index.h("slot", { key: '0d193a45ae6f98b06f47d10d3a2394b7a9ec3809' })));
     }
     static get watchers() { return {
         "chips": [{

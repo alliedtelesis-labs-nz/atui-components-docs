@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DTCxn2cp.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-Dir2OHX6.js';
 
 const AtTabs = class {
     constructor(hostRef) {
@@ -211,7 +211,7 @@ const AtTabs = class {
         }
     }
     render() {
-        return h(Host, { key: 'aaf513380467cc54ad8434e8f1c71a0c1c3410b9' }, this.checkLayoutAndRender());
+        return h(Host, { key: '4b6a400d175957ec9d4335aae2fc7bb95be68924' }, this.checkLayoutAndRender());
     }
     static get watchers() { return {
         "active_tab": [{

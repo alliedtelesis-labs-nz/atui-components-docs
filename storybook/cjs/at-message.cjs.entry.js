@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GH7gxrjy.js');
+var index = require('./index-CGs3szDe.js');
 
 const atMessageCss = () => `at-message [slot=actions]{align-self:start}`;
 
@@ -68,7 +68,7 @@ const AtMessage = class {
         return `${messageVariants.base} ${messageVariants.background[this.impact][this.type]}`;
     }
     render() {
-        return (index.h("div", { key: '999a9e6aa5851461423c3dd19122941e13b59825', class: this.hostClasses, "data-name": "message-container" }, index.h("at-icon", { key: 'd07075838533930d509659315c27223719d02241', class: `mr-8 ${messageVariants.iconFill[this.type]}`, "data-name": "message-icon", name: this.iconName }), index.h("div", { key: '9fdeda54f1ec1c09d6936dd1bbcbee3dd8de9f69', class: "flex w-full flex-row justify-between gap-4 text-sm" }, index.h("div", { key: '07e977e72623d353c04f9dd18db47e23d2fd1b68' }, this.message_title && (index.h("div", { key: '0a2f7d63240c4ae2700f700b53a5e3c689cfb521', class: "text-foreground mb-4 leading-normal font-medium", "data-name": "message-title" }, this.message_title)), this.content && (index.h("div", { key: 'c1c0cce40430e8e731340d58f173e87a3d9e6320', class: "text-foreground leading-normal", "data-name": "message-content" }, this.content)), index.h("slot", { key: '35ce333b22e50d41e00c3350c86c178e37bffc8b' })), index.h("slot", { key: 'f24cf118f563b916830ab4b87cb7bb13921b8922', name: "actions" }))));
+        return (index.h("div", { key: '446a995c7cf75fb109d3130f1edd319f5c1c99f5', class: this.hostClasses, "data-name": "message-container" }, index.h("at-icon", { key: '7f2f666a247f2bc881b7e688d2f58cba5c01038a', class: `mr-8 ${messageVariants.iconFill[this.type]}`, "data-name": "message-icon", name: this.iconName }), index.h("div", { key: '01251fdd2267885dd33b2823d3c2888fd33a06cf', class: "flex w-full flex-row justify-between gap-4 text-sm" }, index.h("div", { key: 'b6ee3732284b251a1ceebf9756c2a7e803f2fb9c' }, this.message_title && (index.h("div", { key: '02a541c22bd062a54feb32a061d054422b18890d', class: "text-foreground mb-4 leading-normal font-medium", "data-name": "message-title" }, this.message_title)), this.content && (index.h("div", { key: 'c2eb5fc2ed504eaeb4ad966a8c5ecc3b9d0a8084', class: "text-foreground leading-normal", "data-name": "message-content" }, this.content)), index.h("slot", { key: 'e3e73d500db8d685d678866f41430919822b6392' })), index.h("slot", { key: 'c7f4900c8b49bd8409e9c09b4f6018b10b3667ad', name: "actions" }))));
     }
 };
 AtMessage.style = atMessageCss();

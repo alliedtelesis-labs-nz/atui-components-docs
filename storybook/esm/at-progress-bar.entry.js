@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-DTCxn2cp.js';
+import { r as registerInstance, h, H as Host } from './index-Dir2OHX6.js';
 
 const progressBarVariants = {
     success: 'bg-feedback-success-accent',

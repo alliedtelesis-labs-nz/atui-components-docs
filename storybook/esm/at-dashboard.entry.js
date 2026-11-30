@@ -1,5 +1,5 @@
-import { r as registerInstance, c as createEvent, a as getElement, h } from './index-DTCxn2cp.js';
-import { f as fetchTranslations } from './translation-BTrmt4Pb.js';
+import { r as registerInstance, c as createEvent, a as getElement, h } from './index-Dir2OHX6.js';
+import { f as fetchTranslations } from './translation-BXuxI7YU.js';
 
 /**
  * utils.ts 12.4.1
@@ -6738,7 +6738,7 @@ const AtDashboard = class {
     }
     render() {
         const labels = this.translations.ATUI;
-        return (h("div", { key: '95e13d2c36f30381ec793ef5823c9c55cd0f5e5a', class: "grid-stack", ref: (el) => (this.gridContainerRef = el) }, this.widget_items.map((widget) => (h("div", { class: "grid-stack-item", id: widget.id, key: widget.id }, h("div", { class: "grid-stack-item-content" }, !this.read_only && (h("div", { class: "absolute top-0 right-0 z-10" }, h("at-menu", null, h("at-button", { slot: "menu-trigger", type: "secondaryText", "aria-label": labels.DASHBOARD.WIDGET_ACTIONS }, h("at-icon", { slot: "icon", name: "overflow_menu" })), h("div", { class: "flex min-w-[140px] flex-col py-1" }, h("at-menu-item", { label: labels.EDIT, onAtuiClick: () => {
+        return (h("div", { key: '0aedbbab017ae4a0b60e7885d2668ff2f75f4e31', class: "grid-stack", ref: (el) => (this.gridContainerRef = el) }, this.widget_items.map((widget) => (h("div", { class: "grid-stack-item", id: widget.id, key: widget.id }, h("div", { class: "grid-stack-item-content" }, !this.read_only && (h("div", { class: "absolute top-0 right-0 z-10" }, h("at-menu", null, h("at-button", { slot: "menu-trigger", type: "secondaryText", "aria-label": labels.DASHBOARD.WIDGET_ACTIONS }, h("at-icon", { slot: "icon", name: "overflow_menu" })), h("div", { class: "flex min-w-[140px] flex-col py-1" }, h("at-menu-item", { label: labels.EDIT, onAtuiClick: () => {
                 this.editItem.emit(widget);
             } }), h("at-menu-item", { label: labels.DELETE, onAtuiClick: () => {
                 this.removeWidget(widget);

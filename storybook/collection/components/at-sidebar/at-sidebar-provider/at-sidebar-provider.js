@@ -112,7 +112,7 @@ export class AtSidebarProviderComponent {
         }
     };
     render() {
-        return (h(Host, { key: '9ac1d754fd748795d382eee78c385d276b0e6e86' }, this.backdropRequests.size > 0 && (h("div", { key: '326baf6a329e7d10ba2e9783b890c445a7090065', class: "backdrop", "data-name": "backdrop", onClick: this.handleBackdropClick, "aria-hidden": "true" })), h("slot", { key: '6b45e68bdd17242d5eaeba32fe38913d56a58cc9' })));
+        return (h(Host, { key: '0899c93a948826f2923282f49e26de98f20fdb8e' }, this.backdropRequests.size > 0 && (h("div", { key: 'ded5f15f91cb2e8d50753d6e5320e767d1677595', class: "backdrop", "data-name": "backdrop", onClick: this.handleBackdropClick, "aria-hidden": "true" })), h("slot", { key: 'f1497bbd89196f20bdd99c44e9e06fe3b8c879f3' })));
     }
     static get is() { return "at-sidebar-provider"; }
     static get originalStyleUrls() {

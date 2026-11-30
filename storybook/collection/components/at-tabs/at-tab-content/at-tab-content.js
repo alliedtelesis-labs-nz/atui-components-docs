@@ -70,7 +70,7 @@ export class AtTabContent {
         this.setIsActive(event.detail);
     };
     render() {
-        return (h("div", { key: 'd7319b83f38a16db280fd09b0483a803b274d9c1', class: `${this.isActive ? 'flex flex-col focus-visible:outline-none' : 'hidden'}`, role: "tabpanel", id: `panel-${this.tab_id}`, "aria-labelledby": `tab-${this.tab_id}`, tabIndex: this.isActive ? 0 : -1, "aria-hidden": !this.isActive }, h("slot", { key: 'e3a794fc81b1ed86d3d909da5bba0d46d59bcc93' })));
+        return (h("div", { key: '80480de7643e53ecb53b1eede4f1a38ea6334116', class: `${this.isActive ? 'flex flex-col focus-visible:outline-none' : 'hidden'}`, role: "tabpanel", id: `panel-${this.tab_id}`, "aria-labelledby": `tab-${this.tab_id}`, tabIndex: this.isActive ? 0 : -1, "aria-hidden": !this.isActive }, h("slot", { key: '7db34169bb8fe12db36c5694c6b795f712a42375' })));
     }
     static get is() { return "at-tab-content"; }
     static get properties() {

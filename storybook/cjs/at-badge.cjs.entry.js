@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GH7gxrjy.js');
+var index = require('./index-CGs3szDe.js');
 
 const badgeVariants = {
     base: 'inline-flex rounded-badge cursor-default font-normal whitespace-nowrap leading-[0.9286rem] gap-2 items-center',
@@ -65,7 +65,7 @@ const AtBadgeComponent = class {
         return badgeVariants.size[this.size];
     }
     render() {
-        return (index.h(index.Host, { key: 'c9bf3b127ae24dff8f93a07e5f4367a54b8e97dc', class: `${this.baseClasses} ${this.variantClasses} ${this.sizeClasses}` }, index.h("slot", { key: '8240a33f716838ddfb01915dcfe8c8dc9539c06d', name: "icon" }), index.h("span", { key: '50f79cf7e5514e7c547465e9fa4a5f9ce60561f8', "data-name": "badge-label" }, this.label), index.h("slot", { key: 'b1a4702b676dda3bbbbeb2749e494ab3e89cfa6a' })));
+        return (index.h(index.Host, { key: 'b1af0d39d51fdd649ad9ca2a36a78b5f38c7daf3', class: `${this.baseClasses} ${this.variantClasses} ${this.sizeClasses}` }, index.h("slot", { key: 'c1dc20789d3c3fbd6a3c1e80eca3987e8a740061', name: "icon" }), index.h("span", { key: '3d9a3d2c106ff13400adfbbb0e02110ba4d338e6', "data-name": "badge-label" }, this.label), index.h("slot", { key: 'd8bbebdab9cfd17441d134b1c3e0be242ccb44d4' })));
     }
 };
 

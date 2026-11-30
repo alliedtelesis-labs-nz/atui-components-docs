@@ -34,9 +34,10 @@ export declare class AtFilterForm {
     private setDefaultFilters;
     private createFilter;
     private refresh;
-    private addSibling;
-    private addOr;
-    private addAnd;
+    private addCondition;
+    private addGroup;
+    private setGroupOperator;
+    private clearAll;
     private remove;
     private getOperatorOptions;
     private handleFilterIdChange;
@@ -47,7 +48,11 @@ export declare class AtFilterForm {
     private attachLabels;
     private onSearch;
     private get filterText();
+    private renderIconButton;
     private renderCondition;
+    private renderMatchControl;
+    private renderGroupHeader;
+    private renderGroupActions;
     private renderGroup;
     render(): any;
 }

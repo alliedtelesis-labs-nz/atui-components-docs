@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DTCxn2cp.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-Dir2OHX6.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 
 const atButtonCss = () => `at-button:not(:has([data-name=button-label])):not(:has(span:not([data-name]):not([slot]))):has([slot=icon]){padding-inline:0;aspect-ratio:1}`;
@@ -172,7 +172,7 @@ const AtButtonComponent = class {
         const focusIndicatorClassname = classlist('pointer-events-none absolute top-0 left-0 z-10 h-full w-full transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out', focusIndicatorVariantsConfig)({
             type: this.disabled ? undefined : this.type,
         });
-        return (h(Host, { key: 'c51643fa948c71fad8873a4afb558da4681a849a', class: classname, role: "button", tabIndex: 0, "aria-disabled": this.disabled ? 'true' : undefined, onKeyDown: (event) => this.handleKeyDown(event), onClick: (event) => this.handleClick(event) }, h("div", { key: 'e6842431af32c817e172fce2876b81cb208be222', class: "z-20 flex h-full w-full items-center justify-center gap-4" }, this.isSpinnerVisible && (h("at-loading", { key: 'ffe3b858985e0d10a67f0c86af80837a43adb436', "data-name": "button-spinner", class: "absolute", size: "sm", type: "current" })), !this.isSpinnerVisible && (h("slot", { key: 'b35620e44ac34def3b1e3e47536a4fadeca176d5', name: "icon", "data-name": "button-icon" })), this.label && (h("span", { key: 'bfca44c0f3d33f3cbf5e80b13485a518f0de4a89', class: `leading-[16px] ${this.isSpinnerVisible ? 'invisible' : ''}`, "data-name": "button-label" }, this.label)), h("slot", { key: 'e3467f5509226c20aca8b24be306f200833ddca3' }), !this.isSpinnerVisible && (h("slot", { key: '98c281f4552ce5abc7de21fa52319f753089c32f', name: "icon_after", "data-name": "button-icon-right" }))), h("div", { key: 'e3d730913f7baf4f22081dca637ede9e389c24e1', "data-name": "focus-indicator", role: "presentation", class: focusIndicatorClassname })));
+        return (h(Host, { key: '75649cee687b818d45790e4c114ffaca71725acc', class: classname, role: "button", tabIndex: 0, "aria-disabled": this.disabled ? 'true' : undefined, onKeyDown: (event) => this.handleKeyDown(event), onClick: (event) => this.handleClick(event) }, h("div", { key: '095e34dfdb95a43141ae1541769b7a99faf23c8d', class: "z-20 flex h-full w-full items-center justify-center gap-4" }, this.isSpinnerVisible && (h("at-loading", { key: 'c73477968b4547314a4df2070fd18958f446fb52', "data-name": "button-spinner", class: "absolute", size: "sm", type: "current" })), !this.isSpinnerVisible && (h("slot", { key: 'b3e87d54ad4347a16a053b133911263449fe9f6c', name: "icon", "data-name": "button-icon" })), this.label && (h("span", { key: '1f20d3b7d962d0c07e144d090d2eebef4ed97065', class: `leading-[16px] ${this.isSpinnerVisible ? 'invisible' : ''}`, "data-name": "button-label" }, this.label)), h("slot", { key: 'c1bb6d0f8fcf60e4d1628e8ba964b4a8d4b059d2' }), !this.isSpinnerVisible && (h("slot", { key: '7e12b683834aa7633a593f7698f8b92243316d10', name: "icon_after", "data-name": "button-icon-right" }))), h("div", { key: '41308739b9068fb0088b302bd0592fbf935a944e', "data-name": "focus-indicator", role: "presentation", class: focusIndicatorClassname })));
     }
     static get watchers() { return {
         "in_progress": [{
@@ -254,7 +254,7 @@ const AtLoadingComponent = class {
         }
     }
     render() {
-        return (h(Host, { key: 'bda227c9973b828760c3faf19bc1c7d7e5c3490f', class: `${this.sizeClasses} inline-flex items-center gap-8`, role: "status", "aria-label": this.variant === 'typing' ? 'Typing' : 'Loading' }, this.renderIndicator(), h("slot", { key: 'b24860df32579c8cfa9c1cade071ce5ded113998' })));
+        return (h(Host, { key: 'c9f9708b2ee643f9aa719cde997e3ccb69ab7ae3', class: `${this.sizeClasses} inline-flex items-center gap-8`, role: "status", "aria-label": this.variant === 'typing' ? 'Typing' : 'Loading' }, this.renderIndicator(), h("slot", { key: '7da335b3990f517182a48d337600f7207ba9ce7b' })));
     }
 };
 AtLoadingComponent.style = atLoadingCss();

@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GH7gxrjy.js');
+var index = require('./index-CGs3szDe.js');
 
 const AtCheckboxCellComponent = class {
     constructor(hostRef) {
@@ -32,7 +32,7 @@ const AtCheckboxCellComponent = class {
         const isDisabled = this.params.getDisabled
             ? this.params.getDisabled(this.params.data)
             : false;
-        return (index.h(index.Host, { key: '79b1b924c8517913911e88742bc39883523ef2f9', class: "flex h-full items-center" }, index.h("at-checkbox", { key: '09e024ab2470269e79d9ebe2292502db88be6bca', class: "w-auto self-center", disabled: isDisabled, checked: isChecked, onAtuiChange: (event) => this.setValue(event.detail) })));
+        return (index.h(index.Host, { key: '611f006d39ec0689cf5aee63431271dd6423d86a', class: "flex h-full items-center" }, index.h("at-checkbox", { key: 'f059c5abb83935f7ddb43406cca649d051940f7e', class: "w-auto self-center", disabled: isDisabled, checked: isChecked, onAtuiChange: (event) => this.setValue(event.detail) })));
     }
 };
 

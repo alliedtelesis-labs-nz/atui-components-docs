@@ -73,10 +73,10 @@ export class AtTextCellComponent {
         return String(textVal);
     }
     render() {
-        return (h(Host, { key: '5bc2d1f6d2fe35fdc6b0c4ea03ab3f059f34e0f3', class: "flex h-full min-w-0 items-center" }, h("at-tooltip", { key: 'b7f9a5733675209de8ec5c4f373d51cd9878f7c4', position: "right", disabled: !this.params.generateTooltip, class: "h-fit min-w-0 self-center" }, h("span", { key: 'f21d7402e2f1032605fb4a9ec6de06d8afb65eac', slot: "tooltip-trigger", "data-index": `column-${this.params.rowIndex}-data`, style: this.textStyles, class: `${this.isLink ? LINK_CLASSES : ''} ${this.textClass ?? ''} ${this.isEmpty ? 'text-muted' : ''} block truncate`, onClick: () => {
+        return (h(Host, { key: '55ed94cd74ddabb43d2e5b37d1f678c8d8169cc7', class: "flex h-full min-w-0 items-center" }, h("at-tooltip", { key: '7f0034dc5b850bc28f06652662c29d7efcd6c4d3', position: "right", disabled: !this.params.generateTooltip, class: "h-fit min-w-0 self-center" }, h("span", { key: '60925830170809dcb78bf2eb0ea4e3acf2030f15', slot: "tooltip-trigger", "data-index": `column-${this.params.rowIndex}-data`, style: this.textStyles, class: `${this.isLink ? LINK_CLASSES : ''} ${this.textClass ?? ''} ${this.isEmpty ? 'text-muted' : ''} block truncate`, onClick: () => {
                 if (this.params.click)
                     this.params.click(this.params);
-            } }, this.textValue), this.params.generateTooltip && (h("span", { key: '8300dfb02640ce9ae3b6c8bdc5ab2f30eab960f8', class: `${this.params.tooltipClass ?? ''} leading-normal` }, this.params.generateTooltip(this.params))))));
+            } }, this.textValue), this.params.generateTooltip && (h("span", { key: '1f92516bbc0a8a64eef1829ec61ffa6148039019', class: `${this.params.tooltipClass ?? ''} leading-normal` }, this.params.generateTooltip(this.params))))));
     }
     static get is() { return "at-text-cell"; }
     static get states() {

@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GH7gxrjy.js');
+var index = require('./index-CGs3szDe.js');
 var classlist = require('./classlist-BPb95vgj.js');
 
 const variantsConfig = {
@@ -45,7 +45,7 @@ const AtMenuitemComponent = class {
             active: this.is_active,
             disabled: this.disabled,
         });
-        return (index.h(index.Host, { key: '3427582b35b0aad58f02328d7f41e07f2ff15717', role: "menuitem", tabindex: "0", class: classname, onClick: (e) => {
+        return (index.h(index.Host, { key: '77711dc88bcbf2df6058f115f9b32fd138e2749e', role: "menuitem", tabindex: "0", class: classname, onClick: (e) => {
                 if (this.disabled) {
                     e.preventDefault();
                     e.stopPropagation();
@@ -53,7 +53,7 @@ const AtMenuitemComponent = class {
                 else {
                     this.atuiClick.emit();
                 }
-            } }, index.h("div", { key: '116f19f06a003eb939d1607840f56a83d339df01', class: "flex min-w-0 flex-1" }, index.h("slot", { key: 'af38d7f76639862d575635a0e4c35bf16fb729b0', name: "icon", "data-name": "menu-item-icon" }), this.label && (index.h("span", { key: '5e43adb67896dda4c23947431db859d06f62e3bf', "data-name": "menu-item-label", class: "text-body min-w-0 flex-1 truncate leading-normal font-normal whitespace-nowrap group-data-[state=collapsed]/sidebar-wrapper:hidden" }, this.label)), index.h("slot", { key: '181f2ecd5c1b7e0e3e44ee0c97906cc1be4ef8c8' })), index.h("slot", { key: '1cd4647e21288619b0e5f29580ed25a1ae28b0b7', name: 'icon-after', "data-name": "menu-item-icon-after" })));
+            } }, index.h("div", { key: 'dc01b39934e59c0c53d1256f08dddada62515c69', class: "flex min-w-0 flex-1" }, index.h("slot", { key: 'a5509e82c1b8832fc9856202d08581dba799a1eb', name: "icon", "data-name": "menu-item-icon" }), this.label && (index.h("span", { key: '6f1b6cf5eff73b1d5044256a7d5772562a91b89e', "data-name": "menu-item-label", class: "text-body min-w-0 flex-1 truncate leading-normal font-normal whitespace-nowrap group-data-[state=collapsed]/sidebar-wrapper:hidden" }, this.label)), index.h("slot", { key: 'd8a64559a4c86368421fcd955cdf2a495e9971e6' })), index.h("slot", { key: 'b4c9a57c481cee9196b70ad8bc96441481eee281', name: 'icon-after', "data-name": "menu-item-icon-after" })));
     }
 };
 

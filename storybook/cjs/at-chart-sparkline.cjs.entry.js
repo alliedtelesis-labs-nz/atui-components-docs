@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GH7gxrjy.js');
+var index = require('./index-CGs3szDe.js');
 var chartColor$1 = require('./chart-color-DUMPQJxl.js');
 var chartColor = require('./chart-color-CbbmT7Il.js');
 var chartDrawGate = require('./chart-draw-gate-DcjDmmL7.js');
@@ -202,11 +202,11 @@ const AtChartSparkline = class {
         this.drawGate?.requestDraw();
     }
     render() {
-        return (index.h(index.Host, { key: '81d72333a10375051bfe785f5cf73251b2dbda5d', style: {
+        return (index.h(index.Host, { key: '945fbed951fe0cff32d41798760a58acc451addd', style: {
                 display: 'block',
                 height: heightVariants[this.height],
                 width: '100%',
-            } }, index.h("canvas", { key: '32aff5a6bf4e164aaaf3fd7b991626106eeed73a', ref: (el) => (this.canvasEl = el), "data-name": "sparkline-canvas" })));
+            } }, index.h("canvas", { key: 'c50de555b7118c46106882bdfecc458e206435ed', ref: (el) => (this.canvasEl = el), "data-name": "sparkline-canvas" })));
     }
 };
 

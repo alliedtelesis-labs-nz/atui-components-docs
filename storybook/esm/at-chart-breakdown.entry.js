@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DTCxn2cp.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-Dir2OHX6.js';
 import { C as Chart, D as DoughnutController, A as ArcElement, p as plugin_legend, a as plugin_tooltip, i as index, g as getChartColors, r as resolveSeriesColors } from './chart-color-DZR_knTu.js';
 import { A as AtChartColorPalette, r as readChartTextColors, a as readChartTypography } from './chart-color-PVoy06gY.js';
 import { C as ChartDrawGate } from './chart-draw-gate-CqV46vp0.js';
@@ -642,7 +642,7 @@ const AtChartBreakdown = class {
         const typography = showSideText
             ? readChartTypography(this.el)
             : undefined;
-        return (h(Host, { key: 'c4c11fd0096c3d9d59b1747a1bb00a4ad87a8bba', style: {
+        return (h(Host, { key: 'ecb83e5cda26b219c348eee28d0dc72a2c3ad879', style: {
                 height: '100%',
                 width: '100%',
                 minHeight: '65px',
@@ -650,24 +650,24 @@ const AtChartBreakdown = class {
                 display: 'flex',
                 flexDirection: 'row',
                 alignItems: 'flex-start',
-            } }, h("canvas", { key: 'b50f5a27d1f13cf56c9288c4fc41ee29861a0290', class: heightVariants[this.height], style: {
+            } }, h("canvas", { key: 'f529305e9b40383585e0b644c395778d334e9894', class: heightVariants[this.height], style: {
                 aspectRatio: '1 / 1',
                 flexShrink: '0',
             }, ref: (el) => {
                 if (el) {
                     this.canvasEl = el;
                 }
-            } }), showSideText && (h("div", { key: '69c4b1644edb3eef8cbf033d5c26d80bb8a0efeb', class: "flex flex-col justify-center ps-8", style: {
+            } }), showSideText && (h("div", { key: '8f09cd1a66d9a1de9c0bed34ba45692191b06c49', class: "flex flex-col justify-center ps-8", style: {
                 position: 'absolute',
                 left: `${this.compactOffset}px`,
             }, ref: (el) => {
                 this.sideTextEl = el ?? undefined;
-            } }, this.center_value && (h("span", { key: 'db831fa991b97425d63479ddc606b12dde8226e4', style: {
+            } }, this.center_value && (h("span", { key: '1c0354ace2af9b06952c62dc07052cbaf12b18cc', style: {
                 fontSize: `${typography.valueRem}rem`,
                 fontWeight: String(typography.weightBold),
                 lineHeight: '1.1',
                 color: 'var(--chart-title)',
-            } }, this.center_value)), this.center_text && (h("span", { key: 'fd26137b7dafbee603f52db813a4699d56591915', style: {
+            } }, this.center_value)), this.center_text && (h("span", { key: '321cc08eeb338195331f2cc7fd833dcc53a3c04a', style: {
                 fontSize: `${typography.textRem}rem`,
                 fontWeight: String(typography.weightLight),
                 color: 'var(--chart-title)',

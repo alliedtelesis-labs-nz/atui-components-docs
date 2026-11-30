@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-DTCxn2cp.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-Dir2OHX6.js';
 import { g as getChartColors, c as color, C as Chart, L as LinearScale, b as CategoryScale, d as LineController, e as LineElement, P as PointElement, i as index } from './chart-color-DZR_knTu.js';
 import { A as AtChartColorPalette } from './chart-color-PVoy06gY.js';
 import { C as ChartDrawGate } from './chart-draw-gate-CqV46vp0.js';
@@ -200,11 +200,11 @@ const AtChartSparkline = class {
         this.drawGate?.requestDraw();
     }
     render() {
-        return (h(Host, { key: '81d72333a10375051bfe785f5cf73251b2dbda5d', style: {
+        return (h(Host, { key: '945fbed951fe0cff32d41798760a58acc451addd', style: {
                 display: 'block',
                 height: heightVariants[this.height],
                 width: '100%',
-            } }, h("canvas", { key: '32aff5a6bf4e164aaaf3fd7b991626106eeed73a', ref: (el) => (this.canvasEl = el), "data-name": "sparkline-canvas" })));
+            } }, h("canvas", { key: 'c50de555b7118c46106882bdfecc458e206435ed', ref: (el) => (this.canvasEl = el), "data-name": "sparkline-canvas" })));
     }
 };
 

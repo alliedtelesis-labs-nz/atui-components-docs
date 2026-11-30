@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h } from './index-DTCxn2cp.js';
+import { r as registerInstance, c as createEvent, a as getElement, h } from './index-Dir2OHX6.js';
 
 const AtTreeComponent = class {
     constructor(hostRef) {
@@ -126,7 +126,7 @@ const AtTreeComponent = class {
     render() {
         const items = this.visibleItems;
         const tabStopId = this.tabStopId(items);
-        return (h("div", { key: '697b503fba926c0ed87b19e42c22c9e54d694671', class: "w-full" }, h("slot", { key: '62afc28dd761b25c9b5e038438498d4f0bd435dc' }), h("div", { key: '097e529d2954611225fcd978f6fb032e965a01d3', role: "tree", "data-name": "tree", onKeyDown: (event) => this.handleKeyDown(event) }, items.map((item) => (h("div", { key: item.id, role: "none", class: "flex w-full" }, item.tooltip !== undefined ? (h("at-tooltip", { position: "right", class: "block w-full" }, this.renderItem(item, item.id === tabStopId, true), h("span", null, item.tooltip))) : (this.renderItem(item, item.id === tabStopId, false))))))));
+        return (h("div", { key: '99f2c92d90d46a8ead58ee9366e8d7f650cb0b0b', class: "w-full" }, h("slot", { key: 'e2c6a24054b76123f37215c2ba0ceeed02ea2562' }), h("div", { key: '7f95778a3229ca90fbf8ae214396f572aeaa8db6', role: "tree", "data-name": "tree", onKeyDown: (event) => this.handleKeyDown(event) }, items.map((item) => (h("div", { key: item.id, role: "none", class: "flex w-full" }, item.tooltip !== undefined ? (h("at-tooltip", { position: "right", class: "block w-full" }, this.renderItem(item, item.id === tabStopId, true), h("span", null, item.tooltip))) : (this.renderItem(item, item.id === tabStopId, false))))))));
     }
 };
 

@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-DTCxn2cp.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-Dir2OHX6.js';
 
 const atSidebarInsetCss = () => `at-sidebar-inset{display:flex;flex-direction:column;flex-grow:1;min-width:0;overflow-y:auto;overflow-x:clip;position:relative}`;
 
@@ -51,7 +51,7 @@ const AtSidebarInsetComponent = class {
         this.provider?.removeEventListener('atuiSidebarBackdropChange', this.handleBackdropChange);
     }
     render() {
-        return (h(Host, { key: '6c127e286fa9831f84d7c5ff9a0f630523017a3a', "data-name": "page-content", "aria-hidden": this.isInert ? 'true' : 'false', inert: this.isInert }, h("slot", { key: '911889a433c5e4c4d9b3018f564d8a05e05b01cd' })));
+        return (h(Host, { key: 'b121e61e1ce4df820f1715c6af251d480bf06e4b', "data-name": "page-content", "aria-hidden": this.isInert ? 'true' : 'false', inert: this.isInert }, h("slot", { key: 'b329febccfe46d5ce939ca2523de2a6bb4215a48' })));
     }
 };
 AtSidebarInsetComponent.style = atSidebarInsetCss();

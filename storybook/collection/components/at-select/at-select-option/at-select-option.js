@@ -56,7 +56,7 @@ export class AtSelectOptionComponent {
             active: this.is_active,
             group_option: this.option_group,
         })} ${disabledClass}`;
-        return (h("li", { key: '81c0940e0b95052a34cf268f2a2b3318bcc23691', role: "option", value: this.value, "data-name": "select-option", "aria-selected": this.is_active ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false', tabIndex: this.disabled ? -1 : 0, class: classname, onClick: this.disabled ? undefined : () => this.handleClick() }, h("slot", { key: '665023b7b4d6be570960210346bee32bc163b6a2' }), h("span", { key: 'e8ded0fc802f4302933ee88041bb11aeda11f2a7', class: "min-w-0 flex-1 truncate", "data-name": "select-option-label" }, this.label || this.value), h("slot", { key: '529b3202f965faee6536d8a436240bcab6bd5b6d', name: "after" })));
+        return (h("li", { key: '1657cad9603b06d331f334a8574b2f0845c162c7', role: "option", value: this.value, "data-name": "select-option", "aria-selected": this.is_active ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false', tabIndex: this.disabled ? -1 : 0, class: classname, onClick: this.disabled ? undefined : () => this.handleClick() }, h("slot", { key: '15c31b68b6fe704504e5ae73355c8eb4aed364ca' }), h("span", { key: '1fccdebd880a134d1079b8cb4ba7a3293b7dbc1d', class: "min-w-0 flex-1 truncate", "data-name": "select-option-label" }, this.label || this.value), h("slot", { key: '97a31834fc765d9f11ebacffd75642e86b2a84d0', name: "after" })));
     }
     static get is() { return "at-select-option"; }
     static get properties() {

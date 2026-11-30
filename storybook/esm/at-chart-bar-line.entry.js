@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-DTCxn2cp.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-Dir2OHX6.js';
 import { f as adapters, C as Chart, L as LinearScale, B as BarController, b as CategoryScale, h as BarElement, T as TimeScale, d as LineController, e as LineElement, P as PointElement, j as plugin_colors, p as plugin_legend, a as plugin_tooltip, i as index, g as getChartColors, r as resolveSeriesColors } from './chart-color-DZR_knTu.js';
 import { a as AtTimeDateUtil } from './at-time-date.util-Bfdzn_RG.js';
 import { A as AtChartColorPalette, r as readChartTextColors } from './chart-color-PVoy06gY.js';
@@ -21875,11 +21875,11 @@ const AtChartBarLine = class {
         }
     }
     render() {
-        return (h(Host, { key: '16d1f1693398edd66ebd0078edf37a3d076de442', style: {
+        return (h(Host, { key: 'e62156b1a6f685c48cfdb4e2f24e1ba26ca3f2e6', style: {
                 display: 'block',
                 height: heightVariants[this.height],
                 width: '100%',
-            } }, h("canvas", { key: '95ddef2aa4ce151568dccf6848dad2c1b4137a9f', ref: (el) => (this.canvasEl = el), class: "min-w-100", "data-name": "chart-canvas", role: this.aria_label ? 'img' : undefined, "aria-label": this.aria_label })));
+            } }, h("canvas", { key: 'ca7e44a56affc4b355a84176459b789901a4e9f8', ref: (el) => (this.canvasEl = el), class: "min-w-100", "data-name": "chart-canvas", role: this.aria_label ? 'img' : undefined, "aria-label": this.aria_label })));
     }
 };
 

@@ -1,6 +1,6 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, F as Fragment, H as Host } from './index-DTCxn2cp.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, F as Fragment, H as Host } from './index-Dir2OHX6.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
-import { f as fetchTranslations } from './translation-BTrmt4Pb.js';
+import { f as fetchTranslations } from './translation-BXuxI7YU.js';
 import { A as AtPromptResponseScore } from './prompt-CQKUaTzD.js';
 
 /**
@@ -2614,7 +2614,7 @@ const AtPromptMessage = class {
             role: this.role,
             loading: this.loading,
         });
-        return (h(Host, { key: 'af1077b04f8a6b2102c396f70f6965c023794023', class: "flex w-full gap-8", "data-name": "message-container", "data-role": this.role }, h("div", { key: 'c04c47ca358b676e1236e0d33c03edefd70503bd', class: "flex flex-1 flex-col" }, this.name && (h("span", { key: 'bfb21c3c267a548f81d234f9a0787bfb93da4d05', class: "text-muted self-start text-sm", "data-name": "message-name" }, this.name)), h("div", { key: '7b9bb54cbf6464e543104a3c8f2926515a97a909', class: messageClasses }, this.renderContent()), this.renderActions())));
+        return (h(Host, { key: '87b312a445a14fb9f521687b5f55b853a5068d87', class: "flex w-full gap-8", "data-name": "message-container", "data-role": this.role }, h("div", { key: '38bbb676d187a9b9edb106f683a4020a6c4c1720', class: "flex flex-1 flex-col" }, this.name && (h("span", { key: '75a7a9194c17dcfdb0e961dbe18ead2861da51d1', class: "text-muted self-start text-sm", "data-name": "message-name" }, this.name)), h("div", { key: 'eb8abaaa310f5bc8e10e23e28e44ec52a0d914ac', class: messageClasses }, this.renderContent()), this.renderActions())));
     }
     static get watchers() { return {
         "content": [{

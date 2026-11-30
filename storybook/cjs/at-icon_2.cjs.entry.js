@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GH7gxrjy.js');
+var index = require('./index-CGs3szDe.js');
 var floatingUi_dom = require('./floating-ui.dom-BZk7Blsu.js');
 
 const ICON_REGISTERED_EVENT = 'atuiIconRegistered';
@@ -438,9 +438,9 @@ const AtTooltip = class {
         return `${position}-${align}`;
     }
     render() {
-        return (index.h(index.Host, { key: '950b5a6533e827b7c2fb99d9166e09333fcc180c', class: "relative" }, !this.trigger_id && (index.h("div", { key: '4a8b408b9f53545de99e40222bbab342b4aa0fb5', "aria-haspopup": "true", "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), "aria-expanded": `${this.isOpen ? 'true' : 'false'}`, "aria-describedby": this.popoverId, class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
+        return (index.h(index.Host, { key: 'fba471c0de8b4dacf4b906eb4cb4a34d275287c0', class: "relative" }, !this.trigger_id && (index.h("div", { key: 'cf5c5c3ff38e75034ebeebebf363fc67a44acb22', "aria-haspopup": "true", "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), "aria-expanded": `${this.isOpen ? 'true' : 'false'}`, "aria-describedby": this.popoverId, class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
                 ? this.showHandler()
-                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, index.h("slot", { key: '961757f6f21e3a16b49add49709d7ddc0ca5eb7d', name: "tooltip-trigger" }))), index.h("div", { key: '558ee0c9679231e68f961e827d7435152ebbc396', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, index.h("slot", { key: 'a9df878eab8c7d761718aed328b41f37b023301d' }))));
+                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, index.h("slot", { key: '0ac8e533f269084bb50472fc3a804b2512695666', name: "tooltip-trigger" }))), index.h("div", { key: '87b9afa4d15e8ca739e47a399e378ad36d2bcf30', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, index.h("slot", { key: '643877fda298ff06d50c57e5bd23f7f163d70c93' }))));
     }
     static get watchers() { return {
         "disabled": [{

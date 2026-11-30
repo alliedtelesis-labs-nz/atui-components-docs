@@ -499,16 +499,16 @@ export class AtSelectComponent {
         return (this.filteredOptions?.length ?? 0) - this.visibleOptions.length;
     }
     render() {
-        return (h(Host, { key: '811d573891aa842ee42c70950a6126eae029a3c6', class: "group/select", onFocusout: async (event) => {
+        return (h(Host, { key: '65708c84fa225b0bd4fa1c36b992d1fab049e213', class: "group/select", onFocusout: async (event) => {
                 const relatedTarget = event.relatedTarget;
                 if (!relatedTarget || !this.el.contains(relatedTarget)) {
                     setTimeout(async () => {
                         await this.menuRef?.closeMenu();
                     }, 100);
                 }
-            } }, this.renderLabel(), h("at-menu", { key: 'ffe3acfa7dd73c89bc8e25be2d061d5a5258ae8b', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
+            } }, this.renderLabel(), h("at-menu", { key: 'a5a76a7397b43bbd6887763605f2ce6a430d5ed7', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
             ? this.renderOptions()
-            : null), h("div", { key: '8970bd5427cfad91c25b5b38cfae95af31b28288' }, this.error_text && this.invalid && (h("span", { key: '19e572053ac2c32535228e3bf28ff2881ebc1bdb', class: "text-error", "data-name": "select-error" }, this.error_text)))));
+            : null), h("div", { key: 'c6a11a339e90b372c0a27c04ae4588e28b6e3adf' }, this.error_text && this.invalid && (h("span", { key: '95c6363ba89c796ed0a487c5c6ef58f24c9b7871', class: "text-error", "data-name": "select-error" }, this.error_text)))));
     }
     renderLabel() {
         return (h("div", { class: "mb-4 flex flex-col empty:hidden" }, h("slot", { name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { for: this.inputId, label: this.label, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { class: "text-muted inline-block text-xs leading-tight", "data-name": "select-hint" }, this.hint_text))));

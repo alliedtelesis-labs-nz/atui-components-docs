@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GH7gxrjy.js');
+var index = require('./index-CGs3szDe.js');
 var relativeTime_util = require('./relative-time.util-_FQbwGgQ.js');
 
 const AtRelativeTimeComponent = class {
@@ -88,7 +88,7 @@ const AtRelativeTimeComponent = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: 'de033c21692a8f0c511b9c87f20ee1c75e8a6a45', class: "inline-flex" }, index.h("at-tooltip", { key: '10c442e67f7a0d8cc36582e171e53c53f1e9cd5b', position: "top", disabled: !this.titleText }, index.h("time", { key: '9fb195a7c1fd1dacffee21f42dbbdea6c7abcde3', slot: "tooltip-trigger", part: "time", "data-name": "relative-time", dateTime: this.datetimeAttr }, this.relativeTimeText), this.titleText)));
+        return (index.h(index.Host, { key: '5a6967e9b2362962b8a46b44a28aa1fb719f3405', class: "inline-flex" }, index.h("at-tooltip", { key: '641d06b5e9cc8da6a53e5568a9b18bb2d6d5fa50', position: "top", disabled: !this.titleText }, index.h("time", { key: '4b5292164150e717e282416578fdff9d0f570201', slot: "tooltip-trigger", part: "time", "data-name": "relative-time", dateTime: this.datetimeAttr }, this.relativeTimeText), this.titleText)));
     }
     static get watchers() { return {
         "timestamp": [{

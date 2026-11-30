@@ -1,9 +1,9 @@
 'use strict';
 
-var index = require('./index-GH7gxrjy.js');
+var index = require('./index-CGs3szDe.js');
 var atTimeRange_models = require('./at-time-range.models-BPZ2R6EI.js');
 var atTimeDate_util = require('./at-time-date.util-6Fmc04Ie.js');
-var translation = require('./translation-Cv_xtyw_.js');
+var translation = require('./translation-CqbnzICQ.js');
 var timeRangeLabel_util = require('./time-range-label.util-BR6KvMfz.js');
 var date = require('./date-DDRmOnS1.js');
 
@@ -183,7 +183,7 @@ const AtTimeRangeComponent = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: '46dced9c9f83255aae6da6a9407af627f79043d3', class: "relative flex justify-center" }, this.enable_relative_time
+        return (index.h(index.Host, { key: 'a6f3674350e5f82b68e2f58ebdd6e77b3ea83f93', class: "relative flex justify-center" }, this.enable_relative_time
             ? this.renderRelativeTimeButtonGroup()
             : this.renderPredefinedTimeButtonGroup(), this.enable_relative_time && this.renderRelativeTimeMenu(), this.renderAbsoluteTimeMenu()));
     }

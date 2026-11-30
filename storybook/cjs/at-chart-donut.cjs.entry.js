@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GH7gxrjy.js');
+var index = require('./index-CGs3szDe.js');
 var chartColor$1 = require('./chart-color-DUMPQJxl.js');
 var chartColor = require('./chart-color-CbbmT7Il.js');
 var chartLegend = require('./chart-legend-ZRv8H6_T.js');
@@ -525,7 +525,7 @@ const AtChartDonut = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: 'd8fd539ffd2b81c35b1cd6ebcb5cc1e690d7c0c5', style: { display: 'block', height: '100%', width: '100%' } }, index.h("canvas", { key: 'd70554d9c4f9620b80702be76bbbe92b0aaf9099', class: `w-full ${heightVariants[this.height]}`, ref: (el) => (this.canvasEl = el) })));
+        return (index.h(index.Host, { key: '413444c2be2dd18a4d81277a27643b46bd38c8e4', style: { display: 'block', height: '100%', width: '100%' } }, index.h("canvas", { key: '6c4fd00f0efb0c9967965769abea35ba3683270b', class: `w-full ${heightVariants[this.height]}`, ref: (el) => (this.canvasEl = el) })));
     }
 };
 

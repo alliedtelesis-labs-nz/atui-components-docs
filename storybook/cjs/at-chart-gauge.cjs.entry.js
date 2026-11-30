@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GH7gxrjy.js');
+var index = require('./index-CGs3szDe.js');
 var chartColor$1 = require('./chart-color-DUMPQJxl.js');
 var chartColor = require('./chart-color-CbbmT7Il.js');
 
@@ -538,7 +538,7 @@ const AtChartGauge = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: '64b69115aeb2dc251de7aa6be6d9472afd24f93c', style: { display: 'block', height: '100%', width: '100%' } }, index.h("canvas", { key: 'e1b2080e69845b63ee3f44abde46830e05e28223', ref: (el) => (this.canvasEl = el), class: `w-full ${heightVariants[this.height]}`, "data-name": "gauge-canvas" })));
+        return (index.h(index.Host, { key: '4d891a07f8a5c325a9421457a07d0759e3ff0006', style: { display: 'block', height: '100%', width: '100%' } }, index.h("canvas", { key: '9f29438dd26237685471d2799d42b21250817859', ref: (el) => (this.canvasEl = el), class: `w-full ${heightVariants[this.height]}`, "data-name": "gauge-canvas" })));
     }
 };
 

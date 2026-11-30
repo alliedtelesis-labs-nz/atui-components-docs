@@ -79,7 +79,7 @@ export class AtResizablePanelComponent {
         }
     };
     render() {
-        return (h(Host, { key: '57ca0294a4487157c31ed7de65c8a1600df5bdfc', "data-name": "resizable-panel", "data-collapsed": this.isCollapsed ? 'true' : 'false', role: "group" }, h("slot", { key: '9ea47cd01e916f5242688db56f876ea34cd1b734' })));
+        return (h(Host, { key: '3dee9334150e3d395394d53824f5a42d3ff0d77b', "data-name": "resizable-panel", "data-collapsed": this.isCollapsed ? 'true' : 'false', role: "group" }, h("slot", { key: 'b937d327d639db8883fd476f17463231bf357a86' })));
     }
     static get is() { return "at-resizable-panel"; }
     static get originalStyleUrls() {

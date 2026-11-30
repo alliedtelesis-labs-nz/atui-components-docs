@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-DTCxn2cp.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-Dir2OHX6.js';
 import { p as parseCellDateTime, g as getRelativeTimeLabel } from './relative-time-label-CLVJlEqK.js';
 
 const AtRelativeDateTimeCell = class {
@@ -37,7 +37,7 @@ const AtRelativeDateTimeCell = class {
         this.dateTimeLabel = sourceDateTime;
     }
     render() {
-        return (h(Host, { key: '3c59091df7454dd58f733301979531b3d79aa2b3', class: "flex h-full items-center" }, h("div", { key: '8f7915ccfea5e507be835260b79a901fb0104db1', class: "flex h-full flex-col justify-center" }, h("div", { key: '69ffcaa8d36c060f753fb0e70f83735636f72478', class: "truncate text-sm leading-normal" }, this.relativeLabel), this.dateTimeLabel && (h("div", { key: '6789e6c81bc4d4b80c876f62038f8d80ca02266f', class: "text-med truncate text-[10px] leading-normal font-normal" }, this.dateTimeLabel)))));
+        return (h(Host, { key: 'dffe1e6964f3417cc45b2aeeab8187dc248200d0', class: "flex h-full items-center" }, h("div", { key: 'e4133b25f1469f6fc428fc3476a3487b52def9f8', class: "flex h-full flex-col justify-center" }, h("div", { key: 'e14fb5bc49e8587831c1aa1cff2793aed4839dde', class: "truncate text-sm leading-normal" }, this.relativeLabel), this.dateTimeLabel && (h("div", { key: '398b5b1acc4fe7427e91a170dbdcfb7756220aca', class: "text-med truncate text-[10px] leading-normal font-normal" }, this.dateTimeLabel)))));
     }
 };
 

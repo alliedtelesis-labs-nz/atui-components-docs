@@ -23,7 +23,7 @@ export class AtSignalStrengthCell {
         return true;
     }
     render() {
-        return (h(Host, { key: '4224dd62df6a30b84578d58c2e90e614fcc21be6', class: "flex h-full items-center" }, h("at-signal-strength", { key: '3f0485ed732f8d6b15c66b1d9aea96f1b418ee21', rssi: this.rssi, thresholds: this.params?.thresholds, variant: this.params?.variant ?? 'status', size: this.params?.size ?? 'md', show_value: this.params?.show_value ?? true })));
+        return (h(Host, { key: 'a0a576c66d00a68c8ce47ff0229c974e3e1c8528', class: "flex h-full items-center" }, h("at-signal-strength", { key: 'b24ca20dd71a798fa15e73516d8d2e86fb20d336', rssi: this.rssi, thresholds: this.params?.thresholds, variant: this.params?.variant ?? 'status', size: this.params?.size ?? 'md', show_value: this.params?.show_value ?? true })));
     }
     static get is() { return "at-signal-strength-cell"; }
     static get states() {

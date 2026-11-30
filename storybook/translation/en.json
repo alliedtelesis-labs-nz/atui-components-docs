@@ -36,6 +36,7 @@
             "WIDGET_ACTIONS": "Widget actions"
         },
         "TABLE": {
+            "ROW_ACTIONS": "Row actions",
             "LOADING_DATA": "Loading data...",
             "NO_DATA": "No Data",
             "SEARCH_BY_KEYWORD": "Search by keyword",
@@ -79,6 +80,19 @@
                 "SELECT_OPERATOR": "Select Operator",
                 "SELECT_VALUE": "Select Value",
                 "ENTER_VALUE": "Enter Value",
+                "ADD_CONDITION": "Add Condition",
+                "ADD_GROUP": "Add Group",
+                "DELETE_GROUP": "Delete Group",
+                "MATCH": "Match",
+                "MATCH_SUFFIX": "conditions",
+                "MATCH_LABEL": "Match conditions",
+                "MATCH_ALL": "All",
+                "MATCH_ANY": "Any",
+                "JOIN_AND": "and",
+                "JOIN_OR": "or",
+                "DELETE_CONDITION": "Delete Condition",
+                "MAX_GROUP_DEPTH": "Groups can go three levels deep",
+                "CLEAR_ALL": "Clear all",
                 "CONDITION": "{field} {operator} {value}",
                 "OPERATORS": {
                     "IS": "is",

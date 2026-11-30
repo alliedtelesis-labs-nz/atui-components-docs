@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GH7gxrjy.js');
+var index = require('./index-CGs3szDe.js');
 
 const AtAccordionComponent = class {
     constructor(hostRef) {
@@ -81,7 +81,7 @@ const AtAccordionComponent = class {
         return `${this.accordionId}-${itemId}`;
     }
     render() {
-        return (index.h(index.Host, { key: 'a0e782e73f62885f705923f7f1d3c7b0a3c72e8d', class: "flex flex-col gap-2" }, index.h("slot", { key: 'fac2d1aeb4e24e8d40934475c67406f5e448700e' }), this.items &&
+        return (index.h(index.Host, { key: 'e0859605c4beb4c49481e181fed59912b713940b', class: "flex flex-col gap-2" }, index.h("slot", { key: '3ea6b017ee5f869f0f037a9b1f2473c47a5b573e' }), this.items &&
             this.items.map((item) => {
                 return (index.h("at-accordion-item", { item_id: this.prefixedItemId(item.item_id), label: item.label, content: item.content }));
             })));

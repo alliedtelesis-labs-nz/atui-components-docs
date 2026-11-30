@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-GH7gxrjy.js');
+var index = require('./index-CGs3szDe.js');
 var classlist = require('./classlist-BPb95vgj.js');
 
 const inputVariantsConfig = {
@@ -113,11 +113,11 @@ const AtTextareaComponent = class {
             disabled: this.disabled,
             readonly: this.readonly,
         });
-        return (index.h(index.Host, { key: '73cd837072ba020c1f555e7730bf5b949e3b35f5' }, index.h("div", { key: '471104df66b8cb732bba34e1b97d2966469c54e4', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: 'd683d6f661d953760b06ffa79a7599e8554912cb', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: 'ae95714d076fc033e3956d0c1af507105d8c1b2f', label: this.label, for: this.textareaId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '85473045da3f31f5755c7356a216240a8dbeca12', class: "text-muted mb-8 inline-block text-xs leading-tight", "data-name": "textarea-hint" }, this.hint_text))), index.h("div", { key: '23ff1027911ce61ad12bda3d3009b09d4cc84f30', class: "grid" }, index.h("textarea", { key: '714b42fdb00d4e7aae2e7dc540e7d173153697eb', id: this.textareaId, "aria-label": this.aria_label ?? undefined, readonly: this.readonly ? true : undefined, disabled: this.disabled ? true : undefined, required: this.required, placeholder: this.placeholder, autocomplete: this.autocomplete, autocapitalize: "none", onInput: (event) => this.handleChange(event), onChange: (event) => this.handleChange(event), value: this.value, ref: (el) => (this.textareaEl = el), style: { gridArea: '1 / 1 / 2 / 2' }, class: classname, "data-name": "textarea-input" }), index.h("div", { key: '4b1b72154e4000b9e9abbfee5f2861223a239218', "data-name": "textarea-resize-container", style: {
+        return (index.h(index.Host, { key: '6ffccef028cfc7c65a094262ee393e32a303fb16' }, index.h("div", { key: '81e8e917e1f2250bc674641b2c695d57d4bcb5aa', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: 'a8cc2569010cf9a9c2d23878a3187ae88757dab5', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: 'ae368cbd7ad8cad70875741346bbfbd0f65a73bb', label: this.label, for: this.textareaId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '135922dd5c367d56cf5dac3a94f53ea95376ec02', class: "text-muted mb-8 inline-block text-xs leading-tight", "data-name": "textarea-hint" }, this.hint_text))), index.h("div", { key: '262e0e2a6a36597b3fdff07a21f37d73694b051d', class: "grid" }, index.h("textarea", { key: '64c55be30db37694d43436bd4c4f68b972456552', id: this.textareaId, "aria-label": this.aria_label ?? undefined, readonly: this.readonly ? true : undefined, disabled: this.disabled ? true : undefined, required: this.required, placeholder: this.placeholder, autocomplete: this.autocomplete, autocapitalize: "none", onInput: (event) => this.handleChange(event), onChange: (event) => this.handleChange(event), value: this.value, ref: (el) => (this.textareaEl = el), style: { gridArea: '1 / 1 / 2 / 2' }, class: classname, "data-name": "textarea-input" }), index.h("div", { key: '7d28d7e39972ad404dbf9c8335982ffab0731d36', "data-name": "textarea-resize-container", style: {
                 gridArea: '1 / 1 / 2 / 2',
                 minHeight: `${this.min_rows * 1.5 + 1}rem`,
                 maxHeight: `${this.max_rows * 1.5 + 1}rem`,
-            }, class: "text-body invisible rounded-sm border px-8 py-[6px] break-all whitespace-pre-wrap" }, this.value)), this.error_text && this.invalid && (index.h("span", { key: '334e6a3a41eb46f39cc47887c27adb2843c63eac', class: "text-error text-sm", "data-name": "textarea-error" }, this.error_text))));
+            }, class: "text-body invisible rounded-sm border px-8 py-[6px] break-all whitespace-pre-wrap" }, this.value)), this.error_text && this.invalid && (index.h("span", { key: 'a8460c7f171043f6617370c373f46a624f9a06e3', class: "text-error text-sm", "data-name": "textarea-error" }, this.error_text))));
     }
 };
 

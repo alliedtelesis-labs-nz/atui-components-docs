@@ -1,7 +1,7 @@
 'use strict';
 
-var index = require('./index-GH7gxrjy.js');
-var translation = require('./translation-Cv_xtyw_.js');
+var index = require('./index-CGs3szDe.js');
+var translation = require('./translation-CqbnzICQ.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var keyboardNavigation = require('./keyboard-navigation-DKLJuNMB.js');
 
@@ -400,16 +400,16 @@ const AtMultiSelectComponent = class {
         return result;
     }
     render() {
-        return (index.h(index.Host, { key: '2c084df3a31a0052bc309a3535a61cddc78acc2b', class: "group/select", onFocusout: async (event) => {
+        return (index.h(index.Host, { key: '6b911f2ab64b360a2257cad3a71e17e4d37ffa4f', class: "group/select", onFocusout: async (event) => {
                 const relatedTarget = event.relatedTarget;
                 if (!relatedTarget || !this.el.contains(relatedTarget)) {
                     setTimeout(async () => {
                         await this.menuRef?.closeMenu();
                     }, 100);
                 }
-            } }, this.renderLabel(), index.h("at-menu", { key: '4479741391cc1e84fd8d0f9afbdf2584a1da656e', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
+            } }, this.renderLabel(), index.h("at-menu", { key: '679d2a57cf32c5903760251e9e06b80c9aec8f9c', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
             ? this.renderOptions()
-            : null), index.h("div", { key: '8d89edd3f0af3cb7599cc1456ed917c6b878955e' }, this.error_text && this.invalid && (index.h("span", { key: '90070993b3b6c4ebb320bc74f2112d45ef854ed4', "data-name": "multi-select-error", class: "text-error" }, this.error_text)))));
+            : null), index.h("div", { key: 'fc60643c70b470996d0142afa3e736d48db88053' }, this.error_text && this.invalid && (index.h("span", { key: '34e08f6851783a3b4664b779dc2a2b518af6d596', "data-name": "multi-select-error", class: "text-error" }, this.error_text)))));
     }
     renderLabel() {
         if (this.selection_display === 'count') {

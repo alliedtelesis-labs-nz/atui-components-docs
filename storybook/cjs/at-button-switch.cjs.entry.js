@@ -1,9 +1,9 @@
 'use strict';
 
-var index = require('./index-GH7gxrjy.js');
+var index = require('./index-CGs3szDe.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var slottedLabelId = require('./slotted-label-id-D9J5SVli.js');
-var translation = require('./translation-Cv_xtyw_.js');
+var translation = require('./translation-CqbnzICQ.js');
 
 const variantsConfig = {
     variants: {
@@ -75,7 +75,7 @@ const AtButtonSwitchComponent = class {
             active: this.value === false,
             disabled: this.disabled,
         });
-        return (index.h(index.Host, { key: 'e069cbd28bb789a5616c0a3a003d400cb91054d4', id: `${this.toggleId}-host`, role: "radiogroup", "aria-labelledby": this.label ? this.labelId : this.slottedLabelId }, index.h("div", { key: '6e8388321817001ee036dfd6a55ba9330a2273a4', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '013295c098648941add1e4ed366d47293f7b53dd', name: "label" }), (this.label || this.info_text) && (index.h("at-form-label", { key: '613a7847e1ec79b2a11632d10fbd02919fbc3e59', id: this.labelId, label: this.label, info_text: this.info_text })), this.hint_text && (index.h("span", { key: 'b78da122afd8fb07a0183b3d1ae3438e4ffce44c', class: "text-muted inline-block text-xs leading-tight", "data-name": "button-switch-hint" }, this.hint_text))), index.h("div", { key: '61a562e37632fde6589b348d5d0173ddb2d367a0', class: "border-input bg-input-background relative w-fit rounded-lg border inset-shadow-xs" }, index.h("div", { key: 'a02c176f963b4f1cfe483ebe5b2a956f9e5bb48e', class: "relative z-20 m-[2px] flex flex-row", "data-name": "switch-options" }, index.h("button", { key: '13d397ef29f66e530fcd0f61845b273fdb084783', class: offButtonClasses, role: "radio", tabindex: 0, "aria-checked": this.value === false, disabled: this.disabled, onClick: () => this.onToggle(false), "data-name": "switch-off-button", "data-value": "false", type: "button" }, this.translations?.ATUI?.OFF || 'Off'), index.h("button", { key: '25ddbbc129acecc50f3fd42084c6f5584272aeb7', class: onButtonClasses, role: "radio", tabindex: 0, "aria-checked": this.value === true, disabled: this.disabled, onClick: () => this.onToggle(true), "data-name": "switch-on-button", "data-value": "true", type: "button" }, this.translations?.ATUI?.ON || 'On')))));
+        return (index.h(index.Host, { key: '8f2b1fbbe01b2b4ffe50a96afbc33daf3fc5fb33', id: `${this.toggleId}-host`, role: "radiogroup", "aria-labelledby": this.label ? this.labelId : this.slottedLabelId }, index.h("div", { key: 'c5ee4826a9c71624232d0e65adb9f1f4a26c8143', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '0311a22b242107d48bf4ad69606f23ca975eec04', name: "label" }), (this.label || this.info_text) && (index.h("at-form-label", { key: '6525501065727ddccf2eb94b9facc375675054dc', id: this.labelId, label: this.label, info_text: this.info_text })), this.hint_text && (index.h("span", { key: 'b85e99f804f7079eb2e21e907ec05ec0e670528b', class: "text-muted inline-block text-xs leading-tight", "data-name": "button-switch-hint" }, this.hint_text))), index.h("div", { key: 'ebf7732b79cb1957250470618dc6d4b67c3add01', class: "border-input bg-input-background relative w-fit rounded-lg border inset-shadow-xs" }, index.h("div", { key: '7610195d782bbbe2c034244ffa2b27b4e902e229', class: "relative z-20 m-[2px] flex flex-row", "data-name": "switch-options" }, index.h("button", { key: '76fad75638347c5b94fb5e3579e88cab9314ec72', class: offButtonClasses, role: "radio", tabindex: 0, "aria-checked": this.value === false, disabled: this.disabled, onClick: () => this.onToggle(false), "data-name": "switch-off-button", "data-value": "false", type: "button" }, this.translations?.ATUI?.OFF || 'Off'), index.h("button", { key: 'f5c95aa0ba5815d9fe5ca969472ee197f0d7f025', class: onButtonClasses, role: "radio", tabindex: 0, "aria-checked": this.value === true, disabled: this.disabled, onClick: () => this.onToggle(true), "data-name": "switch-on-button", "data-value": "true", type: "button" }, this.translations?.ATUI?.ON || 'On')))));
     }
 };
 

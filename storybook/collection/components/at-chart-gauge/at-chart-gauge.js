@@ -538,7 +538,7 @@ export class AtChartGauge {
         }
     }
     render() {
-        return (h(Host, { key: '64b69115aeb2dc251de7aa6be6d9472afd24f93c', style: { display: 'block', height: '100%', width: '100%' } }, h("canvas", { key: 'e1b2080e69845b63ee3f44abde46830e05e28223', ref: (el) => (this.canvasEl = el), class: `w-full ${heightVariants[this.height]}`, "data-name": "gauge-canvas" })));
+        return (h(Host, { key: '4d891a07f8a5c325a9421457a07d0759e3ff0006', style: { display: 'block', height: '100%', width: '100%' } }, h("canvas", { key: '9f29438dd26237685471d2799d42b21250817859', ref: (el) => (this.canvasEl = el), class: `w-full ${heightVariants[this.height]}`, "data-name": "gauge-canvas" })));
     }
     static get is() { return "at-chart-gauge"; }
     static get properties() {

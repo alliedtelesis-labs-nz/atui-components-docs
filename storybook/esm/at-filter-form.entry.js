@@ -1,8 +1,14 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DTCxn2cp.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-Dir2OHX6.js';
 import { c as countFilterConditions, f as flattenSingleChildAndRemoveEmptyGroups, a as flattenSingleChildGroup, e as everyConditionValid, i as isFilterGroup } from './filter-tree.util-CYRBwQ7z.js';
-import { f as filterOperatorLabel, a as filterLogicalOperatorLabel } from './filter-labels.util-CUZfVLVH.js';
-import { f as fetchTranslations } from './translation-BTrmt4Pb.js';
+import { f as filterOperatorLabel } from './filter-labels.util-DNwrXG2z.js';
+import { f as fetchTranslations } from './translation-BXuxI7YU.js';
 
+const MAX_GROUP_LEVELS = 3;
+const ROW_GRID = 'grid grid-cols-[minmax(200px,1fr)_120px_minmax(200px,1fr)_40px] gap-8';
+const LOGICAL_OPERATORS = ['And', 'Or'];
+function oppositeOperator(operator) {
+    return operator === 'And' ? 'Or' : 'And';
+}
 const AtFilterForm = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
@@ -87,29 +93,26 @@ const AtFilterForm = class {
         this.root = { ...this.root };
         this.validateFilters();
     }
-    addSibling(parent, index, operator) {
-        if (parent.children.length === 1) {
-            parent.logical_operator = operator;
-            parent.children.push(this.createFilter());
-        }
-        else if (parent.logical_operator === operator) {
-            parent.children.push(this.createFilter());
-        }
-        else {
-            const existing = parent.children[index];
-            parent.children[index] = {
-                id: `group-${this.nextGroupId++}`,
-                logical_operator: operator,
-                children: [existing, this.createFilter()],
-            };
-        }
+    addCondition(group) {
+        group.children.push(this.createFilter());
         this.refresh();
     }
-    addOr(parent, index) {
-        this.addSibling(parent, index, 'Or');
+    addGroup(parent) {
+        parent.children.push({
+            id: `group-${this.nextGroupId++}`,
+            logical_operator: oppositeOperator(parent.logical_operator),
+            children: [this.createFilter(), this.createFilter()],
+        });
+        this.refresh();
     }
-    addAnd(parent, index) {
-        this.addSibling(parent, index, 'And');
+    setGroupOperator(group, operator) {
+        group.logical_operator = operator;
+        this.refresh();
+    }
+    clearAll() {
+        this.setDefaultFilters();
+        this.renderKey++;
+        this.validateFilters();
     }
     remove(parent, index) {
         parent.children.splice(index, 1);
@@ -186,26 +189,52 @@ const AtFilterForm = class {
     get filterText() {
         return this.translations?.ATUI?.TABLE?.FILTER ?? {};
     }
-    renderCondition(group, filter, index) {
-        return (h("div", { class: "mb-4 flex flex-row items-end gap-4", "data-name": "filter-condition" }, h("at-select", { placeholder: this.filterText.SELECT_FILTER, value: filter.id, options: this.filter_ids, onAtuiChange: (event) => this.handleFilterIdChange(group, index, event) }), h("at-select", { key: `${index}-${this.renderKey}`, value: filter.operator, placeholder: this.filterText.SELECT_OPERATOR, class: "w-[100px]", options: this.getOperatorOptions(filter.filter_options), onAtuiChange: (event) => this.handleOperatorChange(group, index, event) }), filter.filter_options ? (h("at-select", { class: "w-input-sm", key: `${index}-${this.renderKey}`, placeholder: this.filterText.SELECT_VALUE, value: filter.value, options: filter.filter_options, onAtuiChange: (event) => this.handleValueChange(group, index, event) })) : (h("at-input", { key: `${index}-${this.renderKey}`, placeholder: this.filterText.ENTER_VALUE, value: filter.value, onAtuiChange: (event) => this.handleValueChange(group, index, event) })), h("at-button", { type: "secondaryOutline", disabled: countFilterConditions(this.root) === 1, onAtuiClick: () => this.remove(group, index), "data-name": "filter-remove" }, h("at-icon", { slot: "icon", name: "delete" })), h("at-button", { type: "primaryText", onAtuiClick: () => this.addOr(group, index), "data-name": "filter-add-or" }, h("at-icon", { slot: "icon", name: "add" }), h("span", null, filterLogicalOperatorLabel(this.translations, 'Or'))), h("at-button", { type: "primaryText", onAtuiClick: () => this.addAnd(group, index), "data-name": "filter-add-and" }, h("at-icon", { slot: "icon", name: "add" }), h("span", null, filterLogicalOperatorLabel(this.translations, 'And')))));
+    renderIconButton(label, dataName, onClick, options = {}) {
+        return (h("at-tooltip", { position: "top", class: "h-fit justify-self-center" }, h("at-button", { slot: "tooltip-trigger", type: "secondaryText", size: options.size ?? 'lg', "aria-label": label, disabled: options.disabled, onAtuiClick: onClick, "data-name": dataName }, h("at-icon", { slot: "icon", name: "delete" })), label));
     }
-    renderGroup(group, isRoot = false, depth = 0) {
+    renderCondition(group, filter, index) {
+        return (h("div", { class: `${ROW_GRID} items-end`, "data-name": "filter-condition" }, h("at-select", { placeholder: this.filterText.SELECT_FILTER, value: filter.id, options: this.filter_ids, onAtuiChange: (event) => this.handleFilterIdChange(group, index, event) }), h("at-select", { key: `${index}-${this.renderKey}`, value: filter.operator, placeholder: this.filterText.SELECT_OPERATOR, options: this.getOperatorOptions(filter.filter_options), onAtuiChange: (event) => this.handleOperatorChange(group, index, event) }), filter.filter_options ? (h("at-select", { key: `${index}-${this.renderKey}`, placeholder: this.filterText.SELECT_VALUE, value: filter.value, options: filter.filter_options, onAtuiChange: (event) => this.handleValueChange(group, index, event) })) : (h("at-input", { key: `${index}-${this.renderKey}`, placeholder: this.filterText.ENTER_VALUE, value: filter.value, onAtuiChange: (event) => this.handleValueChange(group, index, event) })), this.renderIconButton(this.filterText.DELETE_CONDITION, 'filter-remove', () => this.remove(group, index), { disabled: countFilterConditions(this.root) === 1 })));
+    }
+    renderMatchControl(group) {
+        return (h("div", { class: "flex flex-row items-center gap-8 text-sm font-medium", "data-name": "filter-group-match" }, this.filterText.MATCH && (h("span", { "aria-hidden": "true" }, this.filterText.MATCH)), h("at-button-group", { "aria-label": this.filterText.MATCH_LABEL, value: group.logical_operator, options: LOGICAL_OPERATORS.map((operator) => ({
+                value: operator,
+                label: operator === 'And'
+                    ? this.filterText.MATCH_ALL
+                    : this.filterText.MATCH_ANY,
+            })), onAtuiChange: (event) => this.setGroupOperator(group, event.detail), "data-name": "filter-group-operator" }), h("span", { "aria-hidden": "true" }, this.filterText.MATCH_SUFFIX)));
+    }
+    renderGroupHeader(group, onDelete) {
+        const hasOperatorChoice = group.children.length > 1;
+        if (!hasOperatorChoice && !onDelete) {
+            return null;
+        }
+        return (h("div", { class: "mb-4 grid grid-cols-[minmax(0,1fr)_40px] items-center gap-8", "data-name": "filter-group-header" }, h("div", null, hasOperatorChoice && this.renderMatchControl(group)), onDelete &&
+            this.renderIconButton(this.filterText.DELETE_GROUP, 'filter-group-remove', onDelete, { size: 'md' })));
+    }
+    renderGroupActions(group, depth) {
+        const canNestGroup = depth + 2 <= MAX_GROUP_LEVELS;
+        return (h("div", { class: "flex flex-row gap-4 pt-4", "data-name": "filter-group-actions" }, h("at-button", { type: "primaryText", onAtuiClick: () => this.addCondition(group), "data-name": "filter-add-condition" }, h("at-icon", { slot: "icon", name: "add" }), h("span", null, this.filterText.ADD_CONDITION)), h("at-tooltip", { position: "top", disabled: canNestGroup, class: "h-fit" }, h("at-button", { slot: "tooltip-trigger", type: "primaryText", disabled: !canNestGroup, onAtuiClick: () => this.addGroup(group), "data-name": "filter-add-group" }, h("at-icon", { slot: "icon", name: "add" }), h("span", null, this.filterText.ADD_GROUP)), this.filterText.MAX_GROUP_DEPTH)));
+    }
+    renderGroup(group, depth = 0, onDelete) {
+        const isRoot = depth === 0;
         const bgClass = depth % 2 === 1 ? 'bg-surface-foreground' : 'bg-surface-2';
         return (h("div", { class: isRoot
-                ? 'flex flex-col'
-                : `border-muted ${bgClass} ml-6 flex flex-col rounded-lg border p-4`, "data-name": isRoot ? undefined : 'filter-group' }, group.children.flatMap((child, index) => {
+                ? 'flex flex-col gap-4'
+                : `border-muted ${bgClass} flex flex-col gap-4 rounded-lg border px-16 py-12`, "data-name": isRoot ? undefined : 'filter-group' }, this.renderGroupHeader(group, onDelete), group.children.flatMap((child, index) => {
             const items = [];
             if (index > 0) {
-                items.push(h("div", { class: "text-muted mb-2 ml-1 text-xs font-semibold", "data-name": "filter-group-label" }, filterLogicalOperatorLabel(this.translations, group.logical_operator)));
+                items.push(h("div", { class: "text-muted pl-4 text-xs font-medium", "data-name": "filter-group-label" }, group.logical_operator === 'Or'
+                    ? this.filterText.JOIN_OR
+                    : this.filterText.JOIN_AND));
             }
             items.push(isFilterGroup(child)
-                ? this.renderGroup(child, false, depth + 1)
+                ? this.renderGroup(child, depth + 1, () => this.remove(group, index))
                 : this.renderCondition(group, child, index));
             return items;
-        })));
+        }), this.renderGroupActions(group, depth)));
     }
     render() {
-        return (h(Host, { key: 'd2f3481655eb5005f278060f44132d3d8008c88b', class: "flex flex-col gap-4 p-8" }, this.renderGroup(this.root, true), h("div", { key: '6202d8bd3117ad49a73f1364e3cecc5f89076961', class: "flex justify-end gap-4" }, h("at-button", { key: 'bd03eda7e5be8a7aa060f9dc68aa0816eb2d93d7', label: this.translations?.ATUI?.CANCEL, type: "secondaryOutline", onAtuiClick: () => this.onCancel() }), h("at-button", { key: '58df4500d648b27a3abc2d43f7124b447e546ea2', label: this.translations?.ATUI?.SEARCH, type: "primary", disabled: !this.isFormValid, onAtuiClick: () => this.onSearch() }))));
+        return (h(Host, { key: '85ae365bd1f97e3d965f5f1b04b6744aab71129e', class: "flex flex-col" }, h("div", { key: '14c1d4885b325ceb4d6207683fcd0df7e819bac7', class: "p-16", "data-name": "filter-form-content" }, this.renderGroup(this.root)), h("div", { key: 'e5b17ed3d3ee8eb8ca42237af62f3a57f913e88f', class: "border-muted flex flex-row items-center gap-8 border-t p-16", "data-name": "filter-form-actions" }, h("at-button", { key: '9c8aa1de1b27759fed3d5109a0434034cf863e9e', class: "mr-auto", label: this.filterText.CLEAR_ALL, type: "secondaryText", onAtuiClick: () => this.clearAll(), "data-name": "filter-clear-all" }), h("at-button", { key: '302969c4f7680e78b0db218084bab0ea649d2913', label: this.translations?.ATUI?.CANCEL, type: "secondaryOutline", onAtuiClick: () => this.onCancel() }), h("at-button", { key: 'fd6575c78b3c9a1c6e6b6c9fc0a950a46e739d12', label: this.translations?.ATUI?.SEARCH, type: "primary", disabled: !this.isFormValid, onAtuiClick: () => this.onSearch() }))));
     }
     static get watchers() { return {
         "filter_config": [{

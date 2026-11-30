@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-DTCxn2cp.js';
+import { r as registerInstance, h, H as Host } from './index-Dir2OHX6.js';
 
 const atSidebarMenuCss = () => `.sc-at-sidebar-menu-h{display:flex;min-width:0;flex:1;flex-direction:column}`;
 
@@ -9,7 +9,7 @@ const AtSidebarMenuComponent = class {
     render() {
         // No <slot />: Stencil relocates a scoped host's slotted children on every ancestor
         // render, and that moves items a framework inserts after load to the top of the menu.
-        return (h(Host, { key: '71f6b0361366d7cb44cec73830252b45e4c321d2', role: "menu", "data-name": "sidebar-menu" }));
+        return (h(Host, { key: '7ab7dac45ba121c73396e93fd2720b9348a1eba9', role: "menu", "data-name": "sidebar-menu" }));
     }
 };
 AtSidebarMenuComponent.style = atSidebarMenuCss();

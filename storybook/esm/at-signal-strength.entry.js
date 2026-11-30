@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-DTCxn2cp.js';
+import { r as registerInstance, h, H as Host } from './index-Dir2OHX6.js';
 import { A as AT_SIGNAL_STRENGTH_DEFAULT_THRESHOLDS, a as atGetSignalLevel, b as atFormatRssi, c as AT_SIGNAL_STRENGTH_LABELS } from './signal-strength-BpZOPn4u.js';
 
 const sizePx = {
@@ -68,7 +68,7 @@ const AtSignalStrength = class {
         const accessibleName = value
             ? `Signal strength: ${label}, ${value}`
             : `Signal strength: ${label}`;
-        return (h(Host, { key: '986f02028f32ca976e7ba7fea133ece27bca5f01', "data-name": "signal-strength", "data-level": level, class: `inline-flex items-center gap-4 ${textSizeClass[this.size]}` }, this.renderBars(level, accessibleName), this.show_value && value && (h("span", { key: '3cbd6fea02717ac4197990cca4f0e398ff7b1fe8', "data-name": "signal-strength-value", class: "text-foreground whitespace-nowrap tabular-nums", "aria-hidden": "true" }, value)), h("slot", { key: '33ca2587c6fc2941b5b21ef9b4e6b3b750cf6dba' })));
+        return (h(Host, { key: 'c4bb593d1172c69e6694a173c60137bf77b9b725', "data-name": "signal-strength", "data-level": level, class: `inline-flex items-center gap-4 ${textSizeClass[this.size]}` }, this.renderBars(level, accessibleName), this.show_value && value && (h("span", { key: 'f64ba351bb8e07f3cf427df547bf318f0548c959', "data-name": "signal-strength-value", class: "text-foreground whitespace-nowrap tabular-nums", "aria-hidden": "true" }, value)), h("slot", { key: '5923b0899d406189552907e8aea07d000917f587' })));
     }
 };
 

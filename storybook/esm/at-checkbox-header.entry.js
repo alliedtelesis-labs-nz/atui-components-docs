@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h } from './index-DTCxn2cp.js';
+import { r as registerInstance, a as getElement, h } from './index-Dir2OHX6.js';
 
 const AtCheckboxHeaderComponent = class {
     constructor(hostRef) {
@@ -89,7 +89,7 @@ const AtCheckboxHeaderComponent = class {
     }
     render() {
         const state = this.checkedState();
-        return (h("at-checkbox", { key: 'fdfe4c360bcc22148eae17ea4bb5e123aba84063', disabled: this.disabled, checked: state === true, indeterminate: state === 'indeterminate', onAtuiChange: (event) => this.setRowsValue(event.detail) }));
+        return (h("at-checkbox", { key: '893304570640694836158ec6ecd5a717c304c748', disabled: this.disabled, checked: state === true, indeterminate: state === 'indeterminate', onAtuiChange: (event) => this.setRowsValue(event.detail) }));
     }
 };
 
