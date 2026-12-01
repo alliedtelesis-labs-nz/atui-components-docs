@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-nAdgHa5m.js');
-var translation = require('./translation-CqbnzICQ.js');
+var translation = require('./translation-fpIpZ4Cp.js');
 var timeDatePresentation_util = require('./time-date-presentation.util-CBDuvYdu.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var date = require('./date-DDRmOnS1.js');

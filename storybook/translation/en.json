@@ -35,6 +35,9 @@
         "DASHBOARD": {
             "WIDGET_ACTIONS": "Widget actions"
         },
+        "SIDEBAR": {
+            "TOGGLE": "Toggle sidebar"
+        },
         "TABLE": {
             "ROW_ACTIONS": "Row actions",
             "LOADING_DATA": "Loading data...",

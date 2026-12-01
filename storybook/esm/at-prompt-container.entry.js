@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-CV_ruOkk.js';
-import { f as fetchTranslations } from './translation-BXuxI7YU.js';
+import { f as fetchTranslations } from './translation-DBVyacvU.js';
 
 const AtPromptContainer = class {
     constructor(hostRef) {

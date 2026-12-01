@@ -35,6 +35,9 @@
         "DASHBOARD": {
             "WIDGET_ACTIONS": "ウィジェットの操作"
         },
+        "SIDEBAR": {
+            "TOGGLE": "サイドバーを開閉"
+        },
         "TABLE": {
             "ROW_ACTIONS": "行の操作",
             "LOADING_DATA": "データを読み込み中...",

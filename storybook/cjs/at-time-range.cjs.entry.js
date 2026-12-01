@@ -3,7 +3,7 @@
 var index = require('./index-nAdgHa5m.js');
 var atTimeRange_models = require('./at-time-range.models-BPZ2R6EI.js');
 var atTimeDate_util = require('./at-time-date.util-6Fmc04Ie.js');
-var translation = require('./translation-CqbnzICQ.js');
+var translation = require('./translation-fpIpZ4Cp.js');
 var timeRangeLabel_util = require('./time-range-label.util-BR6KvMfz.js');
 var date = require('./date-DDRmOnS1.js');
 

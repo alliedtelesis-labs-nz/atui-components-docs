@@ -1,7 +1,7 @@
 import { r as registerInstance, c as createEvent, a as getElement, f as forceUpdate, h, H as Host } from './index-CV_ruOkk.js';
 import { s as slottedLabelId } from './slotted-label-id-yAuyDwgx.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
-import { f as fetchTranslations } from './translation-BXuxI7YU.js';
+import { f as fetchTranslations } from './translation-DBVyacvU.js';
 import { h as handleArrowNavigation, a as handleHomeEndNavigation } from './keyboard-navigation-CF3ljWUs.js';
 
 const AtButtonGroup = class {

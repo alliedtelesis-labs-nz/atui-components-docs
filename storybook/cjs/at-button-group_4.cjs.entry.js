@@ -3,7 +3,7 @@
 var index = require('./index-nAdgHa5m.js');
 var slottedLabelId = require('./slotted-label-id-D9J5SVli.js');
 var classlist = require('./classlist-BPb95vgj.js');
-var translation = require('./translation-CqbnzICQ.js');
+var translation = require('./translation-fpIpZ4Cp.js');
 var keyboardNavigation = require('./keyboard-navigation-DKLJuNMB.js');
 
 const AtButtonGroup = class {

@@ -1,15 +1,13 @@
 import { h, Host } from "@stencil/core";
+import { fetchTranslations } from "../../../utils/translation";
 /**
  * @category Navigation
  * @description A sidebar trigger component for the sidebar. Nested inside an at-sidebar, it addresses its closest ancestor; given a `data-sidebar` attribute matching a target at-sidebar's `trigger_id`, it addresses that sidebar remotely instead.
  */
 export class AtSidebarTriggerComponent {
-    /**
-     * Accessible name of the trigger. Its expanded state is announced separately through aria-expanded.
-     */
-    aria_label = 'Toggle sidebar';
     el;
     isOpen = false;
+    translations;
     provider;
     providerObserver;
     async updateIsOpen() {
@@ -30,6 +28,9 @@ export class AtSidebarTriggerComponent {
             this.el.click();
         }
     };
+    async componentWillLoad() {
+        this.translations = await fetchTranslations(this.el);
+    }
     async componentDidLoad() {
         const remoteId = this.el.dataset.sidebar;
         if (remoteId) {
@@ -88,7 +89,7 @@ export class AtSidebarTriggerComponent {
         this.isOpen = event.detail;
     };
     render() {
-        return (h(Host, { key: 'e3f967adcbcf29f0f27af4e99e6678031afa3219', role: "button", "data-name": "sidebar-trigger", tabIndex: 0, "aria-label": this.aria_label, onKeyDown: this.handleKeyDown, onClick: () => this.toggleSidebar() }, this.isOpen !== undefined && (h("at-icon", { key: '473097460d2c3a1affc1279b4f7f71a2744b5d71', name: this.isOpen ? 'menu_collapse' : 'menu_expand', size: "22" })), h("div", { key: '7eda4c5f710590270f78c0d9eb14f14c4ab4ae0e', class: "focus-indicator", "data-name": "focus-indicator", role: "presentation" })));
+        return (h(Host, { key: 'b5a9269ca0b5258508b8347610db3a537db9075f', role: "button", "data-name": "sidebar-trigger", tabIndex: 0, "aria-label": this.translations?.ATUI?.SIDEBAR?.TOGGLE, onKeyDown: this.handleKeyDown, onClick: () => this.toggleSidebar() }, this.isOpen !== undefined && (h("at-icon", { key: '3f21a0ed169e389856d9053c908d298897229250', name: this.isOpen ? 'menu_collapse' : 'menu_expand', size: "22" })), h("div", { key: 'fa1ded6783cdd8856e23a12bf76a565d8704f97c', class: "focus-indicator", "data-name": "focus-indicator", role: "presentation" })));
     }
     static get is() { return "at-sidebar-trigger"; }
     static get encapsulation() { return "scoped"; }
@@ -102,33 +103,10 @@ export class AtSidebarTriggerComponent {
             "$": ["at-sidebar-trigger.css"]
         };
     }
-    static get properties() {
-        return {
-            "aria_label": {
-                "type": "string",
-                "mutable": false,
-                "complexType": {
-                    "original": "string",
-                    "resolved": "string",
-                    "references": {}
-                },
-                "required": false,
-                "optional": false,
-                "docs": {
-                    "tags": [],
-                    "text": "Accessible name of the trigger. Its expanded state is announced separately through aria-expanded."
-                },
-                "getter": false,
-                "setter": false,
-                "reflect": false,
-                "attribute": "aria_label",
-                "defaultValue": "'Toggle sidebar'"
-            }
-        };
-    }
     static get states() {
         return {
-            "isOpen": {}
+            "isOpen": {},
+            "translations": {}
         };
     }
     static get elementRef() { return "el"; }

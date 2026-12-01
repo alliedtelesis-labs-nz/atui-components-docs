@@ -1,6 +1,7 @@
 'use strict';
 
 var index = require('./index-nAdgHa5m.js');
+var translation = require('./translation-fpIpZ4Cp.js');
 
 const atSidebarTriggerCss = () => `.material-icons.sc-at-sidebar-trigger{font-family:"Material Icons";font-size:16px}.sc-at-sidebar-trigger-h{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:var(--token-border-radius-md);cursor:pointer;font-weight:var(--token-font-weight-med);color:var(--token-sidebar-foreground);fill:var(--token-sidebar-foreground);background-color:var(--token-sidebar-background);transition:background-color var(--token-transition-time-fast), color var(--token-transition-time-fast), box-shadow var(--token-transition-time-fast)}.sc-at-sidebar-trigger-h .focus-indicator.sc-at-sidebar-trigger{pointer-events:none;position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;background-color:var(--token-sidebar-foreground);opacity:0;transition:background-color var(--token-transition-time-fast)}.sc-at-sidebar-trigger-h:hover .focus-indicator.sc-at-sidebar-trigger{opacity:0.1}.sc-at-sidebar-trigger-h:focus-visible{outline:none;box-shadow:0 0 0 2px color-mix(in srgb, var(--token-state-active-foreground) 40%, transparent)}`;
 
@@ -8,12 +9,9 @@ const AtSidebarTriggerComponent = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
     }
-    /**
-     * Accessible name of the trigger. Its expanded state is announced separately through aria-expanded.
-     */
-    aria_label = 'Toggle sidebar';
     get el() { return index.getElement(this); }
     isOpen = false;
+    translations;
     provider;
     providerObserver;
     async updateIsOpen() {
@@ -34,6 +32,9 @@ const AtSidebarTriggerComponent = class {
             this.el.click();
         }
     };
+    async componentWillLoad() {
+        this.translations = await translation.fetchTranslations(this.el);
+    }
     async componentDidLoad() {
         const remoteId = this.el.dataset.sidebar;
         if (remoteId) {
@@ -92,7 +93,7 @@ const AtSidebarTriggerComponent = class {
         this.isOpen = event.detail;
     };
     render() {
-        return (index.h(index.Host, { key: 'e3f967adcbcf29f0f27af4e99e6678031afa3219', role: "button", "data-name": "sidebar-trigger", tabIndex: 0, "aria-label": this.aria_label, onKeyDown: this.handleKeyDown, onClick: () => this.toggleSidebar() }, this.isOpen !== undefined && (index.h("at-icon", { key: '473097460d2c3a1affc1279b4f7f71a2744b5d71', name: this.isOpen ? 'menu_collapse' : 'menu_expand', size: "22" })), index.h("div", { key: '7eda4c5f710590270f78c0d9eb14f14c4ab4ae0e', class: "focus-indicator", "data-name": "focus-indicator", role: "presentation" })));
+        return (index.h(index.Host, { key: 'b5a9269ca0b5258508b8347610db3a537db9075f', role: "button", "data-name": "sidebar-trigger", tabIndex: 0, "aria-label": this.translations?.ATUI?.SIDEBAR?.TOGGLE, onKeyDown: this.handleKeyDown, onClick: () => this.toggleSidebar() }, this.isOpen !== undefined && (index.h("at-icon", { key: '3f21a0ed169e389856d9053c908d298897229250', name: this.isOpen ? 'menu_collapse' : 'menu_expand', size: "22" })), index.h("div", { key: 'fa1ded6783cdd8856e23a12bf76a565d8704f97c', class: "focus-indicator", "data-name": "focus-indicator", role: "presentation" })));
     }
 };
 AtSidebarTriggerComponent.style = atSidebarTriggerCss();

@@ -3,17 +3,15 @@
  * @description A sidebar trigger component for the sidebar. Nested inside an at-sidebar, it addresses its closest ancestor; given a `data-sidebar` attribute matching a target at-sidebar's `trigger_id`, it addresses that sidebar remotely instead.
  */
 export declare class AtSidebarTriggerComponent {
-    /**
-     * Accessible name of the trigger. Its expanded state is announced separately through aria-expanded.
-     */
-    aria_label: string;
     el: HTMLElement;
     isOpen: boolean;
+    translations: any;
     private provider;
     private providerObserver?;
     private updateIsOpen;
     private toggleSidebar;
     private handleKeyDown;
+    componentWillLoad(): Promise<void>;
     componentDidLoad(): Promise<void>;
     /**
      * The target at-sidebar can still be registering its trigger_id (still

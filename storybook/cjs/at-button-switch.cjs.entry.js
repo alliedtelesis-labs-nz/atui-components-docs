@@ -3,7 +3,7 @@
 var index = require('./index-nAdgHa5m.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var slottedLabelId = require('./slotted-label-id-D9J5SVli.js');
-var translation = require('./translation-CqbnzICQ.js');
+var translation = require('./translation-fpIpZ4Cp.js');
 
 const variantsConfig = {
     variants: {
