@@ -77,9 +77,9 @@ export declare class AtRadioGroup {
      * Radios this group rendered from `options` are excluded: they are already
      * driven by render(), and because their value arrives as a property rather
      * than an attribute, treating them as slotted would stamp a stand-in value
-     * over the caller's own. Only the rendered ones sit in an `li`, and no
-     * attribute marker can stand in for that - at-radio re-renders its own host
-     * and drops anything this group set on it.
+     * over the caller's own. Only the rendered ones sit in an option wrapper,
+     * and no attribute marker on the radio can stand in for that - at-radio
+     * re-renders its own host and drops anything this group set on it.
      */
     getSlottedRadios(): HTMLAtRadioElement[];
     componentDidLoad(): void;

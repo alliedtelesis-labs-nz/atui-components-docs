@@ -126,12 +126,12 @@ const AtRadioGroup = class {
      * Radios this group rendered from `options` are excluded: they are already
      * driven by render(), and because their value arrives as a property rather
      * than an attribute, treating them as slotted would stamp a stand-in value
-     * over the caller's own. Only the rendered ones sit in an `li`, and no
-     * attribute marker can stand in for that - at-radio re-renders its own host
-     * and drops anything this group set on it.
+     * over the caller's own. Only the rendered ones sit in an option wrapper,
+     * and no attribute marker on the radio can stand in for that - at-radio
+     * re-renders its own host and drops anything this group set on it.
      */
     getSlottedRadios() {
-        return Array.from(this.el.querySelectorAll('at-radio')).filter((radio) => !radio.closest('li'));
+        return Array.from(this.el.querySelectorAll('at-radio')).filter((radio) => !radio.closest('[data-name="radio-group-option"]'));
     }
     componentDidLoad() {
         this.syncSlottedRadios();
@@ -213,8 +213,8 @@ const AtRadioGroup = class {
         const classname = getLayoutClass({
             layout: this.layout,
         });
-        return (h(Host, { key: 'ab80529d896cc6c0a0c4d3525ee4bf912067bec3', role: "radiogroup", "aria-labelledby": this.label ? this.labelId : undefined, onKeyDown: (event) => this.handleKeyDown(event), class: "block w-full" }, h("div", { key: 'c4e040eea352bb570af456c9c250c276b9950740', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: 'fcf3d365572337ed04e37eddcb03012465e76361', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: '0de3746efba0a04aab12897084c6cc0c65bdc51e', id: this.labelId, label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (h("span", { key: 'f5346c792387b81b0955361d685790bef5c83ccc', class: "text-muted inline-block text-xs leading-tight", "data-name": "radio-group-hint" }, this.hint_text))), h("ul", { key: '9c1c82311ffc7d210d33b2c9b58a06067339aa14', class: classname, "data-name": "radio-group-options" }, h("slot", { key: '2ec7fecb3c5e1061198544a1fbfb942ca10eec1d' }), this.getRadios &&
-            this.getRadios.map((radio) => (h("li", { class: "flex" }, radio)))), this.error_text && this.invalid && (h("span", { key: 'e8ddfe33d93b75d3ef2eb1e15e018fb8b912e012', class: "text-error text-sm", "data-name": "radio-group-error-text" }, this.error_text))));
+        return (h(Host, { key: '4c0d8b0bb6b997c412f98f43bd4f1409e6545a19', role: "radiogroup", "aria-readonly": this.readonly ? 'true' : undefined, "aria-labelledby": this.label ? this.labelId : undefined, onKeyDown: (event) => this.handleKeyDown(event), class: "block w-full" }, h("div", { key: '0c7161ebfedc7ce1e8a13dbf76b1b45648224239', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: '26fca6125ad09b615ad03d05176b7a8a71080148', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: 'ff295dba3fc180b49da83d34989d3432ad93617b', id: this.labelId, label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (h("span", { key: '4eace08a7401d90193a261257f30365031f530a5', class: "text-muted inline-block text-xs leading-tight", "data-name": "radio-group-hint" }, this.hint_text))), h("div", { key: '00b2e07ded13801dfc554b6470c2a9ade0d08a0d', class: classname, "data-name": "radio-group-options" }, h("slot", { key: '0caa77e5f27227fa0f3a07dfa206c1e1fc5d4a78' }), this.getRadios &&
+            this.getRadios.map((radio) => (h("div", { class: "flex", "data-name": "radio-group-option" }, radio)))), this.error_text && this.invalid && (h("span", { key: '6983317ce6934ce0fc15a199bf9a7ca76d750f1f', class: "text-error text-sm", "data-name": "radio-group-error-text" }, this.error_text))));
     }
     static get watchers() { return {
         "value": [{
