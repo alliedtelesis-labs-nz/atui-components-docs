@@ -30,7 +30,6 @@ export declare class AtToggleSwitchComponent {
      * Set the toggles state.
      */
     value: boolean;
-    inputEl: HTMLInputElement;
     private toggleId;
     /**
      * Emits an event when toggled with `event.detail` being true if the switch is enabled
@@ -40,5 +39,6 @@ export declare class AtToggleSwitchComponent {
     private slottedLabelId?;
     componentWillRender(): void;
     onToggle(change: boolean): void;
+    private toggleUnlessDisabled;
     render(): any;
 }

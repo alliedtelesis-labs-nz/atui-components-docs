@@ -425,7 +425,6 @@ const AtToggleSwitchComponent = class {
      * Set the toggles state.
      */
     value = false;
-    inputEl;
     toggleId = `toggle-${Math.random().toString(36).substring(2, 11)}`;
     /**
      * Emits an event when toggled with `event.detail` being true if the switch is enabled
@@ -439,6 +438,11 @@ const AtToggleSwitchComponent = class {
     onToggle(change) {
         this.value = change;
         this.atuiChange.emit(change);
+    }
+    toggleUnlessDisabled() {
+        if (this.disabled)
+            return;
+        this.onToggle(!this.value);
     }
     render() {
         const getClassname = classlist('group/switch focus-visible:ring-active-glow transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out flex w-fit cursor-pointer items-center gap-8 rounded-full rounded-input p-8 outline-0 outline-none focus-visible:ring', variantsConfig);
@@ -459,12 +463,12 @@ const AtToggleSwitchComponent = class {
         const labelledBy = this.label && this.show_label
             ? `${this.toggleId}-label`
             : this.slottedLabelId;
-        return (h(Host, { key: 'c4507837c27a5342f18d5ab7b6e06a17eddb9cc8', id: `${this.toggleId}-host`, role: "switch", "aria-checked": this.value ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : undefined, "aria-labelledby": labelledBy, "aria-describedby": this.hint_text ? `${this.toggleId}-hint` : undefined, "aria-label": this.label && !this.show_label ? this.label : undefined, class: classname, tabIndex: this.disabled ? -1 : 0, onClick: () => this.inputEl.click(), onKeyDown: (event) => {
+        return (h(Host, { key: 'c736cec912f6d5c154def0375abe6491df8f858b', id: `${this.toggleId}-host`, role: "switch", "aria-checked": this.value ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : undefined, "aria-labelledby": labelledBy, "aria-describedby": this.hint_text ? `${this.toggleId}-hint` : undefined, "aria-label": this.label && !this.show_label ? this.label : undefined, class: classname, tabIndex: this.disabled ? -1 : 0, onClick: () => this.toggleUnlessDisabled(), onKeyDown: (event) => {
                 if (event.key === ' ' || event.key === 'Enter') {
                     event.preventDefault();
-                    this.inputEl.click();
+                    this.toggleUnlessDisabled();
                 }
-            } }, h("div", { key: 'e8d6fae14f60506ed2568eceb9a2230375d48045', class: "flex flex-col empty:hidden" }, h("slot", { key: '73e041142c54f6c38b4355f0398a67bcaca1f32e', name: "label" }), !!this.label && this.show_label && (h("at-form-label", { key: '4bd9741b44713ff6642cb8096e53ffb98d204eae', label: this.label, class: "pointer-events-none select-none", for: this.toggleId, id: `${this.toggleId}-label`, "data-name": "switch-label" })), this.hint_text && (h("span", { key: '488bb03838f496c39939424e6daced0f7d202289', id: `${this.toggleId}-hint`, class: "text-muted inline-block text-xs leading-tight", "data-name": "select-hint" }, this.hint_text))), h("div", { key: 'b1924e1d0253d0d6349af7f0557b194a73fa2e72', class: "relative flex h-20 w-40" }, h("input", { key: '99a53948f8ec934fae866439081eead918e204b2', id: this.toggleId, class: "h-0 w-0 opacity-0", disabled: this.disabled, type: "checkbox", checked: this.value, tabIndex: -1, "aria-hidden": "true", onChange: (e) => this.onToggle(e.target.checked), ref: (el) => (this.inputEl = el), "data-name": "switch-input" }), h("span", { key: 'de2634cf72622c6ddde0c39d1a95ea194fc46e97', class: trackClassname }, h("at-icon", { key: '18c4f3406f9a342c7e6908cf38a780613a564ad3', name: this.value ? 'checkmark' : 'subtract', class: thumbClassname, style: {
+            } }, h("div", { key: 'dd44f712c50efc01880593918ee36bd0cfe5d632', class: "flex flex-col empty:hidden" }, h("slot", { key: '7eddd1bd8dc2c33fb39d8e7cc13bf0f6c3bf351d', name: "label" }), !!this.label && this.show_label && (h("at-form-label", { key: '94305ff7d26e087a80c0a82ca847fed58d751c68', label: this.label, class: "pointer-events-none select-none", for: this.toggleId, id: `${this.toggleId}-label`, "data-name": "switch-label" })), this.hint_text && (h("span", { key: '96b48e4141331cbd7900925c84fdf02f18e8b0e4', id: `${this.toggleId}-hint`, class: "text-muted inline-block text-xs leading-tight", "data-name": "select-hint" }, this.hint_text))), h("div", { key: 'b1be81dddb3b95c9e30d2c92795fe4f9304f0c7d', class: "relative flex h-20 w-40" }, h("input", { key: 'e89f4eeb2900017e675278f96b0e5a105bf9963c', id: this.toggleId, class: "h-0 w-0 opacity-0", disabled: this.disabled, type: "checkbox", checked: this.value, inert: true, "aria-hidden": "true", "data-name": "switch-input" }), h("span", { key: 'f7e841141b33b1d6d074d9ae7d07715fd20b16fd', class: trackClassname }, h("at-icon", { key: '308c035539693ced2a9ab27dc48b769f1e5799d7', name: this.value ? 'checkmark' : 'subtract', class: thumbClassname, style: {
                 transform: `translateX(${this.value ? '10px' : '-10px'})`,
             } })))));
     }
