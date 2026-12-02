@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-Caiyyh-e.js');
+var index = require('./index-Bqj_lzGY.js');
 var relativeTimeLabel = require('./relative-time-label-Cl44YHvZ.js');
 
 const AtRelativeDateTimeCell = class {

@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-Caiyyh-e.js');
+var index = require('./index-Bqj_lzGY.js');
 var translation = require('./translation-CzIKMmtG.js');
 
 const atChipListCss = () => `at-chip-list at-badge [data-name=badge-label]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`;

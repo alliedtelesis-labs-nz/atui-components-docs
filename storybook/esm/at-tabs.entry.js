@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-Clw7CED6.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DOxMXl10.js';
 
 const AtTabs = class {
     constructor(hostRef) {
