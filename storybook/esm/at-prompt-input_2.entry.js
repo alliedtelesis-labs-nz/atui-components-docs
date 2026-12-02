@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-Clw7CED6.js';
-import { f as fetchTranslations } from './translation-CL8FwwhB.js';
+import { f as fetchTranslations } from './translation-VfNRVDC5.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 import { A as AtPromptResponseScore } from './prompt-CQKUaTzD.js';
 

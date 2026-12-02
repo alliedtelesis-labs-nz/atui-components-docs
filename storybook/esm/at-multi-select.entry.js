@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-Clw7CED6.js';
-import { f as fetchTranslations } from './translation-CL8FwwhB.js';
+import { f as fetchTranslations } from './translation-VfNRVDC5.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 import { m as markPointerFocus, R as READONLY_FOCUS_CLASSES } from './readonly-focus-C7cKeRAJ.js';
 import { h as handleArrowNavigation, a as handleHomeEndNavigation } from './keyboard-navigation-CF3ljWUs.js';

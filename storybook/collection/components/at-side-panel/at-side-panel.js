@@ -1,5 +1,5 @@
 import { h, Host, } from "@stencil/core";
-import { fetchTranslations } from "../../utils/translation";
+import { getElementTranslations } from "../../utils/translation";
 /**
  * @category Overlays
  * @description A sliding side panel component for displaying secondary content or forms. Features customizable positioning, backdrop, and animation options.
@@ -99,6 +99,16 @@ export class AtSidePanelComponent {
     confinementMutationObserver;
     railMutationObserver;
     hasLoaded = false;
+    resolveLoaded;
+    /**
+     * Settles once the first render has created the dialog. The
+     * custom-elements build that the framework wrappers use runs a @Method()
+     * as soon as it is called, even before that render, so the methods that
+     * act on the dialog wait on this while `hasLoaded` is false.
+     */
+    loaded = new Promise((resolve) => {
+        this.resolveLoaded = resolve;
+    });
     panelId = `side-panel-${Math.random().toString(36).substring(2, 11)}`;
     triggerEls = [];
     externalTriggerListeners = [];
@@ -107,6 +117,8 @@ export class AtSidePanelComponent {
      * @returns Promise that resolves when the panel state is toggled
      */
     async toggleSidePanel() {
+        if (!this.hasLoaded)
+            await this.loaded;
         if (this.isExpanded) {
             await this.closeSidePanel();
         }
@@ -119,6 +131,8 @@ export class AtSidePanelComponent {
      * @returns Promise that resolves when the panel is opened
      */
     async openSidePanel() {
+        if (!this.hasLoaded)
+            await this.loaded;
         if (this.panelDialog && !this.panelDialog.open) {
             this.resolveLabelledBy();
             // showModal() puts the dialog in the top layer, which ignores every
@@ -148,6 +162,8 @@ export class AtSidePanelComponent {
      * @returns Promise that resolves when the panel is closed
      */
     async closeSidePanel() {
+        if (!this.hasLoaded)
+            await this.loaded;
         if (this.panelDialog && this.panelDialog.open) {
             this.panelDialog.close();
             this.isExpanded = false;
@@ -228,8 +244,8 @@ export class AtSidePanelComponent {
             this.handleClose();
         }
     }
-    async componentWillLoad() {
-        this.translations = await fetchTranslations(this.el);
+    componentWillLoad() {
+        this.translations = getElementTranslations(this.el);
     }
     async componentDidLoad() {
         this.observeFooter();
@@ -237,6 +253,7 @@ export class AtSidePanelComponent {
             this.setupConfinement();
         }
         this.hasLoaded = true;
+        this.resolveLoaded();
         this.attachExternalTriggers();
     }
     observeFooter() {
@@ -444,7 +461,7 @@ export class AtSidePanelComponent {
         });
     }
     render() {
-        return (h(Host, { key: '4af6688dccb1212c60cbc7e9438982210fc6a35e', "data-open": this.isOpen }, h("dialog", { key: '59be0d9ea974c3b5a75a57cc755ec76942a647f4', ref: (el) => (this.panelDialog = el), class: `${this.backdrop ? 'backdrop' : ''} position-${this.position}`, onClose: this.handleDialogClose, onCancel: this.handleCancel, onKeyDown: this.handleKeyDown, "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label ? undefined : this.labelledById }, h("div", { key: 'd08e0f5847f153497e3a417420caaf2732a8940d', "data-scrollable": this.has_scrollbar, "data-open": this.isOpen, "data-has-footer": this.hasFooter ? 'true' : null, class: `container origin-${this.origin} width-${this.size} size-${this.size} position-${this.position}`, ref: (el) => (this.sidePanelWrapper = el), "data-name": "container" }, h("header", { key: 'e9eb89906c86fc45df9858063658b8e5a3821047', class: "header", "data-name": "header" }, h("div", { key: 'e0e7edec470e47fe42e7c0272ef2ff88c3864558' }, h("slot", { key: '8109c3f4aaf81142252365ff1a56f2948307d5a5', name: "title" }), this.panel_title && (h("h3", { key: '7c2191094739137c36b97f960163103e744e81ec', class: "title", id: `${this.panelId}-title` }, this.panel_title)), this.panel_subtitle && (h("p", { key: '5bb5ef4b85f336e281560b92463031f9d71e1809', class: "subtitle" }, this.panel_subtitle))), h("div", { key: '2fddaa1d2e7f7e4b9f927ec888266872322c8deb' }, h("slot", { key: 'd124bcc4a27bbbca08c29e66845fc4094db8849e', name: "actions" }), this.has_close_button && (h("at-button", { key: 'c21dfe2fc481409f9ffa339c7ca32b1e8ac01729', size: "md", type: "secondaryText", "data-name": "panel-close", "aria-label": this.translations?.ATUI.CLOSE, onClick: this.handleClose }, h("at-icon", { key: '87f13b7c1d0976a517760aa8b3c3440f236c9c8a', slot: "icon", name: "close" }))))), h("div", { key: '7ae61a5b0f28b4230c94667f18f69e298081d106', "data-name": "content", class: `content ${this.padding ? 'padded' : ''}` }, h("slot", { key: '7756538430666d9a380e61001427a55209f8a469' })), h("div", { key: '5c4c9cc99319de4aa1d3069767b3e1f2476dc684', "data-name": "footer", class: "footer" }, h("slot", { key: '409a28b0186702ee6cd77151127332b2deba7824', name: "footer" }))))));
+        return (h(Host, { key: '6a092fc0b21df6f4b26d56a084c679f31dbbb240', "data-open": this.isOpen }, h("dialog", { key: '58104c8bee0f0329690e6ad27a1a24ea76db0867', ref: (el) => (this.panelDialog = el), class: `${this.backdrop ? 'backdrop' : ''} position-${this.position}`, onClose: this.handleDialogClose, onCancel: this.handleCancel, onKeyDown: this.handleKeyDown, "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label ? undefined : this.labelledById }, h("div", { key: '6689b5548e8a410c9d2a7743c58999dbe1eb6274', "data-scrollable": this.has_scrollbar, "data-open": this.isOpen, "data-has-footer": this.hasFooter ? 'true' : null, class: `container origin-${this.origin} width-${this.size} size-${this.size} position-${this.position}`, ref: (el) => (this.sidePanelWrapper = el), "data-name": "container" }, h("header", { key: '74391145727dd9bec5b2293d761a5b3e47804b38', class: "header", "data-name": "header" }, h("div", { key: '2c8985112af392dffdaccb99f655783a81edd43f' }, h("slot", { key: '0e97df524a469b0b1b4a73e321871d15988ca2f0', name: "title" }), this.panel_title && (h("h3", { key: '1a2d74bf9c02dd79cf42ef55377bbeb5bcba9b2d', class: "title", id: `${this.panelId}-title` }, this.panel_title)), this.panel_subtitle && (h("p", { key: '2403931ef4df2d02570b5724d2de35654f69f2c2', class: "subtitle" }, this.panel_subtitle))), h("div", { key: 'f3c54923c23f2d69e7fd1ff582066fb774d2b014' }, h("slot", { key: 'dfb4104120a2edb41121da71f5d442e16a03eee2', name: "actions" }), this.has_close_button && (h("at-button", { key: 'e4ee344c4e65e0a7dc4bbf908dbcbf2e58996898', size: "md", type: "secondaryText", "data-name": "panel-close", "aria-label": this.translations?.ATUI.CLOSE, onClick: this.handleClose }, h("at-icon", { key: '219244c44f73d7ac46a8263506a588f579d93e28', slot: "icon", name: "close" }))))), h("div", { key: '989d0f3f9464a498ea5611fe9d6a2d28b3838ce5', "data-name": "content", class: `content ${this.padding ? 'padded' : ''}` }, h("slot", { key: '77f0d5d5773d74c93899c24c5c54d06d5d354e9d' })), h("div", { key: '404f10f69fb6b5b60473b737a309f3fc75152901', "data-name": "footer", class: "footer" }, h("slot", { key: 'e114addda4760725833b8a04a2c182ce84359401', name: "footer" }))))));
     }
     static get is() { return "at-side-panel"; }
     static get encapsulation() { return "scoped"; }

@@ -6,9 +6,16 @@ function getLocale(element) {
     return closestElement ? closestElement.lang : 'en';
 }
 export async function fetchTranslations(element) {
-    const locale = getLocale(element);
-    const base = (locale || 'en').split('-')[0];
-    return bundledTranslations[base] ?? bundledTranslations['en'];
+    return getElementTranslations(element);
+}
+/**
+ * Synchronous translation lookup for the locale of the closest `[lang]`
+ * ancestor. A component that loads its strings with this in a synchronous
+ * `componentWillLoad()` renders without first waiting on a promise, as it
+ * would with `fetchTranslations`.
+ */
+export function getElementTranslations(element) {
+    return getTranslations(getLocale(element));
 }
 /**
  * Fills `{name}` placeholders in a translated string. Translations put the

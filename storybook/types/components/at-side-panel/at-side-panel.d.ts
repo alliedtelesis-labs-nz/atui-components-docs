@@ -101,6 +101,14 @@ export declare class AtSidePanelComponent {
     private confinementMutationObserver?;
     private railMutationObserver?;
     private hasLoaded;
+    private resolveLoaded;
+    /**
+     * Settles once the first render has created the dialog. The
+     * custom-elements build that the framework wrappers use runs a @Method()
+     * as soon as it is called, even before that render, so the methods that
+     * act on the dialog wait on this while `hasLoaded` is false.
+     */
+    private loaded;
     private panelId;
     private triggerEls;
     private externalTriggerListeners;
@@ -140,7 +148,7 @@ export declare class AtSidePanelComponent {
      */
     private handleCancel;
     offClickHandler(event: any): void;
-    componentWillLoad(): Promise<void>;
+    componentWillLoad(): void;
     componentDidLoad(): Promise<void>;
     private observeFooter;
     private attachExternalTriggers;

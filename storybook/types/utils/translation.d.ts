@@ -1,5 +1,12 @@
 export declare function fetchTranslations(element: HTMLElement): Promise<any>;
 /**
+ * Synchronous translation lookup for the locale of the closest `[lang]`
+ * ancestor. A component that loads its strings with this in a synchronous
+ * `componentWillLoad()` renders without first waiting on a promise, as it
+ * would with `fetchTranslations`.
+ */
+export declare function getElementTranslations(element: HTMLElement): any;
+/**
  * Fills `{name}` placeholders in a translated string. Translations put the
  * placeholders where each language needs them, so callers must not build these
  * strings by concatenation.

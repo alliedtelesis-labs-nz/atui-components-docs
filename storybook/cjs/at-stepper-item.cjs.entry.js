@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-Caiyyh-e.js');
-var translation = require('./translation-BX8fmLr0.js');
+var translation = require('./translation-CzIKMmtG.js');
 
 const dotVariants = {
     pending: 'bg-disabled-foreground/40 h-8 w-8',

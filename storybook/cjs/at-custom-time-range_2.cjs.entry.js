@@ -2,7 +2,7 @@
 
 var index = require('./index-Caiyyh-e.js');
 var atTimeDate_util = require('./at-time-date.util-6Fmc04Ie.js');
-var translation = require('./translation-BX8fmLr0.js');
+var translation = require('./translation-CzIKMmtG.js');
 var timeDatePresentation_util = require('./time-date-presentation.util-CBDuvYdu.js');
 var timeRangeLabel_util = require('./time-range-label.util-3d9f0OjA.js');
 var date = require('./date-DDRmOnS1.js');
