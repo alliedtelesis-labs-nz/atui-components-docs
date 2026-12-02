@@ -466,7 +466,7 @@ export class AtTableComponent {
         return this.agGrid;
     }
     render() {
-        return (h(Host, { key: '6d59903f47a1a525b427ed4faefe240a53c6ec76', class: {
+        return (h(Host, { key: '56166a1b3ea98ba214b3c4be972bb29546af6597', class: {
                 'ag-theme-atui': true,
                 'ag-theme-atui--has-rows': this.hasDisplayedRows,
             }, style: this.emptyStateHeight

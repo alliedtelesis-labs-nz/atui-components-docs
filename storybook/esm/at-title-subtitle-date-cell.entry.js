@@ -37,7 +37,7 @@ const AtTitleSubtitleDateCell = class {
         return TimeDatePresentationUtil.getFormattedDate(this.value, DateFormat.YEAR_MONTH_DAY);
     }
     render() {
-        return (h(Host, { key: '2ebe01d9bcbfe05875aff31d07bad6f2c04b6218' }, h("div", { key: '287c7655f1bc1450fb168a9dc293d15cb367e192', class: "flex h-full flex-col justify-center" }, h("div", { key: '7788948edee238ca9c11b656cafa81a8d93d9f51', class: "truncate text-sm leading-[100%]" }, this.hourMinuteSecond), h("div", { key: 'ec8b405d6e3a4925bcbf5ee8f3787a25cbfb1b1e', class: "text-secondary truncate text-xs leading-[100%] font-normal" }, this.yearMonthDay))));
+        return (h(Host, { key: '5cd813c23d2d15b96b12e03652aaa1b29e3ca814' }, h("div", { key: '8328d879042304d6ce5a74fbeb40f68f22c40789', class: "flex h-full flex-col justify-center" }, h("div", { key: '270998f5cf29e69020f61f339314c67738da457c', class: "truncate text-sm leading-[100%]" }, this.hourMinuteSecond), h("div", { key: '0eddaeb7d61549bc6e21bda416b6a956c0ce1e5d', class: "text-secondary truncate text-xs leading-[100%] font-normal" }, this.yearMonthDay))));
     }
 };
 

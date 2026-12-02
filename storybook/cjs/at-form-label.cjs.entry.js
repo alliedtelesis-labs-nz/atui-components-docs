@@ -23,9 +23,9 @@ const AtFormLabelComponent = class {
      */
     for;
     render() {
-        return (index.h("div", { key: 'fcd2b028c102d5a8ffb33113a71e52856002c7d5', class: "flex items-center gap-8", "data-name": "form-label" }, [
-            (this.label || this.required) && (index.h("label", { key: '005d8e107b1d9ed0f3fbe60b6bb506242652324d', htmlFor: this.for ?? undefined, class: "flex gap-4" }, this.label, this.required && index.h("span", { key: '5f3ad0db018296c23295d644f4df258cac956976', class: "text-error" }, "*"))),
-            this.info_text && (index.h("at-tooltip", { key: 'dae648041c6a23f75a85bf4a5f7c025d0fb3152a', position: "right" }, index.h("at-icon", { key: 'd4b7aa728a58bd3388bf3e45b4dcf9fdb1c7ecca', slot: "tooltip-trigger", class: "fill-muted focus-visible:ring-active-glow inline-flex cursor-pointer rounded-full outline-none focus-visible:ring", name: "info", size: "1rem", tabindex: "0", role: "img", "aria-label": this.info_text, "data-name": "form-label-info" }), index.h("span", { key: '11d7ac200d30618e5c761b7ed3cc6c3c190d1ad7' }, this.info_text))),
+        return (index.h("div", { key: '52bf6e699938cc53f7527c36ec2273ae9653c149', class: "flex items-center gap-8", "data-name": "form-label" }, [
+            (this.label || this.required) && (index.h("label", { key: '696fc61fdb45ea355b277b63a14d4a8fdd04458b', htmlFor: this.for ?? undefined, class: "flex gap-4" }, this.label, this.required && index.h("span", { key: '7bf63ec4af9552c26abb9093edc1d191fbf8e178', class: "text-error" }, "*"))),
+            this.info_text && (index.h("at-tooltip", { key: '8f5ebedbb2b965806d47ed0c20bdfe1fd0273c0f', position: "right" }, index.h("at-icon", { key: '346f54ace66bf2ac92564589d48f12058d0ca385', slot: "tooltip-trigger", class: "fill-muted focus-visible:ring-active-glow inline-flex cursor-pointer rounded-full outline-none focus-visible:ring", name: "info", size: "1rem", tabindex: "0", role: "img", "aria-label": this.info_text, "data-name": "form-label-info" }), index.h("span", { key: 'a884dcf16abe274673f3d56b67833274ba5d43f6' }, this.info_text))),
         ]));
     }
 };

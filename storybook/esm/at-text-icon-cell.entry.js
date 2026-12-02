@@ -31,7 +31,7 @@ const AtTextIconCell = class {
     }
     render() {
         const iconPosition = this.params?.iconPosition || 'before';
-        return (h(Host, { key: '8621fae7f0f855cea05c32f3f3a3f8ea0085db14', class: "flex h-full items-center gap-4 overflow-hidden leading-normal" }, iconPosition === 'before' && this.renderIcons(), h("span", { key: 'd3bb418e075706df015673733a992db6e3ca2c0f', class: "truncate" }, this.text), iconPosition === 'after' && this.renderIcons()));
+        return (h(Host, { key: 'b19fb9fe987f5b797e503f1fc3421e378ee0b91a', class: "flex h-full items-center gap-4 overflow-hidden leading-normal" }, iconPosition === 'before' && this.renderIcons(), h("span", { key: 'b7157cef6a2b698bc7c3cf71fc21c2cbb1b71638', class: "truncate" }, this.text), iconPosition === 'after' && this.renderIcons()));
     }
 };
 

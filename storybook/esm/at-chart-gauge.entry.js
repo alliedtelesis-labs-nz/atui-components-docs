@@ -536,7 +536,7 @@ const AtChartGauge = class {
         }
     }
     render() {
-        return (h(Host, { key: '4d891a07f8a5c325a9421457a07d0759e3ff0006', style: { display: 'block', height: '100%', width: '100%' } }, h("canvas", { key: '9f29438dd26237685471d2799d42b21250817859', ref: (el) => (this.canvasEl = el), class: `w-full ${heightVariants[this.height]}`, "data-name": "gauge-canvas" })));
+        return (h(Host, { key: '87dd28a22b171dee2b4312b5649106d0a215490e', style: { display: 'block', height: '100%', width: '100%' } }, h("canvas", { key: '15b78b9f9f205803c852b57bf15ba406c8dd9bbd', ref: (el) => (this.canvasEl = el), class: `w-full ${heightVariants[this.height]}`, "data-name": "gauge-canvas" })));
     }
 };
 

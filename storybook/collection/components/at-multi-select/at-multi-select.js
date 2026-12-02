@@ -397,16 +397,16 @@ export class AtMultiSelectComponent {
         return result;
     }
     render() {
-        return (h(Host, { key: '6b911f2ab64b360a2257cad3a71e17e4d37ffa4f', class: "group/select", onFocusout: async (event) => {
+        return (h(Host, { key: 'dd5f5350fe6e3594708a5595c43c302ac69be822', class: "group/select", onFocusout: async (event) => {
                 const relatedTarget = event.relatedTarget;
                 if (!relatedTarget || !this.el.contains(relatedTarget)) {
                     setTimeout(async () => {
                         await this.menuRef?.closeMenu();
                     }, 100);
                 }
-            } }, this.renderLabel(), h("at-menu", { key: '679d2a57cf32c5903760251e9e06b80c9aec8f9c', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
+            } }, this.renderLabel(), h("at-menu", { key: 'f7fad6226a169497ce8a5f89a48b70c724b64b1c', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
             ? this.renderOptions()
-            : null), h("div", { key: 'fc60643c70b470996d0142afa3e736d48db88053' }, this.error_text && this.invalid && (h("span", { key: '34e08f6851783a3b4664b779dc2a2b518af6d596', "data-name": "multi-select-error", class: "text-error" }, this.error_text)))));
+            : null), h("div", { key: '296c13f02e31f7918c641819e0ac32152670444f' }, this.error_text && this.invalid && (h("span", { key: '0f2827a85a93c961c64f50361791088b3b056f95', "data-name": "multi-select-error", class: "text-error" }, this.error_text)))));
     }
     renderLabel() {
         if (this.selection_display === 'count') {

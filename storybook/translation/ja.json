@@ -141,7 +141,7 @@
             "VALIDATION": {
                 "NON_ZERO": "0 より大きい数値を入力してください。",
                 "MAX_NUMBER": "{lowerThanValue} より小さい数値を入力してください。",
-                "MIN_NUMBER": "{min} {units} 以上入力してください。",
+                "MIN_NUMBER": "{min} 以上入力してください。",
                 "MIN_DATE": "{minDate} 以降の日付を指定してください。",
                 "MAX_LENGTH": "最大 {num} 文字以下で指定してください。",
                 "MIN_LENGTH": "最小 {num} 文字以上で指定してください。",
@@ -153,6 +153,7 @@
                 "PLEASE_ENTER_TIME": "期間を選択してください。",
                 "INTEGER_ONLY_ERROR": "整数のみで指定できます。",
                 "FROM_MUST_BE_BEFORE_TO": "開始日は終了日より前の日付にしてください。",
+                "RANGE_TOO_SHORT": "{min} 以上の期間を指定してください。",
                 "DATE_RANGE": "{min}から{max}までの日付を指定してください。",
                 "DATE_ON_OR_AFTER": "{min} 以降の日付を指定してください。",
                 "DATE_ON_OR_BEFORE": "{max} 以前の日付を指定してください。",

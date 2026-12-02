@@ -5,6 +5,8 @@ import { AtITimeWithUnit } from '../types/time';
  * supplies whole phrases rather than parts this could concatenate.
  */
 export declare function atGetRelativeRangeLabel(time: AtITimeWithUnit, translations?: any): string;
+/** A whole number of seconds as its two largest units, e.g. "1hr 30min". */
+export declare function atFormatDuration(seconds: number): string;
 /**
  * Endpoints for an absolute range, shortened by how far apart they are: the
  * year is dropped inside the current year, and a range that starts and ends on

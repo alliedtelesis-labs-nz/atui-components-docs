@@ -81,7 +81,7 @@ const AtAccordionComponent = class {
         return `${this.accordionId}-${itemId}`;
     }
     render() {
-        return (index.h(index.Host, { key: 'e0859605c4beb4c49481e181fed59912b713940b', class: "flex flex-col gap-2" }, index.h("slot", { key: '3ea6b017ee5f869f0f037a9b1f2473c47a5b573e' }), this.items &&
+        return (index.h(index.Host, { key: 'fbadd4404bf7f922140d35ab99155fa9d0ff6442', class: "flex flex-col gap-2" }, index.h("slot", { key: 'bf90c863c5284f45e62b9dc584a8dd722c519331' }), this.items &&
             this.items.map((item) => {
                 return (index.h("at-accordion-item", { item_id: this.prefixedItemId(item.item_id), label: item.label, content: item.content }));
             })));

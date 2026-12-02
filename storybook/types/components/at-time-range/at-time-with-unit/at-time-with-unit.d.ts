@@ -67,7 +67,6 @@ export declare class AtTimeWithUnitComponent {
     private getVisibleUnitsWithinRangeLimit;
     private initSelectedTime;
     updateSelectedTime(): void;
-    private formatDuration;
     private getMaxSeconds;
     private getMaxTimeValue;
     private getMinTimeValue;
@@ -75,7 +74,7 @@ export declare class AtTimeWithUnitComponent {
     private updateSelectedRange;
     private isSelectedOption;
     private getRelativeDate;
-    private getVisibleCommonOptionsWithinRangeLimit;
+    private getVisibleCommonOptions;
     clearSelection(): void;
     handleCancel(): void;
     handleSubmit(): void;

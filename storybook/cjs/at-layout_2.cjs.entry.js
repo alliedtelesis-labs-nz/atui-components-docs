@@ -26,7 +26,7 @@ const AtLayout = class {
         }
     }
     render() {
-        return index.h(index.Host, { key: 'f1cf18fb7197e713b57d39c01118e8eef58c2d8a' }, this.layoutElement);
+        return index.h(index.Host, { key: '74943ba18c59299b70ad2fec37730bb7f897a95f' }, this.layoutElement);
     }
 };
 
@@ -107,7 +107,7 @@ const AtTabTrigger = class {
             layout: this.layout,
             active: this.is_active,
         });
-        return (index.h(index.Host, { key: '994418d0e9cab5fcfaced0466d414900561ec6ac', role: "tab", id: `tab-${this.tab_id}`, tabindex: "0", "aria-selected": this.is_active ? 'true' : 'false', "data-active": this.is_active ? 'true' : 'false', "data-name": `tab-${this.tab_id}`, onKeyDown: (event) => this.handleKeyDown(event), class: `${classname} ${this.fill ? 'flex-1' : ''}` }, this.tab_title, index.h("slot", { key: '8652526b91e108ceb0aaa0af684f78ebc4909ca1' })));
+        return (index.h(index.Host, { key: '5410ee5c1362083bc08b940db25d80f4453e6bc8', role: "tab", id: `tab-${this.tab_id}`, tabindex: "0", "aria-selected": this.is_active ? 'true' : 'false', "data-active": this.is_active ? 'true' : 'false', "data-name": `tab-${this.tab_id}`, onKeyDown: (event) => this.handleKeyDown(event), class: `${classname} ${this.fill ? 'flex-1' : ''}` }, this.tab_title, index.h("slot", { key: 'db99741ec710595bcf414bac4974c260a8f6f201' })));
     }
 };
 

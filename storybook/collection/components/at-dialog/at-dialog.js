@@ -245,7 +245,7 @@ export class AtDialogComponent {
         });
     }
     render() {
-        return (h(Host, { key: '37e989a66ee9f949319e55ebbe99a59aa28159db', "data-open": this.isOpen }, h("dialog", { key: '70f540616130f7bdfc05c4fdf16caaa14df50191', ref: (el) => (this.dialog = el), "data-name": "dialog", class: `${this.backdrop ? 'backdrop' : ''} ${this.isContainedToSidebarInset ? 'contained' : ''}`, role: this.role, "aria-modal": "true", "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label ? undefined : this.labelledById, onClose: this.handleDialogClose, onCancel: this.handleCancel, onKeyDown: this.handleKeyDown }, h("div", { key: 'be6c9623962ac7e35acd316627a23d7e88f7a368', "data-name": "content", ref: (el) => (this.dialogWrapper = el) }, h("slot", { key: 'ab2302422e36451fc086d991b8a47a1838b4b69b' })))));
+        return (h(Host, { key: 'f4633c39cac19f59c35c3f9b0c4925176b1078c5', "data-open": this.isOpen }, h("dialog", { key: '75527ce49d71b55cb2548817f6322e41b709e290', ref: (el) => (this.dialog = el), "data-name": "dialog", class: `${this.backdrop ? 'backdrop' : ''} ${this.isContainedToSidebarInset ? 'contained' : ''}`, role: this.role, "aria-modal": "true", "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label ? undefined : this.labelledById, onClose: this.handleDialogClose, onCancel: this.handleCancel, onKeyDown: this.handleKeyDown }, h("div", { key: '33773c898e2799ac23d398cebe31f1e554a485e2', "data-name": "content", ref: (el) => (this.dialogWrapper = el) }, h("slot", { key: '50a6ba096fce9db3a93c68b559407ec664db182f' })))));
     }
     static get is() { return "at-dialog"; }
     static get encapsulation() { return "scoped"; }

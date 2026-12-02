@@ -53,7 +53,7 @@ const AtSidebarInsetComponent = class {
         this.provider?.removeEventListener('atuiSidebarBackdropChange', this.handleBackdropChange);
     }
     render() {
-        return (index.h(index.Host, { key: 'b121e61e1ce4df820f1715c6af251d480bf06e4b', "data-name": "page-content", "aria-hidden": this.isInert ? 'true' : 'false', inert: this.isInert }, index.h("slot", { key: 'b329febccfe46d5ce939ca2523de2a6bb4215a48' })));
+        return (index.h(index.Host, { key: 'b1c2e1f698073d1ca11474710cc84de82ebe7f4c', "data-name": "page-content", "aria-hidden": this.isInert ? 'true' : 'false', inert: this.isInert }, index.h("slot", { key: '6b246b69848e5a53082432a60d9b83af581059a6' })));
     }
 };
 AtSidebarInsetComponent.style = atSidebarInsetCss();

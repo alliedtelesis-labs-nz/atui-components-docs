@@ -9,7 +9,7 @@ export class AtSidebarMenuComponent {
     render() {
         // No <slot />: Stencil relocates a scoped host's slotted children on every ancestor
         // render, and that moves items a framework inserts after load to the top of the menu.
-        return (h(Host, { key: '7ab7dac45ba121c73396e93fd2720b9348a1eba9', role: "menu", "data-name": "sidebar-menu" }));
+        return (h(Host, { key: 'f29209eb648ce8539e29da53b1824b34fe119a55', role: "menu", "data-name": "sidebar-menu" }));
     }
     static get is() { return "at-sidebar-menu"; }
     static get encapsulation() { return "scoped"; }

@@ -116,7 +116,7 @@ export class AtResizablePanelComponent {
             this.applyGroupState(entry);
     };
     render() {
-        return (h(Host, { key: '99b653c592f3aa740c967a79260c97293d17333b', "data-name": "resizable-panel", "data-collapsed": this.isCollapsed ? 'true' : 'false', role: "group" }, h("slot", { key: 'f84628306c994132a83add9c8f162abfe22320e5' })));
+        return (h(Host, { key: '0698f62d4d93f9aad6f5ce7b4469363a341cf529', "data-name": "resizable-panel", "data-collapsed": this.isCollapsed ? 'true' : 'false', role: "group" }, h("slot", { key: '02bb348f447ab2739367c4f281d64dce26561123' })));
     }
     static get is() { return "at-resizable-panel"; }
     static get originalStyleUrls() {

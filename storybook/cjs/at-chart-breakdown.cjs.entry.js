@@ -644,7 +644,7 @@ const AtChartBreakdown = class {
         const typography = showSideText
             ? chartColor.readChartTypography(this.el)
             : undefined;
-        return (index.h(index.Host, { key: 'ecb83e5cda26b219c348eee28d0dc72a2c3ad879', style: {
+        return (index.h(index.Host, { key: 'd82b94cee48892d2b9568ddffd1190814777809f', style: {
                 height: '100%',
                 width: '100%',
                 minHeight: '65px',
@@ -652,24 +652,24 @@ const AtChartBreakdown = class {
                 display: 'flex',
                 flexDirection: 'row',
                 alignItems: 'flex-start',
-            } }, index.h("canvas", { key: 'f529305e9b40383585e0b644c395778d334e9894', class: heightVariants[this.height], style: {
+            } }, index.h("canvas", { key: '2c5351280c621d6d7a028ba4a0cfa6761d00ef07', class: heightVariants[this.height], style: {
                 aspectRatio: '1 / 1',
                 flexShrink: '0',
             }, ref: (el) => {
                 if (el) {
                     this.canvasEl = el;
                 }
-            } }), showSideText && (index.h("div", { key: '8f09cd1a66d9a1de9c0bed34ba45692191b06c49', class: "flex flex-col justify-center ps-8", style: {
+            } }), showSideText && (index.h("div", { key: '4a2115a56dfb0d94d7f27d82220523944d65a0b1', class: "flex flex-col justify-center ps-8", style: {
                 position: 'absolute',
                 left: `${this.compactOffset}px`,
             }, ref: (el) => {
                 this.sideTextEl = el ?? undefined;
-            } }, this.center_value && (index.h("span", { key: '1c0354ace2af9b06952c62dc07052cbaf12b18cc', style: {
+            } }, this.center_value && (index.h("span", { key: '01762737500eee2dd27069cb18acfa20aa59524f', style: {
                 fontSize: `${typography.valueRem}rem`,
                 fontWeight: String(typography.weightBold),
                 lineHeight: '1.1',
                 color: 'var(--chart-title)',
-            } }, this.center_value)), this.center_text && (index.h("span", { key: '321cc08eeb338195331f2cc7fd833dcc53a3c04a', style: {
+            } }, this.center_value)), this.center_text && (index.h("span", { key: 'a97636e637f9114d17ff6e80e8bc95523e4b6024', style: {
                 fontSize: `${typography.textRem}rem`,
                 fontWeight: String(typography.weightLight),
                 color: 'var(--chart-title)',

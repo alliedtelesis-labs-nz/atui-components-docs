@@ -34,7 +34,7 @@ const AtTitleSubtitleCell = class {
         }
     }
     render() {
-        return (h(Host, { key: '1c416ee9f6dd14d786faa583ce00628fe38b96fe', class: "flex h-full min-w-0 items-center" }, h("at-tooltip", { key: 'e35ff29f381079a8b09a5b9b760f0b295e7da265', position: "top", disabled: !this.params?.generateTooltip, class: "h-fit min-w-0 self-center" }, h("div", { key: '3cb51067ffe3d5ddaa92644c6fa5d3ecd8668ee7', class: "flex flex-col justify-center", slot: "tooltip-trigger" }, h("div", { key: 'fb3f20d794de44eb06ded0f9ca3471ce2576d8b4', class: "truncate text-sm leading-normal" }, this.title), h("div", { key: 'd621c946a34a00e9ab09458aef5807841cabffc4', class: "text-secondary truncate text-xs leading-normal font-normal" }, this.subtitle)), this.params?.generateTooltip && (h("span", { key: '3046e2bbb06d28f9db30fb7060333c4d3b08937f', class: "leading-normal" }, this.params.generateTooltip(this.params))))));
+        return (h(Host, { key: '21c85e10ee40708b73ea826cdca16dfd5dc269c6', class: "flex h-full min-w-0 items-center" }, h("at-tooltip", { key: '3c1b7c056e55bbdabb680a10f687a679eab451c0', position: "top", disabled: !this.params?.generateTooltip, class: "h-fit min-w-0 self-center" }, h("div", { key: '1bdc6a3ef49a18f8d660e367c3c0ea78f2a2103e', class: "flex flex-col justify-center", slot: "tooltip-trigger" }, h("div", { key: '9ca17d076337946cf6ba4574c316d74cc5d14b44', class: "truncate text-sm leading-normal" }, this.title), h("div", { key: 'a2c7da15912e191d0f4beedb9e1b6c4ed7238abd', class: "text-secondary truncate text-xs leading-normal font-normal" }, this.subtitle)), this.params?.generateTooltip && (h("span", { key: 'f19153020d47ca05342195a4088fc6729c26fa6b', class: "leading-normal" }, this.params.generateTooltip(this.params))))));
     }
 };
 

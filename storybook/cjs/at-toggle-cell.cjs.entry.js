@@ -48,7 +48,7 @@ const AtToggleCell = class {
         this.timer = setTimeout(() => { }, 2000);
     }
     render() {
-        return (index.h(index.Host, { key: '1bc5cc0cfe0b24c06118ee9fc918b75ed84273ce', class: "flex h-full items-center leading-[100%]" }, index.h("at-toggle-switch", { key: '568a5fd2e69c2b6f9a11dd69be1ed671844b6c2f', label: this.label, onChange: () => this.params.onTrigger?.(this.params), label_position: this.labelPosition, show_label: !!this.label, value: this.value, disabled: this.disabled })));
+        return (index.h(index.Host, { key: 'd983071dee4a453271eba545cf65dbade98e4269', class: "flex h-full items-center leading-[100%]" }, index.h("at-toggle-switch", { key: '8b708e2ecf0cd2ab3d610d53494875e68e1ef268', label: this.label, onChange: () => this.params.onTrigger?.(this.params), label_position: this.labelPosition, show_label: !!this.label, value: this.value, disabled: this.disabled })));
     }
 };
 

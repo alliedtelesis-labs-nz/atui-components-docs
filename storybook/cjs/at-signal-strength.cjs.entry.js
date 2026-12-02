@@ -70,7 +70,7 @@ const AtSignalStrength = class {
         const accessibleName = value
             ? `Signal strength: ${label}, ${value}`
             : `Signal strength: ${label}`;
-        return (index.h(index.Host, { key: 'c4bb593d1172c69e6694a173c60137bf77b9b725', "data-name": "signal-strength", "data-level": level, class: `inline-flex items-center gap-4 ${textSizeClass[this.size]}` }, this.renderBars(level, accessibleName), this.show_value && value && (index.h("span", { key: 'f64ba351bb8e07f3cf427df547bf318f0548c959', "data-name": "signal-strength-value", class: "text-foreground whitespace-nowrap tabular-nums", "aria-hidden": "true" }, value)), index.h("slot", { key: '5923b0899d406189552907e8aea07d000917f587' })));
+        return (index.h(index.Host, { key: 'bbd3db5fcd68f24acf69f0b31fb91af6f886809a', "data-name": "signal-strength", "data-level": level, class: `inline-flex items-center gap-4 ${textSizeClass[this.size]}` }, this.renderBars(level, accessibleName), this.show_value && value && (index.h("span", { key: '34bfa3ad286b37145e9bdb801de83653445b88c1', "data-name": "signal-strength-value", class: "text-foreground whitespace-nowrap tabular-nums", "aria-hidden": "true" }, value)), index.h("slot", { key: '23578d8f23cef96a44e28e6df84b14a676d06462' })));
     }
 };
 

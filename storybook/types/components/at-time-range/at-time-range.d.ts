@@ -17,9 +17,15 @@ export declare class AtTimeRangeComponent {
     range_limit: number;
     /**
      * Define the presets for the relative time ranges. Presets longer than the
-     * range limit are not shown.
+     * range limit or shorter than min_seconds are not shown.
      */
     presets: AtTimePresets[];
+    /**
+     * Shortest range, in seconds, that can be selected, whether relative or
+     * absolute. When unset, a relative range must be at least 5 minutes and an
+     * absolute range at least 1 minute.
+     */
+    min_seconds?: number;
     /**
      * Enable relative time selection.
      */
@@ -54,13 +60,13 @@ export declare class AtTimeRangeComponent {
     atuiTimeChange: EventEmitter<AtSelectedTimeRangeExtended>;
     private instanceId;
     units: AtTimeUnit[];
-    minSeconds: number;
     componentWillLoad(): Promise<void>;
     private getLowerLimit;
     private getDefaultDateRange;
     private getCustomStartAndEndDate;
     private getShortUnitDisplay;
-    private getVisiblePresetsWithinRangeLimit;
+    private getRelativeMinSeconds;
+    private getVisiblePresets;
     onChangeCustomTime(customTime: AtIDateRangeStrings): void;
     onChangeRelativeTime(time: AtITimeWithUnit | TimeRangeDisplay.ALL): void;
     private onAbsoluteMenuStateChange;

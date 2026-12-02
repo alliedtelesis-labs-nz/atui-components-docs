@@ -185,7 +185,7 @@ export class AtResizableGroupComponent {
         });
     }
     render() {
-        return (h(Host, { key: '684c9f5be90904eb99be7d03e606f016bc03a5f8', class: `direction-${this.direction}`, "data-name": "resizable-group" }, h("slot", { key: '34114db56a6ccc498b175c53d00487c63d6a2579' })));
+        return (h(Host, { key: '56e9b36d32999559603d948caae40b3680928c56', class: `direction-${this.direction}`, "data-name": "resizable-group" }, h("slot", { key: '45f94a0eaefc778a55f00c9f6d3bfec123aa03dd' })));
     }
     static get is() { return "at-resizable-group"; }
     static get originalStyleUrls() {

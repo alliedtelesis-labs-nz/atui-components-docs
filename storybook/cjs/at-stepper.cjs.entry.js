@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-nAdgHa5m.js');
-var translation = require('./translation-fpIpZ4Cp.js');
+var translation = require('./translation-BX8fmLr0.js');
 
 const AtStepper = class {
     constructor(hostRef) {
@@ -236,7 +236,7 @@ const AtStepper = class {
     render() {
         const states = this.resolvedStates();
         const isVertical = this.orientation === 'vertical';
-        return (index.h(index.Host, { key: 'fa971baa88e30fe47f8e4c574b15b0e6fe7b66e3', class: "flex flex-col gap-16" }, index.h("div", { key: '782be09ed588296950607f1ee4e92044d280e9af', role: "list", "aria-label": this.stepper_label ??
+        return (index.h(index.Host, { key: '7cc73238c72787933a5e1d672dd96a85b07445ac', class: "flex flex-col gap-16" }, index.h("div", { key: 'dbaff4f411d314000fd3675ee319a90f059eef5f', role: "list", "aria-label": this.stepper_label ??
                 this.translations.ATUI.STEPPER.PROGRESS, "data-name": "stepper", class: `flex ${isVertical ? 'flex-col' : 'flex-row items-start'}` }, this.steps ? (this.steps.map((step, index$1) => (index.h("at-stepper-item", { label: step.label, description: step.description, optional: step.optional, state: states[index$1], index: index$1, is_last: index$1 === this.count - 1, orientation: this.orientation, navigable: this.isNavigable(states[index$1]) })))) : (index.h("slot", null))), this.show_navigation && this.renderNavigation()));
     }
     static get watchers() { return {

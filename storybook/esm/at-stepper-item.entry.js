@@ -1,5 +1,5 @@
 import { r as registerInstance, a as getElement, h, H as Host } from './index-CV_ruOkk.js';
-import { f as fetchTranslations } from './translation-DBVyacvU.js';
+import { f as fetchTranslations } from './translation-CL8FwwhB.js';
 
 const dotVariants = {
     pending: 'bg-disabled-foreground/40 h-8 w-8',
@@ -96,13 +96,13 @@ const AtStepperItem = class {
     }
     render() {
         const isVertical = this.orientation === 'vertical';
-        return (h(Host, { key: '9c83016bb7a38c93d53420c38e0c91a2c0dc8381', role: "listitem", "aria-current": this.state === 'current' ? 'step' : undefined, "data-state": this.state, "data-name": "stepper-item", class: `flex min-w-0 ${isVertical
+        return (h(Host, { key: '3cefed4a8f87a7166635a2d164065af80b9bc174', role: "listitem", "aria-current": this.state === 'current' ? 'step' : undefined, "data-state": this.state, "data-name": "stepper-item", class: `flex min-w-0 ${isVertical
                 ? 'flex-row items-stretch gap-8'
-                : `flex-col gap-4 ${this.is_last ? '' : 'flex-1'}`} ${this.navigable ? 'cursor-pointer' : ''}` }, h("span", { key: '5d18c5d5acf5ee2332cbb1a654b057540e93baba', class: `flex shrink-0 ${isVertical
+                : `flex-col gap-4 ${this.is_last ? '' : 'flex-1'}`} ${this.navigable ? 'cursor-pointer' : ''}` }, h("span", { key: '44a6db99a76e48669edd3305e922f804bebe8032', class: `flex shrink-0 ${isVertical
                 ? 'w-24 flex-col items-center'
-                : 'items-center'}`, "data-name": "stepper-rail" }, this.renderMarker(), this.renderConnector()), h("span", { key: '5c4c7ce771211a4e7e16958d61db62ca1e8a63c9', class: `flex min-w-0 flex-col gap-2 ${isVertical ? (this.is_last ? '' : 'pb-16') : 'pr-16'}` }, h("span", { key: '8eb8e93a97eb50d8d88e2676b8bbd5b46f94f589', class: `truncate text-sm font-medium ${labelVariants[this.state]} ${this.navigable
+                : 'items-center'}`, "data-name": "stepper-rail" }, this.renderMarker(), this.renderConnector()), h("span", { key: '9c37836d933fbf6824d66752671858eab7f1b766', class: `flex min-w-0 flex-col gap-2 ${isVertical ? (this.is_last ? '' : 'pb-16') : 'pr-16'}` }, h("span", { key: 'cce76d11d513bdf628430df26af403d431108fef', class: `truncate text-sm font-medium ${labelVariants[this.state]} ${this.navigable
                 ? 'focus-visible:ring-active-glow rounded-sm outline-0 focus-visible:ring'
-                : ''}`, "data-name": "stepper-label", role: this.navigable ? 'button' : undefined, tabindex: this.navigable ? 0 : undefined }, this.label, this.optional && (h("span", { key: '8ac73dd7da9596a4dc99ea07aedd46fafde04cf2', class: "text-secondary ml-4 text-xs font-normal", "data-name": "stepper-optional" }, this.translations.ATUI.STEPPER.OPTIONAL)), this.state === 'skipped' && (h("at-badge", { key: '98117605382ae59f2a069981860a3bc0935b975c', class: "ml-4", label: this.translations.ATUI.STEPPER.SKIPPED, size: "sm", "data-name": "stepper-skipped" }))), this.description && (h("span", { key: 'd87a260b263f6a43e6a881f5455c3462e3af784d', class: "text-secondary truncate text-xs", "data-name": "stepper-description" }, this.description)), h("slot", { key: '3ca2f4d05b61e3d8488bf55ace23c5d6c9b4d8bd' }))));
+                : ''}`, "data-name": "stepper-label", role: this.navigable ? 'button' : undefined, tabindex: this.navigable ? 0 : undefined }, this.label, this.optional && (h("span", { key: '297c50a3ae047cbb67c70aefec6d0013545bc277', class: "text-secondary ml-4 text-xs font-normal", "data-name": "stepper-optional" }, this.translations.ATUI.STEPPER.OPTIONAL)), this.state === 'skipped' && (h("at-badge", { key: '2ede0be8d86754ed9b203ee7677b6ccdff55cefc', class: "ml-4", label: this.translations.ATUI.STEPPER.SKIPPED, size: "sm", "data-name": "stepper-skipped" }))), this.description && (h("span", { key: '35018ad855f206453e47320d3e3bce320ddda861', class: "text-secondary truncate text-xs", "data-name": "stepper-description" }, this.description)), h("slot", { key: '757283129afcd348243b7b524b6fdd84f59cc7af' }))));
     }
 };
 

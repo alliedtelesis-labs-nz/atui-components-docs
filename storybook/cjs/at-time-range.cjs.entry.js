@@ -3,10 +3,14 @@
 var index = require('./index-nAdgHa5m.js');
 var atTimeRange_models = require('./at-time-range.models-BPZ2R6EI.js');
 var atTimeDate_util = require('./at-time-date.util-6Fmc04Ie.js');
-var translation = require('./translation-fpIpZ4Cp.js');
-var timeRangeLabel_util = require('./time-range-label.util-BR6KvMfz.js');
+var translation = require('./translation-BX8fmLr0.js');
+var timeRangeLabel_util = require('./time-range-label.util-3d9f0OjA.js');
 var date = require('./date-DDRmOnS1.js');
 
+// Each picker's minimum before min_seconds existed, so leaving it unset
+// changes nothing.
+const DEFAULT_RELATIVE_MIN_SECONDS = 300;
+const DEFAULT_ABSOLUTE_MIN_SECONDS = 60;
 const AtTimeRangeComponent = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
@@ -30,9 +34,15 @@ const AtTimeRangeComponent = class {
     range_limit = 7;
     /**
      * Define the presets for the relative time ranges. Presets longer than the
-     * range limit are not shown.
+     * range limit or shorter than min_seconds are not shown.
      */
     presets = [...atTimeRange_models.AT_DEFAULT_TIME_PRESETS];
+    /**
+     * Shortest range, in seconds, that can be selected, whether relative or
+     * absolute. When unset, a relative range must be at least 5 minutes and an
+     * absolute range at least 1 minute.
+     */
+    min_seconds;
     /**
      * Enable relative time selection.
      */
@@ -76,7 +86,6 @@ const AtTimeRangeComponent = class {
         atTimeDate_util.AtTimeUnit.MONTHS,
         atTimeDate_util.AtTimeUnit.YEARS,
     ];
-    minSeconds = 300;
     async componentWillLoad() {
         this.translations = await translation.fetchTranslations(this.el);
         this.displayedTimeRange = this.selected_time_range;
@@ -119,12 +128,19 @@ const AtTimeRangeComponent = class {
     getShortUnitDisplay(time) {
         return atTimeRange_models.AbreviatedTimeUnits[time.unit];
     }
-    getVisiblePresetsWithinRangeLimit() {
+    getRelativeMinSeconds() {
+        return this.min_seconds ?? DEFAULT_RELATIVE_MIN_SECONDS;
+    }
+    getVisiblePresets() {
         if (!this.presets) {
             return [];
         }
+        const minSeconds = this.getRelativeMinSeconds();
         const maxSeconds = atTimeDate_util.AtTimeDateUtil.getSecondsAgoFromDate(this.getLowerLimit());
-        return this.presets.filter((preset) => atTimeDate_util.AtTimeDateUtil.convertToSeconds(preset) <= maxSeconds);
+        return this.presets.filter((preset) => {
+            const seconds = atTimeDate_util.AtTimeDateUtil.convertToSeconds(preset);
+            return seconds >= minSeconds && seconds <= maxSeconds;
+        });
     }
     onChangeCustomTime(customTime) {
         this.displayedTimeRange = {
@@ -183,7 +199,7 @@ const AtTimeRangeComponent = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: 'a6f3674350e5f82b68e2f58ebdd6e77b3ea83f93', class: "relative flex justify-center" }, this.enable_relative_time
+        return (index.h(index.Host, { key: '972431838d82a2db2936ae291da4d2aad95e5d5e', class: "relative flex justify-center" }, this.enable_relative_time
             ? this.renderRelativeTimeButtonGroup()
             : this.renderPredefinedTimeButtonGroup(), this.enable_relative_time && this.renderRelativeTimeMenu(), this.renderAbsoluteTimeMenu()));
     }
@@ -194,7 +210,7 @@ const AtTimeRangeComponent = class {
         const selectedKey = typeof this.displayedTimeRange?.selected === 'object'
             ? `${this.displayedTimeRange.selected.unit}-${this.displayedTimeRange.selected.value}`
             : null;
-        const presets = this.getVisiblePresetsWithinRangeLimit();
+        const presets = this.getVisiblePresets();
         return (index.h("at-button-group", { key: "predefined-time-group", value: selectedKey, onAtuiIndexChange: (event) => {
                 if (event.detail < presets.length) {
                     this.onChangeRelativeTime(presets[event.detail]);
@@ -202,7 +218,7 @@ const AtTimeRangeComponent = class {
             } }, presets.map((preset, idx) => (index.h("at-button-group-option", { key: idx, value: `${preset.unit}-${preset.value}`, label: `${preset.value}${this.getShortUnitDisplay(preset)}` }))), index.h("at-button-group-option", { is_active: !!this.displayedTimeRange?.custom, "data-ignore-selection": true, "data-menu": `${this.instanceId}-abs` }, index.h("at-icon", { slot: "icon", name: "schedule" }))));
     }
     renderRelativeTimeMenu() {
-        return (index.h("at-menu", { ref: (el) => (this.relativeTimeMenuEl = el), trigger: "click", width: "fit-content", autoclose: false, align: "end", trigger_id: `${this.instanceId}-rel` }, index.h("at-time-with-unit", { units: this.units, common_options: this.presets, min_date: this.getLowerLimit(), min_seconds: this.minSeconds, initial_selected_time: this.displayedTimeRange?.selected ===
+        return (index.h("at-menu", { ref: (el) => (this.relativeTimeMenuEl = el), trigger: "click", width: "fit-content", autoclose: false, align: "end", trigger_id: `${this.instanceId}-rel` }, index.h("at-time-with-unit", { units: this.units, common_options: this.presets, min_date: this.getLowerLimit(), min_seconds: this.getRelativeMinSeconds(), initial_selected_time: this.displayedTimeRange?.selected ===
                 date.TimeRangeDisplay.CUSTOM
                 ? date.TimeRangeDisplay.ALL
                 : this.displayedTimeRange?.selected, custom_error_message: this.custom_error_message, show_all_time: this.show_all_time, onAtuiSubmit: (event) => {
@@ -213,7 +229,7 @@ const AtTimeRangeComponent = class {
     renderAbsoluteTimeMenu() {
         return (index.h("at-menu", { ref: (el) => (this.absoluteTimeMenuEl = el), trigger: "click", width: "fit-content", align: "end", autoclose: false, trigger_id: `${this.instanceId}-abs`, onAtuiMenuStateChange: (event) => {
                 this.onAbsoluteMenuStateChange(event.detail);
-            } }, index.h("at-custom-time-range", { ref: (el) => (this.absoluteTimeRangeEl = el), min_date: this.getLowerLimit(), max_date: this.absoluteMaxDate, default_to_date: this.defaultToDate, default_from_date: this.defaultFromDate, from_date_value: this.getCustomStartAndEndDate(this.displayedTimeRange)
+            } }, index.h("at-custom-time-range", { ref: (el) => (this.absoluteTimeRangeEl = el), min_date: this.getLowerLimit(), max_date: this.absoluteMaxDate, min_seconds: this.min_seconds ?? DEFAULT_ABSOLUTE_MIN_SECONDS, default_to_date: this.defaultToDate, default_from_date: this.defaultFromDate, from_date_value: this.getCustomStartAndEndDate(this.displayedTimeRange)
                 ?.fromDate, to_date_value: this.getCustomStartAndEndDate(this.displayedTimeRange)
                 ?.toDate, lock_end_date_to_now: this.displayedTimeRange?.custom?.lockEndDateToNow, onAtuiSubmit: (event) => {
                 this.absoluteTimeApplied = true;

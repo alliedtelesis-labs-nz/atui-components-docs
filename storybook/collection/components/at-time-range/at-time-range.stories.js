@@ -5,6 +5,7 @@ const Template = (args) => `
         enable_range_limit=${args.enable_range_limit ? true : false}
         enable_relative_time=${args.enable_relative_time !== false}
         ${args.show_all_time ? 'show_all_time' : ''}
+        ${args.min_seconds ? `min_seconds=${args.min_seconds}` : ''}
     />
     <pre id="debug-output" style="margin: 0; padding: 8px; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; white-space: pre-wrap;">Waiting for selection...</pre>
 </div>
@@ -106,3 +107,13 @@ AllPresetsWithinRangeLimit.args = {
     selected_time_range: { selected: { unit: 'DAYS', value: 7 } },
 };
 AllPresetsWithinRangeLimit.play = setProps;
+export const MinimumRange = Template.bind({});
+MinimumRange.args = {
+    enable_range_limit: true,
+    enable_relative_time: true,
+    range_limit: 7,
+    min_seconds: 1800,
+    show_all_time: false,
+    selected_time_range: { selected: { unit: 'HOURS', value: 1 } },
+};
+MinimumRange.play = setProps;

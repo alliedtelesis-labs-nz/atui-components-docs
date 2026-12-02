@@ -1130,7 +1130,7 @@ export namespace Components {
          */
         "min_date": Date;
         /**
-          * Minimum number of seconds for the time range
+          * Shortest range, in seconds, that can be applied
           * @default 60
          */
         "min_seconds": number;
@@ -3798,7 +3798,11 @@ export namespace Components {
          */
         "enable_relative_time": boolean;
         /**
-          * Define the presets for the relative time ranges. Presets longer than the range limit are not shown.
+          * Shortest range, in seconds, that can be selected, whether relative or absolute. When unset, a relative range must be at least 5 minutes and an absolute range at least 1 minute.
+         */
+        "min_seconds"?: number;
+        /**
+          * Define the presets for the relative time ranges. Presets longer than the range limit or shorter than min_seconds are not shown.
           * @default [...AT_DEFAULT_TIME_PRESETS]
          */
         "presets": AtTimePresets[];
@@ -7230,7 +7234,7 @@ declare namespace LocalJSX {
          */
         "min_date"?: Date;
         /**
-          * Minimum number of seconds for the time range
+          * Shortest range, in seconds, that can be applied
           * @default 60
          */
         "min_seconds"?: number;
@@ -9994,11 +9998,15 @@ declare namespace LocalJSX {
          */
         "enable_relative_time"?: boolean;
         /**
+          * Shortest range, in seconds, that can be selected, whether relative or absolute. When unset, a relative range must be at least 5 minutes and an absolute range at least 1 minute.
+         */
+        "min_seconds"?: number;
+        /**
           * Emits an event containing the selected time range when it changes
          */
         "onAtuiTimeChange"?: (event: AtTimeRangeCustomEvent<AtSelectedTimeRangeExtended>) => void;
         /**
-          * Define the presets for the relative time ranges. Presets longer than the range limit are not shown.
+          * Define the presets for the relative time ranges. Presets longer than the range limit or shorter than min_seconds are not shown.
           * @default [...AT_DEFAULT_TIME_PRESETS]
          */
         "presets"?: AtTimePresets[];
@@ -10911,6 +10919,7 @@ declare namespace LocalJSX {
     }
     interface AtTimeRangeAttributes {
         "range_limit": number;
+        "min_seconds": number;
         "enable_relative_time": boolean;
         "custom_error_message": string;
         "show_all_time": boolean;

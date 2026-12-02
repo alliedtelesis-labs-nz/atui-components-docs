@@ -211,7 +211,7 @@ const AtTabs = class {
         }
     }
     render() {
-        return h(Host, { key: '4b6a400d175957ec9d4335aae2fc7bb95be68924' }, this.checkLayoutAndRender());
+        return h(Host, { key: '3274f3e2a30a6461dd676f545edebfee676a7c31' }, this.checkLayoutAndRender());
     }
     static get watchers() { return {
         "active_tab": [{

@@ -1,6 +1,6 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-CV_ruOkk.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
-import { f as fetchTranslations } from './translation-DBVyacvU.js';
+import { f as fetchTranslations } from './translation-CL8FwwhB.js';
 import { a as agGridColumnId, r as resolveCellSearchText } from './ag-grid-column-id-CLcRs3DE.js';
 import { A as AvailableCells, a as AvailableHeaders } from './index-CXLyuXhr.js';
 import { at_checkbox_cell as AtCheckboxCellComponent } from './at-checkbox-cell.entry.js';
@@ -171,8 +171,8 @@ const AtCheckboxGroup = class {
         const classname = getLayoutClassname({
             layout: this.layout,
         });
-        return (h(Host, { key: '8c22af4ba82ea779594c840e55c37715d9612bfb', role: "group", "aria-label": this.label, "aria-description": this.info_text, class: "flex w-full flex-col" }, h("div", { key: '12041a3dd844487693ae1480f388a8547de4e15e', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: '1444d3f9de4374a26c91c58ea217ab21c1fd54c4', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: 'f7852989924bdc7a0de5438cb8b5036403eb84a3', label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (h("span", { key: '0e03b5b128058c8c13cc8ece3241bd60587408ab', class: "text-muted inline-block text-xs leading-tight", "data-name": "checkbox-group-hint" }, this.hint_text))), h("div", { key: '9e308a1a6910ea8e165b34f77e1fb25399652b4c', class: classname, "data-name": "checkbox-group-options" }, h("slot", { key: '2ca58bc8370677be03e4c302d22ad495295783e1' }), this.getCheckBoxes &&
-            this.getCheckBoxes.map((checkbox) => (h("div", { class: "flex" }, checkbox)))), this.error_text && this.invalid && (h("span", { key: '708707771569e7adaa8b4ce141d51b5a2e82ae06', class: "text-error text-sm", "data-name": "checkbox-group-error-text" }, this.error_text))));
+        return (h(Host, { key: '1cf4f188e5229aa59202ec049b6b57ca1e44e063', role: "group", "aria-label": this.label, "aria-description": this.info_text, class: "flex w-full flex-col" }, h("div", { key: 'ee79c2ac62f1261f03cee1bd30a1f41992789352', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: 'f6d0eb0643189c1c84d31989c6f05033679eca8f', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: '74c8c95f6a291d838794a733d11dc42330367044', label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (h("span", { key: '50aef94404b10a43a6316aa5146cca71201863cd', class: "text-muted inline-block text-xs leading-tight", "data-name": "checkbox-group-hint" }, this.hint_text))), h("div", { key: 'e9a3a6f8fca3e8ef75fb8fcd59b626b2af684221', class: classname, "data-name": "checkbox-group-options" }, h("slot", { key: 'aba3e368dce45fe26ba814f4c1ac1abd1c266467' }), this.getCheckBoxes &&
+            this.getCheckBoxes.map((checkbox) => (h("div", { class: "flex" }, checkbox)))), this.error_text && this.invalid && (h("span", { key: 'cf71e8cf3fc4c87d50c9ee59001c7e6134a8ed5f', class: "text-error text-sm", "data-name": "checkbox-group-error-text" }, this.error_text))));
     }
     static get watchers() { return {
         "disabled": [{
@@ -242,7 +242,7 @@ const AtColumnManagerComponent = class {
         this.checkedColumns = selectedColumns;
     }
     render() {
-        return (h("at-menu", { key: '27c444f9a228fe7ab87c04621e62f401492c2e3d', autoclose: false, width: "fit-content", position: "bottom", align: "end" }, h("div", { key: '91a70f3617f2f0915808d92d7874e2b70a0d346f', slot: "menu-trigger" }, h("at-tooltip", { key: '23e285e729b2edf7cdcc1b787014a3b8f9057b9c', position: "top" }, h("at-button", { key: 'a60b997ad41175dd3e5768a2a365ae50143ed775', slot: "tooltip-trigger", type: "secondaryText", "data-name": "column-manager-trigger", "aria-label": this.translations.ATUI.TABLE.MANAGE_COLUMNS }, h("at-icon", { key: '8dc28ba57514ba76ef04a31e74db4cfcfdda68f1', slot: "icon", name: "column" })), h("span", { key: '818f847c149531581ffe8772daba5a42e0c201fa' }, this.translations.ATUI.TABLE.MANAGE_COLUMNS))), h("at-checkbox-group", { key: 'f72e78a56c4a3886af2a9a88e0fa96bb1e56d298', class: "w-fit", options: this.col_defs
+        return (h("at-menu", { key: '67caaf99a162ebce3f97f035b089b278164b2c18', autoclose: false, width: "fit-content", position: "bottom", align: "end" }, h("div", { key: '72a697ee5e62233014e36eb62c17f52b05cbdeda', slot: "menu-trigger" }, h("at-tooltip", { key: '00d7fd582e9dc7039b16533e6006aeb69d4b2cd7', position: "top" }, h("at-button", { key: '345b699c2c0cc44dbd785bb0f2a83148b92210fa', slot: "tooltip-trigger", type: "secondaryText", "data-name": "column-manager-trigger", "aria-label": this.translations.ATUI.TABLE.MANAGE_COLUMNS }, h("at-icon", { key: '193f5661cab9c6a388d9bdd8b1b3881d82bc31e8', slot: "icon", name: "column" })), h("span", { key: '16d64ae2bfaad783c1766699bcf75dba961d7b42' }, this.translations.ATUI.TABLE.MANAGE_COLUMNS))), h("at-checkbox-group", { key: '8ac6eeefca8d783a9b03d7154ddada655b9a1089', class: "w-fit", options: this.col_defs
                 ? this.col_defs
                     .filter((colDef) => colDef.headerName &&
                     colDef.headerName.trim() !== '')
@@ -49599,7 +49599,7 @@ const AtTableComponent = class {
         return this.agGrid;
     }
     render() {
-        return (h(Host, { key: '6d59903f47a1a525b427ed4faefe240a53c6ec76', class: {
+        return (h(Host, { key: '56166a1b3ea98ba214b3c4be972bb29546af6597', class: {
                 'ag-theme-atui': true,
                 'ag-theme-atui--has-rows': this.hasDisplayedRows,
             }, style: this.emptyStateHeight
@@ -49728,7 +49728,7 @@ const AtTableActionsComponent = class {
         });
     }
     render() {
-        return (h(Host, { key: '2096998614f4cce372b1acf15e95790d19be4917', class: "relative flex flex-col gap-8 pt-8 pb-8" }, h("div", { key: 'a2ba2aa71f20b8e0c6497a3486fcf5fcefcc5c3c', class: "flex justify-between" }, h("div", { key: '1781c0f6bedd1c223e336ba64b0bea217acf17ae', class: "flex flex-wrap items-end gap-8" }, h("slot", { key: '03f5fffae4e80dad8af261f863c715547f37d7a3', name: "search" }), h("slot", { key: 'a73a218aedc429494a77c650bd0dae3a21a77da7', name: "filter-bar" })), h("div", { key: '6f601cf61c4e9a0b430243309f9cfe6bd17d82e8', class: "flex items-center gap-4" }, h("slot", { key: '422df17dada4ca1875b91b2ecc9a70e319125fa0', name: "reload-button" }), h("slot", { key: '3780f2976d7aab97c7007f3a3b2aa1be8db6116e', name: "export-menu" }), h("slot", { key: '8ab9dc9774e98642925867ded703de4df3a219ca', name: "column-manager" }), h("slot", { key: '1933bd7fab645330828a098ed75239b7716bf3ff', name: "leading-actions" }), h("slot", { key: '45c49c8e521bcce759233d0148dcbfb0875a1c66', name: "actions" }))), h("slot", { key: '03b8629454b34e9ade52a93a7504c9dc126dc07c', name: "filters" })));
+        return (h(Host, { key: 'a83ff0b187c8485ce6b635a1074c17f5378a4a06', class: "relative flex flex-col gap-8 pt-8 pb-8" }, h("div", { key: 'fa771531cd43a689c9f7d1707e96a524890f57ba', class: "flex justify-between" }, h("div", { key: 'f14554c935402843038a8488e26ec62150f973db', class: "flex flex-wrap items-end gap-8" }, h("slot", { key: '00b01bb3e0563bf9ebd9a2eaabc8f415ec9f1636', name: "search" }), h("slot", { key: '39086666938b19b619e7153f6549f88d8e54c6ee', name: "filter-bar" })), h("div", { key: 'b8244b18df65bcad389fc76f44972a9998b5b993', class: "flex items-center gap-4" }, h("slot", { key: 'b856c1bf73d5529503a1fbe5ad47800156f46eee', name: "reload-button" }), h("slot", { key: '315b3701d86aac3a6362229570076627090ae4d4', name: "export-menu" }), h("slot", { key: 'd5b9efbe2a280c171d3185006a11f94fcf5df711', name: "column-manager" }), h("slot", { key: '1e0596e2456c9a517494c7eee4426dda3e13a621', name: "leading-actions" }), h("slot", { key: '4d6bf155c2ba750ecb71221571e2b076b08770db', name: "actions" }))), h("slot", { key: '6edbb32a9c3ff8a7e9c5431e2a47ed7f8fd074a8', name: "filters" })));
     }
 };
 

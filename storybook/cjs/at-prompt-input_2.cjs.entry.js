@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-nAdgHa5m.js');
-var translation = require('./translation-fpIpZ4Cp.js');
+var translation = require('./translation-BX8fmLr0.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var prompt = require('./prompt-DoMXcdvl.js');
 
@@ -186,14 +186,14 @@ const AtPromptInputComponent = class {
             invalid: this.invalid,
             disabled: this.disabled,
         });
-        return (index.h(index.Host, { key: 'b421963b931df8b02eff954df09b6c30fa862c76', id: this.inputId + '-container', class: "w-full px-16" }, index.h("div", { key: '98aed7a234535be600a7558644227812c1530ea8', class: "flex flex-col empty:hidden" }, index.h("slot", { key: '52d8c0460cdce4f05de3b83d0332a5bdff72486c', name: "label" }), (this.label || this.info_text) && (index.h("at-form-label", { key: 'f08cbc42ce098795ef0ecf25732a67c0a376f2a7', label: this.label, for: this.inputId, info_text: this.info_text, "data-name": "prompt-input-label" })), this.hint_text && (index.h("span", { key: 'a79d88a3c181caa27367da3d3e55bae10daeb2a4', class: "text-muted mb-8 inline-block text-xs leading-tight", "data-name": "prompt-input-hint" }, this.hint_text))), index.h("div", { key: '518497f21aa082b49e8ad9f5622ca6d993d97331', class: containerClass }, index.h("textarea", { key: 'c015eb96596b086941ce8a0bdd04e65f777925f4', class: inputClass, disabled: this.disabled, id: this.inputId, "aria-label": this.aria_label ??
+        return (index.h(index.Host, { key: 'efb7507093cff58a618f5310c9875eeabc2c5717', id: this.inputId + '-container', class: "w-full px-16" }, index.h("div", { key: '439ad4d39c6de9f6f223e2d56a66d0aa386bf0de', class: "flex flex-col empty:hidden" }, index.h("slot", { key: 'a9308be364519368d6a4887580dc868d1c6b8545', name: "label" }), (this.label || this.info_text) && (index.h("at-form-label", { key: '046b97f6e0089ba8c21a36b3a4e18189dc669d19', label: this.label, for: this.inputId, info_text: this.info_text, "data-name": "prompt-input-label" })), this.hint_text && (index.h("span", { key: '00ace497daa1b739e699fdd69276f4b9fe3c74a6', class: "text-muted mb-8 inline-block text-xs leading-tight", "data-name": "prompt-input-hint" }, this.hint_text))), index.h("div", { key: '53a2fada3575f55bb743f939bcb1a092144ce47e', class: containerClass }, index.h("textarea", { key: '1ca9e0cbd3abc26b4d7f2a9841c57e549d478ccf', class: inputClass, disabled: this.disabled, id: this.inputId, "aria-label": this.aria_label ??
                 (this.label ? undefined : this.placeholder), placeholder: this.placeholder, onInput: (event) => this.handleInput(event), onKeyDown: (event) => this.handleKeyDown(event), value: this.value, ref: (el) => (this.textareaEl = el), style: {
                 minHeight: '44px',
                 maxHeight: this.max_height + 'px',
                 overflow: 'auto',
-            }, "data-name": "prompt-input" }), index.h("div", { key: '4c40474a646cad23fb1a68ec2808fa15d709438c', class: "flex w-full items-center justify-between gap-1" }, index.h("div", { key: '1701b0f1a89f247a4c71f36be319ab619bd58383', class: "flex items-center gap-4" }, index.h("slot", { key: '1a51825a6173df7b9605f850a22b4ae6f70bda41', name: "actions-left" })), index.h("div", { key: 'f0193b853f5f9581f7e5c275575ea2b596f74702', class: "flex items-center gap-4 self-end" }, index.h("slot", { key: '3b63830bf1df81c41cecacffa6e793642ff59584', name: "actions-right" }), index.h("at-button", { key: 'ed15b3faa7cc732cb22c4eeeffdc819b0f6bf87f', class: "rounded-lg", size: "sm", type: "primary", disabled: !canSend, "aria-label": this.in_progress
+            }, "data-name": "prompt-input" }), index.h("div", { key: '23b0afe4700084cd8818d23b42fecbea0ad38d26', class: "flex w-full items-center justify-between gap-1" }, index.h("div", { key: 'dfb5a5692bbb877e2fe4dc2a58f241c134b1acc6', class: "flex items-center gap-4" }, index.h("slot", { key: 'a90107d1a3647c7481c23cb1e767fe216f5049d1', name: "actions-left" })), index.h("div", { key: '7d8b9fa46dca4867da6bd8ad4a9d1382ba1ce3d0', class: "flex items-center gap-4 self-end" }, index.h("slot", { key: 'a9809a73f7f3e4a6f942a9fdcb33226cc0aafdbe', name: "actions-right" }), index.h("at-button", { key: '25b14d8435d1adbbae66f2355e1563a4720380d2', class: "rounded-lg", size: "sm", type: "primary", disabled: !canSend, "aria-label": this.in_progress
                 ? this.translations.ATUI.PROMPT.STOP
-                : this.translations.ATUI.PROMPT.SEND, onAtuiClick: () => this.sendMessage(), "data-name": "prompt-send-button" }, index.h("at-icon", { key: 'f58576cfb7c1935dd32b56a443c0212cb1dfead1', slot: "icon", name: this.in_progress ? 'stop' : 'send' }))))), index.h("slot", { key: 'ecc6706a7eea9fec44723abc51347bee242f355c', name: "footer" }), this.invalid && (index.h("span", { key: 'd424bd417143d305e1cbda457411c52893787d86', class: "text-error-foreground text-xs", "data-name": "error-text" }, this.error_text
+                : this.translations.ATUI.PROMPT.SEND, onAtuiClick: () => this.sendMessage(), "data-name": "prompt-send-button" }, index.h("at-icon", { key: 'b38c25b5ae2818412e42ad4d9f425236ac59db92', slot: "icon", name: this.in_progress ? 'stop' : 'send' }))))), index.h("slot", { key: '979b99a519c597ce260c1ea6849ef97d930293fc', name: "footer" }), this.invalid && (index.h("span", { key: '836762bb96bfd66e4f356939b68a5736d74db5e3', class: "text-error-foreground text-xs", "data-name": "error-text" }, this.error_text
             ? this.error_text
             : this.translations.ATUI.PROMPT.ERROR_MESSAGE))));
     }
@@ -435,7 +435,7 @@ const AtPromptThread = class {
     }
     render() {
         const hasMessages = this.messages && this.messages.length > 0;
-        return (index.h(index.Host, { key: 'd8a02bca795ccd903e05bcde8920aa13c8362764', class: "block h-full", "data-name": "thread-container" }, index.h("div", { key: '1c05138664b61edadf210d8d4d41952c075d03e1', class: "flex h-full flex-col gap-16 overflow-y-auto scroll-smooth", ref: (el) => (this.scrollContainer = el), "data-name": "scroll-container" }, !hasMessages ? (index.h("slot", { name: "thread-empty-state" })) : (index.h("div", { "data-name": "thread-messages-container", class: "flex flex-col gap-16" }, this.renderMessages(), this.renderLoadingIndicator())), index.h("slot", { key: '8ddf6d271763fbac261ebdb7ab1d46b47edb85dc', name: "thread-messages" }))));
+        return (index.h(index.Host, { key: 'd1533932d70cf062bbfb248c02c257cb704641b5', class: "block h-full", "data-name": "thread-container" }, index.h("div", { key: 'bf5aabb631e94fa0e79d5d2e0c909e8b629cf4be', class: "flex h-full flex-col gap-16 overflow-y-auto scroll-smooth", ref: (el) => (this.scrollContainer = el), "data-name": "scroll-container" }, !hasMessages ? (index.h("slot", { name: "thread-empty-state" })) : (index.h("div", { "data-name": "thread-messages-container", class: "flex flex-col gap-16" }, this.renderMessages(), this.renderLoadingIndicator())), index.h("slot", { key: '234315288ff653b3fe891056ef2c3e9de8986965', name: "thread-messages" }))));
     }
     static get watchers() { return {
         "conversation_id": [{

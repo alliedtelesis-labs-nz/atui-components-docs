@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-nAdgHa5m.js');
-var translation = require('./translation-fpIpZ4Cp.js');
+var translation = require('./translation-BX8fmLr0.js');
 
 /**
  * utils.ts 12.4.1
@@ -6740,7 +6740,7 @@ const AtDashboard = class {
     }
     render() {
         const labels = this.translations.ATUI;
-        return (index.h("div", { key: '0aedbbab017ae4a0b60e7885d2668ff2f75f4e31', class: "grid-stack", ref: (el) => (this.gridContainerRef = el) }, this.widget_items.map((widget) => (index.h("div", { class: "grid-stack-item", id: widget.id, key: widget.id }, index.h("div", { class: "grid-stack-item-content" }, !this.read_only && (index.h("div", { class: "absolute top-0 right-0 z-10" }, index.h("at-menu", null, index.h("at-button", { slot: "menu-trigger", type: "secondaryText", "aria-label": labels.DASHBOARD.WIDGET_ACTIONS }, index.h("at-icon", { slot: "icon", name: "overflow_menu" })), index.h("div", { class: "flex min-w-[140px] flex-col py-1" }, index.h("at-menu-item", { label: labels.EDIT, onAtuiClick: () => {
+        return (index.h("div", { key: 'f87835a96d923d0c9c8232aa55078011ecd669df', class: "grid-stack", ref: (el) => (this.gridContainerRef = el) }, this.widget_items.map((widget) => (index.h("div", { class: "grid-stack-item", id: widget.id, key: widget.id }, index.h("div", { class: "grid-stack-item-content" }, !this.read_only && (index.h("div", { class: "absolute top-0 right-0 z-10" }, index.h("at-menu", null, index.h("at-button", { slot: "menu-trigger", type: "secondaryText", "aria-label": labels.DASHBOARD.WIDGET_ACTIONS }, index.h("at-icon", { slot: "icon", name: "overflow_menu" })), index.h("div", { class: "flex min-w-[140px] flex-col py-1" }, index.h("at-menu-item", { label: labels.EDIT, onAtuiClick: () => {
                 this.editItem.emit(widget);
             } }), index.h("at-menu-item", { label: labels.DELETE, onAtuiClick: () => {
                 this.removeWidget(widget);

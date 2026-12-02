@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-nAdgHa5m.js');
-var translation = require('./translation-fpIpZ4Cp.js');
+var translation = require('./translation-BX8fmLr0.js');
 
 const AtPromptContainer = class {
     constructor(hostRef) {
@@ -213,7 +213,7 @@ const AtPromptContainer = class {
         return (index.h("div", { class: "p-4" }, index.h("at-prompt-input", { ref: (el) => (this.inputComponent = el), placeholder: this.placeholder, in_progress: this.loading, max_length: this.max_message_length, error_text: this.error_text, "data-name": "prompt-container-input", onAtSubmit: (event) => this.handleSubmit(event.detail), onAtStop: () => this.handleStop() })));
     }
     render() {
-        return (index.h(index.Host, { key: '6648ea56b7e4b1e3dd4687cd18653e4c455aadd1', class: "flex h-full w-full flex-col overflow-hidden", "data-name": "prompt-container" }, this.renderHeader(), index.h("slot", { key: 'c95d57f8e7fdbdb613c3bdec690f53b9e6d82e53', name: "prompt-container-header" }), index.h("div", { key: 'a6ca61c9fe66ffb9f1378b09ab7e7046b0cd1a9b', class: "min-h-0 flex-1", "data-name": "thread-wrapper" }, index.h("at-prompt-thread", { key: '17dc97708c1c7ad0443b0f9375482dcd75b0cb0d', chatbot_title: this.chatbot_title, messages: this.messages, loading: this.loading, auto_scroll: true, enable_vote: this.enable_vote, enable_copy: this.enable_copy, enable_edit: this.enable_edit, response_animation: this.response_animation, "data-name": "container-thread" })), index.h("div", { key: '14b9d4d3bb8048a6a17c1d65af01956fed0225d4', class: "flex flex-col gap-4" }, this.renderFooter(), index.h("slot", { key: '0fd69e67894b8c2abb24bf96cd33b9b10505242b', name: "prompt-container-footer" }))));
+        return (index.h(index.Host, { key: 'cf533b45cabd89222b3d142aa5605debf9100ce8', class: "flex h-full w-full flex-col overflow-hidden", "data-name": "prompt-container" }, this.renderHeader(), index.h("slot", { key: '503bcbec1bd2117d863ea59432f377efd3cf53a9', name: "prompt-container-header" }), index.h("div", { key: '2801e196d8b26d926b3a4e590d0fa983fa6171d0', class: "min-h-0 flex-1", "data-name": "thread-wrapper" }, index.h("at-prompt-thread", { key: '5faff787ac4a3c4569f7abeb957c92bb4557f380', chatbot_title: this.chatbot_title, messages: this.messages, loading: this.loading, auto_scroll: true, enable_vote: this.enable_vote, enable_copy: this.enable_copy, enable_edit: this.enable_edit, response_animation: this.response_animation, "data-name": "container-thread" })), index.h("div", { key: '1c2ef99eaa86f1da84557ca7bbffbc24188d65f1', class: "flex flex-col gap-4" }, this.renderFooter(), index.h("slot", { key: '006ee5b4fc8a5d3ecfddb01f2e81eb2db7d8aae2', name: "prompt-container-footer" }))));
     }
 };
 

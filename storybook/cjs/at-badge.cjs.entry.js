@@ -65,7 +65,7 @@ const AtBadgeComponent = class {
         return badgeVariants.size[this.size];
     }
     render() {
-        return (index.h(index.Host, { key: 'b1af0d39d51fdd649ad9ca2a36a78b5f38c7daf3', class: `${this.baseClasses} ${this.variantClasses} ${this.sizeClasses}` }, index.h("slot", { key: 'c1dc20789d3c3fbd6a3c1e80eca3987e8a740061', name: "icon" }), index.h("span", { key: '3d9a3d2c106ff13400adfbbb0e02110ba4d338e6', "data-name": "badge-label" }, this.label), index.h("slot", { key: 'd8bbebdab9cfd17441d134b1c3e0be242ccb44d4' })));
+        return (index.h(index.Host, { key: '4a959fc3339a7f7537207507f0a7023e9e67a3cf', class: `${this.baseClasses} ${this.variantClasses} ${this.sizeClasses}` }, index.h("slot", { key: 'aeb8052fd4991de587559731e87c3b063da8d1e5', name: "icon" }), index.h("span", { key: '4db2dbdc0e41db85c1c0276181c0ace8c4b87a3f', "data-name": "badge-label" }, this.label), index.h("slot", { key: '19dce819d646fd643d057bacf9cf676e9591f4b8' })));
     }
 };
 

@@ -2,10 +2,10 @@
 
 var index = require('./index-nAdgHa5m.js');
 var atTimeDate_util = require('./at-time-date.util-6Fmc04Ie.js');
-var translation = require('./translation-fpIpZ4Cp.js');
+var translation = require('./translation-BX8fmLr0.js');
 var timeDatePresentation_util = require('./time-date-presentation.util-CBDuvYdu.js');
+var timeRangeLabel_util = require('./time-range-label.util-3d9f0OjA.js');
 var date = require('./date-DDRmOnS1.js');
-var timeRangeLabel_util = require('./time-range-label.util-BR6KvMfz.js');
 require('./at-time-range.models-BPZ2R6EI.js');
 
 const AtCustomTimeRangeComponent = class {
@@ -19,7 +19,7 @@ const AtCustomTimeRangeComponent = class {
      */
     can_set_time = true;
     /**
-     * Minimum number of seconds for the time range
+     * Shortest range, in seconds, that can be applied
      */
     min_seconds = 60;
     /**
@@ -204,8 +204,13 @@ const AtCustomTimeRangeComponent = class {
             return false;
         return from >= to;
     }
+    get isRangeTooShort() {
+        const from = this.getCustomFromDateTime().getTime();
+        const to = this.getCustomToDateTime().getTime();
+        return from < to && to - from < this.min_seconds * 1000;
+    }
     get isRangeInvalid() {
-        return this.isFromDateAfterToDate;
+        return this.isFromDateAfterToDate || this.isRangeTooShort;
     }
     get toTimeMin() {
         this.updateMinMaxFlags();
@@ -253,22 +258,22 @@ const AtCustomTimeRangeComponent = class {
         this.savedInitialState();
     }
     render() {
-        return (index.h("div", { key: 'a4be8a134015cd7cdd03ae1de1acd15dae417639', class: "flex w-fit flex-col gap-8" }, index.h("h5", { key: '542c857f1f0ef7c4e03342710e6c9a92fe358128', class: "text-h5 text-foreground p-12 font-medium" }, this.translations.ATUI.TIME.SELECT_ABSOLUTE_TIME), index.h("div", { key: '54c75672b349ba732410ce9ebe8ae0d64f05c397', class: "grid grid-cols-2 gap-16 px-12" }, index.h("div", { key: 'b9d7d857d5b33551c06e6064dca50145096c58c3', class: "flex-fill flex flex-col gap-8" }, index.h("at-input-date", { key: '289fa464435d29af0662c65eb41e0ba9ca0228e6', class: "w-full", label: this.translations.ATUI.TIME.FROM_DATE, value: this.from_date_value, min_date: this.min_date, max_date: this.max_date, invalid: this.isFromDateAfterToDate, onAtuiChange: (event) => {
+        return (index.h("div", { key: '55cd0eb23407b41951d2c9e35e310ee117138e6f', class: "flex w-fit flex-col gap-8" }, index.h("h5", { key: '0b94ac782e10db81ad5e8dca951f7be429fc7c41', class: "text-h5 text-foreground p-12 font-medium" }, this.translations.ATUI.TIME.SELECT_ABSOLUTE_TIME), index.h("div", { key: '2dc0dac647d42b278c027fd744b3de3a50fc9ca3', class: "grid grid-cols-2 gap-16 px-12" }, index.h("div", { key: '57a5f83237245cc39254b817004637d08dd25005', class: "flex-fill flex flex-col gap-8" }, index.h("at-input-date", { key: '9cffea6927fe1a2d97587108ce7e9564c8f3775e', class: "w-full", label: this.translations.ATUI.TIME.FROM_DATE, value: this.from_date_value, min_date: this.min_date, max_date: this.max_date, invalid: this.isFromDateAfterToDate, onAtuiChange: (event) => {
                 this.from_date_value = event.detail;
-            } }), this.can_set_time && (index.h("at-input-time", { key: '5adff16012e7d6ea74c823f88495766d9d448ecc', class: "w-full", label: this.translations.ATUI.TIME.FROM_TIME, value: this.fromTime, min: this.fromTimeMin, max: this.fromTimeMax, onAtuiChange: (event) => {
+            } }), this.can_set_time && (index.h("at-input-time", { key: 'cc1e54879a6f6c0ea6cdbdd3b4f5458772230ca5', class: "w-full", label: this.translations.ATUI.TIME.FROM_TIME, value: this.fromTime, min: this.fromTimeMin, max: this.fromTimeMax, onAtuiChange: (event) => {
                 if (event.detail) {
                     this.from_date_value = atTimeDate_util.dayjs(`${this.fromDate} ${event.detail}`, 'YYYY-MM-DD HH:mm').toDate();
                 }
-            } }))), index.h("div", { key: '179897485b2d0eda312039233fa6525765ed69a2', class: "flex-fill flex flex-col gap-8" }, index.h("at-input-date", { key: '344b65f3ac871d63313cfb240e9ea539cc3f9c7f', class: "w-full", label: this.translations.ATUI.TIME.TO_DATE, value: this.to_date_value, min_date: this.min_date, max_date: this.max_date, invalid: this.isFromDateAfterToDate, disabled: this.lock_end_date_to_now, onAtuiChange: (event) => {
+            } }))), index.h("div", { key: '4ea861d488efb7fc62748a81b9bf6c24c3c3a4e2', class: "flex-fill flex flex-col gap-8" }, index.h("at-input-date", { key: '57c37fa0e5651e646f748f2324573a74f1722e39', class: "w-full", label: this.translations.ATUI.TIME.TO_DATE, value: this.to_date_value, min_date: this.min_date, max_date: this.max_date, invalid: this.isFromDateAfterToDate, disabled: this.lock_end_date_to_now, onAtuiChange: (event) => {
                 this.to_date_value = event.detail;
-            } }), this.can_set_time && (index.h("at-input-time", { key: '215297a6c8a2e01379d2321a3c60b00890232ee4', class: "w-full", label: this.translations.ATUI.TIME.TO_TIME, value: this.toTime, min: this.toTimeMin, max: this.toTimeMax, disabled: this.lock_end_date_to_now, onAtuiChange: (event) => {
+            } }), this.can_set_time && (index.h("at-input-time", { key: 'b38d8157ed9a27052fb4b44b092f380489f15692', class: "w-full", label: this.translations.ATUI.TIME.TO_TIME, value: this.toTime, min: this.toTimeMin, max: this.toTimeMax, disabled: this.lock_end_date_to_now, onAtuiChange: (event) => {
                 if (event.detail) {
                     this.to_date_value = atTimeDate_util.dayjs(`${this.toDate} ${event.detail}`, 'YYYY-MM-DD HH:mm').toDate();
                 }
-            } })))), index.h("div", { key: '21bbc14aaf6f3acde81d53c684fa56e72c9f8f43', class: "align-center rounded-input my-8 flex flex-row justify-between gap-8 px-12" }, index.h("div", { key: 'c7f9e77067a9bd8986aaa022237703e48566a5ab', class: "flex flex-col" }, index.h("label", { key: '3f7b840905f19576cf509d3469ce2d9df265f310', class: "c-form__label" }, this.translations.ATUI.TIME
-            .SET_END_DATE_AND_TIME_TO_NOW), index.h("span", { key: 'c84821773a403b999b0b28dcfd6f4ad3002007b3', class: "text-secondary text-xs" }, this.translations.ATUI.TIME
-            .SET_END_DATE_AND_TIME_TO_NOW_DESCRIPTION)), index.h("at-toggle-switch", { key: '7bf6589178d158d8188fd75784629b9af593f770', value: this.lock_end_date_to_now, onChange: () => this.setDateNow(), ref: (el) => (this.setDateNowSwitch = el) })), this.isFromDateAfterToDate && (index.h("div", { key: '5cf16c104d59d4fad3e12d64b1e6e459feea5a6f', class: "flex flex-col gap-4 px-12" }, index.h("span", { key: '9f0ae2a10bf7b8bbbe74f11815b17c9d26f4d8e6', class: "text-error text-sm", "data-name": "custom-time-range-error-from" }, this.translations.ATUI.TIME.VALIDATION
-            .FROM_MUST_BE_BEFORE_TO))), index.h("div", { key: 'e970e9bad066c2d1cafecdae50f96b1ff6f15dde', class: "flex flex-row justify-between p-8" }, index.h("at-button", { key: 'b729c7d883e138bc860c084700a850a388c12b5c', type: "secondaryOutline", "data-name": "custom-time-range-clear", label: this.translations.ATUI.CLEAR_SELECTION, onAtuiClick: () => this.clearSelection() }), index.h("div", { key: '95684a6406948096ba12c01a5679c828485fb40b', class: "flex flex-row gap-8" }, index.h("at-button", { key: '2283bd99b7970f91f343d35d83965ba6c6b5bf76', type: "secondaryOutline", "data-name": "custom-time-range-cancel", label: this.translations.ATUI.CANCEL, onAtuiClick: () => this.handleCancel() }), index.h("at-button", { key: 'b723cf3877e109d956128eee1af0a5efbda1c9e7', "data-name": "custom-time-range-apply", label: this.translations.ATUI.APPLY, disabled: this.isRangeInvalid, onAtuiClick: () => this.handleSubmit() })))));
+            } })))), index.h("div", { key: 'b751adfa72fee8c85d58e898b45b294305cd0351', class: "align-center rounded-input my-8 flex flex-row justify-between gap-8 px-12" }, index.h("div", { key: '9bfc96507523867ccc98c34203f190e035d449fb', class: "flex flex-col" }, index.h("label", { key: '8cdb40301ffd0d47a2763624b827bdaa3061e860', class: "c-form__label" }, this.translations.ATUI.TIME
+            .SET_END_DATE_AND_TIME_TO_NOW), index.h("span", { key: 'f9ae6173c00b210236960ebf0ae20fef12a48315', class: "text-secondary text-xs" }, this.translations.ATUI.TIME
+            .SET_END_DATE_AND_TIME_TO_NOW_DESCRIPTION)), index.h("at-toggle-switch", { key: '4b1ef3f2e6163f92a3a2fbbfb1c566782429d269', value: this.lock_end_date_to_now, onChange: () => this.setDateNow(), ref: (el) => (this.setDateNowSwitch = el) })), this.isFromDateAfterToDate && (index.h("div", { key: '8876e00dc6e34b4dc417ff200df8a515d64d1115', class: "flex flex-col gap-4 px-12" }, index.h("span", { key: '364f4a45c9e850a0a3636b32c355bd094293ed9d', class: "text-error text-sm", "data-name": "custom-time-range-error-from" }, this.translations.ATUI.TIME.VALIDATION
+            .FROM_MUST_BE_BEFORE_TO))), this.isRangeTooShort && (index.h("div", { key: '2e390777941d1e1656a2a22ef55a1909e0772dba', class: "flex flex-col gap-4 px-12" }, index.h("span", { key: '3a77260445fde1b6d1471433244b327eb24721a5', class: "text-error text-sm", "data-name": "custom-time-range-error-too-short" }, this.translations.ATUI.TIME.VALIDATION.RANGE_TOO_SHORT.replace('{min}', timeRangeLabel_util.atFormatDuration(this.min_seconds))))), index.h("div", { key: 'ac80000dcbfd4c5a4526b4853f6ede01fa4032a2', class: "flex flex-row justify-between p-8" }, index.h("at-button", { key: '4e9741a934669922246c486e080eef2722e5cec3', type: "secondaryOutline", "data-name": "custom-time-range-clear", label: this.translations.ATUI.CLEAR_SELECTION, onAtuiClick: () => this.clearSelection() }), index.h("div", { key: '2e9693b4a56f67c16d2419af99641b98c69f21bc', class: "flex flex-row gap-8" }, index.h("at-button", { key: 'dc90b14e983efb569d8018bdbd8914d64aa340e9', type: "secondaryOutline", "data-name": "custom-time-range-cancel", label: this.translations.ATUI.CANCEL, onAtuiClick: () => this.handleCancel() }), index.h("at-button", { key: '456f55614f5e869d7dd68a3439dfedb1371ff22b', "data-name": "custom-time-range-apply", label: this.translations.ATUI.APPLY, disabled: this.isRangeInvalid, onAtuiClick: () => this.handleSubmit() })))));
     }
     static get watchers() { return {
         "min_date": [{
@@ -410,16 +415,6 @@ const AtTimeWithUnitComponent = class {
         this.validateInput();
         this.startDate = this.getRelativeDate()?.startDate;
     }
-    formatDuration(seconds) {
-        const days = Math.floor(seconds / 86400);
-        const hours = Math.floor((seconds % 86400) / 3600);
-        const mins = Math.floor((seconds % 3600) / 60);
-        if (days > 0)
-            return hours > 0 ? `${days}d ${hours}hr` : `${days}d`;
-        if (hours > 0)
-            return mins > 0 ? `${hours}hr ${mins}min` : `${hours}hr`;
-        return `${mins}min`;
-    }
     getMaxSeconds() {
         return this.min_date
             ? atTimeDate_util.AtTimeDateUtil.getSecondsAgoFromDate(this.min_date)
@@ -448,13 +443,13 @@ const AtTimeWithUnitComponent = class {
             const minTimeValue = this.getMinTimeValue();
             if (this.timeValue > maxTimeValue) {
                 this.errorText = this.translations
-                    ? this.translations.ATUI.TIME.VALIDATION.MAX_NUMBER.replace('{lowerThanValue}', this.formatDuration(maxSeconds))
-                    : `Please enter a value lower than ${this.formatDuration(maxSeconds)}`;
+                    ? this.translations.ATUI.TIME.VALIDATION.MAX_NUMBER.replace('{lowerThanValue}', timeRangeLabel_util.atFormatDuration(maxSeconds))
+                    : `Please enter a value lower than ${timeRangeLabel_util.atFormatDuration(maxSeconds)}`;
             }
             else if (this.timeValue < minTimeValue) {
                 this.errorText = this.translations
-                    ? this.translations.ATUI.TIME.VALIDATION.MIN_NUMBER.replace('{min}', this.formatDuration(this.min_seconds))
-                    : `Please enter a value larger than ${this.formatDuration(this.min_seconds)}`;
+                    ? this.translations.ATUI.TIME.VALIDATION.MIN_NUMBER.replace('{min}', timeRangeLabel_util.atFormatDuration(this.min_seconds))
+                    : `Please enter a value larger than ${timeRangeLabel_util.atFormatDuration(this.min_seconds)}`;
             }
             else {
                 this.errorText = '';
@@ -482,15 +477,17 @@ const AtTimeWithUnitComponent = class {
             return atTimeDate_util.AtTimeDateUtil.getRelativeDateRange(this.selectedTime);
         }
     }
-    getVisibleCommonOptionsWithinRangeLimit() {
+    getVisibleCommonOptions() {
         if (!this.common_options) {
             return [];
         }
-        if (!this.min_date) {
-            return this.common_options;
-        }
-        const maxSeconds = atTimeDate_util.AtTimeDateUtil.getSecondsAgoFromDate(this.min_date);
-        return this.common_options.filter((option) => atTimeDate_util.AtTimeDateUtil.convertToSeconds(option) <= maxSeconds);
+        const maxSeconds = this.min_date
+            ? atTimeDate_util.AtTimeDateUtil.getSecondsAgoFromDate(this.min_date)
+            : Number.POSITIVE_INFINITY;
+        return this.common_options.filter((option) => {
+            const seconds = atTimeDate_util.AtTimeDateUtil.convertToSeconds(option);
+            return seconds >= this.min_seconds && seconds <= maxSeconds;
+        });
     }
     clearSelection() {
         if (typeof this.initial_selected_time === 'object') {
@@ -515,10 +512,10 @@ const AtTimeWithUnitComponent = class {
         this.timeUnit = event.detail;
     }
     render() {
-        const visibleCommonOptions = this.getVisibleCommonOptionsWithinRangeLimit();
-        return (index.h("div", { key: '5244f454a52cc443388fe16225aef8181a4db416', class: "w-panel-sm flex flex-col" }, index.h("div", { key: '64ec3fcc8906984d8b14ee8d945e867ffcd4e36e', class: "grid grid-cols-[1fr_1fr] gap-8" }, index.h("div", { key: '803008ade0f05cd75c2587f11e9b739ed0a2f24a', class: "border-muted flex flex-col gap-8 border-r p-12" }, index.h("h5", { key: 'e61830afef73280c201b7f4978584d02aea24fae', class: "text-h5 text-foreground mb-8 font-medium" }, this.translations.ATUI.TIME.SELECT_RELATIVE_TIME), index.h("div", { key: '5b44645bc0e43d1c9bedf918b11d7df08c90893c', class: "flex flex-col gap-8" }, index.h("at-input-numeric", { key: '347cec732a46871a28b58225b8efbeda51966966', value: this.timeValue, min: 1, max: this.getMaxTimeValue(), disabled: this.disabledTimeValue, onAtuiChange: (event) => {
+        const visibleCommonOptions = this.getVisibleCommonOptions();
+        return (index.h("div", { key: '70368f70c029e307f2e0f766d832676ab9ca4fcd', class: "w-panel-sm flex flex-col" }, index.h("div", { key: '625fa6d662db03f1bd5946191d714721ec882bb0', class: "grid grid-cols-[1fr_1fr] gap-8" }, index.h("div", { key: '89aaf73d8f7a81616308f27b6d2fea07014092df', class: "border-muted flex flex-col gap-8 border-r p-12" }, index.h("h5", { key: 'b03db3dd46973f1e72f8eae33ea183dfecf9b10f', class: "text-h5 text-foreground mb-8 font-medium" }, this.translations.ATUI.TIME.SELECT_RELATIVE_TIME), index.h("div", { key: 'cfe009243a278c1f3959732028578a5f674c939c', class: "flex flex-col gap-8" }, index.h("at-input-numeric", { key: 'dfaaced4b328a235ac5a93c2a6f372221c919ba7', value: this.timeValue, min: 1, max: this.getMaxTimeValue(), disabled: this.disabledTimeValue, onAtuiChange: (event) => {
                 this.timeValue = event.detail;
-            } }), index.h("at-select", { key: '2d37c10b97dfc8604a0b9aa1a67512f764336d1f', class: "flex-fill", value: this.timeUnit, options: this.dropdownOptions
+            } }), index.h("at-select", { key: 'aaea6836f5b83463e0f7bbb3a57135a99afeae0a', class: "flex-fill", value: this.timeUnit, options: this.dropdownOptions
                 ? this.dropdownOptions.map((option) => ({
                     value: option,
                     label: this.translations.ATUI
@@ -526,12 +523,12 @@ const AtTimeWithUnitComponent = class {
                 }))
                 : null, onAtuiChange: (event) => this.handleSelectChange(event) })), this.errorText ? (index.h(index.Fragment, null, index.h("span", { class: "text-error text-sm", "data-name": "time-with-unit-error" }, this.errorText), this.secondaryErrorText && (index.h("span", { class: "text-error text-sm", "data-name": "time-with-unit-error-secondary" }, this.secondaryErrorText)))) : this.selectedTime !== date.TimeRangeDisplay.ALL ? (this.timeValue &&
             this.selectedTime?.unit && (index.h("span", { class: "text-secondary text-sm font-normal" }, this.startDate.toLocaleString(), " \u2013", ' ', this.translations?.ATUI?.TIME?.NOW ||
-            'Now'))) : (this.selectedTime === date.TimeRangeDisplay.ALL && (index.h("span", { class: "text-secondary text-sm font-normal" }, this.translations.ATUI.TIME.ALL_TIME_LABEL)))), visibleCommonOptions.length > 0 && (index.h("div", { key: 'bf67d5020f124296120725a911298ad254b326b4', class: "flex flex-col gap-8 p-12" }, index.h("h5", { key: '123242e29c3dba3439759ad3ac2811c33f1ff537', class: "text-h5 text-foreground mb-8 font-medium" }, this.translations.ATUI.TIME.COMMONLY_USED), index.h("div", { key: '757548ccb06b0e806430584f79d4d0e690afb87d', class: "flex flex-col content-stretch", "data-name": "time-with-unit-common-options" }, visibleCommonOptions.map((timerange) => (index.h("button", { onClick: () => this.updateSelectedRange(timerange), onKeyDown: (event) => {
+            'Now'))) : (this.selectedTime === date.TimeRangeDisplay.ALL && (index.h("span", { class: "text-secondary text-sm font-normal" }, this.translations.ATUI.TIME.ALL_TIME_LABEL)))), visibleCommonOptions.length > 0 && (index.h("div", { key: 'b43afe07a61b8a3fa46743589941b68dc7581494', class: "flex flex-col gap-8 p-12" }, index.h("h5", { key: '25d511d8fbe67dbccd69d8fffae3529d9f6f6e81', class: "text-h5 text-foreground mb-8 font-medium" }, this.translations.ATUI.TIME.COMMONLY_USED), index.h("div", { key: 'c374cbf2d222ab274a78231e813f9f91e7466d31', class: "flex flex-col content-stretch", "data-name": "time-with-unit-common-options" }, visibleCommonOptions.map((timerange) => (index.h("button", { onClick: () => this.updateSelectedRange(timerange), onKeyDown: (event) => {
                 // Native buttons already fire click on
                 // Enter/Space; only stop the key from
                 // reaching ancestor handlers.
                 event.stopPropagation();
-            }, tabindex: 0, class: `focus-visible:ring-active-glow cursor-pointer rounded-sm px-[6px] py-2 text-left focus-visible:ring ${this.isSelectedOption(timerange) ? 'bg-active-background text-foreground' : 'hover:bg-surface-2'}` }, index.h("small", null, timeRangeLabel_util.atGetRelativeRangeLabel(timerange, this.translations))))))))), index.h("footer", { key: '1ffc738a2940b34ea70ee6e22f46e089103887b7', class: "border-muted flex justify-between border-t p-8" }, index.h("at-button", { key: 'dcfa1da4f9d9fe3f3eee9199f8a8994262e7d5fb', type: "secondaryOutline", "data-name": "clear", label: this.translations.ATUI.RESET, onAtuiClick: () => this.clearSelection() }), index.h("div", { key: 'd7789fc2ea374a0d1cfec4cce327c0da1afb70cb', class: "flex gap-8" }, index.h("at-button", { key: '1e84d12b393259d89b7f3bd749f121a130d1cd50', type: "secondaryOutline", "data-name": "cancel", label: this.translations.ATUI.CANCEL, onAtuiClick: () => this.handleCancel() }), index.h("at-button", { key: 'b2de09c72de8e88e9d5ed02981c662d22a8f06bf', "data-name": "apply", label: this.translations.ATUI.APPLY, disabled: !!this.errorText, onAtuiClick: () => this.handleSubmit() })))));
+            }, tabindex: 0, class: `focus-visible:ring-active-glow cursor-pointer rounded-sm px-[6px] py-2 text-left focus-visible:ring ${this.isSelectedOption(timerange) ? 'bg-active-background text-foreground' : 'hover:bg-surface-2'}` }, index.h("small", null, timeRangeLabel_util.atGetRelativeRangeLabel(timerange, this.translations))))))))), index.h("footer", { key: '11915866a12018146295a5150997f5d0e32ddfa8', class: "border-muted flex justify-between border-t p-8" }, index.h("at-button", { key: '0718e6afa96adb1e6c9502f066e54f22165be20f', type: "secondaryOutline", "data-name": "clear", label: this.translations.ATUI.RESET, onAtuiClick: () => this.clearSelection() }), index.h("div", { key: 'a79be11d42145f0705592fb980a02d79d1a4e7c2', class: "flex gap-8" }, index.h("at-button", { key: 'f1f73f503fd6ac7a9e8444e9662f3f1431fb77ff', type: "secondaryOutline", "data-name": "cancel", label: this.translations.ATUI.CANCEL, onAtuiClick: () => this.handleCancel() }), index.h("at-button", { key: '8ffd029b47aecf82d2eeae4ea613a954b3a4a55a', "data-name": "apply", label: this.translations.ATUI.APPLY, disabled: !!this.errorText, onAtuiClick: () => this.handleSubmit() })))));
     }
     static get watchers() { return {
         "timeValue": [{

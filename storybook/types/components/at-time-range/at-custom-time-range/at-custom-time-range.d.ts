@@ -6,7 +6,7 @@ export declare class AtCustomTimeRangeComponent {
      */
     can_set_time: boolean;
     /**
-     * Minimum number of seconds for the time range
+     * Shortest range, in seconds, that can be applied
      */
     min_seconds: number;
     /**
@@ -72,6 +72,7 @@ export declare class AtCustomTimeRangeComponent {
     get fromTimeMin(): string | undefined;
     get fromTimeMax(): string | undefined;
     get isFromDateAfterToDate(): boolean;
+    get isRangeTooShort(): boolean;
     get isRangeInvalid(): boolean;
     get toTimeMin(): string | undefined;
     get toTimeMax(): string | undefined;

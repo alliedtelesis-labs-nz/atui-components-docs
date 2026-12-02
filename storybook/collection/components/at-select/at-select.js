@@ -502,14 +502,14 @@ export class AtSelectComponent {
         return !this.disabled && !this.readonly;
     }
     render() {
-        return (h(Host, { key: '91f5dc4c8d9cbdd84383bf9939458e1a2f6919ce', class: "group/select", onFocusout: async (event) => {
+        return (h(Host, { key: 'd7cbe0253cc0408986f095433b823cacb026914f', class: "group/select", onFocusout: async (event) => {
                 const relatedTarget = event.relatedTarget;
                 if (!relatedTarget || !this.el.contains(relatedTarget)) {
                     setTimeout(async () => {
                         await this.menuRef?.closeMenu();
                     }, 100);
                 }
-            } }, this.renderLabel(), h("at-menu", { key: 'd6532b961c367a9994c432aa958599261b9909ed', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), this.rendersListbox ? this.renderOptions() : null), h("div", { key: 'f796e3acfd50711fd8f0e455749e3b019b7355d2' }, this.error_text && this.invalid && (h("span", { key: 'b5e7b2ce72a7596cc17da0f56e7f35660dcfdf1a', class: "text-error", "data-name": "select-error" }, this.error_text)))));
+            } }, this.renderLabel(), h("at-menu", { key: '062cb8615ca8f3619911bc6ba43aa22a40ab8760', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), this.rendersListbox ? this.renderOptions() : null), h("div", { key: '2f819159c192ae303ffb2fcdd206ac6ef752c4d1' }, this.error_text && this.invalid && (h("span", { key: 'c0db1f34af69eec46f2aa3ddcc501e15e776eb71', class: "text-error", "data-name": "select-error" }, this.error_text)))));
     }
     renderLabel() {
         return (h("div", { class: "mb-4 flex flex-col empty:hidden" }, h("slot", { name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { for: this.inputId, label: this.label, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { class: "text-muted inline-block text-xs leading-tight", "data-name": "select-hint" }, this.hint_text))));

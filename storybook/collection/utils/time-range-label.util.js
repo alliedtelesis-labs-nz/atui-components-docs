@@ -16,6 +16,17 @@ export function atGetRelativeRangeLabel(time, translations) {
     }
     return template.replace('{value}', String(time.value));
 }
+/** A whole number of seconds as its two largest units, e.g. "1hr 30min". */
+export function atFormatDuration(seconds) {
+    const days = Math.floor(seconds / 86400);
+    const hours = Math.floor((seconds % 86400) / 3600);
+    const mins = Math.floor((seconds % 3600) / 60);
+    if (days > 0)
+        return hours > 0 ? `${days}d ${hours}hr` : `${days}d`;
+    if (hours > 0)
+        return mins > 0 ? `${hours}hr ${mins}min` : `${hours}hr`;
+    return `${mins}min`;
+}
 const MONTH_DAY = 'MMM D';
 const MONTH_DAY_YEAR = 'MMM D YYYY';
 const TIME_OF_DAY = 'h:mm A';

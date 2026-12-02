@@ -23,7 +23,7 @@ const AtEditTextCell = class {
         }
     }
     render() {
-        return (h(Host, { key: 'aa53f15562d60ce9c4031b319827038cadc2e186', class: "flex h-full items-center leading-[100%]" }, h("at-input", { key: '96b74871b858236d87caef88b8929fca40328305', readonly: !this.params.writePermission, value: this.params.value, onAtuiChange: (event) => {
+        return (h(Host, { key: '37c593d080288956331d74ba4abbd01ce865a32e', class: "flex h-full items-center leading-[100%]" }, h("at-input", { key: 'b58045596fd04014f0f1cd69ef8ae7deb579fa41', readonly: !this.params.writePermission, value: this.params.value, onAtuiChange: (event) => {
                 // Changed to onAtuiChange
                 this.updateCell(event.detail);
             }, onMouseDown: (event) => event.stopPropagation() })));

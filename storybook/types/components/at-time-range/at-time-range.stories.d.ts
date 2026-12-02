@@ -8,3 +8,4 @@ export declare const CustomPresetsShortRange: any;
 export declare const RelativeTimeWithPresets: any;
 export declare const WithAllTime: any;
 export declare const AllPresetsWithinRangeLimit: any;
+export declare const MinimumRange: any;

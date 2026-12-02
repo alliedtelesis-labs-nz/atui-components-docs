@@ -71,7 +71,7 @@ export class AtLoadingComponent {
         }
     }
     render() {
-        return (h(Host, { key: 'c9f9708b2ee643f9aa719cde997e3ccb69ab7ae3', class: `${this.sizeClasses} inline-flex items-center gap-8`, role: "status", "aria-label": this.variant === 'typing' ? 'Typing' : 'Loading' }, this.renderIndicator(), h("slot", { key: '7da335b3990f517182a48d337600f7207ba9ce7b' })));
+        return (h(Host, { key: 'f0beec23978c36cc32d16821372dec9bf90e0276', class: `${this.sizeClasses} inline-flex items-center gap-8`, role: "status", "aria-label": this.variant === 'typing' ? 'Typing' : 'Loading' }, this.renderIndicator(), h("slot", { key: '660f5c91013850a89ba60e0a4e0604e18438a31d' })));
     }
     static get is() { return "at-loading"; }
     static get originalStyleUrls() {

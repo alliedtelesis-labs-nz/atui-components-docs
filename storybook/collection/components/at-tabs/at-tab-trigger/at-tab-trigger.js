@@ -79,7 +79,7 @@ export class AtTabTrigger {
             layout: this.layout,
             active: this.is_active,
         });
-        return (h(Host, { key: '994418d0e9cab5fcfaced0466d414900561ec6ac', role: "tab", id: `tab-${this.tab_id}`, tabindex: "0", "aria-selected": this.is_active ? 'true' : 'false', "data-active": this.is_active ? 'true' : 'false', "data-name": `tab-${this.tab_id}`, onKeyDown: (event) => this.handleKeyDown(event), class: `${classname} ${this.fill ? 'flex-1' : ''}` }, this.tab_title, h("slot", { key: '8652526b91e108ceb0aaa0af684f78ebc4909ca1' })));
+        return (h(Host, { key: '5410ee5c1362083bc08b940db25d80f4453e6bc8', role: "tab", id: `tab-${this.tab_id}`, tabindex: "0", "aria-selected": this.is_active ? 'true' : 'false', "data-active": this.is_active ? 'true' : 'false', "data-name": `tab-${this.tab_id}`, onKeyDown: (event) => this.handleKeyDown(event), class: `${classname} ${this.fill ? 'flex-1' : ''}` }, this.tab_title, h("slot", { key: 'db99741ec710595bcf414bac4974c260a8f6f201' })));
     }
     static get is() { return "at-tab-trigger"; }
     static get properties() {
