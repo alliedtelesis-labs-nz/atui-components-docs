@@ -207,8 +207,39 @@ const AtCustomTimeRangeComponent = class {
         const to = this.getCustomToDateTime().getTime();
         return from < to && to - from < this.min_seconds * 1000;
     }
+    formatDay(date) {
+        return TimeDatePresentationUtil.getFormattedDate(date, 'YYYY-MM-DD');
+    }
+    isDayOutsideBounds(day) {
+        return (day < this.formatDay(this.min_date) ||
+            day > this.formatDay(this.max_date));
+    }
+    isTimeOutsideBounds(time, min, max) {
+        return (!!min && time < min) || (!!max && time > max);
+    }
+    get isFromOutsideBounds() {
+        if (this.isDayOutsideBounds(this.fromDate))
+            return true;
+        if (!this.can_set_time)
+            return false;
+        return (!this.fromTime ||
+            this.isTimeOutsideBounds(this.fromTime, this.fromTimeMin, this.fromTimeMax));
+    }
+    get isToOutsideBounds() {
+        if (this.lock_end_date_to_now)
+            return false;
+        if (this.isDayOutsideBounds(this.toDate))
+            return true;
+        if (!this.can_set_time)
+            return false;
+        return (!this.toTime ||
+            this.isTimeOutsideBounds(this.toTime, this.toTimeMin, this.toTimeMax));
+    }
     get isRangeInvalid() {
-        return this.isFromDateAfterToDate || this.isRangeTooShort;
+        return (this.isFromDateAfterToDate ||
+            this.isRangeTooShort ||
+            this.isFromOutsideBounds ||
+            this.isToOutsideBounds);
     }
     get toTimeMin() {
         this.updateMinMaxFlags();
@@ -256,22 +287,24 @@ const AtCustomTimeRangeComponent = class {
         this.savedInitialState();
     }
     render() {
-        return (h("div", { key: '55cd0eb23407b41951d2c9e35e310ee117138e6f', class: "flex w-fit flex-col gap-8" }, h("h5", { key: '0b94ac782e10db81ad5e8dca951f7be429fc7c41', class: "text-h5 text-foreground p-12 font-medium" }, this.translations.ATUI.TIME.SELECT_ABSOLUTE_TIME), h("div", { key: '2dc0dac647d42b278c027fd744b3de3a50fc9ca3', class: "grid grid-cols-2 gap-16 px-12" }, h("div", { key: '57a5f83237245cc39254b817004637d08dd25005', class: "flex-fill flex flex-col gap-8" }, h("at-input-date", { key: '9cffea6927fe1a2d97587108ce7e9564c8f3775e', class: "w-full", label: this.translations.ATUI.TIME.FROM_DATE, value: this.from_date_value, min_date: this.min_date, max_date: this.max_date, invalid: this.isFromDateAfterToDate, onAtuiChange: (event) => {
+        return (h("div", { key: '7f8abeeaf6caf3ee7836f440a5f4cb9891fd00c3', class: "flex w-fit flex-col gap-8" }, h("h5", { key: '752c95507f799ba016b29056b96d51ca626c57ff', class: "text-h5 text-foreground p-12 font-medium" }, this.translations.ATUI.TIME.SELECT_ABSOLUTE_TIME), h("div", { key: 'f8c33a9885082acff8975226d2c8af9870c659b4', class: "grid grid-cols-2 gap-16 px-12" }, h("div", { key: '9393f663b5b88e8c556993ad2081360cd395a50f', class: "flex-fill flex flex-col gap-8" }, h("at-input-date", { key: '6033cb1094acb2b2e4e3083980aa076c92f08d6b', class: "w-full", label: this.translations.ATUI.TIME.FROM_DATE, value: this.from_date_value, min_date: this.min_date, max_date: this.max_date, invalid: this.isFromDateAfterToDate, onAtuiChange: (event) => {
                 this.from_date_value = event.detail;
-            } }), this.can_set_time && (h("at-input-time", { key: 'cc1e54879a6f6c0ea6cdbdd3b4f5458772230ca5', class: "w-full", label: this.translations.ATUI.TIME.FROM_TIME, value: this.fromTime, min: this.fromTimeMin, max: this.fromTimeMax, onAtuiChange: (event) => {
+            } }), this.can_set_time && (h("at-input-time", { key: '6111c47247d592a8e77596f583164e538aaf1eec', class: "w-full", label: this.translations.ATUI.TIME.FROM_TIME, value: this.fromTime, min: this.fromTimeMin, max: this.fromTimeMax, onAtuiChange: (event) => {
+                this.fromTime = event.detail ?? '';
                 if (event.detail) {
                     this.from_date_value = dayjs(`${this.fromDate} ${event.detail}`, 'YYYY-MM-DD HH:mm').toDate();
                 }
-            } }))), h("div", { key: '4ea861d488efb7fc62748a81b9bf6c24c3c3a4e2', class: "flex-fill flex flex-col gap-8" }, h("at-input-date", { key: '57c37fa0e5651e646f748f2324573a74f1722e39', class: "w-full", label: this.translations.ATUI.TIME.TO_DATE, value: this.to_date_value, min_date: this.min_date, max_date: this.max_date, invalid: this.isFromDateAfterToDate, disabled: this.lock_end_date_to_now, onAtuiChange: (event) => {
+            } }))), h("div", { key: 'd82d748c2272f4aaf73bb375b2add28bfcf50904', class: "flex-fill flex flex-col gap-8" }, h("at-input-date", { key: '9b23833ccac22eecfac9e67e07930a669e99a223', class: "w-full", label: this.translations.ATUI.TIME.TO_DATE, value: this.to_date_value, min_date: this.min_date, max_date: this.max_date, invalid: this.isFromDateAfterToDate, disabled: this.lock_end_date_to_now, onAtuiChange: (event) => {
                 this.to_date_value = event.detail;
-            } }), this.can_set_time && (h("at-input-time", { key: 'b38d8157ed9a27052fb4b44b092f380489f15692', class: "w-full", label: this.translations.ATUI.TIME.TO_TIME, value: this.toTime, min: this.toTimeMin, max: this.toTimeMax, disabled: this.lock_end_date_to_now, onAtuiChange: (event) => {
+            } }), this.can_set_time && (h("at-input-time", { key: '179f46e704dfd2fc21d735e9c8e6d6cc29f3b6a9', class: "w-full", label: this.translations.ATUI.TIME.TO_TIME, value: this.toTime, min: this.toTimeMin, max: this.toTimeMax, disabled: this.lock_end_date_to_now, onAtuiChange: (event) => {
+                this.toTime = event.detail ?? '';
                 if (event.detail) {
                     this.to_date_value = dayjs(`${this.toDate} ${event.detail}`, 'YYYY-MM-DD HH:mm').toDate();
                 }
-            } })))), h("div", { key: 'b751adfa72fee8c85d58e898b45b294305cd0351', class: "align-center rounded-input my-8 flex flex-row justify-between gap-8 px-12" }, h("div", { key: '9bfc96507523867ccc98c34203f190e035d449fb', class: "flex flex-col" }, h("label", { key: '8cdb40301ffd0d47a2763624b827bdaa3061e860', class: "c-form__label" }, this.translations.ATUI.TIME
-            .SET_END_DATE_AND_TIME_TO_NOW), h("span", { key: 'f9ae6173c00b210236960ebf0ae20fef12a48315', class: "text-secondary text-xs" }, this.translations.ATUI.TIME
-            .SET_END_DATE_AND_TIME_TO_NOW_DESCRIPTION)), h("at-toggle-switch", { key: '4b1ef3f2e6163f92a3a2fbbfb1c566782429d269', value: this.lock_end_date_to_now, onChange: () => this.setDateNow(), ref: (el) => (this.setDateNowSwitch = el) })), this.isFromDateAfterToDate && (h("div", { key: '8876e00dc6e34b4dc417ff200df8a515d64d1115', class: "flex flex-col gap-4 px-12" }, h("span", { key: '364f4a45c9e850a0a3636b32c355bd094293ed9d', class: "text-error text-sm", "data-name": "custom-time-range-error-from" }, this.translations.ATUI.TIME.VALIDATION
-            .FROM_MUST_BE_BEFORE_TO))), this.isRangeTooShort && (h("div", { key: '2e390777941d1e1656a2a22ef55a1909e0772dba', class: "flex flex-col gap-4 px-12" }, h("span", { key: '3a77260445fde1b6d1471433244b327eb24721a5', class: "text-error text-sm", "data-name": "custom-time-range-error-too-short" }, this.translations.ATUI.TIME.VALIDATION.RANGE_TOO_SHORT.replace('{min}', atFormatDuration(this.min_seconds))))), h("div", { key: 'ac80000dcbfd4c5a4526b4853f6ede01fa4032a2', class: "flex flex-row justify-between p-8" }, h("at-button", { key: '4e9741a934669922246c486e080eef2722e5cec3', type: "secondaryOutline", "data-name": "custom-time-range-clear", label: this.translations.ATUI.CLEAR_SELECTION, onAtuiClick: () => this.clearSelection() }), h("div", { key: '2e9693b4a56f67c16d2419af99641b98c69f21bc', class: "flex flex-row gap-8" }, h("at-button", { key: 'dc90b14e983efb569d8018bdbd8914d64aa340e9', type: "secondaryOutline", "data-name": "custom-time-range-cancel", label: this.translations.ATUI.CANCEL, onAtuiClick: () => this.handleCancel() }), h("at-button", { key: '456f55614f5e869d7dd68a3439dfedb1371ff22b', "data-name": "custom-time-range-apply", label: this.translations.ATUI.APPLY, disabled: this.isRangeInvalid, onAtuiClick: () => this.handleSubmit() })))));
+            } })))), h("div", { key: 'f9262a499cbcd6c2a07fe2d7b1b1cecea50e8adf', class: "align-center rounded-input my-8 flex flex-row justify-between gap-8 px-12" }, h("div", { key: '5c09f7d1c42d8a2c3b23b0d4b81150e83689d074', class: "flex flex-col" }, h("label", { key: 'd51a9e85333ad097457b924e5f658fb632cc313e', class: "c-form__label" }, this.translations.ATUI.TIME
+            .SET_END_DATE_AND_TIME_TO_NOW), h("span", { key: '5fca476d88b7c04e2e362fb2f5d810b2653b2c44', class: "text-secondary text-xs" }, this.translations.ATUI.TIME
+            .SET_END_DATE_AND_TIME_TO_NOW_DESCRIPTION)), h("at-toggle-switch", { key: 'a3f375f8039945d099b8d10f6c78d173eb22b134', value: this.lock_end_date_to_now, onChange: () => this.setDateNow(), ref: (el) => (this.setDateNowSwitch = el) })), this.isFromDateAfterToDate && (h("div", { key: '40be29be80b9f7561203830538838848b7bd4505', class: "flex flex-col gap-4 px-12" }, h("span", { key: '9705490297f3ceab7345aa84d3311118d1383258', class: "text-error text-sm", "data-name": "custom-time-range-error-from" }, this.translations.ATUI.TIME.VALIDATION
+            .FROM_MUST_BE_BEFORE_TO))), this.isRangeTooShort && (h("div", { key: '979526faa508715262c4ed40868d4a22fc5cb0a7', class: "flex flex-col gap-4 px-12" }, h("span", { key: '1801e8f6f2a6bbc2f8628ea22032eaaac8867b21', class: "text-error text-sm", "data-name": "custom-time-range-error-too-short" }, this.translations.ATUI.TIME.VALIDATION.RANGE_TOO_SHORT.replace('{min}', atFormatDuration(this.min_seconds))))), h("div", { key: '25de16e55152a45707f7d78ae545ba9f06e5cd83', class: "flex flex-row justify-between p-8" }, h("at-button", { key: 'e9a73f91fcbfedafb7e333476015c18e9064d01d', type: "secondaryOutline", "data-name": "custom-time-range-clear", label: this.translations.ATUI.CLEAR_SELECTION, onAtuiClick: () => this.clearSelection() }), h("div", { key: '85554844b0b9d6810dd1236915df0ccada6a1aab', class: "flex flex-row gap-8" }, h("at-button", { key: 'a969be3e5f85c2959ec0c3ed311fd1e6b0dce8cf', type: "secondaryOutline", "data-name": "custom-time-range-cancel", label: this.translations.ATUI.CANCEL, onAtuiClick: () => this.handleCancel() }), h("at-button", { key: '96923ded31295ab5e1867bdf3cab6c9bd019eff4', "data-name": "custom-time-range-apply", label: this.translations.ATUI.APPLY, disabled: this.isRangeInvalid, onAtuiClick: () => this.handleSubmit() })))));
     }
     static get watchers() { return {
         "min_date": [{

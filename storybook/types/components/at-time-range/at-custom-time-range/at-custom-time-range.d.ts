@@ -73,6 +73,11 @@ export declare class AtCustomTimeRangeComponent {
     get fromTimeMax(): string | undefined;
     get isFromDateAfterToDate(): boolean;
     get isRangeTooShort(): boolean;
+    private formatDay;
+    private isDayOutsideBounds;
+    private isTimeOutsideBounds;
+    get isFromOutsideBounds(): boolean;
+    get isToOutsideBounds(): boolean;
     get isRangeInvalid(): boolean;
     get toTimeMin(): string | undefined;
     get toTimeMax(): string | undefined;
