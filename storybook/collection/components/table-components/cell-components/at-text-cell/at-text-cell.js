@@ -1,5 +1,5 @@
 import { h, Host } from "@stencil/core";
-const LINK_CLASSES = 'text-active cursor-pointer font-medium hover:underline';
+import { LINK_CELL_CLASSES } from "../../utils/link-cell-classes";
 const EMPTY_TEXT = '-';
 /**
  * @category Data Tables
@@ -73,10 +73,10 @@ export class AtTextCellComponent {
         return String(textVal);
     }
     render() {
-        return (h(Host, { key: '55ed94cd74ddabb43d2e5b37d1f678c8d8169cc7', class: "flex h-full min-w-0 items-center" }, h("at-tooltip", { key: '7f0034dc5b850bc28f06652662c29d7efcd6c4d3', position: "right", disabled: !this.params.generateTooltip, class: "h-fit min-w-0 self-center" }, h("span", { key: '60925830170809dcb78bf2eb0ea4e3acf2030f15', slot: "tooltip-trigger", "data-index": `column-${this.params.rowIndex}-data`, style: this.textStyles, class: `${this.isLink ? LINK_CLASSES : ''} ${this.textClass ?? ''} ${this.isEmpty ? 'text-muted' : ''} block truncate`, onClick: () => {
+        return (h(Host, { key: '4bc5e0944ed0bb1b02917333e67027a73a414af4', class: "flex h-full min-w-0 items-center" }, h("at-tooltip", { key: 'f38ae63a659fe77688f2899153b5f54665968b82', position: "right", disabled: !this.params.generateTooltip, class: "h-fit min-w-0 self-center" }, h("span", { key: '9426ec768fa7d7f474b77b2239a598098b0552ab', slot: "tooltip-trigger", "data-index": `column-${this.params.rowIndex}-data`, style: this.textStyles, class: `${this.isLink ? LINK_CELL_CLASSES : ''} ${this.textClass ?? ''} ${this.isEmpty ? 'text-muted' : ''} block truncate`, onClick: () => {
                 if (this.params.click)
                     this.params.click(this.params);
-            } }, this.textValue), this.params.generateTooltip && (h("span", { key: '1f92516bbc0a8a64eef1829ec61ffa6148039019', class: `${this.params.tooltipClass ?? ''} leading-normal` }, this.params.generateTooltip(this.params))))));
+            } }, this.textValue), this.params.generateTooltip && (h("span", { key: '7a3294ee096101a234be04f2b09a418a1506319e', class: `${this.params.tooltipClass ?? ''} leading-normal` }, this.params.generateTooltip(this.params))))));
     }
     static get is() { return "at-text-cell"; }
     static get states() {

@@ -24,12 +24,12 @@ Default.args = {
             colId: 'col_one',
             sortable: false,
             headerName: 'Text with Badge Cell',
-            valueGetter: "***(params) => params.data['col_one'].text***",
             cellRenderer: '***AtTextBadgeCell***',
             cellRendererParams: {
-                badgeText: '***(params) => params.data["col_one"].badgeText***',
+                text: '***(data) => data.col_one.text***',
+                badgeText: '***(data) => data.col_one.badgeText***',
                 badgeType: 'info',
-                generateTooltip: '***(params) => `tooltip: ${params.value}`***',
+                generateTooltip: '***(params) => `tooltip: ${params.data.col_one.text}`***',
                 generateBadgeTooltip: '***(params) => `tooltip: ${params.data["col_one"].badgeText}`***',
             },
         },
@@ -47,4 +47,35 @@ Default.args = {
         total: 1,
     },
     page_size: 10,
+};
+export const Link = Template.bind({});
+Link.args = {
+    ...Default.args,
+    col_defs: [
+        {
+            flex: 1,
+            field: 'col_one',
+            colId: 'col_one',
+            sortable: false,
+            headerName: 'Site',
+            cellRenderer: '***AtTextBadgeCell***',
+            cellRendererParams: {
+                text: '***(data) => data.col_one.text***',
+                badgeText: '***(data) => data.col_one.badgeText***',
+                badgeType: 'default',
+                isLink: true,
+                click: '***(params) => alert(`Link clicked: ${params.data.col_one.text}`)***',
+            },
+        },
+    ],
+    table_data: {
+        items: [
+            {
+                _id: '1',
+                col_one: { text: 'Head office', badgeText: 'Default' },
+            },
+            { _id: '2', col_one: { text: 'Warehouse', badgeText: '' } },
+        ],
+        total: 2,
+    },
 };

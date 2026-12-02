@@ -1,7 +1,8 @@
 import { h, Host } from "@stencil/core";
+import { LINK_CELL_CLASSES } from "../../utils/link-cell-classes";
 /**
  * @category Data Tables
- * @description A cell component for displaying a text with a badge.
+ * @description A cell component for displaying a text with a badge. Set `isLink` and `click` to make the text a link to the row's record; the badge stays outside the link.
  */
 export class AtTextBadgeCell {
     el;
@@ -34,7 +35,7 @@ export class AtTextBadgeCell {
         }
     }
     render() {
-        return (h(Host, { key: '84aac9a5a8dc641ace602b7066aadc3f0e7d7ebd', class: "flex h-full min-w-0 items-center" }, h("at-tooltip", { key: '8d1d9330fa3c02bda66b2c123c75e58aaeaed375', position: "top", disabled: !this.params.generateTooltip, class: "h-fit min-w-0 self-center" }, h("div", { key: '4543a5aed1ab1a736cd2d6d5e45b609d44fc5ca3', slot: "tooltip-trigger" }, h("span", { key: '560d4b78f7838ae017a3202b0b1656b79d418a05', class: "truncate" }, this.textValue), this.badgeTextValue && (h("at-badge", { key: '66b306230c0919069fc4a461a841cddd8086d825', type: this.params.badgeType ?? 'info', class: "ml-4", label: this.badgeTextValue }))), this.params?.generateTooltip && (h("span", { key: '1226443775c479d82c21333a546efebeb134ba21', class: "leading-normal" }, this.params.generateTooltip(this.params))))));
+        return (h(Host, { key: '429fa1ca7759b00360c91ceceed245e1d680fabb', class: "flex h-full min-w-0 items-center" }, h("at-tooltip", { key: '213d32bf6736940d0d874347d76860d15fe17468', position: "top", disabled: !this.params.generateTooltip, class: "h-fit min-w-0 self-center" }, h("div", { key: 'af2a409c0b13d0c326e088544bac0ec00d351797', slot: "tooltip-trigger" }, h("span", { key: '80859380793d810c19e1c2ba9a05311207becdc5', class: `${this.params.isLink ? LINK_CELL_CLASSES : ''} truncate`, "data-name": "text-badge-cell-text", onClick: () => this.params.click?.(this.params) }, this.textValue), this.badgeTextValue && (h("at-badge", { key: '3840b18e1a87992d039efe51942199ce9854e17c', type: this.params.badgeType ?? 'info', class: "ml-4", label: this.badgeTextValue }))), this.params?.generateTooltip && (h("span", { key: '7bda6ca7e61213c74a7beb3101f4a46efa368dcd', class: "leading-normal" }, this.params.generateTooltip(this.params))))));
     }
     static get is() { return "at-text-badge-cell"; }
     static get states() {

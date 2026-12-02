@@ -3684,7 +3684,7 @@ export namespace Components {
     }
     /**
      * @category Data Tables
-     * @description A cell component for displaying a text with a badge.
+     * @description A cell component for displaying a text with a badge. Set `isLink` and `click` to make the text a link to the row's record; the badge stays outside the link.
      */
     interface AtTextBadgeCell {
     }
@@ -5917,7 +5917,7 @@ declare global {
     };
     /**
      * @category Data Tables
-     * @description A cell component for displaying a text with a badge.
+     * @description A cell component for displaying a text with a badge. Set `isLink` and `click` to make the text a link to the row's record; the badge stays outside the link.
      */
     interface HTMLAtTextBadgeCellElement extends Components.AtTextBadgeCell, HTMLStencilElement {
     }
@@ -9876,7 +9876,7 @@ declare namespace LocalJSX {
     }
     /**
      * @category Data Tables
-     * @description A cell component for displaying a text with a badge.
+     * @description A cell component for displaying a text with a badge. Set `isLink` and `click` to make the text a link to the row's record; the badge stays outside the link.
      */
     interface AtTextBadgeCell {
     }
@@ -11612,7 +11612,7 @@ declare module "@stencil/core" {
             "at-tabs": LocalJSX.IntrinsicElements["at-tabs"] & JSXBase.HTMLAttributes<HTMLAtTabsElement>;
             /**
              * @category Data Tables
-             * @description A cell component for displaying a text with a badge.
+             * @description A cell component for displaying a text with a badge. Set `isLink` and `click` to make the text a link to the row's record; the badge stays outside the link.
              */
             "at-text-badge-cell": LocalJSX.IntrinsicElements["at-text-badge-cell"] & JSXBase.HTMLAttributes<HTMLAtTextBadgeCellElement>;
             /**

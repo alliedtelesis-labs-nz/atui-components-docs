@@ -1,0 +1,1 @@
+const e="text-active cursor-pointer font-medium hover:underline";export{e as L}

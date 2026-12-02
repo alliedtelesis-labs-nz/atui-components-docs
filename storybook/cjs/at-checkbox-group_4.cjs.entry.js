@@ -31,6 +31,7 @@ require('./at-time-date.util-6Fmc04Ie.js');
 require('./date-DDRmOnS1.js');
 require('./relative-time-label-Cl44YHvZ.js');
 require('./signal-strength-CunZSyq8.js');
+require('./link-cell-classes-B8BItcUk.js');
 
 const layoutVariantsConfig = {
     variants: {

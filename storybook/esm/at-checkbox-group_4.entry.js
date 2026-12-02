@@ -29,6 +29,7 @@ import './at-time-date.util-Bfdzn_RG.js';
 import './date-C3LwY5aR.js';
 import './relative-time-label-CLVJlEqK.js';
 import './signal-strength-BpZOPn4u.js';
+import './link-cell-classes-CWHuGWOR.js';
 
 const layoutVariantsConfig = {
     variants: {
