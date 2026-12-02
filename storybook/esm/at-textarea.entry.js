@@ -1,5 +1,6 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-CV_ruOkk.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-Clw7CED6.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
+import { m as markPointerFocus, R as READONLY_FOCUS_CLASSES } from './readonly-focus-C7cKeRAJ.js';
 
 const inputVariantsConfig = {
     variants: {
@@ -9,7 +10,7 @@ const inputVariantsConfig = {
         },
         readonly: {
             false: 'bg-input-background',
-            true: '!bg-[var(--token-input-readonly-background)] text-foreground border-none focus:ring-0',
+            true: `!bg-[var(--token-input-readonly-background)] text-foreground border-none ${READONLY_FOCUS_CLASSES}`,
         },
         invalid: {
             false: 'border-input focus-within:border-active-accent focus:ring-active-glow focus:ring',
@@ -111,11 +112,11 @@ const AtTextareaComponent = class {
             disabled: this.disabled,
             readonly: this.readonly,
         });
-        return (h(Host, { key: 'e8e709d11bed911ccbf0686f22628f2b91897e59' }, h("div", { key: '6d858ec5af4f3e61bc71f9ac6a6e7269e2e68bf0', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: 'b71175c541ebe2bb2381a98522017e69bf54fb57', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: 'b786d38b1565311e7ddc41b8425d2ad59d299558', label: this.label, for: this.textareaId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: 'a2d45a1fc7c1e52ceaf18ea01763f677054462c9', class: "text-muted mb-8 inline-block text-xs leading-tight", "data-name": "textarea-hint" }, this.hint_text))), h("div", { key: '6eecb5591134487ac749ebebecbadb06506495ec', class: "grid" }, h("textarea", { key: '37a22a7b54321d66a7b6949c9f8e5ccb0574b4c3', id: this.textareaId, "aria-label": this.aria_label ?? undefined, readonly: this.readonly ? true : undefined, disabled: this.disabled ? true : undefined, required: this.required, placeholder: this.placeholder, autocomplete: this.autocomplete, autocapitalize: "none", onInput: (event) => this.handleChange(event), onChange: (event) => this.handleChange(event), value: this.value, ref: (el) => (this.textareaEl = el), style: { gridArea: '1 / 1 / 2 / 2' }, class: classname, "data-name": "textarea-input" }), h("div", { key: '973d1cdb35a303ead7fdb1e929b0134bb53b631d', "data-name": "textarea-resize-container", style: {
+        return (h(Host, { key: '13296acdb4f25f59611f4f7ca0992d943e6e3737' }, h("div", { key: 'a14c8a183331cfc52e7690ff39e3bf426f234168', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: '7ea69d5bcc656a458e57d1d12d40101500e87be0', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: '3a90cc63aa21dbca036e2d5ecd153bb94a650299', label: this.label, for: this.textareaId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: '9f1126acbb1eb226b4c7b5cbe52e5ef4f1ba85fe', class: "text-muted mb-8 inline-block text-xs leading-tight", "data-name": "textarea-hint" }, this.hint_text))), h("div", { key: 'e24fc2e64fa280a9ccc7e9ca37f20787868b9bc9', class: "grid" }, h("textarea", { key: 'aea3946ff3164990e9320e0312781bdafc2f5adf', id: this.textareaId, "aria-label": this.aria_label ?? undefined, readonly: this.readonly ? true : undefined, onPointerDown: this.readonly ? markPointerFocus : undefined, disabled: this.disabled ? true : undefined, required: this.required, placeholder: this.placeholder, autocomplete: this.autocomplete, autocapitalize: "none", onInput: (event) => this.handleChange(event), onChange: (event) => this.handleChange(event), value: this.value, ref: (el) => (this.textareaEl = el), style: { gridArea: '1 / 1 / 2 / 2' }, class: classname, "data-name": "textarea-input" }), h("div", { key: 'fee413a299d087a530c6a61deb2c3da5cdd940b4', "data-name": "textarea-resize-container", style: {
                 gridArea: '1 / 1 / 2 / 2',
                 minHeight: `${this.min_rows * 1.5 + 1}rem`,
                 maxHeight: `${this.max_rows * 1.5 + 1}rem`,
-            }, class: "text-body invisible rounded-sm border px-8 py-[6px] break-all whitespace-pre-wrap" }, this.value)), this.error_text && this.invalid && (h("span", { key: '429963e464f82dd692d27277cde3bb7286ec1b43', class: "text-error text-sm", "data-name": "textarea-error" }, this.error_text))));
+            }, class: "text-body invisible rounded-sm border px-8 py-[6px] break-all whitespace-pre-wrap" }, this.value)), this.error_text && this.invalid && (h("span", { key: '694849a99337f09ebed536f82dab126c4d6386bd', class: "text-error text-sm", "data-name": "textarea-error" }, this.error_text))));
     }
 };
 

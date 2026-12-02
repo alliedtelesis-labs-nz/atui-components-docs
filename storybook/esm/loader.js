@@ -1,5 +1,5 @@
-import { g as globalScripts, b as bootstrapLazy } from './index-CV_ruOkk.js';
-export { s as setNonce } from './index-CV_ruOkk.js';
+import { g as globalScripts, b as bootstrapLazy } from './index-Clw7CED6.js';
+export { s as setNonce } from './index-Clw7CED6.js';
 
 const defineCustomElements = async (win, options) => {
   if (typeof window === 'undefined') return undefined;

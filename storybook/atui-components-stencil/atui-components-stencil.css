@@ -1319,7 +1319,14 @@
   --token-sidebar-border: var(--token-border-muted);
   /* Input */
   --token-input-background: var(--token-surface-foreground);
-  --token-input-readonly-background: var(--token-surface-2);
+  /* Read-only sits one step from the surface towards the disabled fill, as it
+       does in light mode. surface-2 went darker than the surface, which made
+       read-only fields look like editable wells. */
+  --token-input-readonly-background: color-mix(
+        in srgb,
+        var(--token-surface-foreground),
+        var(--token-state-disabled-background) 40%
+    );
   --token-input-disabled-bg: var(--token-state-disabled-background);
   --token-input-disabled-color: var(--token-state-disabled-foreground);
   --token-input-border-color: var(--token-border-input);
@@ -3364,6 +3371,10 @@ at-dialog :where([data-name=card-content]) > at-card {
   animation: spin 1s linear infinite;
 }
 
+.\!cursor-default {
+  cursor: default !important;
+}
+
 .cursor-default {
   cursor: default;
 }
@@ -3374,10 +3385,6 @@ at-dialog :where([data-name=card-content]) > at-card {
 
 .cursor-pointer {
   cursor: pointer;
-}
-
-.cursor-text {
-  cursor: text;
 }
 
 .select-none {
@@ -5346,10 +5353,22 @@ at-dialog :where([data-name=card-content]) > at-card {
     animation: spin 1.5s linear infinite;
   }
 }
+.\[\&\:is\(\[data-pointer-focus\]\,\:has\(\[data-pointer-focus\]\)\)\]\:\!ring-0:is([data-pointer-focus], :has([data-pointer-focus])) {
+  --tw-ring-offset-shadow:
+      var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color) !important;
+  --tw-ring-shadow:
+      var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color) !important;
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 rgba(0, 0, 0, 0)) !important;
+}
+
 .\[\&\>\[data-name\=tooltip-trigger\]\]\:flex > [data-name=tooltip-trigger] {
   display: flex;
 }
 
 .\[\&\>\[data-name\=tooltip-trigger\]\]\:w-full > [data-name=tooltip-trigger] {
   width: 100%;
+}
+
+.\[\&_input\]\:\!cursor-default input {
+  cursor: default !important;
 }

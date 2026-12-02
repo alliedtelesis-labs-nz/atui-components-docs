@@ -1,5 +1,6 @@
 import { h, Host, } from "@stencil/core";
 import { classlist } from "../../utils/classlist";
+import { READONLY_FOCUS_CLASSES, markPointerFocus, } from "../../utils/readonly-focus";
 import { fetchTranslations, interpolate } from "../../utils/translation";
 const inputVariantsConfig = {
     variants: {
@@ -9,7 +10,7 @@ const inputVariantsConfig = {
         },
         readonly: {
             false: 'focus-within:ring-active-glow',
-            true: '!bg-[var(--token-input-readonly-background)] !text-foreground cursor-text border-none',
+            true: `!bg-[var(--token-input-readonly-background)] !text-foreground border-none ${READONLY_FOCUS_CLASSES}`,
         },
         invalid: {
             false: 'border-input focus-within:border-active-accent focus-within:ring-active-glow',
@@ -124,7 +125,7 @@ export class AtInputTime {
             disabled: !!this.disabled,
             readonly: !!this.readonly,
         });
-        return (h(Host, { key: 'ae14627f835307856ecc4a5cedce0d6c0fbf558d' }, h("style", { key: 'a625e14de166b6fc6ff9a9cbe628725bcef65d14' }, `
+        return (h(Host, { key: 'e8fb94080a9dea147d9b075856d9036f5f12a22c' }, h("style", { key: '76d9512d7e292e4e7d4c173f50cb800abf5c7f84' }, `
                 input[data-name="timepicker"]::-webkit-calendar-picker-indicator {
                     cursor: pointer;
                     position: absolute;
@@ -136,9 +137,9 @@ export class AtInputTime {
                     padding-right: 32px;
                     position: relative;
                 }
-                `), h("div", { key: 'afeb826bcf84a121cf84ea31f77e0f69977cae93', class: "flex flex-col" }, h("div", { key: 'f608f22b5fbe25e335e135450444376119ad5a89', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: 'a964042a7c82676ae168a55f54f1a312ab099a8d', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: '47476ecb831bb3f85746a1b574621c700c41f328', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: '3279af0dbb90224bd8dc11b9a526003de136a3af', class: "text-muted inline-block text-xs leading-tight", "data-name": "timepicker-hint" }, this.hint_text))), h("div", { key: 'f4514efe736462416d28fd089be111c728e64d49', class: classname }, h("input", { key: '6fdcbe5ecbfde9fdd40dfec57445dbbaa1032f3d', type: "time", id: this.inputId, "aria-label": this.aria_label ?? undefined, name: "timePicker", class: "py-input-y px-input-x flex w-full cursor-pointer outline-0", readOnly: this.readonly ? true : undefined, disabled: this.disabled ? true : undefined, required: this.required, value: this.value ?? '', min: this.min, max: this.max, step: this.step, "data-name": "timepicker", "aria-invalid": this.invalid || this.rangeErrorText
+                `), h("div", { key: 'b10f5f4de94eaf066c33bf67ce30fd82629a2646', class: "flex flex-col" }, h("div", { key: '88ea82012d849ef93b3a555b391986760d350898', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: 'f3c0b745fceac3ecac704f2b00f55b88f71b810c', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: '135627bb18fdd8e1bd8105da8714a9119ddb424c', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: '279df02116c905e64df7654c4380d7579b1396c0', class: "text-muted inline-block text-xs leading-tight", "data-name": "timepicker-hint" }, this.hint_text))), h("div", { key: 'fdeef86df2f90a62a530774476aae4fbbe106c7d', class: classname }, h("input", { key: '75f119c721946263c85b9934b17346fc95bcce17', type: "time", id: this.inputId, "aria-label": this.aria_label ?? undefined, name: "timePicker", class: "py-input-y px-input-x flex w-full cursor-pointer outline-0", readOnly: this.readonly ? true : undefined, onPointerDown: this.readonly ? markPointerFocus : undefined, disabled: this.disabled ? true : undefined, required: this.required, value: this.value ?? '', min: this.min, max: this.max, step: this.step, "data-name": "timepicker", "aria-invalid": this.invalid || this.rangeErrorText
                 ? 'true'
-                : undefined, onInput: this.onInput, onBlur: this.onBlur })), this.errorText && (h("span", { key: '57f51404be6a0406448ac045aa2f820b4a674444', class: "text-error text-sm", "data-name": "timepicker-error" }, this.errorText)))));
+                : undefined, onInput: this.onInput, onBlur: this.onBlur })), this.errorText && (h("span", { key: 'e92208671776d5b47006d34eadf5f292d16869e3', class: "text-error text-sm", "data-name": "timepicker-error" }, this.errorText)))));
     }
     static get is() { return "at-input-time"; }
     static get properties() {

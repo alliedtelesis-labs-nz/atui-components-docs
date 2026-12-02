@@ -1,9 +1,10 @@
 'use strict';
 
-var index = require('./index-nAdgHa5m.js');
+var index = require('./index-Caiyyh-e.js');
 var translation = require('./translation-BX8fmLr0.js');
 var timeDatePresentation_util = require('./time-date-presentation.util-CBDuvYdu.js');
 var classlist = require('./classlist-BPb95vgj.js');
+var readonlyFocus = require('./readonly-focus-DsZYE-LK.js');
 var date = require('./date-DDRmOnS1.js');
 var slottedLabelId = require('./slotted-label-id-D9J5SVli.js');
 require('./at-time-date.util-6Fmc04Ie.js');
@@ -16,7 +17,7 @@ const inputVariantsConfig$1 = {
         },
         readonly: {
             false: 'focus-within:ring-active-glow',
-            true: '!bg-[var(--token-input-readonly-background)] !text-foreground cursor-text border-none',
+            true: `!bg-[var(--token-input-readonly-background)] !text-foreground border-none ${readonlyFocus.READONLY_FOCUS_CLASSES}`,
         },
         invalid: {
             false: 'border-input focus-within:border-active-accent focus-within:ring-active-glow',
@@ -165,7 +166,7 @@ const AtInputDate = class {
             disabled: this.disabled,
             readonly: this.readonly,
         });
-        return (index.h(index.Host, { key: 'b45037a277357ef2202e6afe22b651659fb4f0b2' }, index.h("style", { key: '5162345a954c6e45c25929c10b667806194aa78e' }, `
+        return (index.h(index.Host, { key: 'c4a2510827c219cc866d42ec2d70d647060f8dfa' }, index.h("style", { key: '2da3c4b3fbe49168e65e7fd53f1c5448b7ee7125' }, `
                 input[data-name="datepicker"]::-webkit-calendar-picker-indicator {
                     cursor: pointer;
                     position: absolute;
@@ -178,9 +179,9 @@ const AtInputDate = class {
                     padding-right: 22px;
                     position: relative;
                 }
-                `), index.h("div", { key: '64ef66897ce3e5839bb227957e17e9a311aa642b', class: "flex w-full flex-col" }, index.h("div", { key: 'ee48f31ef25aa55da3c252d06a276c4c41ad793c', class: "flex flex-col" }, index.h("div", { key: 'bce076bc50d352f228a0213542bcce4bd2928e50', class: "mb-4 flex flex-col empty:hidden" }, (this.label ||
+                `), index.h("div", { key: 'da11d5c2fd56a52517ee214b84a0bbe2d69af1f1', class: "flex w-full flex-col" }, index.h("div", { key: 'c3028b56364af51be2aa42a038d6b604d6f237e1', class: "flex flex-col" }, index.h("div", { key: '6793c440bb6c2f840eacc824758f2f444cd3b29c', class: "mb-4 flex flex-col empty:hidden" }, (this.label ||
             this.required ||
-            this.info_text) && (index.h("at-form-label", { key: 'ebdadef4633e7daa0d28a9781b754df1214ab8a6', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '99c640dd6507e97be111b727cea6f98ae945fbc3', class: "text-muted mb-8 inline-block text-xs leading-tight", "data-name": "datepicker-hint" }, this.hint_text))), index.h("div", { key: '08a421e837afe202af0bead9dbfba608161ce06b', class: classname }, index.h("input", { key: 'e7fbbdf0a1136f82cc1ad03c168c53d50674ee96', type: "date", id: this.inputId, "aria-label": this.aria_label ?? undefined, name: "datePicker", class: "py-input-y px-input-x flex w-full cursor-pointer outline-0", readonly: this.readonly ? true : undefined, disabled: this.disabled ? true : undefined, required: this.required, value: this.selectedDate, min: timeDatePresentation_util.TimeDatePresentationUtil.getFormattedDate(this.min_date, 'YYYY-MM-DD'), max: timeDatePresentation_util.TimeDatePresentationUtil.getFormattedDate(this.max_date, 'YYYY-MM-DD'), "data-name": "datepicker", "aria-invalid": this.invalid || this.rangeErrorText
+            this.info_text) && (index.h("at-form-label", { key: 'c63ed677491df5ba84c2c79f62c9ab9a329bccf2', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '10650a50f737f37852e0e9f0ac77b85467e004cd', class: "text-muted mb-8 inline-block text-xs leading-tight", "data-name": "datepicker-hint" }, this.hint_text))), index.h("div", { key: '3120e260088bfeff45d5822b9fd0d83f203dcfe6', class: classname }, index.h("input", { key: '331b23f8b720adf27aa3f36ffeb6d68bea8ba758', type: "date", id: this.inputId, "aria-label": this.aria_label ?? undefined, name: "datePicker", class: "py-input-y px-input-x flex w-full cursor-pointer outline-0", readonly: this.readonly ? true : undefined, onPointerDown: this.readonly ? readonlyFocus.markPointerFocus : undefined, disabled: this.disabled ? true : undefined, required: this.required, value: this.selectedDate, min: timeDatePresentation_util.TimeDatePresentationUtil.getFormattedDate(this.min_date, 'YYYY-MM-DD'), max: timeDatePresentation_util.TimeDatePresentationUtil.getFormattedDate(this.max_date, 'YYYY-MM-DD'), "data-name": "datepicker", "aria-invalid": this.invalid || this.rangeErrorText
                 ? 'true'
                 : undefined, onBlur: () => {
                 this.hasLeftField = true;
@@ -208,7 +209,7 @@ const AtInputDate = class {
                     .map(Number);
                 this.value = new Date(year, month - 1, day);
                 this.atuiChange.emit(this.value);
-            } }))), this.errorText && (index.h("span", { key: 'd43af1b9da1c8d1c3008892aa9b786d88822e6c6', class: "text-error text-sm", "data-name": "datepicker-error" }, this.errorText)))));
+            } }))), this.errorText && (index.h("span", { key: '29aff4b9d51413367a706b8d44e3766c1d446894', class: "text-error text-sm", "data-name": "datepicker-error" }, this.errorText)))));
     }
     static get watchers() { return {
         "value": [{
@@ -225,7 +226,7 @@ const inputVariantsConfig = {
         },
         readonly: {
             false: 'focus-within:ring-active-glow',
-            true: '!bg-[var(--token-input-readonly-background)] !text-foreground cursor-text border-none',
+            true: `!bg-[var(--token-input-readonly-background)] !text-foreground border-none ${readonlyFocus.READONLY_FOCUS_CLASSES}`,
         },
         invalid: {
             false: 'border-input focus-within:border-active-accent focus-within:ring-active-glow',
@@ -344,7 +345,7 @@ const AtInputTime = class {
             disabled: !!this.disabled,
             readonly: !!this.readonly,
         });
-        return (index.h(index.Host, { key: 'ae14627f835307856ecc4a5cedce0d6c0fbf558d' }, index.h("style", { key: 'a625e14de166b6fc6ff9a9cbe628725bcef65d14' }, `
+        return (index.h(index.Host, { key: 'e8fb94080a9dea147d9b075856d9036f5f12a22c' }, index.h("style", { key: '76d9512d7e292e4e7d4c173f50cb800abf5c7f84' }, `
                 input[data-name="timepicker"]::-webkit-calendar-picker-indicator {
                     cursor: pointer;
                     position: absolute;
@@ -356,9 +357,9 @@ const AtInputTime = class {
                     padding-right: 32px;
                     position: relative;
                 }
-                `), index.h("div", { key: 'afeb826bcf84a121cf84ea31f77e0f69977cae93', class: "flex flex-col" }, index.h("div", { key: 'f608f22b5fbe25e335e135450444376119ad5a89', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: 'a964042a7c82676ae168a55f54f1a312ab099a8d', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: '47476ecb831bb3f85746a1b574621c700c41f328', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '3279af0dbb90224bd8dc11b9a526003de136a3af', class: "text-muted inline-block text-xs leading-tight", "data-name": "timepicker-hint" }, this.hint_text))), index.h("div", { key: 'f4514efe736462416d28fd089be111c728e64d49', class: classname }, index.h("input", { key: '6fdcbe5ecbfde9fdd40dfec57445dbbaa1032f3d', type: "time", id: this.inputId, "aria-label": this.aria_label ?? undefined, name: "timePicker", class: "py-input-y px-input-x flex w-full cursor-pointer outline-0", readOnly: this.readonly ? true : undefined, disabled: this.disabled ? true : undefined, required: this.required, value: this.value ?? '', min: this.min, max: this.max, step: this.step, "data-name": "timepicker", "aria-invalid": this.invalid || this.rangeErrorText
+                `), index.h("div", { key: 'b10f5f4de94eaf066c33bf67ce30fd82629a2646', class: "flex flex-col" }, index.h("div", { key: '88ea82012d849ef93b3a555b391986760d350898', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: 'f3c0b745fceac3ecac704f2b00f55b88f71b810c', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: '135627bb18fdd8e1bd8105da8714a9119ddb424c', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '279df02116c905e64df7654c4380d7579b1396c0', class: "text-muted inline-block text-xs leading-tight", "data-name": "timepicker-hint" }, this.hint_text))), index.h("div", { key: 'fdeef86df2f90a62a530774476aae4fbbe106c7d', class: classname }, index.h("input", { key: '75f119c721946263c85b9934b17346fc95bcce17', type: "time", id: this.inputId, "aria-label": this.aria_label ?? undefined, name: "timePicker", class: "py-input-y px-input-x flex w-full cursor-pointer outline-0", readOnly: this.readonly ? true : undefined, onPointerDown: this.readonly ? readonlyFocus.markPointerFocus : undefined, disabled: this.disabled ? true : undefined, required: this.required, value: this.value ?? '', min: this.min, max: this.max, step: this.step, "data-name": "timepicker", "aria-invalid": this.invalid || this.rangeErrorText
                 ? 'true'
-                : undefined, onInput: this.onInput, onBlur: this.onBlur })), this.errorText && (index.h("span", { key: '57f51404be6a0406448ac045aa2f820b4a674444', class: "text-error text-sm", "data-name": "timepicker-error" }, this.errorText)))));
+                : undefined, onInput: this.onInput, onBlur: this.onBlur })), this.errorText && (index.h("span", { key: 'e92208671776d5b47006d34eadf5f292d16869e3', class: "text-error text-sm", "data-name": "timepicker-error" }, this.errorText)))));
     }
 };
 

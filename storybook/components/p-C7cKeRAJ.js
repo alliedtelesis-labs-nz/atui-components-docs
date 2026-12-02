@@ -1,0 +1,1 @@
+const o="!cursor-default [&_input]:!cursor-default [&:is([data-pointer-focus],:has([data-pointer-focus]))]:!ring-0",t="data-pointer-focus";function a(o){const a=o.currentTarget;a.hasAttribute(t)||(a.setAttribute(t,""),a.addEventListener("blur",(()=>a.removeAttribute(t)),{once:!0}))}export{o as R,a as m}

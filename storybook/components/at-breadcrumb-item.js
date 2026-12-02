@@ -1,1 +1,1 @@
-import{A as o,d as s}from"./p-ctnLyEe9.js";const t=o,p=s;export{t as AtBreadcrumbItem,p as defineCustomElement}
+import{A as o,d as s}from"./p-PHGxMKKT.js";const p=o,r=s;export{p as AtBreadcrumbItem,r as defineCustomElement}

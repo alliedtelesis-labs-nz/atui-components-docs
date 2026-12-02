@@ -1,6 +1,7 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-CV_ruOkk.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-Clw7CED6.js';
 import { f as fetchTranslations } from './translation-CL8FwwhB.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
+import { m as markPointerFocus, R as READONLY_FOCUS_CLASSES } from './readonly-focus-C7cKeRAJ.js';
 import { h as handleArrowNavigation, a as handleHomeEndNavigation } from './keyboard-navigation-CF3ljWUs.js';
 
 const inputVariantsConfig = {
@@ -11,7 +12,7 @@ const inputVariantsConfig = {
         },
         readonly: {
             false: 'focus-within:ring-active-glow',
-            true: '!bg-[var(--token-input-readonly-background)] !text-foreground cursor-text border-none',
+            true: `!bg-[var(--token-input-readonly-background)] !text-foreground border-none ${READONLY_FOCUS_CLASSES}`,
         },
         invalid: {
             false: 'border-input focus-within:border-active-accent focus-within:ring-active-glow',
@@ -398,16 +399,16 @@ const AtMultiSelectComponent = class {
         return result;
     }
     render() {
-        return (h(Host, { key: 'dd5f5350fe6e3594708a5595c43c302ac69be822', class: "group/select", onFocusout: async (event) => {
+        return (h(Host, { key: '66027abca1dbe198b954868e3147c547db9c9c13', class: "group/select", onFocusout: async (event) => {
                 const relatedTarget = event.relatedTarget;
                 if (!relatedTarget || !this.el.contains(relatedTarget)) {
                     setTimeout(async () => {
                         await this.menuRef?.closeMenu();
                     }, 100);
                 }
-            } }, this.renderLabel(), h("at-menu", { key: 'f7fad6226a169497ce8a5f89a48b70c724b64b1c', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
+            } }, this.renderLabel(), h("at-menu", { key: '5c9bc91fcdbe03280a3018f09fc6ffda73e568da', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
             ? this.renderOptions()
-            : null), h("div", { key: '296c13f02e31f7918c641819e0ac32152670444f' }, this.error_text && this.invalid && (h("span", { key: '0f2827a85a93c961c64f50361791088b3b056f95', "data-name": "multi-select-error", class: "text-error" }, this.error_text)))));
+            : null), h("div", { key: '0a645d1579da344d085c3f567249d3c9329cf183' }, this.error_text && this.invalid && (h("span", { key: '106ebc58b972fe6cc032a27c49f9daf47e091909', "data-name": "multi-select-error", class: "text-error" }, this.error_text)))));
     }
     renderLabel() {
         if (this.selection_display === 'count') {
@@ -423,7 +424,7 @@ const AtMultiSelectComponent = class {
             readonly: this.readonly,
             typeahead: this.typeahead,
         });
-        return (h("div", { id: this.inputId, class: classname, slot: "menu-trigger", "data-name": "multi-select-input-container", tabindex: 0, role: "combobox", "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": this.menuId, "aria-label": this.selection_display === 'count' ? this.label : undefined, "aria-labelledby": this.label && this.selection_display !== 'count'
+        return (h("div", { id: this.inputId, class: classname, slot: "menu-trigger", "data-name": "multi-select-input-container", tabindex: 0, onPointerDown: this.readonly ? markPointerFocus : undefined, role: "combobox", "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": this.menuId, "aria-label": this.selection_display === 'count' ? this.label : undefined, "aria-labelledby": this.label && this.selection_display !== 'count'
                 ? `${this.menuId}-label`
                 : undefined }, this.selection_display === 'count'
             ? this.renderCountSelection()

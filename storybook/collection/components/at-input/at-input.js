@@ -1,5 +1,6 @@
 import { h, Host, } from "@stencil/core";
 import { classlist } from "../../utils/classlist";
+import { READONLY_FOCUS_CLASSES, markPointerFocus, } from "../../utils/readonly-focus";
 const inputVariantsConfig = {
     variants: {
         disabled: {
@@ -8,7 +9,7 @@ const inputVariantsConfig = {
         },
         readonly: {
             false: 'focus-within:ring-active-glow',
-            true: '!bg-[var(--token-input-readonly-background)] !text-foreground cursor-text border-none',
+            true: `!bg-[var(--token-input-readonly-background)] !text-foreground border-none ${READONLY_FOCUS_CLASSES}`,
         },
         invalid: {
             false: 'border-input focus-within:border-active-accent focus-within:ring-active-glow',
@@ -155,15 +156,15 @@ export class AtInputComponent {
             disabled: this.disabled,
             readonly: this.readonly,
         });
-        return (h(Host, { key: 'b7162907240d9901e4383db6eb5f7b14834b2738' }, h("div", { key: 'b25382177b051c1c498c9c73d72a69c34f4fac5d', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: 'f3242e7a455b11fff6a897d9ba8f7fe3d6642c2f', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: '9da7c7e3be9e678545c80f5f3f090017a02a6fc0', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: '39af1ae74bd90a934b55b139dbe3da968e671c23', class: "text-muted mb-2 inline-block text-xs leading-tight", "data-name": "input-hint" }, this.hint_text))), h("div", { key: 'ee3cf72370ac3ba3d2a387bdd185c74bf71099b2', class: classname }, h("input", { key: 'f5d39ef833c4fd1ed8d365bd9f79fa0075a02498', class: "py-input-y pl-input-x flex w-full min-w-0 text-ellipsis outline-0", id: this.inputId, "aria-label": this.aria_label ?? undefined, readonly: this.readonly ? true : undefined, disabled: this.disabled ? true : undefined, required: this.required, type: this.type, placeholder: `${this.placeholder}`, autocomplete: this.autocomplete, autocapitalize: "none", step: this.hasDecimalLimit
+        return (h(Host, { key: '0c90428139cd38525d412ffcfc83359120985f98' }, h("div", { key: 'f8d7aa5939eeafdbfb862079b413e7601f088eff', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: '2957466f65eeecf94c8c6cdb630944683a1687ac', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: '7ea4f13d50c8ef3525f65ef8f36a7488dbe94242', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: 'edfd579297c2e0692d118e24b4255f05897be826', class: "text-muted mb-2 inline-block text-xs leading-tight", "data-name": "input-hint" }, this.hint_text))), h("div", { key: '3b5a737c6740762c508605ab0efd444e2b09a388', class: classname }, h("input", { key: '564cb481350c40f4e936c6bf4f82854615ef983c', class: "py-input-y pl-input-x flex w-full min-w-0 text-ellipsis outline-0", id: this.inputId, "aria-label": this.aria_label ?? undefined, readonly: this.readonly ? true : undefined, onPointerDown: this.readonly ? markPointerFocus : undefined, disabled: this.disabled ? true : undefined, required: this.required, type: this.type, placeholder: `${this.placeholder}`, autocomplete: this.autocomplete, autocapitalize: "none", step: this.hasDecimalLimit
                 ? String(10 ** -Math.max(0, this.decimal_places))
                 : undefined, onKeyDown: (event) => this.handleKeyDown(event), onInput: (event) => this.handleChange(event), onChange: (event) => this.handleChange(event), value: this.type === 'number' &&
                 !this.isNumericText(this.value)
                 ? ''
-                : this.value, ref: (el) => (this.inputEl = el), "data-name": "input" }), h("div", { key: 'd7cbaf162efbb4c9d0f704180da5f6f47b86d24a', class: "flex items-center py-4 pr-4" }, h("slot", { key: '9dd4fd81dfc91c1a30a1b79747ad56464d21bebc', name: "input-actions" }), this.clearable &&
+                : this.value, ref: (el) => (this.inputEl = el), "data-name": "input" }), h("div", { key: '4a19f0468d624026a6006f38caf00ffc5c3531b1', class: "flex items-center py-4 pr-4" }, h("slot", { key: '9ee08828ddc4fe2eca5b4670d3fca9b681c91c6b', name: "input-actions" }), this.clearable &&
             !this.readonly &&
             !this.disabled &&
-            this.value && (h("at-button", { key: 'e54c8c1b2abb21e024e08e93f66f102ec7d27579', class: `transition-[opacity,transform] duration-150 ease-in-out ${this.clearable &&
+            this.value && (h("at-button", { key: '410448fa772e214dbf2488c2883e8bfed59da833', class: `transition-[opacity,transform] duration-150 ease-in-out ${this.clearable &&
                 !this.readonly &&
                 !this.disabled &&
                 this.value
@@ -171,7 +172,7 @@ export class AtInputComponent {
                 : 'pointer-events-none scale-90 opacity-0'}`, size: "sm", type: "secondaryText", onClick: (event) => {
                 event.stopPropagation();
                 this.handleClear();
-            }, "data-name": "input-clear" }, h("at-icon", { key: '32ca7a91d08c190777f9866394c2b4cce3976696', slot: "icon", name: "cancel" }))))), this.error_text && this.invalid && (h("span", { key: '89b21d5db778452ac80d1e30340c5e7cd88484a2', class: "text-error text-sm", "data-name": "input-error" }, this.error_text))));
+            }, "data-name": "input-clear" }, h("at-icon", { key: '07cc721817558a1f4762a829b4b940ffec65dc75', slot: "icon", name: "cancel" }))))), this.error_text && this.invalid && (h("span", { key: 'ace2775e72b4a57bb87aa4a1274c26a6d02eaa25', class: "text-error text-sm", "data-name": "input-error" }, this.error_text))));
     }
     static get is() { return "at-input"; }
     static get properties() {
