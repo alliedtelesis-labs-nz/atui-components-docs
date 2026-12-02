@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-Bqj_lzGY.js');
+var index = require('./index-YdP_-7xL.js');
 
 const defineCustomElements = async (win, options) => {
   if (typeof window === 'undefined') return undefined;

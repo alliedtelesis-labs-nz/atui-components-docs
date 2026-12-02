@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DOxMXl10.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-D23Q53BB.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 
 const atButtonCss = () => `at-button:not(:has([data-name=button-label])):not(:has(span:not([data-name]):not([slot]))):has([slot=icon]){padding-inline:0;aspect-ratio:1}`;
@@ -21,7 +21,7 @@ const buttonVariantsConfig = {
             secondary: 'bg-surface-2 text-foreground focus-visible:ring-active-glow focus-visible:ring',
             secondaryOutline: 'border-muted text-foreground focus-visible:ring-active-glow border border-solid bg-transparent focus-visible:ring',
             secondaryText: 'text-foreground focus-visible:ring-active-glow bg-transparent focus-visible:ring',
-            destructive: 'bg-error-accent text-button-foreground-inv focus-visible:ring-error-glow focus-visible:ring',
+            destructive: 'bg-button-destructive-background text-button-foreground-inv focus-visible:ring-error-glow focus-visible:ring',
             destructiveOutline: 'border-error-accent text-error-accent focus-visible:ring-error-glow border border-solid bg-transparent focus-visible:ring',
             destructiveText: 'text-error-accent focus-visible:ring-error-glow bg-transparent focus-visible:ring-2',
         },
@@ -41,7 +41,7 @@ const focusIndicatorVariantsConfig = {
             secondary: 'group-hover:bg-surface-overlay/10 group-active:bg-surface-2/20',
             secondaryOutline: 'group-hover:bg-surface-overlay/10 group-active:bg-surface-2/20',
             secondaryText: 'group-hover:bg-surface-overlay/10 group-active:bg-surface-2/20',
-            destructive: 'group-hover:bg-surface-overlay/30 group-active:bg-error-accent/70',
+            destructive: 'group-hover:bg-surface-overlay/30 group-active:bg-button-destructive-background/70',
             destructiveOutline: 'group-hover:bg-error-accent/10 group-active:bg-error-accent/20',
             destructiveText: 'group-hover:bg-error-accent/10 group-active:bg-error-accent/20',
         },
@@ -172,7 +172,7 @@ const AtButtonComponent = class {
         const focusIndicatorClassname = classlist('pointer-events-none absolute top-0 left-0 z-10 h-full w-full transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out', focusIndicatorVariantsConfig)({
             type: this.disabled ? undefined : this.type,
         });
-        return (h(Host, { key: '38b8fbc1b9644821fb39843ff5c0a57c09d28964', class: classname, role: "button", tabIndex: 0, "aria-disabled": this.disabled ? 'true' : undefined, onKeyDown: (event) => this.handleKeyDown(event), onClick: (event) => this.handleClick(event) }, h("div", { key: '125d40631e7ea7de9c9d401e6a963b048622b1bc', class: "z-20 flex h-full w-full items-center justify-center gap-4" }, this.isSpinnerVisible && (h("at-loading", { key: 'e94882592a43335d824c33debe0c761481446d98', "data-name": "button-spinner", class: "absolute", size: "sm", type: "current" })), !this.isSpinnerVisible && (h("slot", { key: 'cb1f789a1fc2b4e64b5d1ec32c39f3a6a7c4ee27', name: "icon", "data-name": "button-icon" })), this.label && (h("span", { key: 'd4c8d75bb3642ca8d40225003f2d82e86e863a78', class: `leading-[16px] ${this.isSpinnerVisible ? 'invisible' : ''}`, "data-name": "button-label" }, this.label)), h("slot", { key: 'cb5d6457f97467c2fd94dfaa20a4a2365612a4c5' }), !this.isSpinnerVisible && (h("slot", { key: 'f3a43dda16a6710186a2affa7d2f8f9d0df06a65', name: "icon_after", "data-name": "button-icon-right" }))), h("div", { key: 'b30910cc799a8107d7b8f268d5fd7785640ee7ec', "data-name": "focus-indicator", role: "presentation", class: focusIndicatorClassname })));
+        return (h(Host, { key: 'b2f030bdccf38df95928e519085121c9c0f6fe54', class: classname, role: "button", tabIndex: 0, "aria-disabled": this.disabled ? 'true' : undefined, onKeyDown: (event) => this.handleKeyDown(event), onClick: (event) => this.handleClick(event) }, h("div", { key: '65edcb5de938605d18013e9c0c66c24e7c473a1c', class: "z-20 flex h-full w-full items-center justify-center gap-4" }, this.isSpinnerVisible && (h("at-loading", { key: 'db011e11dd3aa87d9e57a2e9d3556b49f6d506b1', "data-name": "button-spinner", class: "absolute", size: "sm", type: "current" })), !this.isSpinnerVisible && (h("slot", { key: '5b736e250e2b1dbf0d468f8de548e9a3c4cb3ee2', name: "icon", "data-name": "button-icon" })), this.label && (h("span", { key: '1c6b9b9706393a295d770c249827cb9dbe58850e', class: `leading-[16px] ${this.isSpinnerVisible ? 'invisible' : ''}`, "data-name": "button-label" }, this.label)), h("slot", { key: 'd43995ed8be52f5c5475f3ef8ed995443c61d070' }), !this.isSpinnerVisible && (h("slot", { key: '6118f770db4273588bf21f6ecd22dea014f80aeb', name: "icon_after", "data-name": "button-icon-right" }))), h("div", { key: '2294a54f50da84118af01623195f9a93cc602aff', "data-name": "focus-indicator", role: "presentation", class: focusIndicatorClassname })));
     }
     static get watchers() { return {
         "in_progress": [{

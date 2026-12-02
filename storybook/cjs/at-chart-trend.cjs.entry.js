@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-Bqj_lzGY.js');
+var index = require('./index-YdP_-7xL.js');
 var chartColor = require('./chart-color-CbbmT7Il.js');
 
 const AtChartTrend = class {

@@ -1,5 +1,5 @@
-import { g as globalScripts, b as bootstrapLazy } from './index-DOxMXl10.js';
-export { s as setNonce } from './index-DOxMXl10.js';
+import { g as globalScripts, b as bootstrapLazy } from './index-D23Q53BB.js';
+export { s as setNonce } from './index-D23Q53BB.js';
 
 const defineCustomElements = async (win, options) => {
   if (typeof window === 'undefined') return undefined;

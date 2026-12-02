@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-DOxMXl10.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-D23Q53BB.js';
 
 const AtAccordionComponent = class {
     constructor(hostRef) {

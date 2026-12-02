@@ -828,7 +828,7 @@
   --token-state-error-background: var(--token-color-base-red-100);
   --token-state-error-foreground-inv: var(--token-color-base-red-100);
   --token-state-error-background-inv: var(--token-color-base-red-700);
-  --token-state-error-accent: var(--token-color-base-red-500);
+  --token-state-error-accent: var(--token-color-base-red-800);
   --token-state-active-foreground: var(--token-color-base-blue-a400);
   --token-state-active-background: var(--token-color-base-sky-100);
   --token-state-active-foreground-inv: var(--token-color-base-sky-100);
@@ -1037,6 +1037,7 @@
   --token-button-height-lg: calc(2 * var(--token-button-py-lg) + 16px);
   --token-button-foreground-inv: var(--token-text-inv);
   --token-button-primary-background: var(--token-color-base-blue-800);
+  --token-button-destructive-background: var(--token-color-base-red-800);
   /*
     Tables
     Source: ag-grid
@@ -1279,7 +1280,7 @@
   --token-state-error-background: var(--token-color-base-red-700);
   --token-state-error-foreground-inv: var(--token-color-base-red-700);
   --token-state-error-background-inv: var(--token-color-base-red-100);
-  --token-state-error-accent: var(--token-color-base-red-500);
+  --token-state-error-accent: var(--token-color-base-red-a200);
   --token-state-active-foreground: var(--token-color-base-blue-50);
   --token-state-active-background: var(--token-color-base-blue-900);
   --token-state-active-background-inv: var(--token-color-base-blue-a400);
@@ -3844,6 +3845,12 @@ at-dialog :where([data-name=card-content]) > at-card {
   background-color: color-mix(in srgb, var(--token-state-active-foreground) calc(var(--tw-bg-opacity, 1) * 100%), transparent);
 }
 
+.bg-button-destructive-background {
+  --tw-bg-opacity:
+      1;
+  background-color: color-mix(in srgb, var(--token-button-destructive-background) calc(var(--tw-bg-opacity, 1) * 100%), transparent);
+}
+
 .bg-button-primary-background {
   --tw-bg-opacity:
       1;
@@ -3884,12 +3891,6 @@ at-dialog :where([data-name=card-content]) > at-card {
 
 .bg-disabled-foreground\/40 {
   background-color: color-mix(in srgb, var(--token-state-disabled-foreground) 40%, transparent);
-}
-
-.bg-error-accent {
-  --tw-bg-opacity:
-      1;
-  background-color: color-mix(in srgb, var(--token-state-error-accent) calc(var(--tw-bg-opacity, 1) * 100%), transparent);
 }
 
 .bg-error-foreground {
@@ -5290,16 +5291,16 @@ at-dialog :where([data-name=card-content]) > at-card {
   background-color: color-mix(in srgb, var(--token-state-active-accent) 20%, transparent);
 }
 
+.group:active .group-active\:bg-button-destructive-background\/70 {
+  background-color: color-mix(in srgb, var(--token-button-destructive-background) 70%, transparent);
+}
+
 .group:active .group-active\:bg-button-primary-background\/70 {
   background-color: color-mix(in srgb, var(--token-button-primary-background) 70%, transparent);
 }
 
 .group:active .group-active\:bg-error-accent\/20 {
   background-color: color-mix(in srgb, var(--token-state-error-accent) 20%, transparent);
-}
-
-.group:active .group-active\:bg-error-accent\/70 {
-  background-color: color-mix(in srgb, var(--token-state-error-accent) 70%, transparent);
 }
 
 .group:active .group-active\:bg-surface-2\/20 {

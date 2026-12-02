@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DOxMXl10.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-D23Q53BB.js';
 import { f as fetchTranslations } from './translation-VfNRVDC5.js';
 
 const AtPromptContainer = class {

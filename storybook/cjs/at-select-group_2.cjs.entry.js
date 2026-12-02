@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-Bqj_lzGY.js');
+var index = require('./index-YdP_-7xL.js');
 var classlist = require('./classlist-BPb95vgj.js');
 
 const AtSelectGroupComponent = class {

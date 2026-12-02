@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-Bqj_lzGY.js');
+var index = require('./index-YdP_-7xL.js');
 
 const LINE_COLOR = 'var(--token-border-muted, currentColor)';
 const TOP_FACE_COLOR = 'var(--token-surface-foreground, transparent)';
