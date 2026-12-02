@@ -988,9 +988,7 @@ import{$ as Tc,$a as me,A as jb,Aa as le,Ab as Kt,B as $a,Ba as Za,Bb as cn,Ca a
         var(--token-state-success-background) var(--mix-muted),
         var(--root-color)
     );
-  --token-feedback-success-foreground-inv: var(
-        --token-state-success-foreground-inv
-    );
+  --token-feedback-success-foreground-inv: var(--token-color-base-white);
   --token-feedback-success-background-inv: var(
         --token-state-success-background-inv
     );
@@ -1001,12 +999,8 @@ import{$ as Tc,$a as me,A as jb,Aa as le,Ab as Kt,B as $a,Ba as Za,Bb as cn,Ca a
         var(--token-state-warning-background) var(--mix-muted),
         var(--root-color)
     );
-  --token-feedback-warning-foreground-inv: var(
-        --token-state-warning-foreground-inv
-    );
-  --token-feedback-warning-background-inv: var(
-        --token-state-warning-background-inv
-    );
+  --token-feedback-warning-foreground-inv: var(--token-color-base-white);
+  --token-feedback-warning-background-inv: var(--token-color-base-amber-950);
   --token-feedback-warning-accent: var(--token-state-warning-accent);
   --token-feedback-error-foreground: var(--token-state-error-foreground);
   --token-feedback-error-background: color-mix(
@@ -1014,9 +1008,7 @@ import{$ as Tc,$a as me,A as jb,Aa as le,Ab as Kt,B as $a,Ba as Za,Bb as cn,Ca a
         var(--token-state-error-background) var(--mix-muted),
         var(--root-color)
     );
-  --token-feedback-error-foreground-inv: var(
-        --token-state-error-foreground-inv
-    );
+  --token-feedback-error-foreground-inv: var(--token-color-base-white);
   --token-feedback-error-background-inv: var(
         --token-state-error-background-inv
     );
@@ -1027,9 +1019,7 @@ import{$ as Tc,$a as me,A as jb,Aa as le,Ab as Kt,B as $a,Ba as Za,Bb as cn,Ca a
         var(--token-state-info-background) var(--mix-muted),
         var(--root-color)
     );
-  --token-feedback-info-foreground-inv: var(
-        --token-state-info-foreground-inv
-    );
+  --token-feedback-info-foreground-inv: var(--token-color-base-white);
   --token-feedback-info-background-inv: var(
         --token-state-info-background-inv
     );
