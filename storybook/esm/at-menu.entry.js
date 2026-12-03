@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DWVg-xvB.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-CHdXvxeW.js';
 import { r as resolveTriggerTarget, f as findSlottedTrigger, a as autoUpdate, c as computePosition, o as offset, b as flip, s as shift, d as size } from './slotted-trigger-target-DyWXV3xW.js';
 
 const AtMenu = class {

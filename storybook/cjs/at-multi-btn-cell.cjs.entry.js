@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-Dqio5Dbq.js');
+var index = require('./index-CZ695dRE.js');
 
 const AtMultiBtnCell = class {
     constructor(hostRef) {

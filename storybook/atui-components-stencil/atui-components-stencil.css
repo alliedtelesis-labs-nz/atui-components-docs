@@ -820,6 +820,7 @@
   --token-state-success-foreground-inv: var(--token-color-base-green-100);
   --token-state-success-background-inv: var(--token-color-base-green-900);
   --token-state-success-accent: var(--token-color-base-green-700);
+  --token-state-success-muted: var(--chart-alert-1);
   --token-state-warning-foreground: var(--token-color-base-amber-850);
   --token-state-warning-background: var(--token-color-base-amber-100);
   --token-state-warning-foreground-inv: var(--token-color-base-amber-100);
@@ -1275,6 +1276,7 @@
   --token-state-success-foreground-inv: var(--token-color-base-green-900);
   --token-state-success-background-inv: var(--token-color-base-green-100);
   --token-state-success-accent: var(--token-color-base-green-700);
+  --token-state-success-muted: var(--chart-alert-1);
   --token-state-warning-foreground: var(--token-color-base-amber-300);
   --token-state-warning-background: var(--token-color-base-amber-850);
   --token-state-warning-foreground-inv: var(--token-color-base-amber-850);
@@ -4018,6 +4020,12 @@ at-dialog :where([data-name=card-content]) > at-card {
   background-color: color-mix(in srgb, var(--token-state-success-foreground) calc(var(--tw-bg-opacity, 1) * 100%), transparent);
 }
 
+.bg-success-muted {
+  --tw-bg-opacity:
+      1;
+  background-color: color-mix(in srgb, var(--token-state-success-muted) calc(var(--tw-bg-opacity, 1) * 100%), transparent);
+}
+
 .bg-surface-0 {
   --tw-bg-opacity:
       1;
@@ -4779,6 +4787,12 @@ at-dialog :where([data-name=card-content]) > at-card {
 
 .transition {
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.transition-\[background-color\] {
+  transition-property: background-color;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
 }

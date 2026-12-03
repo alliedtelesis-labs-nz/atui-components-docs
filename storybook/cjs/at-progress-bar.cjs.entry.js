@@ -1,9 +1,9 @@
 'use strict';
 
-var index = require('./index-Dqio5Dbq.js');
+var index = require('./index-CZ695dRE.js');
 
 const progressBarVariants = {
-    success: 'bg-feedback-success-accent',
+    success: 'bg-success-muted',
     warning: 'bg-feedback-warning-accent',
     error: 'bg-feedback-error-accent',
     info: 'bg-feedback-info-accent',
@@ -32,7 +32,10 @@ const AtProgressBar = class {
      */
     mode = 'determinate';
     /**
-     * Type of the progress bar, which determines its color.
+     * Type of the progress bar, which determines its color. `success`, and every completed step,
+     * fills in the muted success green, lighter than the success accent, so
+     * finished work recedes behind warnings and errors. That green is low contrast against the
+     * track, so pair the bar with a label that states the outcome.
      */
     type = 'info';
     /**
@@ -51,6 +54,19 @@ const AtProgressBar = class {
      * a number. Takes precedence over the slotted label.
      */
     aria_label;
+    /**
+     * Splits the bar into this many equal steps, for work that moves through named stages
+     * (for example Stage, Reboot, Verify). Leave unset, or below 2, for a continuous bar driven
+     * by `percentage`. Ignored in indeterminate mode.
+     */
+    steps;
+    /**
+     * The step in progress, or the step the work ended on, counted from 1. Earlier steps fill
+     * in the success colour, this step fills in the `status` colour when set and the `type`
+     * colour otherwise, and later steps stay empty.
+     * 0 leaves every step empty. Only read when `steps` is set.
+     */
+    current_step = 0;
     get el() { return index.getElement(this); }
     progressBarId = `progress-bar-${Math.random().toString(36).substring(2, 11)}`;
     labelledBy;
@@ -92,10 +108,39 @@ const AtProgressBar = class {
                 flexBasis: background.toString() + '%',
             }, "aria-hidden": "true" })), index.h("slot", { name: "label-after" })));
     }
+    get stepCount() {
+        const n = Math.floor(Number(this.steps));
+        return Number.isFinite(n) && n > 1 ? n : 0;
+    }
+    get clampedStep() {
+        const n = Math.floor(Number(this.current_step));
+        return Number.isFinite(n)
+            ? Math.min(this.stepCount, Math.max(0, n))
+            : 0;
+    }
+    stepState(step) {
+        if (step < this.clampedStep)
+            return 'complete';
+        return step === this.clampedStep ? 'current' : 'pending';
+    }
+    stepFill(state) {
+        if (state === 'complete')
+            return fillClass('success');
+        return state === 'current'
+            ? fillClass(this.type, this.status)
+            : 'bg-surface-0';
+    }
+    renderSteps() {
+        const steps = Array.from({ length: this.stepCount }, (_, i) => i + 1);
+        return (index.h(index.Host, { role: "progressbar", "aria-label": this.aria_label, "aria-labelledby": this.labelledBy, "data-name": "progress-bar", "aria-valuemin": "0", "aria-valuemax": this.stepCount, "aria-valuenow": this.clampedStep, class: this.statusBarClass }, index.h("slot", { name: "label-before" }), index.h("div", { class: "flex w-full flex-1 items-stretch gap-2", "data-name": "progress-bar-track" }, steps.map((step) => {
+            const state = this.stepState(step);
+            return (index.h("div", { class: `flex-1 rounded-full transition-[background-color] duration-500 ${this.stepFill(state)}`, "data-name": "progress-bar-step", "data-state": state, "aria-hidden": "true" }));
+        })), index.h("slot", { name: "label-after" })));
+    }
     render() {
-        return this.mode === 'indeterminate'
-            ? this.renderIndeterminate()
-            : this.renderDeterminate();
+        if (this.mode === 'indeterminate')
+            return this.renderIndeterminate();
+        return this.stepCount ? this.renderSteps() : this.renderDeterminate();
     }
 };
 

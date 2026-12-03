@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-Dqio5Dbq.js');
+var index = require('./index-CZ695dRE.js');
 var relativeTime_util = require('./relative-time.util-_FQbwGgQ.js');
 
 const AtRelativeTimeComponent = class {

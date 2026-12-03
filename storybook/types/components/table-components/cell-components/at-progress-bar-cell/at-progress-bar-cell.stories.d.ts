@@ -19,3 +19,14 @@ export declare const CustomThresholdsAndLabel: any;
  * carries the numbers.
  */
 export declare const BarOnly: any;
+/**
+ * `barWidth` fixes the bar's width so bars line up down the column, with a
+ * short label of varying length beside each.
+ */
+export declare const FixedBarWidth: any;
+/**
+ * `steps` and `currentStep` split each bar into stages, as a device moves through
+ * Stage, Reboot and Verify. `mapValueToType` colours the current step, so a
+ * failure shows at the step it happened on.
+ */
+export declare const Steps: any;

@@ -13,6 +13,8 @@ export default {
             control: 'select',
         },
         percentage: { control: { type: 'number', min: 0, max: 100 } },
+        steps: { control: { type: 'number', min: 0, max: 10 } },
+        current_step: { control: { type: 'number', min: 0, max: 10 } },
     },
 };
 const Template = (args) => `
@@ -30,6 +32,36 @@ Default.args = {
     size: 'sm',
     mode: 'determinate',
     type: 'info',
+};
+const StepsTemplate = (args) => `
+    <at-progress-bar
+        steps="${args.steps}"
+        current_step="${args.current_step}"
+        size="${args.size}"
+        type="${args.type}"
+        aria_label="Firmware update"
+    ></at-progress-bar>
+`;
+export const Steps = StepsTemplate.bind({});
+Steps.args = {
+    steps: 3,
+    current_step: 2,
+    size: 'sm',
+    type: 'info',
+};
+export const StepFailed = StepsTemplate.bind({});
+StepFailed.args = {
+    steps: 3,
+    current_step: 2,
+    size: 'sm',
+    type: 'error',
+};
+export const StepsComplete = StepsTemplate.bind({});
+StepsComplete.args = {
+    steps: 3,
+    current_step: 3,
+    size: 'sm',
+    type: 'success',
 };
 export const HealthStatus = () => `
     <div style="display: flex; flex-direction: column; gap: 16px; width: 320px;">

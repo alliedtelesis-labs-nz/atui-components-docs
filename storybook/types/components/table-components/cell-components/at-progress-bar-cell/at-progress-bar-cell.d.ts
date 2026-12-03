@@ -28,6 +28,12 @@ export interface AtIProgressBarCellParams extends ICellRendererParams, ITooltipC
     mapValueToType?: (data: any) => AtProgressBarType;
     /** Percentage breakpoints that colour the bar. Ignored when `mapValueToType` is set. */
     thresholds?: AtIProgressBarCellThresholds;
+    /** Splits the bar into this many steps, for rows that move through named stages. See `at-progress-bar` `steps`. */
+    steps?: number;
+    /** The step each row is on, counted from 1. Only read when `steps` is set. */
+    currentStep?: (data: any) => number;
+    /** Fixes the bar at this width in pixels, so bars line up down the column whatever the label length. Unset, the bar fills the cell. */
+    barWidth?: number;
     /** Height of the bar. */
     size?: 'sm' | 'lg';
 }
@@ -40,6 +46,7 @@ export declare class AtProgressBarCell implements ICellRendererComp {
     percentage: number;
     labelValue: string;
     type: AtProgressBarType;
+    currentStep: number;
     params: AtIProgressBarCellParams;
     init(params: ICellRendererParams): void;
     getGui(): HTMLElement;

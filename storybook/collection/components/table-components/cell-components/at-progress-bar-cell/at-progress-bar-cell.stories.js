@@ -182,3 +182,82 @@ BarOnly.args = {
     },
     page_size: 10,
 };
+/**
+ * `barWidth` fixes the bar's width so bars line up down the column, with a
+ * short label of varying length beside each.
+ */
+export const FixedBarWidth = Template.bind({});
+FixedBarWidth.args = {
+    col_defs: [
+        {
+            initialWidth: 180,
+            field: 'devices',
+            colId: 'devices',
+            sortable: false,
+            headerName: 'Progress',
+            cellRenderer: '***AtProgressBarCell***',
+            cellRendererParams: {
+                used: '***(data) => data.devices.updated***',
+                total: '***(data) => data.devices.total***',
+                barWidth: 80,
+                label: '***(data) => `${data.devices.updated} of ${data.devices.total}`***',
+            },
+        },
+    ],
+    table_data: {
+        items: [
+            { _id: '1', devices: { updated: 2, total: 3 } },
+            { _id: '2', devices: { updated: 12, total: 120 } },
+            { _id: '3', devices: { updated: 0, total: 8 } },
+        ],
+        total: 3,
+    },
+    page_size: 10,
+};
+/**
+ * `steps` and `currentStep` split each bar into stages, as a device moves through
+ * Stage, Reboot and Verify. `mapValueToType` colours the current step, so a
+ * failure shows at the step it happened on.
+ */
+export const Steps = Template.bind({});
+Steps.args = {
+    col_defs: [
+        {
+            initialWidth: 240,
+            field: 'device',
+            colId: 'device',
+            sortable: false,
+            headerName: 'Progress',
+            cellRenderer: '***AtProgressBarCell***',
+            cellRendererParams: {
+                steps: 3,
+                barWidth: 80,
+                currentStep: '***(data) => data.device.step***',
+                mapValueToType: '***(data) => data.device.type***',
+                label: '***(data) => data.device.label***',
+            },
+        },
+    ],
+    table_data: {
+        items: [
+            {
+                _id: '1',
+                device: { step: 0, type: 'info', label: 'Not started' },
+            },
+            {
+                _id: '2',
+                device: { step: 2, type: 'info', label: '2 of 3 · Rebooting' },
+            },
+            {
+                _id: '3',
+                device: { step: 2, type: 'error', label: 'Failed at Reboot' },
+            },
+            {
+                _id: '4',
+                device: { step: 3, type: 'success', label: 'Updated' },
+            },
+        ],
+        total: 4,
+    },
+    page_size: 10,
+};

@@ -17,7 +17,10 @@ export declare class AtProgressBar {
      */
     mode?: 'determinate' | 'indeterminate';
     /**
-     * Type of the progress bar, which determines its color.
+     * Type of the progress bar, which determines its color. `success`, and every completed step,
+     * fills in the muted success green, lighter than the success accent, so
+     * finished work recedes behind warnings and errors. That green is low contrast against the
+     * track, so pair the bar with a label that states the outcome.
      */
     type?: AtProgressBarType;
     /**
@@ -36,6 +39,19 @@ export declare class AtProgressBar {
      * a number. Takes precedence over the slotted label.
      */
     aria_label?: string;
+    /**
+     * Splits the bar into this many equal steps, for work that moves through named stages
+     * (for example Stage, Reboot, Verify). Leave unset, or below 2, for a continuous bar driven
+     * by `percentage`. Ignored in indeterminate mode.
+     */
+    steps?: number;
+    /**
+     * The step in progress, or the step the work ended on, counted from 1. Earlier steps fill
+     * in the success colour, this step fills in the `status` colour when set and the `type`
+     * colour otherwise, and later steps stay empty.
+     * 0 leaves every step empty. Only read when `steps` is set.
+     */
+    current_step: number;
     el: HTMLElement;
     private progressBarId;
     private labelledBy?;
@@ -46,5 +62,10 @@ export declare class AtProgressBar {
     get segments(): string;
     renderIndeterminate(): any;
     renderDeterminate(): any;
+    private get stepCount();
+    private get clampedStep();
+    private stepState;
+    private stepFill;
+    renderSteps(): any;
     render(): any;
 }

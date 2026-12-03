@@ -2061,6 +2061,11 @@ export namespace Components {
          */
         "aria_label"?: string;
         /**
+          * The step in progress, or the step the work ended on, counted from 1. Earlier steps fill in the success colour, this step fills in the `status` colour when set and the `type` colour otherwise, and later steps stay empty. 0 leaves every step empty. Only read when `steps` is set.
+          * @default 0
+         */
+        "current_step": number;
+        /**
           * Mode of the progress bar, either determinate or indeterminate (loading).
           * @default 'determinate'
          */
@@ -2080,7 +2085,11 @@ export namespace Components {
          */
         "status"?: AtProgressBarStatus;
         /**
-          * Type of the progress bar, which determines its color.
+          * Splits the bar into this many equal steps, for work that moves through named stages (for example Stage, Reboot, Verify). Leave unset, or below 2, for a continuous bar driven by `percentage`. Ignored in indeterminate mode.
+         */
+        "steps"?: number;
+        /**
+          * Type of the progress bar, which determines its color. `success`, and every completed step, fills in the muted success green, lighter than the success accent, so finished work recedes behind warnings and errors. That green is low contrast against the track, so pair the bar with a label that states the outcome.
           * @default 'info'
          */
         "type"?: AtProgressBarType;
@@ -8217,6 +8226,11 @@ declare namespace LocalJSX {
          */
         "aria_label"?: string;
         /**
+          * The step in progress, or the step the work ended on, counted from 1. Earlier steps fill in the success colour, this step fills in the `status` colour when set and the `type` colour otherwise, and later steps stay empty. 0 leaves every step empty. Only read when `steps` is set.
+          * @default 0
+         */
+        "current_step"?: number;
+        /**
           * Mode of the progress bar, either determinate or indeterminate (loading).
           * @default 'determinate'
          */
@@ -8236,7 +8250,11 @@ declare namespace LocalJSX {
          */
         "status"?: AtProgressBarStatus;
         /**
-          * Type of the progress bar, which determines its color.
+          * Splits the bar into this many equal steps, for work that moves through named stages (for example Stage, Reboot, Verify). Leave unset, or below 2, for a continuous bar driven by `percentage`. Ignored in indeterminate mode.
+         */
+        "steps"?: number;
+        /**
+          * Type of the progress bar, which determines its color. `success`, and every completed step, fills in the muted success green, lighter than the success accent, so finished work recedes behind warnings and errors. That green is low contrast against the track, so pair the bar with a label that states the outcome.
           * @default 'info'
          */
         "type"?: AtProgressBarType;
@@ -10630,6 +10648,8 @@ declare namespace LocalJSX {
         "status": AtProgressBarStatus;
         "size": AtProgressBarSize;
         "aria_label": string;
+        "steps": number;
+        "current_step": number;
     }
     interface AtPromptContainerAttributes {
         "placeholder": string;

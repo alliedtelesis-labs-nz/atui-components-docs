@@ -1,4 +1,4 @@
-import { r as registerInstance, h } from './index-DWVg-xvB.js';
+import { r as registerInstance, h } from './index-CHdXvxeW.js';
 
 const AtFormLabelComponent = class {
     constructor(hostRef) {
