@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-BaUGEiq0.js');
+var index = require('./index-iv6aL7nZ.js');
 var resizeController = require('./resize-controller-DR3wSaF1.js');
 
 const atResizableGroupCss = () => `at-resizable-group{display:flex;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}at-resizable-group.direction-horizontal{flex-direction:row}at-resizable-group.direction-vertical{flex-direction:column}`;

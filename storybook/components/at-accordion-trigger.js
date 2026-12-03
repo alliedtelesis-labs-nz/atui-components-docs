@@ -1,1 +1,1 @@
-import{A as o,d as p}from"./p-C_hbopbw.js";const s=o,r=p;export{s as AtAccordionTrigger,r as defineCustomElement}
+import{A as s,d as o}from"./p-gaXpEFds.js";const p=s,a=o;export{p as AtAccordionTrigger,a as defineCustomElement}

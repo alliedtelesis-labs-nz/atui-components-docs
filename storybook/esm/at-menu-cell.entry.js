@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-BpW8Alkb.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-BAYjnfpP.js';
 import { f as fetchTranslations } from './translation-VfNRVDC5.js';
 
 const AtMenuCell = class {
