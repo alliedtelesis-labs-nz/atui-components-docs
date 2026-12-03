@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-BAYjnfpP.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-BW2XCpZf.js';
 
 const AtBadgeCountCell = class {
     constructor(hostRef) {

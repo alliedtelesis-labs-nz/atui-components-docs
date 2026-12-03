@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, f as forceUpdate, h } from './index-BAYjnfpP.js';
+import { r as registerInstance, c as createEvent, a as getElement, f as forceUpdate, h } from './index-BW2XCpZf.js';
 import { f as fetchTranslations, i as interpolate } from './translation-VfNRVDC5.js';
 
 const atChipListCss = () => `at-chip-list at-badge [data-name=badge-label]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`;

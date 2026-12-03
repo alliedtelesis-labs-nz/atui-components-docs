@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, f as forceUpdate, h, H as Host } from './index-BAYjnfpP.js';
+import { r as registerInstance, c as createEvent, a as getElement, f as forceUpdate, h, H as Host } from './index-BW2XCpZf.js';
 import { s as slottedLabelId } from './slotted-label-id-yAuyDwgx.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 import { m as markPointerFocus, R as READONLY_FOCUS_CLASSES } from './readonly-focus-C7cKeRAJ.js';

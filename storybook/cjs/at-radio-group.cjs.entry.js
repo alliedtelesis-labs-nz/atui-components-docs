@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-iv6aL7nZ.js');
+var index = require('./index-COMZY49T.js');
 var classlist = require('./classlist-BPb95vgj.js');
 
 const layoutVariantsConfig = {
@@ -8,7 +8,7 @@ const layoutVariantsConfig = {
         layout: {
             column: 'flex flex-col',
             row: 'flex',
-            grid: 'grid grid-cols-3',
+            grid: 'grid grid-cols-[repeat(auto-fit,minmax(max(200px,calc((100%_-_8px)/3)),1fr))]',
         },
     },
 };
@@ -215,8 +215,8 @@ const AtRadioGroup = class {
         const classname = getLayoutClass({
             layout: this.layout,
         });
-        return (index.h(index.Host, { key: '8ed1ffcd81b4dde0d0f7711569719d3949657319', role: "radiogroup", "aria-readonly": this.readonly ? 'true' : undefined, "aria-labelledby": this.label ? this.labelId : undefined, onKeyDown: (event) => this.handleKeyDown(event), class: "block w-full" }, index.h("div", { key: 'b6df98f31bace183196a4e92213c2df0f1dc016d', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '331058f9adb59e23964a9a3c8a461a5b4f523082', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: 'b56b96c49e6b36afac54301c36ae56d7734cf385', id: this.labelId, label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '8943a489c055887c3dab132e851f489ad462d3da', class: "text-muted inline-block text-xs leading-tight", "data-name": "radio-group-hint" }, this.hint_text))), index.h("div", { key: '58218af8142335b624d3839532b01dad07f469a3', class: classname, "data-name": "radio-group-options" }, index.h("slot", { key: '6d787f866818a130066fd70a81954abe89f642c1' }), this.getRadios &&
-            this.getRadios.map((radio) => (index.h("div", { class: "flex", "data-name": "radio-group-option" }, radio)))), this.error_text && this.invalid && (index.h("span", { key: '1e914d380ccf46aad265d85416a0879013662da1', class: "text-error text-sm", "data-name": "radio-group-error-text" }, this.error_text))));
+        return (index.h(index.Host, { key: '259256990fce3e94d347f9ec699c4991db067185', role: "radiogroup", "aria-readonly": this.readonly ? 'true' : undefined, "aria-labelledby": this.label ? this.labelId : undefined, onKeyDown: (event) => this.handleKeyDown(event), class: "block w-full" }, index.h("div", { key: '7a7d870a84505f56eca9241760c48390318fe56f', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: 'e795d4d22079baa829b01bffb28879678a6644ea', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: '78028a2fc25d214418e92a4b4b0dd10a56bcdb3e', id: this.labelId, label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '5ea7588d2c8cbb3d423fec46c09a9ecbd13527a5', class: "text-muted inline-block text-xs leading-tight", "data-name": "radio-group-hint" }, this.hint_text))), index.h("div", { key: '94f957c5b5d5019a91acc93b55f46c412353efca', class: classname, "data-name": "radio-group-options" }, index.h("slot", { key: 'f6fca09bbcfe1c4aefaaedb12e2234e9094f12ef' }), this.getRadios &&
+            this.getRadios.map((radio) => (index.h("div", { class: "flex", "data-name": "radio-group-option" }, radio)))), this.error_text && this.invalid && (index.h("span", { key: '0a1381f85c3e9a6025ea042f3e29e1f7cc31f552', class: "text-error text-sm", "data-name": "radio-group-error-text" }, this.error_text))));
     }
     static get watchers() { return {
         "value": [{

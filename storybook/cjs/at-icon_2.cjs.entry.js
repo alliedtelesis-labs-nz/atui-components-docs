@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-iv6aL7nZ.js');
+var index = require('./index-COMZY49T.js');
 var slottedTriggerTarget = require('./slotted-trigger-target-em1lTJcf.js');
 
 const ICON_REGISTERED_EVENT = 'atuiIconRegistered';

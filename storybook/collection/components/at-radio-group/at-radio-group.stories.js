@@ -76,6 +76,27 @@ PropOptionsGrid.args = {
     ],
     layout: 'grid',
 };
+export const PropOptionsGridTwo = Template.bind({});
+PropOptionsGridTwo.args = {
+    label: 'Prop Options Grid, two options',
+    options: [
+        { value: 'one', label: 'One label', hint_text: 'First option' },
+        { value: 'two', label: 'Two label', hint_text: 'Second option' },
+    ],
+    layout: 'grid',
+};
+export const PropOptionsGridFive = Template.bind({});
+PropOptionsGridFive.args = {
+    label: 'Prop Options Grid, five options',
+    options: [
+        { value: 'one', label: 'One label' },
+        { value: 'two', label: 'Two label' },
+        { value: 'three', label: 'Three label' },
+        { value: 'four', label: 'Four label' },
+        { value: 'five', label: 'Five label' },
+    ],
+    layout: 'grid',
+};
 export const SlottedOptionsColumn = SlotTemplate.bind({});
 SlottedOptionsColumn.args = {
     label: 'Slotted Options Column',

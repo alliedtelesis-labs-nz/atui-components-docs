@@ -1,5 +1,5 @@
-import { g as globalScripts, b as bootstrapLazy } from './index-BAYjnfpP.js';
-export { s as setNonce } from './index-BAYjnfpP.js';
+import { g as globalScripts, b as bootstrapLazy } from './index-BW2XCpZf.js';
+export { s as setNonce } from './index-BW2XCpZf.js';
 
 const defineCustomElements = async (win, options) => {
   if (typeof window === 'undefined') return undefined;
