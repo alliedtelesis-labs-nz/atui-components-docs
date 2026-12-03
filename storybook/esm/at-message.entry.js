@@ -1,4 +1,4 @@
-import { r as registerInstance, h } from './index-CHdXvxeW.js';
+import { r as registerInstance, h } from './index-BpW8Alkb.js';
 
 const atMessageCss = () => `at-message [slot=actions]{align-self:start}`;
 

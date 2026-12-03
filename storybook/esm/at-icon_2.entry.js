@@ -1,4 +1,4 @@
-import { r as registerInstance, f as forceUpdate, h, a as getElement, H as Host } from './index-CHdXvxeW.js';
+import { r as registerInstance, f as forceUpdate, h, a as getElement, H as Host } from './index-BpW8Alkb.js';
 import { r as resolveTriggerTarget, f as findSlottedTrigger, e as addIdRef, g as removeIdRef, a as autoUpdate, c as computePosition, o as offset, b as flip, s as shift, d as size } from './slotted-trigger-target-DyWXV3xW.js';
 
 const ICON_REGISTERED_EVENT = 'atuiIconRegistered';

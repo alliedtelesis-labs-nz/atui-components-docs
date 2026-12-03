@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CZ695dRE.js');
+var index = require('./index-BaUGEiq0.js');
 
 const barColors = {
     good: 'var(--chart-alert-1, #4caf50)',

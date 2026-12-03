@@ -1,1 +1,1 @@
-import{A as s,d as o}from"./p-BNstKPfZ.js";const t=s,p=o;export{t as AtTextCell,p as defineCustomElement}
+import{A as o,d as s}from"./p-DEKWniY2.js";const p=o,r=s;export{p as AtTextCell,r as defineCustomElement}

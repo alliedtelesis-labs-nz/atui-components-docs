@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-CHdXvxeW.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BpW8Alkb.js';
 import { f as fetchTranslations } from './translation-VfNRVDC5.js';
 
 const AtStepper = class {

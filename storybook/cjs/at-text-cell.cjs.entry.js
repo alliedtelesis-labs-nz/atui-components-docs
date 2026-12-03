@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CZ695dRE.js');
+var index = require('./index-BaUGEiq0.js');
 var linkCellClasses = require('./link-cell-classes-B8BItcUk.js');
 
 const EMPTY_TEXT = '-';
