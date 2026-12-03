@@ -1260,7 +1260,7 @@ import{$ as Tc,$a as me,A as Wb,Aa as le,Ab as Kt,B as $a,Ba as Za,Bb as cn,Ca a
   --token-surface-foreground: var(--token-color-base-neutral-800);
   --token-surface-inv: var(--token-color-base-slate-50);
   --token-surface-overlay: var(--token-color-base-neutral-300);
-  --token-surface-backdrop: rgba(0, 0, 0, 0.2);
+  --token-surface-backdrop: rgba(0, 0, 0, 0.6);
   --token-focus-indicator: var(--token-color-surface-inv);
   /*
     Status Color
