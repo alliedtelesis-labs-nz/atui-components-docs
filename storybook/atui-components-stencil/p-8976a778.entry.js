@@ -1,0 +1,1 @@
+import{r as e,h as a,H as r}from"./p-DWVg-xvB.js";const s=class{constructor(a){e(this,a)}render(){return a(r,{key:"f29209eb648ce8539e29da53b1824b34fe119a55",role:"menu","data-name":"sidebar-menu"})}};s.style=".sc-at-sidebar-menu-h{display:flex;min-width:0;flex:1;flex-direction:column}";export{s as at_sidebar_menu}

@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-BuxbrL0b.js');
+var index = require('./index-Dqio5Dbq.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var translation = require('./translation-CzIKMmtG.js');
 var agGridColumnId = require('./ag-grid-column-id-DxporS6H.js');

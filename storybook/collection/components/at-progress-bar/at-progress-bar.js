@@ -5,8 +5,16 @@ const progressBarVariants = {
     error: 'bg-feedback-error-accent',
     info: 'bg-feedback-info-accent',
 };
-function fillClass(type) {
-    return progressBarVariants[type] ?? progressBarVariants.info;
+const statusVariants = {
+    good: 'bg-[var(--chart-alert-1)]',
+    warning: 'bg-[var(--chart-alert-2)]',
+    bad: 'bg-[var(--chart-alert-3)]',
+    unreachable: 'bg-[var(--chart-alert-4)]',
+};
+function fillClass(type, status) {
+    return (statusVariants[status] ??
+        progressBarVariants[type] ??
+        progressBarVariants.info);
 }
 /**
  * @category Data Visualization
@@ -27,6 +35,12 @@ export class AtProgressBar {
      * Type of the progress bar, which determines its color.
      */
     type = 'info';
+    /**
+     * Health state to colour the bar by, from the alert chart palette shared with
+     * `at-health-dot` and the charts. Takes precedence over `type`. Use it where the
+     * bar sits beside other health indicators, so they all show the same colour.
+     */
+    status;
     /**
      * Height of the progress bar
      */
@@ -63,7 +77,7 @@ export class AtProgressBar {
         return `flex flex-grow items-stretch justify-center transition-[flex-grow,background-color] duration-500`;
     }
     renderIndeterminate() {
-        return (h(Host, { role: "progressbar", "aria-label": this.aria_label, "aria-labelledby": this.labelledBy, "data-name": "progress-bar", "aria-busy": "true", "aria-valuemin": "0", "aria-valuemax": "100", class: this.statusBarClass }, h("slot", { name: "label-before" }), h("div", { class: "bg-surface-1 relative h-full w-full overflow-hidden rounded-full", "data-name": "progress-bar-track" }, h("div", { class: `${fillClass(this.type)} motion-safe:animate-progress-left absolute top-0 h-full`, style: {
+        return (h(Host, { role: "progressbar", "aria-label": this.aria_label, "aria-labelledby": this.labelledBy, "data-name": "progress-bar", "aria-busy": "true", "aria-valuemin": "0", "aria-valuemax": "100", class: this.statusBarClass }, h("slot", { name: "label-before" }), h("div", { class: "bg-surface-1 relative h-full w-full overflow-hidden rounded-full", "data-name": "progress-bar-track" }, h("div", { class: `${fillClass(this.type, this.status)} motion-safe:animate-progress-left absolute top-0 h-full`, style: {
                 width: '30%',
                 left: '-30%',
                 willChange: 'left',
@@ -72,7 +86,7 @@ export class AtProgressBar {
     renderDeterminate() {
         const background = 100 - this.clamped;
         const fill = this.clamped;
-        return (h(Host, { role: "progressbar", "aria-label": this.aria_label, "aria-labelledby": this.labelledBy, "data-name": "progress-bar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": this.clamped, class: this.statusBarClass }, h("slot", { name: "label-before" }), h("div", { class: "flex w-full flex-1 items-stretch justify-start overflow-hidden rounded-full", "data-name": "progress-bar-track" }, h("div", { class: `${this.segments} ${fillClass(this.type)}`, style: {
+        return (h(Host, { role: "progressbar", "aria-label": this.aria_label, "aria-labelledby": this.labelledBy, "data-name": "progress-bar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": this.clamped, class: this.statusBarClass }, h("slot", { name: "label-before" }), h("div", { class: "flex w-full flex-1 items-stretch justify-start overflow-hidden rounded-full", "data-name": "progress-bar-track" }, h("div", { class: `${this.segments} ${fillClass(this.type, this.status)}`, style: {
                 flexBasis: fill.toString() + '%',
             }, "aria-hidden": "true" }), h("div", { class: `bg-surface-2 ${this.segments}`, style: {
                 flexBasis: background.toString() + '%',
@@ -151,6 +165,31 @@ export class AtProgressBar {
                 "reflect": false,
                 "attribute": "type",
                 "defaultValue": "'info'"
+            },
+            "status": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "AtProgressBarStatus",
+                    "resolved": "\"bad\" | \"good\" | \"unreachable\" | \"warning\"",
+                    "references": {
+                        "AtProgressBarStatus": {
+                            "location": "local",
+                            "path": "/home/runner/work/atui-components/atui-components/atui-components-stencil/src/components/at-progress-bar/at-progress-bar.tsx",
+                            "id": "src/components/at-progress-bar/at-progress-bar.tsx::AtProgressBarStatus"
+                        }
+                    }
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Health state to colour the bar by, from the alert chart palette shared with\n`at-health-dot` and the charts. Takes precedence over `type`. Use it where the\nbar sits beside other health indicators, so they all show the same colour."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "status"
             },
             "size": {
                 "type": "string",

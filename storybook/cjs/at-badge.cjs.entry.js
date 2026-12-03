@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-BuxbrL0b.js');
+var index = require('./index-Dqio5Dbq.js');
 
 const badgeVariants = {
     base: 'inline-flex rounded-badge cursor-default font-normal whitespace-nowrap leading-[0.9286rem] gap-2 items-center',

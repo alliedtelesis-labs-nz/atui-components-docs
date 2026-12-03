@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-CLSUhw5X.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-DWVg-xvB.js';
 import { A as AtChartColorPalette } from './chart-color-PVoy06gY.js';
 
 const AtChartTrend = class {

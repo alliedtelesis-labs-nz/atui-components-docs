@@ -14,6 +14,10 @@ declare const _default: {
             options: string[];
             control: string;
         };
+        status: {
+            options: string[];
+            control: string;
+        };
         percentage: {
             control: {
                 type: string;
@@ -25,3 +29,4 @@ declare const _default: {
 };
 export default _default;
 export declare const Default: any;
+export declare const HealthStatus: () => string;

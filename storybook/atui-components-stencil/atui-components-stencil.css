@@ -3830,6 +3830,22 @@ at-dialog :where([data-name=card-content]) > at-card {
   background-color: color-mix(in srgb, var(--token-state-warning-foreground) calc(var(--tw-bg-opacity, 1) * 100%), transparent) !important;
 }
 
+.bg-\[var\(--chart-alert-1\)\] {
+  background-color: var(--chart-alert-1);
+}
+
+.bg-\[var\(--chart-alert-2\)\] {
+  background-color: var(--chart-alert-2);
+}
+
+.bg-\[var\(--chart-alert-3\)\] {
+  background-color: var(--chart-alert-3);
+}
+
+.bg-\[var\(--chart-alert-4\)\] {
+  background-color: var(--chart-alert-4);
+}
+
 .bg-active-accent {
   --tw-bg-opacity:
       1;

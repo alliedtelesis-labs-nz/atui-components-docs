@@ -39,6 +39,7 @@ export { AtISearchTableParams, AtISearchData, AtISelection, AtISelectionQuery, A
 export { AtBadgeType } from './components/at-badge/at-badge';
 export { AtProgressBarType } from './components/at-progress-bar/at-progress-bar';
 export { AtProgressBarSize } from './components/at-progress-bar/at-progress-bar';
+export { AtProgressBarStatus } from './components/at-progress-bar/at-progress-bar';
 export { AtIRadioOption } from './components/at-radio-group/at-radio-group';
 export { AtIButtonGroupOption } from './components/at-button-group/at-button-group';
 export { AtTimeDateUtil } from './utils/at-time-date.util';

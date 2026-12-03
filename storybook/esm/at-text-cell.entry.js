@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-CLSUhw5X.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-DWVg-xvB.js';
 import { L as LINK_CELL_CLASSES } from './link-cell-classes-CWHuGWOR.js';
 
 const EMPTY_TEXT = '-';

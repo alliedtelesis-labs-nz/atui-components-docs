@@ -1,5 +1,6 @@
 export type AtProgressBarType = 'info' | 'success' | 'warning' | 'error';
 export type AtProgressBarSize = 'sm' | 'lg';
+export type AtProgressBarStatus = 'good' | 'warning' | 'bad' | 'unreachable';
 /**
  * @category Data Visualization
  * @description A progress bar component for displaying percentage values or progress loading, with customizable colors and sizes.
@@ -19,6 +20,12 @@ export declare class AtProgressBar {
      * Type of the progress bar, which determines its color.
      */
     type?: AtProgressBarType;
+    /**
+     * Health state to colour the bar by, from the alert chart palette shared with
+     * `at-health-dot` and the charts. Takes precedence over `type`. Use it where the
+     * bar sits beside other health indicators, so they all show the same colour.
+     */
+    status?: AtProgressBarStatus;
     /**
      * Height of the progress bar
      */

@@ -43,7 +43,7 @@ import { AtAlign, AtAriaRole, AtOpenOn, AtPosition } from "./components/at-menu/
 import { AtISelectOption } from "./types/select";
 import { AtMultiSelectSelectionDisplay } from "./components/at-multi-select/at-multi-select";
 import { AtPlaceholderSize, AtPlaceholderType } from "./components/at-placeholder/at-placeholder";
-import { AtProgressBarSize, AtProgressBarType } from "./components/at-progress-bar/at-progress-bar";
+import { AtProgressBarSize, AtProgressBarStatus, AtProgressBarType } from "./components/at-progress-bar/at-progress-bar";
 import { AtIRadioOption, AtRadioLayout } from "./components/at-radio-group/at-radio-group";
 import { AtResizableChangeEntry, ResizablePanelConfig, ResizeDirection } from "./utils/resize-controller";
 import { AtITableColumnDef, AtITableEmptyState } from "./models/searchTableModel";
@@ -105,7 +105,7 @@ export { AtAlign, AtAriaRole, AtOpenOn, AtPosition } from "./components/at-menu/
 export { AtISelectOption } from "./types/select";
 export { AtMultiSelectSelectionDisplay } from "./components/at-multi-select/at-multi-select";
 export { AtPlaceholderSize, AtPlaceholderType } from "./components/at-placeholder/at-placeholder";
-export { AtProgressBarSize, AtProgressBarType } from "./components/at-progress-bar/at-progress-bar";
+export { AtProgressBarSize, AtProgressBarStatus, AtProgressBarType } from "./components/at-progress-bar/at-progress-bar";
 export { AtIRadioOption, AtRadioLayout } from "./components/at-radio-group/at-radio-group";
 export { AtResizableChangeEntry, ResizablePanelConfig, ResizeDirection } from "./utils/resize-controller";
 export { AtITableColumnDef, AtITableEmptyState } from "./models/searchTableModel";
@@ -2075,6 +2075,10 @@ export namespace Components {
           * @default 'sm'
          */
         "size"?: AtProgressBarSize;
+        /**
+          * Health state to colour the bar by, from the alert chart palette shared with `at-health-dot` and the charts. Takes precedence over `type`. Use it where the bar sits beside other health indicators, so they all show the same colour.
+         */
+        "status"?: AtProgressBarStatus;
         /**
           * Type of the progress bar, which determines its color.
           * @default 'info'
@@ -8228,6 +8232,10 @@ declare namespace LocalJSX {
          */
         "size"?: AtProgressBarSize;
         /**
+          * Health state to colour the bar by, from the alert chart palette shared with `at-health-dot` and the charts. Takes precedence over `type`. Use it where the bar sits beside other health indicators, so they all show the same colour.
+         */
+        "status"?: AtProgressBarStatus;
+        /**
           * Type of the progress bar, which determines its color.
           * @default 'info'
          */
@@ -10619,6 +10627,7 @@ declare namespace LocalJSX {
         "percentage": number;
         "mode": 'determinate' | 'indeterminate';
         "type": AtProgressBarType;
+        "status": AtProgressBarStatus;
         "size": AtProgressBarSize;
         "aria_label": string;
     }
