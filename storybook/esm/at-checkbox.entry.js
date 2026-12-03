@@ -90,12 +90,12 @@ const AtCheckbox = class {
             checked: this.checked,
             disabled: this.disabled,
         });
-        return (h(Host, { key: 'fe36e49ec446d5b03c49594f540b64f9dbcc84d3', role: "checkbox", "aria-checked": this.indeterminate
+        return (h(Host, { key: '17e32df30a54bec9af0ac9cd3cc1feb3a3c2e626', role: "checkbox", "aria-checked": this.indeterminate
                 ? 'mixed'
                 : this.checked
                     ? 'true'
                     : 'false', "aria-labelledby": this.label ? this.labelId : undefined, tabindex: 0, class: classname, "data-name": "checkbox-container", onKeyDown: (event) => (event.key === 'Enter' || event.key === ' ') &&
-                this.checkboxEl.click(), onClick: () => this.checkboxEl.click() }, h("input", { key: '57fcee378d6c7eb665f01357b2594eae572aa24a', type: "checkbox", class: checkboxClassname, "data-name": "checkbox-input", checked: this.checked, onChange: (event) => this.handleChange(event), id: this.inputId, tabindex: -1, ref: (el) => (this.checkboxEl = el), disabled: this.disabled }), (this.label || this.hint_text) && (h("div", { key: 'ef26c15756fae8b42a15272e2b80cf1cc697c73a', class: "pointer-events-none flex flex-col" }, h("slot", { key: '01f8f52018ce1dbe7b79421f4a5069839d29cd27', name: "label" }), this.label && (h("label", { key: '69b9e9d6351fb97262e8111937fc0ccf1943b54e', class: "mt-0 pl-4 text-xs font-medium", id: this.labelId, "data-name": "checkbox-label" }, this.label)), this.hint_text && (h("span", { key: 'fb1c87f3274bc6fc3113ceddd6c76fd669407111', class: "text-muted mt-0 pl-4 text-xs", "data-name": "checkbox-hint" }, this.hint_text)))), h("slot", { key: 'e87338fbb7e3724a2089f1ffec370f4ca31c9cce' })));
+                this.checkboxEl.click(), onClick: () => this.checkboxEl.click() }, h("input", { key: '25d464dfd012e940d7e4a487cb3474783fb901ab', type: "checkbox", class: checkboxClassname, "data-name": "checkbox-input", checked: this.checked, onChange: (event) => this.handleChange(event), id: this.inputId, tabindex: -1, ref: (el) => (this.checkboxEl = el), disabled: this.disabled }), (this.label || this.hint_text) && (h("div", { key: '0ce3a0393c16381bbe7de397597e580eaf5f87e6', class: "pointer-events-none flex flex-col" }, h("slot", { key: 'dd553e7ecc33ce07eed0ca15cee79f381b9e7b60', name: "label" }), this.label && (h("label", { key: '69ea8169066ac69e92696b4784e37100b5bbba10', class: "mt-0 pl-4 text-xs font-medium", id: this.labelId, "data-name": "checkbox-label" }, this.label)), this.hint_text && (h("span", { key: '0faca59390fddbd0dab873bc5a2ee87bcf28b3e8', class: "text-muted mt-0 pl-4 text-xs", "data-name": "checkbox-hint" }, this.hint_text)))), h("slot", { key: '0c80f8b80e92fbdd5c399e40d70c514cbab06f75' })));
     }
 };
 

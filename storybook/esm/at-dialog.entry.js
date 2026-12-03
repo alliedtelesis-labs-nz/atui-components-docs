@@ -243,7 +243,7 @@ const AtDialogComponent = class {
         });
     }
     render() {
-        return (h(Host, { key: 'f4633c39cac19f59c35c3f9b0c4925176b1078c5', "data-open": this.isOpen }, h("dialog", { key: '75527ce49d71b55cb2548817f6322e41b709e290', ref: (el) => (this.dialog = el), "data-name": "dialog", class: `${this.backdrop ? 'backdrop' : ''} ${this.isContainedToSidebarInset ? 'contained' : ''}`, role: this.role, "aria-modal": "true", "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label ? undefined : this.labelledById, onClose: this.handleDialogClose, onCancel: this.handleCancel, onKeyDown: this.handleKeyDown }, h("div", { key: '33773c898e2799ac23d398cebe31f1e554a485e2', "data-name": "content", ref: (el) => (this.dialogWrapper = el) }, h("slot", { key: '50a6ba096fce9db3a93c68b559407ec664db182f' })))));
+        return (h(Host, { key: '4477dce470054b8c4e977eda666a342e1277adb6', "data-open": this.isOpen }, h("dialog", { key: '7714efb46c4956a2aa827118fb8fc9b83cac51b1', ref: (el) => (this.dialog = el), "data-name": "dialog", class: `${this.backdrop ? 'backdrop' : ''} ${this.isContainedToSidebarInset ? 'contained' : ''}`, role: this.role, "aria-modal": "true", "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label ? undefined : this.labelledById, onClose: this.handleDialogClose, onCancel: this.handleCancel, onKeyDown: this.handleKeyDown }, h("div", { key: '7804bc656ca763746c91e508cc88a37e5fa015b7', "data-name": "content", ref: (el) => (this.dialogWrapper = el) }, h("slot", { key: '72ea4ce5ce23d31ff124d113fa0355dd5cf2ea06' })))));
     }
 };
 AtDialogComponent.style = atDialogCss();

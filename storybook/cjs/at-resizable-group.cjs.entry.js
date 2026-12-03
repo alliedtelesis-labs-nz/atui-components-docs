@@ -189,7 +189,7 @@ const AtResizableGroupComponent = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: '56e9b36d32999559603d948caae40b3680928c56', class: `direction-${this.direction}`, "data-name": "resizable-group" }, index.h("slot", { key: '45f94a0eaefc778a55f00c9f6d3bfec123aa03dd' })));
+        return (index.h(index.Host, { key: 'aea3bfe6fad58fcf768f1722fb20c8e787cf4f41', class: `direction-${this.direction}`, "data-name": "resizable-group" }, index.h("slot", { key: '7f7ade4f863775ba0624bf6d865befafb1d3fd32' })));
     }
 };
 AtResizableGroupComponent.style = atResizableGroupCss();

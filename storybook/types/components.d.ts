@@ -1244,13 +1244,17 @@ export namespace Components {
     }
     /**
      * @category Form Controls
-     * @description A form label component that provides accessible labeling with optional required indicators and info tooltips. Designed for use with form inputs.
+     * @description A form label component that provides accessible labeling with optional required indicators, info tooltips and hint text. Designed for use with form inputs, and for labelling a group of controls that has no input of its own.
      */
     interface AtFormLabel {
         /**
           * Placed in the 'for' attribute on the label element
          */
         "for": string;
+        /**
+          * Short helper text shown under the label.
+         */
+        "hint_text": string;
         /**
           * The text to be contained in the tooltip.
          */
@@ -3422,7 +3426,7 @@ export namespace Components {
          */
         "index": number;
         /**
-          * Whether this is the final step, assigned by the parent. The last step draws no connector, since there is nothing after it to connect to.
+          * Whether this is the final step, assigned by the parent. In a vertical stepper the last step draws no connector. In a horizontal one every step takes an equal share of the width, and the last step's connector runs to the end of its share.
           * @default false
          */
         "is_last": boolean;
@@ -4811,7 +4815,7 @@ declare global {
     };
     /**
      * @category Form Controls
-     * @description A form label component that provides accessible labeling with optional required indicators and info tooltips. Designed for use with form inputs.
+     * @description A form label component that provides accessible labeling with optional required indicators, info tooltips and hint text. Designed for use with form inputs, and for labelling a group of controls that has no input of its own.
      */
     interface HTMLAtFormLabelElement extends Components.AtFormLabel, HTMLStencilElement {
     }
@@ -7385,13 +7389,17 @@ declare namespace LocalJSX {
     }
     /**
      * @category Form Controls
-     * @description A form label component that provides accessible labeling with optional required indicators and info tooltips. Designed for use with form inputs.
+     * @description A form label component that provides accessible labeling with optional required indicators, info tooltips and hint text. Designed for use with form inputs, and for labelling a group of controls that has no input of its own.
      */
     interface AtFormLabel {
         /**
           * Placed in the 'for' attribute on the label element
          */
         "for"?: string;
+        /**
+          * Short helper text shown under the label.
+         */
+        "hint_text"?: string;
         /**
           * The text to be contained in the tooltip.
          */
@@ -9596,7 +9604,7 @@ declare namespace LocalJSX {
          */
         "index"?: number;
         /**
-          * Whether this is the final step, assigned by the parent. The last step draws no connector, since there is nothing after it to connect to.
+          * Whether this is the final step, assigned by the parent. In a vertical stepper the last step draws no connector. In a horizontal one every step takes an equal share of the width, and the last step's connector runs to the end of its share.
           * @default false
          */
         "is_last"?: boolean;
@@ -10462,6 +10470,7 @@ declare namespace LocalJSX {
         "label": string;
         "required": boolean;
         "info_text": string;
+        "hint_text": string;
         "for": string;
     }
     interface AtHeaderAttributes {
@@ -11302,7 +11311,7 @@ declare module "@stencil/core" {
             "at-filter-form": LocalJSX.IntrinsicElements["at-filter-form"] & JSXBase.HTMLAttributes<HTMLAtFilterFormElement>;
             /**
              * @category Form Controls
-             * @description A form label component that provides accessible labeling with optional required indicators and info tooltips. Designed for use with form inputs.
+             * @description A form label component that provides accessible labeling with optional required indicators, info tooltips and hint text. Designed for use with form inputs, and for labelling a group of controls that has no input of its own.
              */
             "at-form-label": LocalJSX.IntrinsicElements["at-form-label"] & JSXBase.HTMLAttributes<HTMLAtFormLabelElement>;
             /**

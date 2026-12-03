@@ -50,7 +50,7 @@ export class AtSidebarInsetComponent {
         this.provider?.removeEventListener('atuiSidebarBackdropChange', this.handleBackdropChange);
     }
     render() {
-        return (h(Host, { key: 'b1c2e1f698073d1ca11474710cc84de82ebe7f4c', "data-name": "page-content", "aria-hidden": this.isInert ? 'true' : 'false', inert: this.isInert }, h("slot", { key: '6b246b69848e5a53082432a60d9b83af581059a6' })));
+        return (h(Host, { key: 'f38f4cc215827f8cc2e6810516948cde39517414', "data-name": "page-content", "aria-hidden": this.isInert ? 'true' : 'false', inert: this.isInert }, h("slot", { key: '8950cd67ec0ba5943d1049a3260b3930aab186af' })));
     }
     static get is() { return "at-sidebar-inset"; }
     static get originalStyleUrls() {

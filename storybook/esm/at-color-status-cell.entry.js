@@ -23,7 +23,7 @@ const AtColorStatusCell = class {
             success: 'bg-success-foreground',
             disabled: 'bg-disabled-foreground',
         };
-        return (h(Host, { key: 'bbc08da6a3ecd1743297e072dfcf0d517db0246e', class: "flex h-full items-center" }, h("div", { key: 'b48d81b293f54f68e3d3fe92f588affa8c5d85e1', class: `h-full w-full ${statusClasses[this.type]}` })));
+        return (h(Host, { key: 'df7692524ef45a5ed4a828e85667345190d2caeb', class: "flex h-full items-center" }, h("div", { key: '80d9f68f002b39b1b6936ae9d88e07b327f287d1', class: `h-full w-full ${statusClasses[this.type]}` })));
     }
 };
 

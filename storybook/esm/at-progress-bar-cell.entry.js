@@ -76,14 +76,14 @@ const AtProgressBarCell = class {
         // `w-full` on the host is load-bearing: ag-grid lays the cell out as a
         // flex container, so without it the host shrinks to fit the label and the
         // bar resolves to zero width.
-        return (h(Host, { key: 'bfec8984e69599c657d3cb18235c56a07a37599e', class: "flex h-full w-full min-w-0 items-center" }, h("at-tooltip", { key: '66d20d5b6ececa7c7eca4e7de6eabc346d24b427', position: "top", disabled: !this.params?.generateTooltip, class: "min-w-0 flex-1 self-center" }, h("div", { key: '34bf37a3af2e7350881ef2b5c9af3d7d9602db74', slot: "tooltip-trigger", class: "flex min-w-0 items-center gap-8" }, h("at-progress-bar", { key: '21ee234ff111d31e0c8ca7660718890c60c7bdf9', class: this.params?.barWidth
+        return (h(Host, { key: 'c6d728248323b588299a016231ebcf16ba3e55e3', class: "flex h-full w-full min-w-0 items-center" }, h("at-tooltip", { key: '9d7c065a150fa6f161ad6f35d4e9e10c12bbd991', position: "top", disabled: !this.params?.generateTooltip, class: "min-w-0 flex-1 self-center" }, h("div", { key: '4d3057cd06bd1fa1d36faf03b927b376cd6c285d', slot: "tooltip-trigger", class: "flex min-w-0 items-center gap-8" }, h("at-progress-bar", { key: 'f0862ccfd9dd64a846fa22dabfddf922540d5d34', class: this.params?.barWidth
                 ? 'shrink-0'
                 : 'min-w-0 flex-1', style: this.params?.barWidth
                 ? { width: `${this.params.barWidth}px` }
                 : undefined, percentage: this.percentage, steps: this.params?.steps, current_step: this.currentStep, type: this.type, size: this.params?.size ?? 'sm' }), !this.params?.hideLabel && (
         // Reserved width so the bars align down the column
         // rather than jittering with the label's digit count.
-        h("span", { key: '667e5658fa21a169ee1dd40509ab7364a3522b6c', class: "text-secondary min-w-[2.5rem] shrink-0 text-right text-xs leading-normal font-normal tabular-nums" }, this.labelValue))), this.params?.generateTooltip && (h("span", { key: '218ba69d0bdcd9f8628b056d6c4cae22b6ee43a2', class: "leading-normal" }, this.params.generateTooltip(this.params))))));
+        h("span", { key: '24f359542963806058e113d13406b4040c56ed55', class: "text-secondary min-w-[2.5rem] shrink-0 text-right text-xs leading-normal font-normal tabular-nums" }, this.labelValue))), this.params?.generateTooltip && (h("span", { key: '1055f27ca8bb7230aca01eeb82b5e8cb702520b4', class: "leading-normal" }, this.params.generateTooltip(this.params))))));
     }
 };
 AtProgressBarCell.style = atProgressBarCellCss();

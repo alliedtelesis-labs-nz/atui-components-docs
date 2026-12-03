@@ -12,7 +12,7 @@ const AtSelectGroupComponent = class {
      */
     label;
     render() {
-        return (index.h(index.Host, { key: '1868debfc034319ee92e1a001c2bae0796e4e75e', role: "group", "aria-labelledby": this.label, "data-name": "select-option-group" }, index.h("div", { key: '4744c85c6ae330b0d70052a7a070956b91c4fb05', role: "group", "aria-labelledby": this.label }, index.h("li", { key: '8cf8ab31a01fcd66f9f1f00f17d58919adf45c50', id: this.label, class: "text-muted border-muted border-b px-0 pt-8 pb-4 text-sm", "data-name": "select-option-group-title" }, this.label), index.h("slot", { key: 'cc8e744f682427320b7becfcef4c73fcf119e81a' }))));
+        return (index.h(index.Host, { key: '235d93f83aabea9acd8683adabec805a926ea949', role: "group", "aria-labelledby": this.label, "data-name": "select-option-group" }, index.h("div", { key: '2aab8a15b2ce40183445c4cf8bcb25922703c2f5', role: "group", "aria-labelledby": this.label }, index.h("li", { key: 'cebe37ae7724015a0d88820fae956eebfe47b3ec', id: this.label, class: "text-muted border-muted border-b px-0 pt-8 pb-4 text-sm", "data-name": "select-option-group-title" }, this.label), index.h("slot", { key: '6ef55a1728b6a06f7d7322bb11b19709e48427c7' }))));
     }
 };
 
@@ -69,7 +69,7 @@ const AtSelectOptionComponent = class {
             active: this.is_active,
             group_option: this.option_group,
         })} ${disabledClass}`;
-        return (index.h("li", { key: '133074be1bbd9220d9e24f581df85a89e6741553', role: "option", value: this.value, "data-name": "select-option", "aria-selected": this.is_active ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false', tabIndex: this.disabled ? -1 : 0, class: classname, onClick: this.disabled ? undefined : () => this.handleClick() }, index.h("slot", { key: 'a5c8221248ced861f29d8ea0d4b2672ee7cc657b' }), index.h("span", { key: '09a40b36ea01d7bc6f5e6d9733b7e2ae74841f0b', class: "min-w-0 flex-1 truncate", "data-name": "select-option-label" }, this.label || this.value), index.h("slot", { key: 'c866148dad67a6f8111c9bf7bc2910a606d7fbb6', name: "after" })));
+        return (index.h("li", { key: 'ef671e70b2a075835983259bdf981a6c2ebe413a', role: "option", value: this.value, "data-name": "select-option", "aria-selected": this.is_active ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false', tabIndex: this.disabled ? -1 : 0, class: classname, onClick: this.disabled ? undefined : () => this.handleClick() }, index.h("slot", { key: '860df5231987a5c8cf076390e0cd5d74c622e521' }), index.h("span", { key: '8375d662492f79994b22c04ad00fa620497c82d4', class: "min-w-0 flex-1 truncate", "data-name": "select-option-label" }, this.label || this.value), index.h("slot", { key: '3103b900b6b3188dc822142cfeaafd825256fe25', name: "after" })));
     }
 };
 

@@ -234,7 +234,7 @@ const AtStepper = class {
     render() {
         const states = this.resolvedStates();
         const isVertical = this.orientation === 'vertical';
-        return (h(Host, { key: '7cc73238c72787933a5e1d672dd96a85b07445ac', class: "flex flex-col gap-16" }, h("div", { key: 'dbaff4f411d314000fd3675ee319a90f059eef5f', role: "list", "aria-label": this.stepper_label ??
+        return (h(Host, { key: 'a429d6fbfda97e762e020db44eacd0253801bf7d', class: "flex flex-col gap-16" }, h("div", { key: 'ca9b8cd94a906fef720a71451dfcb7bf10d0554b', role: "list", "aria-label": this.stepper_label ??
                 this.translations.ATUI.STEPPER.PROGRESS, "data-name": "stepper", class: `flex ${isVertical ? 'flex-col' : 'flex-row items-start'}` }, this.steps ? (this.steps.map((step, index) => (h("at-stepper-item", { label: step.label, description: step.description, optional: step.optional, state: states[index], index: index, is_last: index === this.count - 1, orientation: this.orientation, navigable: this.isNavigable(states[index]) })))) : (h("slot", null))), this.show_navigation && this.renderNavigation()));
     }
     static get watchers() { return {

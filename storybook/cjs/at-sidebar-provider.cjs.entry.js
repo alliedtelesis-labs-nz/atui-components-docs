@@ -117,7 +117,7 @@ const AtSidebarProviderComponent = class {
         }
     };
     render() {
-        return (index.h(index.Host, { key: '02136b9ad6bd738d519ddf2da816694bf761d7a0' }, this.backdropRequests.size > 0 && (index.h("div", { key: 'b6b52353a992f3ab1da8c71b9f9c293f8a07aa31', class: "backdrop", "data-name": "backdrop", onClick: this.handleBackdropClick, "aria-hidden": "true" })), index.h("slot", { key: '1e3e0e6b07387f0596f5cd7872a7d63136ac60f9' })));
+        return (index.h(index.Host, { key: 'cdd47ecb16486f72a2309d5c9822cdf6473e43e1' }, this.backdropRequests.size > 0 && (index.h("div", { key: 'f55f618443c33a98b3fcb7ed7941a84be6cac946', class: "backdrop", "data-name": "backdrop", onClick: this.handleBackdropClick, "aria-hidden": "true" })), index.h("slot", { key: '6a5b90ff11d0a241c392640eb4f27b1255e6113a' })));
     }
 };
 AtSidebarProviderComponent.style = atSidebarProviderCss();

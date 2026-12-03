@@ -93,7 +93,7 @@ export class AtAccordionComponent {
         return `${this.accordionId}-${itemId}`;
     }
     render() {
-        return (h(Host, { key: 'fbadd4404bf7f922140d35ab99155fa9d0ff6442', class: "flex flex-col gap-2" }, h("slot", { key: 'bf90c863c5284f45e62b9dc584a8dd722c519331' }), this.items &&
+        return (h(Host, { key: '38e8ec3d193f4e114a10d18e9e6ee4042a43c690', class: "flex flex-col gap-2" }, h("slot", { key: 'e83b3c170bcb77924eff9a006918b08531b7df48' }), this.items &&
             this.items.map((item) => {
                 return (h("at-accordion-item", { item_id: this.prefixedItemId(item.item_id), label: item.label, content: item.content }));
             })));

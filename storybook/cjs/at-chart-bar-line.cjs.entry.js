@@ -21877,11 +21877,11 @@ const AtChartBarLine = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: '51cd781ac7d82b0e49366e1e6fbe6136d943e75c', style: {
+        return (index.h(index.Host, { key: 'a9e879ad29e1329e4e4a038e7e0d49ff0424d2bb', style: {
                 display: 'block',
                 height: heightVariants[this.height],
                 width: '100%',
-            } }, index.h("canvas", { key: 'a1abd8a0d7628c7464697d4de75325f529b41e90', ref: (el) => (this.canvasEl = el), class: "min-w-100", "data-name": "chart-canvas", role: this.aria_label ? 'img' : undefined, "aria-label": this.aria_label })));
+            } }, index.h("canvas", { key: '563e4e10d228b0f661977748cf332c91bcc0a5e7', ref: (el) => (this.canvasEl = el), class: "min-w-100", "data-name": "chart-canvas", role: this.aria_label ? 'img' : undefined, "aria-label": this.aria_label })));
     }
 };
 

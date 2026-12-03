@@ -126,7 +126,7 @@ const AtTreeComponent = class {
     render() {
         const items = this.visibleItems;
         const tabStopId = this.tabStopId(items);
-        return (h("div", { key: '9af6d11b898ecb4f6ff4b56736179e3e2dba013c', class: "w-full" }, h("slot", { key: '3d48453aab8fc68ba70cebb08c2333e48cef346f' }), h("div", { key: '4bc40d774705af94d22da9bdbfa51d3ef9040605', role: "tree", "data-name": "tree", onKeyDown: (event) => this.handleKeyDown(event) }, items.map((item) => (h("div", { key: item.id, role: "none", class: "flex w-full" }, item.tooltip !== undefined ? (h("at-tooltip", { position: "right", class: "block w-full" }, this.renderItem(item, item.id === tabStopId, true), h("span", null, item.tooltip))) : (this.renderItem(item, item.id === tabStopId, false))))))));
+        return (h("div", { key: '3a7823c6590f48f5231e328529e32986737e94a8', class: "w-full" }, h("slot", { key: 'a0211b6b702e8763cb6231442bcef8110522112b' }), h("div", { key: 'b04aca8c39914852f449bb9f30b72ff7edd7ac75', role: "tree", "data-name": "tree", onKeyDown: (event) => this.handleKeyDown(event) }, items.map((item) => (h("div", { key: item.id, role: "none", class: "flex w-full" }, item.tooltip !== undefined ? (h("at-tooltip", { position: "right", class: "block w-full" }, this.renderItem(item, item.id === tabStopId, true), h("span", null, item.tooltip))) : (this.renderItem(item, item.id === tabStopId, false))))))));
     }
 };
 

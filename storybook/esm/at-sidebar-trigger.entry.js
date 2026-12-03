@@ -91,7 +91,7 @@ const AtSidebarTriggerComponent = class {
         this.isOpen = event.detail;
     };
     render() {
-        return (h(Host, { key: '3488df79e41c132784e81a444356b8c453fb6df2', role: "button", "data-name": "sidebar-trigger", tabIndex: 0, "aria-label": this.translations?.ATUI?.SIDEBAR?.TOGGLE, onKeyDown: this.handleKeyDown, onClick: () => this.toggleSidebar() }, this.isOpen !== undefined && (h("at-icon", { key: '5cb6d5b90db878838f466732adb384ee9c137f0e', name: this.isOpen ? 'menu_collapse' : 'menu_expand', size: "22" })), h("div", { key: '60c2b2e3cc41385366d9104e3fd2d5c790333fd5', class: "focus-indicator", "data-name": "focus-indicator", role: "presentation" })));
+        return (h(Host, { key: '18f03e7842141fbd43613242fb77576ac40ed902', role: "button", "data-name": "sidebar-trigger", tabIndex: 0, "aria-label": this.translations?.ATUI?.SIDEBAR?.TOGGLE, onKeyDown: this.handleKeyDown, onClick: () => this.toggleSidebar() }, this.isOpen !== undefined && (h("at-icon", { key: '2b59d76256079bfb62060b4d814dc2d621fc949e', name: this.isOpen ? 'menu_collapse' : 'menu_expand', size: "22" })), h("div", { key: '825f097a42ac83da1d5f4a0aea152a4bfbc72a4f', class: "focus-indicator", "data-name": "focus-indicator", role: "presentation" })));
     }
 };
 AtSidebarTriggerComponent.style = atSidebarTriggerCss();

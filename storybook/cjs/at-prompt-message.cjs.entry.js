@@ -2616,7 +2616,7 @@ const AtPromptMessage = class {
             role: this.role,
             loading: this.loading,
         });
-        return (index.h(index.Host, { key: '9aad343ea4faa02a254d7aa89fe92e438c8d7fe5', class: "flex w-full gap-8", "data-name": "message-container", "data-role": this.role }, index.h("div", { key: '4e7868dce3c871180c3793cf625dd97ace174f2f', class: "flex flex-1 flex-col" }, this.name && (index.h("span", { key: 'fdcffc5ce337965707953de8530aceb433b08506', class: "text-muted self-start text-sm", "data-name": "message-name" }, this.name)), index.h("div", { key: '5058913308e2b5b3a2580c6852efc6f7299673ed', class: messageClasses }, this.renderContent()), this.renderActions())));
+        return (index.h(index.Host, { key: 'd5dd36057619dac14dfbd2c0d47e756ec8aa8e69', class: "flex w-full gap-8", "data-name": "message-container", "data-role": this.role }, index.h("div", { key: '6f21a6539a64e5975303718624c583fb0168621c', class: "flex flex-1 flex-col" }, this.name && (index.h("span", { key: 'a5217f7f96d40b85af544d544d7a9a7c394ba5e0', class: "text-muted self-start text-sm", "data-name": "message-name" }, this.name)), index.h("div", { key: '83aae591f92a019e161ed2ab0b95d3bc866fe990', class: messageClasses }, this.renderContent()), this.renderActions())));
     }
     static get watchers() { return {
         "content": [{

@@ -1,6 +1,6 @@
 /**
  * @category Form Controls
- * @description A form label component that provides accessible labeling with optional required indicators and info tooltips. Designed for use with form inputs.
+ * @description A form label component that provides accessible labeling with optional required indicators, info tooltips and hint text. Designed for use with form inputs, and for labelling a group of controls that has no input of its own.
  */
 export declare class AtFormLabelComponent {
     /**
@@ -15,6 +15,10 @@ export declare class AtFormLabelComponent {
      * The text to be contained in the tooltip.
      */
     info_text: string;
+    /**
+     * Short helper text shown under the label.
+     */
+    hint_text: string;
     /**
      * Placed in the 'for' attribute on the label element
      */

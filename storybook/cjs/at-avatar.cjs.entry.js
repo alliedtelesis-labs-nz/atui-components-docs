@@ -58,7 +58,7 @@ const AtAvatar = class {
             size: this.size,
             variant: this.variant,
         });
-        return (index.h(index.Host, { key: '66648772ee1c459f87b1a482b1e78775e3e44896', class: classes, "data-name": "avatar-container" }, this.src && (index.h("img", { key: '16fb0043ae225cb5693bb18baeacea852a173926', src: this.src, alt: this.alt || 'Avatar', class: "h-full w-full object-cover", "data-name": "avatar-image" })), !this.src && this.initials && (index.h("span", { key: '01ce086ac008517e3d6e4f43bd4ca95b25e18daf', "data-name": "avatar-initials" }, this.initials)), index.h("slot", { key: 'bb480ef7f41cd70a94f359d342ae537ba7ccf609' })));
+        return (index.h(index.Host, { key: '641dd2edbcac15d3bb8dffcc10492e1b4b7fcac4', class: classes, "data-name": "avatar-container" }, this.src && (index.h("img", { key: '1b1b84b40001f8c866dbbd9c84e863ebb296d020', src: this.src, alt: this.alt || 'Avatar', class: "h-full w-full object-cover", "data-name": "avatar-image" })), !this.src && this.initials && (index.h("span", { key: '8b6b6c81c84d9521dcaeedde3d8d5cc17c56e51a', "data-name": "avatar-initials" }, this.initials)), index.h("slot", { key: '2e610d2d129eda73af9e10c52581c7376290994f' })));
     }
 };
 

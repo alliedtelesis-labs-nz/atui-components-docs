@@ -43,8 +43,10 @@ export declare class AtStepperItem {
      */
     index: number;
     /**
-     * Whether this is the final step, assigned by the parent. The last step draws
-     * no connector, since there is nothing after it to connect to.
+     * Whether this is the final step, assigned by the parent. In a vertical
+     * stepper the last step draws no connector. In a horizontal one every step
+     * takes an equal share of the width, and the last step's connector runs to
+     * the end of its share.
      */
     is_last: boolean;
     /**

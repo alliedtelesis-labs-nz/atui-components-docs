@@ -34,7 +34,7 @@ export class AtMenuCell {
         const actions = typeof this.params.actions === 'function'
             ? this.params.actions(this.params)
             : this.params.actions;
-        return (h(Host, { key: 'efd5b88628e3298927fa7fa025dd42358f999749', class: "flex h-full items-center gap-4" }, h("at-menu", { key: '6f82ba9f29264f3425e9eedf28c944fcbbad411d', width: "fit-content", position: "left" }, h("at-button", { key: '9f201e6080823952dbc895d32f8f4972aa415c58', type: "secondaryText", slot: "menu-trigger", "aria-label": this.translations?.ATUI?.TABLE?.ROW_ACTIONS }, !this.params.icon && (h("at-icon", { key: '0c658197419ef79e60e74590964f57cd6f020095', slot: "icon", name: "overflow_menu" }))), h("div", { key: 'b66525f2b4bfe21bc4c10004dcf2eeb412e4cb04', class: "flex flex-col" }, actions &&
+        return (h(Host, { key: '4fa24b11cd63119800c52bb431f30d6b752c7430', class: "flex h-full items-center gap-4" }, h("at-menu", { key: '6159ce43bf1b6bed27300094dc64c4168e2d38e6', width: "fit-content", position: "left" }, h("at-button", { key: '97dcdffcfc1ef3a94448d7bd6c5d9b11a3b3c5be', type: "secondaryText", slot: "menu-trigger", "aria-label": this.translations?.ATUI?.TABLE?.ROW_ACTIONS }, !this.params.icon && (h("at-icon", { key: 'fe430086ec86e8fef92b45e80a7c027bdfbd31dd', slot: "icon", name: "overflow_menu" }))), h("div", { key: 'b5671f224e1dff96d6c3580d3defb22e80329dad', class: "flex flex-col" }, actions &&
             actions.map((action) => typeof action === 'object' &&
                 (action.disabled &&
                     action.disabled(this.params.data) &&

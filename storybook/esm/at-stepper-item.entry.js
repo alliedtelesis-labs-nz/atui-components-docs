@@ -62,8 +62,10 @@ const AtStepperItem = class {
      */
     index = 0;
     /**
-     * Whether this is the final step, assigned by the parent. The last step draws
-     * no connector, since there is nothing after it to connect to.
+     * Whether this is the final step, assigned by the parent. In a vertical
+     * stepper the last step draws no connector. In a horizontal one every step
+     * takes an equal share of the width, and the last step's connector runs to
+     * the end of its share.
      */
     is_last = false;
     /**
@@ -83,7 +85,7 @@ const AtStepperItem = class {
         return (h("span", { class: "flex h-24 w-24 shrink-0 items-center justify-center rounded-full", "data-name": "stepper-marker", "aria-hidden": "true" }, h("span", { class: `rounded-full ${dotVariants[this.state]}`, "data-name": "stepper-dot" })));
     }
     renderConnector() {
-        if (this.is_last) {
+        if (this.is_last && this.orientation === 'vertical') {
             return null;
         }
         return (h("span", { "aria-hidden": "true", "data-name": "stepper-connector",
@@ -96,13 +98,13 @@ const AtStepperItem = class {
     }
     render() {
         const isVertical = this.orientation === 'vertical';
-        return (h(Host, { key: '3cefed4a8f87a7166635a2d164065af80b9bc174', role: "listitem", "aria-current": this.state === 'current' ? 'step' : undefined, "data-state": this.state, "data-name": "stepper-item", class: `flex min-w-0 ${isVertical
+        return (h(Host, { key: '47bc70b400267fbf61bc480d6a6a2d32f1ecfd6b', role: "listitem", "aria-current": this.state === 'current' ? 'step' : undefined, "data-state": this.state, "data-name": "stepper-item", class: `flex min-w-0 ${isVertical
                 ? 'flex-row items-stretch gap-8'
-                : `flex-col gap-4 ${this.is_last ? '' : 'flex-1'}`} ${this.navigable ? 'cursor-pointer' : ''}` }, h("span", { key: '44a6db99a76e48669edd3305e922f804bebe8032', class: `flex shrink-0 ${isVertical
+                : 'flex-1 flex-col gap-4'} ${this.navigable ? 'cursor-pointer' : ''}` }, h("span", { key: 'a1e54f36a692e87789683c1b2a66a4ff4d2dcee6', class: `flex shrink-0 ${isVertical
                 ? 'w-24 flex-col items-center'
-                : 'items-center'}`, "data-name": "stepper-rail" }, this.renderMarker(), this.renderConnector()), h("span", { key: '9c37836d933fbf6824d66752671858eab7f1b766', class: `flex min-w-0 flex-col gap-2 ${isVertical ? (this.is_last ? '' : 'pb-16') : 'pr-16'}` }, h("span", { key: 'cce76d11d513bdf628430df26af403d431108fef', class: `truncate text-sm font-medium ${labelVariants[this.state]} ${this.navigable
+                : 'items-center'}`, "data-name": "stepper-rail" }, this.renderMarker(), this.renderConnector()), h("span", { key: '6615c390be0252fb12f90488424d1fbb5f9215e1', class: `flex min-w-0 flex-col gap-2 ${isVertical ? (this.is_last ? '' : 'pb-16') : 'pr-16'}` }, h("span", { key: 'd9708d00c30b0da1ae8a38228717425db30d4996', class: `truncate text-sm font-medium ${labelVariants[this.state]} ${this.navigable
                 ? 'focus-visible:ring-active-glow rounded-sm outline-0 focus-visible:ring'
-                : ''}`, "data-name": "stepper-label", role: this.navigable ? 'button' : undefined, tabindex: this.navigable ? 0 : undefined }, this.label, this.optional && (h("span", { key: '297c50a3ae047cbb67c70aefec6d0013545bc277', class: "text-secondary ml-4 text-xs font-normal", "data-name": "stepper-optional" }, this.translations.ATUI.STEPPER.OPTIONAL)), this.state === 'skipped' && (h("at-badge", { key: '2ede0be8d86754ed9b203ee7677b6ccdff55cefc', class: "ml-4", label: this.translations.ATUI.STEPPER.SKIPPED, size: "sm", "data-name": "stepper-skipped" }))), this.description && (h("span", { key: '35018ad855f206453e47320d3e3bce320ddda861', class: "text-secondary truncate text-xs", "data-name": "stepper-description" }, this.description)), h("slot", { key: '757283129afcd348243b7b524b6fdd84f59cc7af' }))));
+                : ''}`, "data-name": "stepper-label", role: this.navigable ? 'button' : undefined, tabindex: this.navigable ? 0 : undefined }, this.label, this.optional && (h("span", { key: 'c0e9519e7dfaf59ab5cdd820f1681a353a8c7d10', class: "text-secondary ml-4 text-xs font-normal", "data-name": "stepper-optional" }, this.translations.ATUI.STEPPER.OPTIONAL)), this.state === 'skipped' && (h("at-badge", { key: '94f5f780a476b54b7b141d08d1612fe61852f608', class: "ml-4", label: this.translations.ATUI.STEPPER.SKIPPED, size: "sm", "data-name": "stepper-skipped" }))), this.description && (h("span", { key: 'd7164ecf3157394e27bb5d45eb4be9a8a6fea123', class: "text-secondary truncate text-xs", "data-name": "stepper-description" }, this.description)), h("slot", { key: 'fa6b29963156ce51c9766e36b77918815b0b073d' }))));
     }
 };
 

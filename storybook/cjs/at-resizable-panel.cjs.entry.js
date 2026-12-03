@@ -121,7 +121,7 @@ const AtResizablePanelComponent = class {
             this.applyGroupState(entry);
     };
     render() {
-        return (index.h(index.Host, { key: '0698f62d4d93f9aad6f5ce7b4469363a341cf529', "data-name": "resizable-panel", "data-collapsed": this.isCollapsed ? 'true' : 'false', role: "group" }, index.h("slot", { key: '02bb348f447ab2739367c4f281d64dce26561123' })));
+        return (index.h(index.Host, { key: '9fb89750207093bcda5bbe14579cedaf74518ac9', "data-name": "resizable-panel", "data-collapsed": this.isCollapsed ? 'true' : 'false', role: "group" }, index.h("slot", { key: '9c428e51d0114e6c20ef595679467bdb5de22355' })));
     }
 };
 AtResizablePanelComponent.style = atResizablePanelCss();

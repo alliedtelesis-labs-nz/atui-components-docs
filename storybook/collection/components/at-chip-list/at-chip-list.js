@@ -290,18 +290,18 @@ export class AtChipList {
     }
     render() {
         const overflow = this.overflowChips;
-        return (h("div", { key: 'dd9c75c6f7c7ba634c8482b2f62a9678bbaf73ea', class: `flex h-full items-center gap-4 ${this.show_overflow_counter
+        return (h("div", { key: '8416fa836833665d14d7531f4a3c707757dfb0cb', class: `flex h-full items-center gap-4 ${this.show_overflow_counter
                 ? 'flex-nowrap overflow-hidden'
-                : 'flex-wrap'}`, ref: (el) => (this.listEl = el) }, this.chips && this.getChips, overflow.length > 0 && (h("at-tooltip", { key: 'edb2ef08585b69444f3e520ae94504a3cc7795ee',
+                : 'flex-wrap'}`, ref: (el) => (this.listEl = el) }, this.chips && this.getChips, overflow.length > 0 && (h("at-tooltip", { key: 'c0d35d46fe7bec2319042cee0a57dcd3cd91c2e4',
             // Never shrinks: the counter is the only thing telling
             // the user that chips are missing.
-            class: "shrink-0", "data-name": "chip-overflow", position: "top" }, h("at-badge", { key: 'c1f0972cdf68ba30444b27aeb295e24e1024a282', slot: "tooltip-trigger", class: "flex items-center text-center", rounded: true, "data-name": "chip-overflow-counter", type: this.disabled ? 'disabled' : 'default', size: this.size, label: `+${overflow.length}` }), h("ul", { key: '3045384fc2bd13c28e2a3f753df8b13ba4e032f6', class: "flex flex-col gap-2 text-left", "data-name": "chip-overflow-list" }, overflow.map((chip) => (h("li", null, chip)))))), !this.disabled &&
+            class: "shrink-0", "data-name": "chip-overflow", position: "top" }, h("at-badge", { key: '145c77a2cfe24f9a0331b25b3e276cd9c8b17039', slot: "tooltip-trigger", class: "flex items-center text-center", rounded: true, "data-name": "chip-overflow-counter", type: this.disabled ? 'disabled' : 'default', size: this.size, label: `+${overflow.length}` }), h("ul", { key: 'b8643dbdf365a69f1646a27d6a9f7c98ef098f90', class: "flex flex-col gap-2 text-left", "data-name": "chip-overflow-list" }, overflow.map((chip) => (h("li", null, chip)))))), !this.disabled &&
             !this.readonly &&
             this.chips &&
             this.chips.length > 1 &&
-            this.show_clear_all && (h("at-button", { key: '0780d15f6fd1165a214455ae1737a4dce2a4c601', size: "sm", type: "secondaryText", "data-name": "clear-all", "aria-label": this.translations.ATUI.CHIP_LIST.CLEAR_ALL, onAtuiClick: () => {
+            this.show_clear_all && (h("at-button", { key: 'bee3308549da3178652d39c8002a6a7b8d5cb0e8', size: "sm", type: "secondaryText", "data-name": "clear-all", "aria-label": this.translations.ATUI.CHIP_LIST.CLEAR_ALL, onAtuiClick: () => {
                 this.removeChipHandler(this.chips);
-            } }, h("at-icon", { key: '6ccd62b1250aeac666cd8c3ef38c194e3dc8cda8', slot: "icon", name: "backspace" }))), h("slot", { key: '5b5fd045d7720010369d654a08d90750c01ed86d' })));
+            } }, h("at-icon", { key: 'f5addfd939356d0659ad7a0a3243df60af59fb75', slot: "icon", name: "backspace" }))), h("slot", { key: 'ac036ba2e2d1a4fe666be179bde0c8bfab56b46a' })));
     }
     static get is() { return "at-chip-list"; }
     static get originalStyleUrls() {
