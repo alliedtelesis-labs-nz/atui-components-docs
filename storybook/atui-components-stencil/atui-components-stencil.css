@@ -566,6 +566,7 @@
   --token-color-base-blue-800: #1565c0;
   --token-color-base-blue-900: #0d47a1;
   --token-color-base-blue-a100: #82b1ff;
+  --token-color-base-blue-a150: #5c9dff;
   --token-color-base-blue-a200: #448aff;
   --token-color-base-blue-a400: #2979ff;
   --token-color-base-blue-a700: #2962ff;
@@ -780,7 +781,7 @@
   --token-text-warning: var(--token-color-base-amber-600);
   --token-text-error: var(--token-color-base-red-600);
   --token-text-success: var(--token-color-base-green-600);
-  --token-text-active: var(--token-color-base-blue-a400);
+  --token-text-active: var(--token-color-base-blue-800);
   --token-text-inv: var(--token-color-base-slate-100);
   --token-text-foreground-inv: var(--token-text-inv);
   /*
@@ -829,7 +830,7 @@
   --token-state-error-foreground-inv: var(--token-color-base-red-100);
   --token-state-error-background-inv: var(--token-color-base-red-700);
   --token-state-error-accent: var(--token-color-base-red-800);
-  --token-state-active-foreground: var(--token-color-base-blue-a400);
+  --token-state-active-foreground: var(--token-color-base-blue-800);
   --token-state-active-background: var(--token-color-base-sky-100);
   --token-state-active-foreground-inv: var(--token-color-base-sky-100);
   --token-state-active-background-inv: var(--token-color-base-blue-900);
@@ -910,7 +911,7 @@
   --token-sidebar-background: var(--token-surface-background);
   --token-sidebar-foreground: var(--token-text-foreground);
   --token-sidebar-active-background: var(--token-state-active-background);
-  --token-sidebar-active-foreground: var(--token-color-base-blue-a400);
+  --token-sidebar-active-foreground: var(--token-color-base-blue-800);
   --token-sidebar-border: var(--token-border-muted);
   --token-sidebar-item-padding: 6px;
   /* Input sizing */
@@ -1057,10 +1058,13 @@
   --ag-header-cell-hover-background-color: var(--token-surface-background);
   --ag-row-hover-color: var(--token-surface-background);
   --ag-column-hover-color: var(--token-surface-background);
-  --ag-selected-row-background-color: color-mix(
+  --token-table-row-selected-background: color-mix(
         in srgb,
-        var(--token-state-active-accent),
-        transparent 40%
+        var(--token-color-base-sky-100) 50%,
+        transparent
+    );
+  --ag-selected-row-background-color: var(
+        --token-table-row-selected-background
     );
   --ag-borders: none;
   --ag-borders-critical: solid 1px;
@@ -1240,7 +1244,7 @@
   --token-text-warning: var(--token-color-base-amber-500);
   --token-text-error: var(--token-color-base-red-400);
   --token-text-success: var(--token-color-base-green-400);
-  --token-text-active: var(--token-color-base-blue-a100);
+  --token-text-active: var(--token-color-base-blue-a150);
   --token-text-inv: var(--token-color-base-slate-900);
   --token-text-foreground-inv: var(--token-text-inv);
   /*
@@ -1306,7 +1310,7 @@
   --token-sidebar-background: var(--token-surface-background);
   --token-sidebar-foreground: var(--token-text-foreground);
   --token-sidebar-active-background: var(--token-state-active-background);
-  --token-sidebar-active-foreground: var(--token-text-active);
+  --token-sidebar-active-foreground: var(--token-state-active-foreground);
   --token-sidebar-border: var(--token-border-muted);
   /* Input */
   --token-input-background: var(--token-surface-foreground);
@@ -1421,10 +1425,13 @@
   --ag-header-cell-hover-background-color: var(--token-surface-background);
   --ag-row-hover-color: var(--token-surface-background);
   --ag-column-hover-color: var(--token-surface-background);
-  --ag-selected-row-background-color: color-mix(
+  --token-table-row-selected-background: color-mix(
         in srgb,
-        var(--token-state-active-accent),
-        transparent 40%
+        var(--token-color-base-blue-900) 10%,
+        transparent
+    );
+  --ag-selected-row-background-color: var(
+        --token-table-row-selected-background
     );
   --ag-borders: none;
   --ag-borders-critical: solid 1px;
@@ -4435,12 +4442,6 @@ at-dialog :where([data-name=card-content]) > at-card {
   --tw-text-opacity:
       1;
   color: color-mix(in srgb, var(--token-text-active) calc(var(--tw-text-opacity, 1) * 100%), transparent);
-}
-
-.text-active-accent {
-  --tw-text-opacity:
-      1;
-  color: color-mix(in srgb, var(--token-state-active-accent) calc(var(--tw-text-opacity, 1) * 100%), transparent);
 }
 
 .text-active-foreground {

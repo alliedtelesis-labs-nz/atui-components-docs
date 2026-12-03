@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-YdP_-7xL.js');
+var index = require('./index-BuxbrL0b.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var slottedLabelId = require('./slotted-label-id-D9J5SVli.js');
 var translation = require('./translation-CzIKMmtG.js');

@@ -100,9 +100,8 @@ atui-menu atui-checkbox[aria-checked] {
  * A selected row reads as selected without the checkbox having to be found again. The
  * background sits on the row and its cells: ag-grid paints pinned columns in their own
  * container, so colouring only `.ag-row` would leave the selection column unpainted.
- * `--token-state-active-background` is the same token the checked control carries.
  */
 .ag-row.atui-row-selected,
 .ag-row.atui-row-selected .ag-cell {
-  background-color: var(--token-state-active-background);
+  background-color: var(--token-table-row-selected-background);
 }

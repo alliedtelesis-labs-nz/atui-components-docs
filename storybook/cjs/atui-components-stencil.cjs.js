@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-YdP_-7xL.js');
+var index = require('./index-BuxbrL0b.js');
 
 var _documentCurrentScript = typeof document !== 'undefined' ? document.currentScript : null;
 /*

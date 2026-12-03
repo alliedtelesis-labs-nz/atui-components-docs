@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-D23Q53BB.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-CLSUhw5X.js';
 
 const AtBreadcrumbItem = class {
     constructor(hostRef) {
@@ -14,7 +14,7 @@ const AtBreadcrumbItem = class {
     label;
     get el() { return getElement(this); }
     render() {
-        return (h(Host, { key: 'd6b30357bc917d606c0d84a653a9139fa2c445b9', class: "flex w-fit items-center" }, this.is_active ? (h("span", { "aria-current": "page", class: "text-active-accent cursor-default rounded-lg px-8 py-2" }, this.label)) : (h("a", { role: "link", tabIndex: 0, onKeyDown: (event) => {
+        return (h(Host, { key: 'd6b30357bc917d606c0d84a653a9139fa2c445b9', class: "flex w-fit items-center" }, this.is_active ? (h("span", { "aria-current": "page", class: "text-active cursor-default rounded-lg px-8 py-2" }, this.label)) : (h("a", { role: "link", tabIndex: 0, onKeyDown: (event) => {
                 if (event.key === 'Enter') {
                     event.preventDefault();
                     event.target.click();

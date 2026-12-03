@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-YdP_-7xL.js');
+var index = require('./index-BuxbrL0b.js');
 var classlist = require('./classlist-BPb95vgj.js');
 
 const AtLayout = class {
@@ -50,7 +50,7 @@ const variantsConfig = {
         {
             layout: 'horizontal',
             active: true,
-            class: 'text-active-accent',
+            class: 'text-active',
         },
     ],
 };
@@ -107,7 +107,7 @@ const AtTabTrigger = class {
             layout: this.layout,
             active: this.is_active,
         });
-        return (index.h(index.Host, { key: '5410ee5c1362083bc08b940db25d80f4453e6bc8', role: "tab", id: `tab-${this.tab_id}`, tabindex: "0", "aria-selected": this.is_active ? 'true' : 'false', "data-active": this.is_active ? 'true' : 'false', "data-name": `tab-${this.tab_id}`, onKeyDown: (event) => this.handleKeyDown(event), class: `${classname} ${this.fill ? 'flex-1' : ''}` }, this.tab_title, index.h("slot", { key: 'db99741ec710595bcf414bac4974c260a8f6f201' })));
+        return (index.h(index.Host, { key: 'e5d2f05d7c41c458d57c4f867c0b16a2d5bade12', role: "tab", id: `tab-${this.tab_id}`, tabindex: "0", "aria-selected": this.is_active ? 'true' : 'false', "data-active": this.is_active ? 'true' : 'false', "data-name": `tab-${this.tab_id}`, onKeyDown: (event) => this.handleKeyDown(event), class: `${classname} ${this.fill ? 'flex-1' : ''}` }, this.tab_title, index.h("slot", { key: 'a478dcab8178dbc1f40a46721c102781ecafbba6' })));
     }
 };
 

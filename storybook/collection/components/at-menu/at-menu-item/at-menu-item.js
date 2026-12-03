@@ -7,7 +7,7 @@ const variantsConfig = {
             false: null,
         },
         active: {
-            true: 'text-active-accent bg-active-accent/10',
+            true: 'text-active bg-active-accent/10',
             false: 'hover:bg-surface-1',
         },
     },
@@ -46,7 +46,7 @@ export class AtMenuitemComponent {
             active: this.is_active,
             disabled: this.disabled,
         });
-        return (h(Host, { key: '0d4cdee4c3dabf68814f8589e333ca286d7e098f', role: "menuitem", tabindex: "0", class: classname, onClick: (e) => {
+        return (h(Host, { key: '6223cf0df4e5999faf7753b316d32eadf59dbe18', role: "menuitem", tabindex: "0", class: classname, onClick: (e) => {
                 if (this.disabled) {
                     e.preventDefault();
                     e.stopPropagation();
@@ -54,7 +54,7 @@ export class AtMenuitemComponent {
                 else {
                     this.atuiClick.emit();
                 }
-            } }, h("div", { key: '202750689a1f9543660895855d6c1683699f1b09', class: "flex min-w-0 flex-1" }, h("slot", { key: 'f5f58cdd9a94ce395de21c99261fb2c067c8dcdd', name: "icon", "data-name": "menu-item-icon" }), this.label && (h("span", { key: '560f4c34328520050a551e6205968274fd6d8819', "data-name": "menu-item-label", class: "text-body min-w-0 flex-1 truncate leading-normal font-normal whitespace-nowrap group-data-[state=collapsed]/sidebar-wrapper:hidden" }, this.label)), h("slot", { key: 'cc16ddc46832b84db757fa9a7590ecb8ea645bea' })), h("slot", { key: '7c7960083cd309eb71681e6372a4b159d2459456', name: 'icon-after', "data-name": "menu-item-icon-after" })));
+            } }, h("div", { key: '7ece2e0df1dee5ae7232f7efa16414e2aa59e0ae', class: "flex min-w-0 flex-1" }, h("slot", { key: 'c6b0833d06135c1a3a99f80ce17ca12edc7d3045', name: "icon", "data-name": "menu-item-icon" }), this.label && (h("span", { key: 'e0a6ca3f3f9831b7eaf4f2ff262f01e0656b0ad0', "data-name": "menu-item-label", class: "text-body min-w-0 flex-1 truncate leading-normal font-normal whitespace-nowrap group-data-[state=collapsed]/sidebar-wrapper:hidden" }, this.label)), h("slot", { key: 'ad7405ab89a85b712a5215171d2823af6e0a00fc' })), h("slot", { key: '8bfc66dd8c7ece52cda455349f8484935a5c6bef', name: 'icon-after', "data-name": "menu-item-icon-after" })));
     }
     static get is() { return "at-menu-item"; }
     static get properties() {
