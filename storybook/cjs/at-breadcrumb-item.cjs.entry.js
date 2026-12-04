@@ -16,12 +16,12 @@ const AtBreadcrumbItem = class {
     label;
     get el() { return index.getElement(this); }
     render() {
-        return (index.h(index.Host, { key: 'ef5b72477f9fa0bd61cba0c7432f2c906366c47d', class: "flex w-fit items-center" }, this.is_active ? (index.h("span", { "aria-current": "page", class: "text-active cursor-default rounded-lg px-8 py-2" }, this.label)) : (index.h("a", { role: "link", tabIndex: 0, onKeyDown: (event) => {
+        return (index.h(index.Host, { key: 'ef5b72477f9fa0bd61cba0c7432f2c906366c47d', class: "flex w-fit items-center" }, this.is_active ? (index.h("span", { "aria-current": "page", class: "text-active cursor-default rounded-lg py-2" }, this.label)) : (index.h("a", { role: "link", tabIndex: 0, onKeyDown: (event) => {
                 if (event.key === 'Enter') {
                     event.preventDefault();
                     event.target.click();
                 }
-            }, class: "text-muted hover:text-foreground focus-visible:ring-active-glow cursor-pointer rounded-lg px-8 py-2 transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out outline-none hover:underline focus-visible:ring" }, this.label))));
+            }, class: "text-muted hover:text-foreground focus-visible:ring-active-glow cursor-pointer rounded-lg py-2 transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out outline-none hover:underline focus-visible:ring" }, this.label))));
     }
 };
 
