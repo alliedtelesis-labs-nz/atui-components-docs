@@ -29,8 +29,12 @@ export function filterConditionLabel(translations, filter) {
         operator: filter.operator
             ? filterOperatorLabel(translations, filter.operator)
             : '',
-        value: filter.value,
+        value: filterValueLabel(filter),
     })
         .replace(/\s+/g, ' ')
         .trim();
+}
+function filterValueLabel(filter) {
+    const option = filter.filter_options?.find((candidate) => candidate.value === filter.value);
+    return option?.label || filter.value;
 }

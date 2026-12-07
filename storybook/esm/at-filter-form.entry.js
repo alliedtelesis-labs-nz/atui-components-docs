@@ -1,6 +1,6 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BW2XCpZf.js';
 import { c as countFilterConditions, f as flattenSingleChildAndRemoveEmptyGroups, a as flattenSingleChildGroup, e as everyConditionValid, i as isFilterGroup } from './filter-tree.util-CYRBwQ7z.js';
-import { f as filterOperatorLabel } from './filter-labels.util-v8EOAzyK.js';
+import { f as filterOperatorLabel } from './filter-labels.util-I6M0-lgR.js';
 import { f as fetchTranslations } from './translation-VfNRVDC5.js';
 
 const MAX_GROUP_LEVELS = 3;
