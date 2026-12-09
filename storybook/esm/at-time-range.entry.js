@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
 import { A as AT_DEFAULT_TIME_PRESETS, a as AbreviatedTimeUnits } from './at-time-range.models-yUuqzo3S.js';
 import { A as AtTimeUnit, a as AtTimeDateUtil, D as Duration } from './at-time-date.util-Bfdzn_RG.js';
 import { f as fetchTranslations } from './translation-VfNRVDC5.js';
@@ -197,7 +197,7 @@ const AtTimeRangeComponent = class {
         }
     }
     render() {
-        return (h(Host, { key: 'b665c746ce88080bedfd84686d7bb8d55abec675', class: "relative flex justify-center" }, this.enable_relative_time
+        return (h(Host, { key: '0bd0a68a14151c62d2e067e9c4a2c7e59d909277', class: "relative flex justify-center" }, this.enable_relative_time
             ? this.renderRelativeTimeButtonGroup()
             : this.renderPredefinedTimeButtonGroup(), this.enable_relative_time && this.renderRelativeTimeMenu(), this.renderAbsoluteTimeMenu()));
     }

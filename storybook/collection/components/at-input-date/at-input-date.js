@@ -157,7 +157,7 @@ export class AtInputDate {
             disabled: this.disabled,
             readonly: this.readonly,
         });
-        return (h(Host, { key: 'a623e9f348983878993e3fc4947b58ec762f3fe3' }, h("style", { key: '079bee9ead229d8e853367ba19504d5d6458583b' }, `
+        return (h(Host, { key: '3ccaceb6536c844ccb3f6a4f4fe685b8c0a7066f' }, h("style", { key: 'be6832a265bf593e7837d9d91fc1b37615a8195e' }, `
                 input[data-name="datepicker"]::-webkit-calendar-picker-indicator {
                     cursor: pointer;
                     position: absolute;
@@ -170,9 +170,9 @@ export class AtInputDate {
                     padding-right: 22px;
                     position: relative;
                 }
-                `), h("div", { key: 'fa50160b607894365e5d767d2ea9f46f82c78d15', class: "flex w-full flex-col" }, h("div", { key: '0d6150271a761b6bb8b2e6ba25e99d3a32a5a32d', class: "flex flex-col" }, h("div", { key: 'e5d70cf860814f2d3c2126844905d87a71a758c1', class: "mb-4 flex flex-col empty:hidden" }, (this.label ||
+                `), h("div", { key: '7d8993c2d046a44d4b2c389ae99169ebe34f421c', class: "flex w-full flex-col" }, h("div", { key: '8e8eb2861ac8032c58f5193c418d97ca982c2da7', class: "flex flex-col" }, h("div", { key: '5354b70d745eac1d205740c20699306c523fb67c', class: "mb-4 flex flex-col empty:hidden" }, (this.label ||
             this.required ||
-            this.info_text) && (h("at-form-label", { key: '6e235e5c6c9a5075e45644591678359bada5b8e5', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: '5fda15652227c5d5109be7ab562b27207199b96a', class: "text-muted mb-8 inline-block text-xs leading-tight", "data-name": "datepicker-hint" }, this.hint_text))), h("div", { key: 'e21d2d616f56f6b20e43fc43b10da377419ce136', class: classname }, h("input", { key: '8de423becd169558e15cecb2e07ad265a3437655', type: "date", id: this.inputId, "aria-label": this.aria_label ?? undefined, name: "datePicker", class: "py-input-y px-input-x flex w-full cursor-pointer outline-0", readonly: this.readonly ? true : undefined, onPointerDown: this.readonly ? markPointerFocus : undefined, disabled: this.disabled ? true : undefined, required: this.required, value: this.selectedDate, min: TimeDatePresentationUtil.getFormattedDate(this.min_date, 'YYYY-MM-DD'), max: TimeDatePresentationUtil.getFormattedDate(this.max_date, 'YYYY-MM-DD'), "data-name": "datepicker", "aria-invalid": this.invalid || this.rangeErrorText
+            this.info_text) && (h("at-form-label", { key: 'aa2bdadcf1a01c7dfda69b7f0f3ba2fd96ff85d1', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: 'd7537fd895af16d06bcd4324d1d2514780ac4668', class: "text-muted mb-8 inline-block text-xs leading-tight", "data-name": "datepicker-hint" }, this.hint_text))), h("div", { key: '814b26440537d0f706d547677895e89267cd83a6', class: classname }, h("input", { key: '66dec4b9e82df3442f1e34d5e2e47c859703d478', type: "date", id: this.inputId, "aria-label": this.aria_label ?? undefined, name: "datePicker", class: "py-input-y px-input-x flex w-full cursor-pointer outline-0", readonly: this.readonly ? true : undefined, onPointerDown: this.readonly ? markPointerFocus : undefined, disabled: this.disabled ? true : undefined, required: this.required, value: this.selectedDate, min: TimeDatePresentationUtil.getFormattedDate(this.min_date, 'YYYY-MM-DD'), max: TimeDatePresentationUtil.getFormattedDate(this.max_date, 'YYYY-MM-DD'), "data-name": "datepicker", "aria-invalid": this.invalid || this.rangeErrorText
                 ? 'true'
                 : undefined, onBlur: () => {
                 this.hasLeftField = true;
@@ -200,7 +200,7 @@ export class AtInputDate {
                     .map(Number);
                 this.value = new Date(year, month - 1, day);
                 this.atuiChange.emit(this.value);
-            } }))), this.errorText && (h("span", { key: '70768e9a06259773cb31702ef3fe9006d9a3d0cd', class: "text-error text-xs leading-tight", "data-name": "datepicker-error" }, this.errorText)))));
+            } }))), this.errorText && (h("span", { key: 'debe2482e744d5e31b1ae132a0906c7312c24ce0', class: "text-error text-xs leading-tight", "data-name": "datepicker-error" }, this.errorText)))));
     }
     static get is() { return "at-input-date"; }
     static get properties() {

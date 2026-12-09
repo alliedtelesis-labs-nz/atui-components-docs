@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CMPxRcYS.js');
+var index = require('./index-DkjrfNE9.js');
 var classlist = require('./classlist-BPb95vgj.js');
 
 const validTitleSizes = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
@@ -114,7 +114,7 @@ const AtCardComponent = class {
         const TitleHeading = validTitleSizes.includes(this.title_size)
             ? this.title_size
             : 'h4';
-        return (index.h(index.Host, { key: '88b3f34a3c094ae189053b458924d3da32065e60', class: containerClassname }, index.h("div", { key: 'fe8df1e3093613fac0ed49913c80ec304ff47be3', class: headerClassname, "data-name": "card-header" }, index.h("slot", { key: '6682b93e3fb0b384981973a2e7a0cb23aa08c9fc', name: "card-header" }), (this.card_title || this.subtitle) && (index.h("div", { key: '8b8c8374e8326d17e96d3f2dcdcb53910ceedae3', class: "flex min-w-0 flex-1 flex-col break-words" }, this.card_title && (index.h(TitleHeading, { key: 'd2c1659fe2d7a68a40b110062be03ae458d30669', "data-name": "card-title", class: TitleHeading }, this.card_title)), this.subtitle && (index.h("p", { key: '4a26a90fbe0d4bca418654f5fed694f3b1ebb50b', class: "text-muted text-sm font-normal", "data-name": "card-subtitle" }, this.subtitle)))), index.h("slot", { key: '62761652cbcc319a67f21f46e2e5d3c37967f91a', name: "card-header-actions" })), index.h("div", { key: '494ebc17bfcf1bb729efac4c7eb061fe43b43c9d', class: contentClassname, "data-name": "card-content" }, this.content, index.h("slot", { key: '1a2873cd0d7e861ccf38c33887a6b463649f0b1b' })), index.h("div", { key: 'cb199efcf89e4a111080027c066b42dc27b36a17', class: footerClassname, "data-name": "card-footer" }, index.h("slot", { key: '2a8b578fa60634fc39ed33806aec5a58dcaadaf6', name: "card-footer" }))));
+        return (index.h(index.Host, { key: '679afd5d599edbb1cefb3162fa91cf2136076391', class: containerClassname }, index.h("div", { key: '336a7dc1cfce62425704fd5f673495ab06c5c531', class: headerClassname, "data-name": "card-header" }, index.h("slot", { key: '4e6758ef5d15e92e4b3c6d6fe93eadd8b0fd7c18', name: "card-header" }), (this.card_title || this.subtitle) && (index.h("div", { key: 'acc1fda900a03bee0e4a1c7b209420ab517948d6', class: "flex min-w-0 flex-1 flex-col break-words" }, this.card_title && (index.h(TitleHeading, { key: 'a0a03a387ab473a479315359c45cc2f5831fe6fc', "data-name": "card-title", class: TitleHeading }, this.card_title)), this.subtitle && (index.h("p", { key: '17a1842efa3f3fe9e38d128a8e0ef31443bceb09', class: "text-muted text-sm font-normal", "data-name": "card-subtitle" }, this.subtitle)))), index.h("slot", { key: '4e551c885851cfcc7265f035be767e4e8278eb93', name: "card-header-actions" })), index.h("div", { key: '6e726b83aa2cb529fc95dc8d23070b892f989881', class: contentClassname, "data-name": "card-content" }, this.content, index.h("slot", { key: '1589a9fdbd5d315015383eab9c5d3ec8dbdc03ff' })), index.h("div", { key: 'd2fcbc971027b496079c5c99d51acfd80b6761f6', class: footerClassname, "data-name": "card-footer" }, index.h("slot", { key: '8d2f6a80b96549a988c302b2e93f7de96590e74b', name: "card-footer" }))));
     }
 };
 

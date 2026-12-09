@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
 
 const AtBadgeCountCell = class {
     constructor(hostRef) {
@@ -23,7 +23,7 @@ const AtBadgeCountCell = class {
     render() {
         const showZeros = this.params?.show_zero_counts ?? false;
         const visible = this.segments.filter((segment) => showZeros || segment.count !== 0);
-        return (h(Host, { key: 'b87047982afc8d78b0c101773251eed9c5ff6952', class: "flex h-full min-w-0 items-center gap-4 overflow-hidden" }, visible.map((segment, index) => (h("at-badge", { key: segment.label ?? index, label: String(segment.count), type: segment.type ?? 'default', impact: this.params?.impact ?? 'low',
+        return (h(Host, { key: '1d87e6bde2509ae31286935d7b266a1051c5d716', class: "flex h-full min-w-0 items-center gap-4 overflow-hidden" }, visible.map((segment, index) => (h("at-badge", { key: segment.label ?? index, label: String(segment.count), type: segment.type ?? 'default', impact: this.params?.impact ?? 'low',
             // A bare aria-label on an element with no role is
             // dropped by most screen readers, so the badge would
             // read as a number with nothing to attach it to.

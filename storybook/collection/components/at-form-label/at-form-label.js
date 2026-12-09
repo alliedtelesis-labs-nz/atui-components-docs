@@ -25,10 +25,10 @@ export class AtFormLabelComponent {
      */
     for;
     render() {
-        return (h("div", { key: '5b8ff8fbefcca805c20a54c22c656128f855d156', class: "flex flex-col", "data-name": "form-label-container" }, h("div", { key: '84cc8d6d8ebc54bbbfad0bf8f6e5462eca23ac94', class: "flex items-center gap-8", "data-name": "form-label" }, [
-            (this.label || this.required) && (h("label", { key: '72627b5b7db292d26c5a95ef5f7ac80cf3231b7f', htmlFor: this.for ?? undefined, class: "flex gap-4" }, this.label, this.required && (h("span", { key: '45a46baf39cd2eb4746ea1df891505069b9f2cb6', class: "text-error" }, "*")))),
-            this.info_text && (h("at-tooltip", { key: 'f548a00d48ef83ed0ef1ad8c2000a14601d7bdf2', position: "right" }, h("at-icon", { key: '357373b1b1fd34533b1801fc1b1e7e70e20f5f0b', slot: "tooltip-trigger", class: "fill-muted focus-visible:ring-active-glow inline-flex cursor-pointer rounded-full outline-none focus-visible:ring", name: "info", size: "1rem", tabindex: "0", role: "img", "aria-label": this.info_text, "data-name": "form-label-info" }), h("span", { key: '31015b6f91b9d41b8b4f62f7ffbb2f4ca2462d6d' }, this.info_text))),
-        ]), this.hint_text && (h("span", { key: '7f434bc8ff269f3a42eac68fe5bf53fceae7a9ce', class: "text-muted mb-2 inline-block text-xs leading-tight", "data-name": "form-label-hint" }, this.hint_text))));
+        return (h("div", { key: '89bb03651f82507c592265f71603fd5697f2b73e', class: "flex flex-col", "data-name": "form-label-container" }, h("div", { key: 'c3c06740914220f50657778574c536c21a1d75f7', class: "flex items-center gap-8", "data-name": "form-label" }, [
+            (this.label || this.required) && (h("label", { key: '7b61e3b2f789b5e931fddb31d2f6a731b8cfc257', htmlFor: this.for ?? undefined, class: "flex gap-4" }, this.label, this.required && (h("span", { key: '2f8b49b688d69ce0ca0aba7ad9db83a691904519', class: "text-error" }, "*")))),
+            this.info_text && (h("at-tooltip", { key: '485a22c821f033a4810e66329e8e19668028e4f6', position: "right" }, h("at-icon", { key: '06d06148dcc1082558a5436fded14b5653619b9a', slot: "tooltip-trigger", class: "fill-muted focus-visible:ring-active-glow inline-flex cursor-pointer rounded-full outline-none focus-visible:ring", name: "info", size: "1rem", tabindex: "0", role: "img", "aria-label": this.info_text, "data-name": "form-label-info" }), h("span", { key: '8e86163f870aa0cbe50e0c43e477b744bf976d73' }, this.info_text))),
+        ]), this.hint_text && (h("span", { key: '58d29028d716068bc39188e4c7a04b91cae44075', class: "text-muted mb-2 inline-block text-xs leading-tight", "data-name": "form-label-hint" }, this.hint_text))));
     }
     static get is() { return "at-form-label"; }
     static get properties() {

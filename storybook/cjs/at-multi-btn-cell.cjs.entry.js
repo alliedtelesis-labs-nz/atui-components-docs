@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CMPxRcYS.js');
+var index = require('./index-DkjrfNE9.js');
 
 const AtMultiBtnCell = class {
     constructor(hostRef) {
@@ -36,7 +36,7 @@ const AtMultiBtnCell = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: 'c2c10b9bd633c3720fe3c91a06d40306240dd92f', class: "flex h-full items-center" }, this.buttonsToRender));
+        return (index.h(index.Host, { key: '563c52a7bfd145cb210fb3135027673a9020989c', class: "flex h-full items-center" }, this.buttonsToRender));
     }
 };
 

@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
 
 const AtCheckboxCellComponent = class {
     constructor(hostRef) {
@@ -30,7 +30,7 @@ const AtCheckboxCellComponent = class {
         const isDisabled = this.params.getDisabled
             ? this.params.getDisabled(this.params.data)
             : false;
-        return (h(Host, { key: 'f0a38032de97899dfaa985ee96f593ab0aa23697', class: "flex h-full items-center" }, h("at-checkbox", { key: '0aa103e08955c151ebcb70ea197e169a48c97e68', class: "w-auto self-center", disabled: isDisabled, checked: isChecked, onAtuiChange: (event) => this.setValue(event.detail) })));
+        return (h(Host, { key: '86ab6a7326765d4db51e0fb4fa44731835009f1f', class: "flex h-full items-center" }, h("at-checkbox", { key: 'c5d8b9e26ce5d87d2698b725ab90fc338a624fd2', class: "w-auto self-center", disabled: isDisabled, checked: isChecked, onAtuiChange: (event) => this.setValue(event.detail) })));
     }
 };
 

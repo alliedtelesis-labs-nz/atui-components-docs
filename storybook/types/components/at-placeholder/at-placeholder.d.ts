@@ -6,6 +6,7 @@ export type AtPlaceholderType = 'none' | 'chart-no-data' | 'no-data' | 'no-resul
  *
  * @slot icon - Carbon icon placed in the center of the placeholder
  * @slot - Placed below the content
+ * @slot actions - Actions for the empty state, such as the button that adds the first item. At `xs` they sit at the right-hand end of the row, vertically centred, and wrap under the text when the placeholder is narrow; at other sizes they sit below the content.
  */
 export declare class AtPlaceholderComponent {
     /**
@@ -35,7 +36,12 @@ export declare class AtPlaceholderComponent {
      */
     type: AtPlaceholderType;
     el: HTMLElement;
+    hasActions: boolean;
+    private actionsObserver;
     private gradientId;
+    connectedCallback(): void;
+    disconnectedCallback(): void;
+    private syncHasActions;
     componentDidRender(): void;
     get placeholderSizeClass(): string;
     renderImage(): any;

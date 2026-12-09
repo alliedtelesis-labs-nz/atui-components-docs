@@ -222,9 +222,9 @@ export class AtResizableHandleComponent {
         this.group?.resetPair(this.handleIndex);
     };
     render() {
-        return (h(Host, { key: 'bf0f374170c39390baa497be9d00da949d725dfd', "data-name": "resizable-handle", "data-dragging": this.isDragging ? 'true' : 'false', role: "separator", "aria-orientation": this.direction, "aria-controls": [this.prevId, this.nextId]
+        return (h(Host, { key: '8871f3677da27516c92efc3cc90c83ee8f8aad89', "data-name": "resizable-handle", "data-dragging": this.isDragging ? 'true' : 'false', role: "separator", "aria-orientation": this.direction, "aria-controls": [this.prevId, this.nextId]
                 .filter(Boolean)
-                .join(' '), "aria-valuenow": this.prevState?.size ?? undefined, "aria-valuemin": this.prevState?.minSize ?? 0, "aria-valuemax": this.prevState?.maxSize ?? 100, tabindex: 0, onPointerDown: this.handlePointerDown, onKeyDown: this.handleKeyDown, onDblClick: this.handleDoubleClick }, this.has_grip && (h("div", { key: '3c46e3daa8cb5dd50967a2e7ec17776a3b1c2fd9', class: "grip", "aria-hidden": "true" }))));
+                .join(' '), "aria-valuenow": this.prevState?.size ?? undefined, "aria-valuemin": this.prevState?.minSize ?? 0, "aria-valuemax": this.prevState?.maxSize ?? 100, tabindex: 0, onPointerDown: this.handlePointerDown, onKeyDown: this.handleKeyDown, onDblClick: this.handleDoubleClick }, this.has_grip && (h("div", { key: '45bb29d3e865f895a8147f9a7c1205d9655b4f77', class: "grip", "aria-hidden": "true" }))));
     }
     static get is() { return "at-resizable-handle"; }
     static get originalStyleUrls() {

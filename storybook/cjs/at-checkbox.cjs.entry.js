@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CMPxRcYS.js');
+var index = require('./index-DkjrfNE9.js');
 var classlist = require('./classlist-BPb95vgj.js');
 
 const variants = classlist.classlist('group/checkbox transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out focus-visible:ring-active-glow relative flex w-full cursor-pointer items-start gap-8 rounded-input p-8 outline-0 focus:outline-0 focus-visible:ring', {
@@ -92,12 +92,12 @@ const AtCheckbox = class {
             checked: this.checked,
             disabled: this.disabled,
         });
-        return (index.h(index.Host, { key: '17e32df30a54bec9af0ac9cd3cc1feb3a3c2e626', role: "checkbox", "aria-checked": this.indeterminate
+        return (index.h(index.Host, { key: 'f0fef14faf92db6bf96e4fce8220cf8195698ac5', role: "checkbox", "aria-checked": this.indeterminate
                 ? 'mixed'
                 : this.checked
                     ? 'true'
                     : 'false', "aria-labelledby": this.label ? this.labelId : undefined, tabindex: 0, class: classname, "data-name": "checkbox-container", onKeyDown: (event) => (event.key === 'Enter' || event.key === ' ') &&
-                this.checkboxEl.click(), onClick: () => this.checkboxEl.click() }, index.h("input", { key: '25d464dfd012e940d7e4a487cb3474783fb901ab', type: "checkbox", class: checkboxClassname, "data-name": "checkbox-input", checked: this.checked, onChange: (event) => this.handleChange(event), id: this.inputId, tabindex: -1, ref: (el) => (this.checkboxEl = el), disabled: this.disabled }), (this.label || this.hint_text) && (index.h("div", { key: '0ce3a0393c16381bbe7de397597e580eaf5f87e6', class: "pointer-events-none flex flex-col" }, index.h("slot", { key: 'dd553e7ecc33ce07eed0ca15cee79f381b9e7b60', name: "label" }), this.label && (index.h("label", { key: '69ea8169066ac69e92696b4784e37100b5bbba10', class: "mt-0 pl-4 text-xs font-medium", id: this.labelId, "data-name": "checkbox-label" }, this.label)), this.hint_text && (index.h("span", { key: '0faca59390fddbd0dab873bc5a2ee87bcf28b3e8', class: "text-muted mt-0 pl-4 text-xs", "data-name": "checkbox-hint" }, this.hint_text)))), index.h("slot", { key: '0c80f8b80e92fbdd5c399e40d70c514cbab06f75' })));
+                this.checkboxEl.click(), onClick: () => this.checkboxEl.click() }, index.h("input", { key: '9c2a70ba13c8b5f526490bdfbbdb17c67d665551', type: "checkbox", class: checkboxClassname, "data-name": "checkbox-input", checked: this.checked, onChange: (event) => this.handleChange(event), id: this.inputId, tabindex: -1, ref: (el) => (this.checkboxEl = el), disabled: this.disabled }), (this.label || this.hint_text) && (index.h("div", { key: '9b8886a958e3e6491eadedf124773ccf1e063b2d', class: "pointer-events-none flex flex-col" }, index.h("slot", { key: 'ffb82ada4e8a7bd16ad0501813dde5f376c0f04d', name: "label" }), this.label && (index.h("label", { key: 'e288e6a9c7f1a9733e1ba7d2a3bf31dae11f2cc2', class: "mt-0 pl-4 text-xs font-medium", id: this.labelId, "data-name": "checkbox-label" }, this.label)), this.hint_text && (index.h("span", { key: '1ed782abb335fe6c163e38b50601f1e6d0f91002', class: "text-muted mt-0 pl-4 text-xs", "data-name": "checkbox-hint" }, this.hint_text)))), index.h("slot", { key: '0983511bf97e384065172afa583ae6586d4638c8' })));
     }
 };
 

@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
 
 const AtTabs = class {
     constructor(hostRef) {
@@ -211,7 +211,7 @@ const AtTabs = class {
         }
     }
     render() {
-        return h(Host, { key: '768a464584f50013a0f3dd6d753e6fd654759835' }, this.checkLayoutAndRender());
+        return h(Host, { key: '2d6104a06b3ff6bd354d0369b664bee875dff0e6' }, this.checkLayoutAndRender());
     }
     static get watchers() { return {
         "active_tab": [{

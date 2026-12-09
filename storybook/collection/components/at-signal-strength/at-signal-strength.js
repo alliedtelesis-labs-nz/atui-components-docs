@@ -69,7 +69,7 @@ export class AtSignalStrength {
         const accessibleName = value
             ? `Signal strength: ${label}, ${value}`
             : `Signal strength: ${label}`;
-        return (h(Host, { key: '899ac0668a26409a806125d560f4157f7408dc45', "data-name": "signal-strength", "data-level": level, class: `inline-flex items-center gap-4 ${textSizeClass[this.size]}` }, this.renderBars(level, accessibleName), this.show_value && value && (h("span", { key: '1ca6fb9069c3e9e8bfdbdba118054fbfa7d4e6a3', "data-name": "signal-strength-value", class: "text-foreground whitespace-nowrap tabular-nums", "aria-hidden": "true" }, value)), h("slot", { key: '1eaa05ff93ed5742d6f26c040a39e124d652af97' })));
+        return (h(Host, { key: '78e960c61047a2ff7c261183aa6a75433ce798f8', "data-name": "signal-strength", "data-level": level, class: `inline-flex items-center gap-4 ${textSizeClass[this.size]}` }, this.renderBars(level, accessibleName), this.show_value && value && (h("span", { key: '5ca2b0ae1e23e815ec26c0563e4028aad8363bcf', "data-name": "signal-strength-value", class: "text-foreground whitespace-nowrap tabular-nums", "aria-hidden": "true" }, value)), h("slot", { key: '23e1f68c6d064d51efa2235adfd91adbb0e5137d' })));
     }
     static get is() { return "at-signal-strength"; }
     static get properties() {

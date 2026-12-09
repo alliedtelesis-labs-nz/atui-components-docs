@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
 
 const atSidebarProviderCss = () => `at-sidebar-provider{display:flex;height:100%;width:100%;align-items:stretch;overflow:hidden;position:relative}at-sidebar-provider>.backdrop{position:fixed;top:0;left:0;width:100vw;height:100vh;background-color:rgba(0, 0, 0, 0.2);z-index:calc(var(--token-z-index-nav) - 1);cursor:pointer;will-change:opacity;transition:opacity var(--token-transition-time);animation:fadeInBackdrop 300ms forwards}at-sidebar-provider>at-sidebar{flex:0 0 auto;width:auto;height:100%}at-sidebar-provider>at-sidebar[side=right]{order:1}at-sidebar-provider>at-sidebar.mode-over{overflow:visible}at-sidebar-provider>at-sidebar.mode-over.side-right .sidebar{left:auto;right:0}`;
 
@@ -115,7 +115,7 @@ const AtSidebarProviderComponent = class {
         }
     };
     render() {
-        return (h(Host, { key: 'cdd47ecb16486f72a2309d5c9822cdf6473e43e1' }, this.backdropRequests.size > 0 && (h("div", { key: 'f55f618443c33a98b3fcb7ed7941a84be6cac946', class: "backdrop", "data-name": "backdrop", onClick: this.handleBackdropClick, "aria-hidden": "true" })), h("slot", { key: '6a5b90ff11d0a241c392640eb4f27b1255e6113a' })));
+        return (h(Host, { key: 'ef13a35d356a8fb5633a9b4755672be8891af0a5' }, this.backdropRequests.size > 0 && (h("div", { key: 'e4654f2088022ae6d9078e8c034920a94b343d70', class: "backdrop", "data-name": "backdrop", onClick: this.handleBackdropClick, "aria-hidden": "true" })), h("slot", { key: '1eb76e12be7912a0caa8e8929641c38c29db345c' })));
     }
 };
 AtSidebarProviderComponent.style = atSidebarProviderCss();

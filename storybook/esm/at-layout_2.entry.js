@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host, a as getElement } from './index-BdxKT-i0.js';
+import { r as registerInstance, h, H as Host, a as getElement } from './index-nsz9Elwb.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 
 const AtLayout = class {
@@ -24,7 +24,7 @@ const AtLayout = class {
         }
     }
     render() {
-        return h(Host, { key: '83beb5f18b27330b3bf63c8965188604ba2473df' }, this.layoutElement);
+        return h(Host, { key: '15adb95698a1d91820caa100f26cadac8822c333' }, this.layoutElement);
     }
 };
 
@@ -105,7 +105,7 @@ const AtTabTrigger = class {
             layout: this.layout,
             active: this.is_active,
         });
-        return (h(Host, { key: '14da11e88fa2b5d912ce0889b1853385d07cfab1', role: "tab", id: `tab-${this.tab_id}`, tabindex: "0", "aria-selected": this.is_active ? 'true' : 'false', "data-active": this.is_active ? 'true' : 'false', "data-name": `tab-${this.tab_id}`, onKeyDown: (event) => this.handleKeyDown(event), class: `${classname} ${this.fill ? 'flex-1' : ''}` }, this.tab_title, h("slot", { key: '9cc51a5000064433d2d179054888829bdc6887a9' })));
+        return (h(Host, { key: 'a3ec2deb367bdbc3ed316037bb67443335b8d37f', role: "tab", id: `tab-${this.tab_id}`, tabindex: "0", "aria-selected": this.is_active ? 'true' : 'false', "data-active": this.is_active ? 'true' : 'false', "data-name": `tab-${this.tab_id}`, onKeyDown: (event) => this.handleKeyDown(event), class: `${classname} ${this.fill ? 'flex-1' : ''}` }, this.tab_title, h("slot", { key: 'dd937fbde717f673b6234140b717199a71789636' })));
     }
 };
 

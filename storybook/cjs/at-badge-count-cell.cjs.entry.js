@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CMPxRcYS.js');
+var index = require('./index-DkjrfNE9.js');
 
 const AtBadgeCountCell = class {
     constructor(hostRef) {
@@ -25,7 +25,7 @@ const AtBadgeCountCell = class {
     render() {
         const showZeros = this.params?.show_zero_counts ?? false;
         const visible = this.segments.filter((segment) => showZeros || segment.count !== 0);
-        return (index.h(index.Host, { key: 'b87047982afc8d78b0c101773251eed9c5ff6952', class: "flex h-full min-w-0 items-center gap-4 overflow-hidden" }, visible.map((segment, index$1) => (index.h("at-badge", { key: segment.label ?? index$1, label: String(segment.count), type: segment.type ?? 'default', impact: this.params?.impact ?? 'low',
+        return (index.h(index.Host, { key: '1d87e6bde2509ae31286935d7b266a1051c5d716', class: "flex h-full min-w-0 items-center gap-4 overflow-hidden" }, visible.map((segment, index$1) => (index.h("at-badge", { key: segment.label ?? index$1, label: String(segment.count), type: segment.type ?? 'default', impact: this.params?.impact ?? 'low',
             // A bare aria-label on an element with no role is
             // dropped by most screen readers, so the badge would
             // read as a number with nothing to attach it to.

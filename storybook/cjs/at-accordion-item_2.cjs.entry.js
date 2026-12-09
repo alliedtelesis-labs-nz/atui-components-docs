@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CMPxRcYS.js');
+var index = require('./index-DkjrfNE9.js');
 var classlist = require('./classlist-BPb95vgj.js');
 
 const atAccordionItemCss = () => `details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}[data-name=accordion-item-content]{display:grid;grid-template-rows:1fr;transition:grid-template-rows 200ms ease-in-out, opacity 200ms ease;opacity:1}[data-name=accordion-item-content][data-state=collapsed]{grid-template-rows:0fr;overflow:hidden;opacity:0}[data-name=accordion-item-content]>*{overflow:hidden}`;
@@ -123,11 +123,11 @@ const AtAccordionItemComponent = class {
         const classname = getAccordionClasses({
             disabled: this.disabled,
         });
-        return (index.h(index.Host, { key: '3f2c66b4421e798aeff5ecd4fad01fb8ab2c03e6', "data-name": this.item_id, "data-state": this.open ? 'expanded' : 'collapsed' }, index.h("details", { key: 'f92b7c03eaecbc82f4afa77f7f98bb7fe20862e4', class: "group/accordion-item", role: "group", open: this.detailsOpen, ref: (el) => (this.detailsEl = el) }, index.h("summary", { key: 'e6adebc2c732184a2f4bf46db64c58425963d964', id: `trigger-${this.item_id}`, role: "button", "aria-expanded": this.open, "aria-disabled": this.disabled ? 'true' : undefined, "data-state": this.open ? 'expanded' : 'collapsed', class: classname, onClick: (event) => this.handleSummaryInteraction(event), onTouchEnd: (event) => this.handleSummaryInteraction(event), onKeyDown: (event) => {
+        return (index.h(index.Host, { key: 'adcf3d486052f6883785858c69462314aea3879b', "data-name": this.item_id, "data-state": this.open ? 'expanded' : 'collapsed' }, index.h("details", { key: 'd7f542ff20352f37c4d5ffc04d62d6a75b62e199', class: "group/accordion-item", role: "group", open: this.detailsOpen, ref: (el) => (this.detailsEl = el) }, index.h("summary", { key: 'f78b40fbaedb9b3298c3574821d4ae7dd893202c', id: `trigger-${this.item_id}`, role: "button", "aria-expanded": this.open, "aria-disabled": this.disabled ? 'true' : undefined, "data-state": this.open ? 'expanded' : 'collapsed', class: classname, onClick: (event) => this.handleSummaryInteraction(event), onTouchEnd: (event) => this.handleSummaryInteraction(event), onKeyDown: (event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
                     this.handleSummaryInteraction(event);
                 }
-            }, "aria-controls": `content-${this.item_id}` }, this.label && (index.h("at-accordion-trigger", { key: '3a6bea81c788ded102c6cd9d61335eabb19e5797', label: this.label })), index.h("slot", { key: '05063b99ff47cca2028d63c93ac61fbfa2536709', name: "accordion-trigger" })), index.h("div", { key: '915046ea311467554e1ade05546eb008bc36a70d', id: `content-${this.item_id}`, "aria-labelledby": `trigger-${this.item_id}`, "data-state": this.open ? 'expanded' : 'collapsed', "data-name": "accordion-item-content" }, this.content && (index.h("div", { key: '1de05f5714c7b693628795b42827b5a0809d793b', class: "flex flex-col p-16 leading-normal" }, this.content)), index.h("slot", { key: '8de48950cae6922f44da97426c6ad7acca2f9095' })))));
+            }, "aria-controls": `content-${this.item_id}` }, this.label && (index.h("at-accordion-trigger", { key: '4026cd157b27cbf5ac3946f1639e7ba03808d3db', label: this.label })), index.h("slot", { key: 'e7410aa373507218d7fddb21ea0173998620be1d', name: "accordion-trigger" })), index.h("div", { key: '62f855251d25a701a2c6abe1b3b7a7b1adc6f621', id: `content-${this.item_id}`, "aria-labelledby": `trigger-${this.item_id}`, "data-state": this.open ? 'expanded' : 'collapsed', "data-name": "accordion-item-content" }, this.content && (index.h("div", { key: '4c4b7e70e0d2731c70b4f379c9c1983428506be8', class: "flex flex-col p-16 leading-normal" }, this.content)), index.h("slot", { key: 'b929617c14ab92b2a1aa455d9f46e7670b5ff609' })))));
     }
     static get watchers() { return {
         "open": [{
@@ -146,7 +146,7 @@ const AtAccordionTriggerComponent = class {
      */
     label;
     render() {
-        return (index.h(index.Host, { key: '81adb7ca60b1578136b81a0ca845b449799d8499', class: "group flex flex-1 items-center justify-between p-8", "data-name": "accordion-trigger" }, this.label && (index.h("span", { key: 'edcef55c104bb75ea512f2c3253a34207c4ac45b', class: "flex flex-grow truncate text-sm font-medium group-hover:underline" }, this.label)), index.h("slot", { key: '397f4d56b564ed633f74bf4e927dba1d96976b47' }), index.h("at-icon", { key: 'e723eab6bed5cdd958cd9dabced9082ec312b1ba', role: "presentation", "aria-hidden": "true", class: "fill-foreground group-data-[state=expanded]/accordion-item:rotate-180", name: "chevron_down" })));
+        return (index.h(index.Host, { key: 'd6520885019c395f3f8cca20e917410ab6fc23be', class: "group flex flex-1 items-center justify-between p-8", "data-name": "accordion-trigger" }, this.label && (index.h("span", { key: '19e53cd5065699bf6db0907156fb75804a580c80', class: "flex flex-grow truncate text-sm font-medium group-hover:underline" }, this.label)), index.h("slot", { key: '7f2f7b0438ac62f6962bd2a386b297ada3c65eb2' }), index.h("at-icon", { key: '186ea33771ec6515b6f38ea8f80fc8dd7ea28a97', role: "presentation", "aria-hidden": "true", class: "fill-foreground group-data-[state=expanded]/accordion-item:rotate-180", name: "chevron_down" })));
     }
 };
 

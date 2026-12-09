@@ -1,1 +1,1 @@
-import{A as o,d as p}from"./p-cYBpanQ9.js";const s=o,a=p;export{s as AtHealthDot,a as defineCustomElement}
+import{A as s,d as o}from"./p-Dqms9tg7.js";const t=s,m=o;export{t as AtHealthDot,m as defineCustomElement}

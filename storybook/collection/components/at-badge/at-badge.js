@@ -65,7 +65,7 @@ export class AtBadgeComponent {
         return badgeVariants.size[this.size];
     }
     render() {
-        return (h(Host, { key: '4bf61f2fa17cc16985b68d6bf5dd7d6d4f10c99b', class: `${this.baseClasses} ${this.variantClasses} ${this.sizeClasses}` }, h("slot", { key: '9a4a1a77abcaaba6ff6a92113ee91c5f6b24c7f6', name: "icon" }), h("span", { key: 'c2ba38408edf52d36aaed5fe578458c1162c3ff5', "data-name": "badge-label" }, this.label), h("slot", { key: '4b1a2c71970c98ca3d936c31a8319f23e74f52f3' })));
+        return (h(Host, { key: '62320da2aa04a3c6db247ff368d39bdaed243fcb', class: `${this.baseClasses} ${this.variantClasses} ${this.sizeClasses}` }, h("slot", { key: 'e44f54810ee67b77bfbb5f2d96c4c0c8fadf0af4', name: "icon" }), h("span", { key: 'a53f6967b930203efa4833d853323009ee0c363d', "data-name": "badge-label" }, this.label), h("slot", { key: '304845017ddede528ff00ab719bbbf1444e62630' })));
     }
     static get is() { return "at-badge"; }
     static get properties() {

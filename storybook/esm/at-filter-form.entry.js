@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
 import { c as countFilterConditions, f as flattenSingleChildAndRemoveEmptyGroups, a as flattenSingleChildGroup, e as everyConditionValid, i as isFilterGroup } from './filter-tree.util-CYRBwQ7z.js';
 import { f as filterOperatorLabel } from './filter-labels.util-I6M0-lgR.js';
 import { f as fetchTranslations } from './translation-VfNRVDC5.js';
@@ -234,7 +234,7 @@ const AtFilterForm = class {
         }), this.renderGroupActions(group, depth)));
     }
     render() {
-        return (h(Host, { key: 'dcfa8aaebfd50fc2b8f5db37e917984bbb7e505f', class: "flex flex-col" }, h("div", { key: '57902163d17ee06ae4af78822896c144749fa1cb', class: "p-16", "data-name": "filter-form-content" }, this.renderGroup(this.root)), h("div", { key: 'de29541e0194516f871c919b04e06264c9d54afb', class: "border-muted flex flex-row items-center gap-8 border-t p-16", "data-name": "filter-form-actions" }, h("at-button", { key: '7add1e7537d5a48619a01b52f19082e3c9fa085a', class: "mr-auto", label: this.filterText.CLEAR_ALL, type: "secondaryText", onAtuiClick: () => this.clearAll(), "data-name": "filter-clear-all" }), h("at-button", { key: '9359c35c3e33bdc95c95a2ce6ea165b2d890d1fb', label: this.translations?.ATUI?.CANCEL, type: "secondaryOutline", onAtuiClick: () => this.onCancel() }), h("at-button", { key: '560e42003e11ae1f71a83b581f773cfff6cf946c', label: this.translations?.ATUI?.SEARCH, type: "primary", disabled: !this.isFormValid, onAtuiClick: () => this.onSearch() }))));
+        return (h(Host, { key: '6400d822b7b1a407a50b7a254b4276fb5da3af6a', class: "flex flex-col" }, h("div", { key: '2db8ff48b14e955e4bdd476d7f3a0513fd60d599', class: "p-16", "data-name": "filter-form-content" }, this.renderGroup(this.root)), h("div", { key: 'f31613a5076b36edac5ecff9e32e425b22d836b4', class: "border-muted flex flex-row items-center gap-8 border-t p-16", "data-name": "filter-form-actions" }, h("at-button", { key: '9b138c91144a7e0024ebbff40a8276bb921ad380', class: "mr-auto", label: this.filterText.CLEAR_ALL, type: "secondaryText", onAtuiClick: () => this.clearAll(), "data-name": "filter-clear-all" }), h("at-button", { key: 'd31e43d914185f5016a59d7661f0b60abd6564e5', label: this.translations?.ATUI?.CANCEL, type: "secondaryOutline", onAtuiClick: () => this.onCancel() }), h("at-button", { key: '71ff0530fdb0e671ab7105ffb76b736489733ab0', label: this.translations?.ATUI?.SEARCH, type: "primary", disabled: !this.isFormValid, onAtuiClick: () => this.onSearch() }))));
     }
     static get watchers() { return {
         "filter_config": [{

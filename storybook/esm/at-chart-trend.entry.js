@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
 import { A as AtChartColorPalette } from './chart-color-PVoy06gY.js';
 
 const AtChartTrend = class {
@@ -98,7 +98,7 @@ const AtChartTrend = class {
     }
     render() {
         const delta = this.resolveDelta();
-        return (h(Host, { key: '6c83e4f787d18f5ff902f90ef0fb4397e5a65a76', style: { display: 'block', height: '100%', width: '100%' } }, h("div", { key: '78b2de40f1a4bb7345d2d3a35be6b6c8f2e2259e', class: "flex h-full flex-col justify-between gap-4", "data-name": "chart-trend" }, h("div", { key: '8b7429a78017379be6a210dd8d163fe6aff95a49', class: "flex items-baseline justify-between gap-8" }, h("span", { key: '5d7531780be6589525637783eb94a7095c7a05bd', class: "text-xl leading-[1.1] font-bold", "data-name": "value" }, this.value, this.unit && (h("span", { key: 'ea814548edba455fe86c6431a1673ea29b8a2060', class: "text-[0.65em] font-medium", "data-name": "value-unit" }, this.unit)))), h("div", { key: 'd9cf9e75320ba65687585edab7eccc45e8c0c54b', class: "relative min-h-0 flex-1", "data-name": "sparkline" }, h("at-chart-sparkline", { key: '379eb04f5f63f040d46a851c03077a69134a98ec', class: "absolute inset-0 block h-full w-full", data: this.data, mode: this.mode, status: this.status, color_palette: this.color_palette, height: this.height, refresh_theme: this.refresh_theme })), delta !== 0 ? this.renderDelta(delta) : null)));
+        return (h(Host, { key: 'e6c4dbf666357bdfd570ffc73c188ff06565fec6', style: { display: 'block', height: '100%', width: '100%' } }, h("div", { key: 'fdf768ffa4b60b3509232cea4e12a53cbabd593b', class: "flex h-full flex-col justify-between gap-4", "data-name": "chart-trend" }, h("div", { key: 'f8120e4d26fd587a920a0ee81a57e015780076cb', class: "flex items-baseline justify-between gap-8" }, h("span", { key: 'e416f167e9469323af88f0f5505ecc6871c2456f', class: "text-xl leading-[1.1] font-bold", "data-name": "value" }, this.value, this.unit && (h("span", { key: 'e22d30e475f41ad7965304c17bed07e6b8ffdcec', class: "text-[0.65em] font-medium", "data-name": "value-unit" }, this.unit)))), h("div", { key: '9f1968e025bd7c2ea092fee02c01138dae19cee3', class: "relative min-h-0 flex-1", "data-name": "sparkline" }, h("at-chart-sparkline", { key: '40edd7018509b96fa15fc734ba42be62bd2cf4f5', class: "absolute inset-0 block h-full w-full", data: this.data, mode: this.mode, status: this.status, color_palette: this.color_palette, height: this.height, refresh_theme: this.refresh_theme })), delta !== 0 ? this.renderDelta(delta) : null)));
     }
 };
 

@@ -483,14 +483,14 @@ export class AtMenu {
         return `${position}-${align}`;
     }
     render() {
-        return (h(Host, { key: '3083cf50945d0981031cb8d2ce480b55ef26c148', class: "relative", onBlur: (e) => {
+        return (h(Host, { key: '80c0e2fae13935b0fafed9f8b14e36fe02a6eaa3', class: "relative", onBlur: (e) => {
                 if (this.disabled || !this.isOpen || this.is_persistent)
                     return;
                 const related = e.relatedTarget;
                 if (!this.menuEl?.contains(related)) {
                     this.closeMenu();
                 }
-            } }, !this.trigger_id && (h("div", { key: '03753418cb3ffc7863ef352f9bec2b69ceba58e9', "data-name": "menu-trigger", ref: (el) => (this.triggerEl = el), onMouseEnter: () => this.trigger === 'hover' && !this.disabled
+            } }, !this.trigger_id && (h("div", { key: '3a19a90ed3ebc9776d6546dbd7d2529bc5c7a6e9', "data-name": "menu-trigger", ref: (el) => (this.triggerEl = el), onMouseEnter: () => this.trigger === 'hover' && !this.disabled
                 ? this.mouseEnterHandler()
                 : null, onKeyDown: async (event) => {
                 switch (event.key) {
@@ -518,7 +518,7 @@ export class AtMenu {
                         await this.openMenu();
                     }
                 }
-            }, class: this.disabled ? 'contents' : '' }, h("slot", { key: '7e8b5dcf234750e32482f83cbdf7c780b663ee41', name: "menu-trigger" }))), h("div", { key: '1cffe0965640203c9c4f1ecfd15c707e93a6d60f', role: this.role, "data-position": this.position, "data-align": this.align, ref: (el) => (this.menuEl = el), "aria-hidden": `${this.isOpen ? 'false' : 'true'}`, popover: "manual", tabindex: -1, id: this.popoverId, onMouseEnter: () => this.trigger === 'hover' &&
+            }, class: this.disabled ? 'contents' : '' }, h("slot", { key: '8654dc1e8d95544929f1e714249aae600532df75', name: "menu-trigger" }))), h("div", { key: '9c42a6b7b25697a3fb1769c339fdece8a671d5b6', role: this.role, "data-position": this.position, "data-align": this.align, ref: (el) => (this.menuEl = el), "aria-hidden": `${this.isOpen ? 'false' : 'true'}`, popover: "manual", tabindex: -1, id: this.popoverId, onMouseEnter: () => this.trigger === 'hover' &&
                 !this.disabled &&
                 this.mouseEnterHandler(), onMouseLeave: () => this.trigger === 'hover' &&
                 !this.disabled &&
@@ -530,7 +530,7 @@ export class AtMenu {
                         await this.mouseLeaveHandler();
                     }
                 }
-            }, onClick: () => this.autoclose && this.mouseLeaveHandler(), class: `bg-menu border-muted rounded-menu w-max min-w-0 flex-none border p-4 shadow-lg transition-opacity duration-150 ${this.isOpen ? 'opacity-100' : 'opacity-0'}`, "data-name": "menu-content-wrapper" }, h("slot", { key: '014486db8aba687e50a02a9afa7d12975915d272' }))));
+            }, onClick: () => this.autoclose && this.mouseLeaveHandler(), class: `bg-menu border-muted rounded-menu w-max min-w-0 flex-none border p-4 shadow-lg transition-opacity duration-150 ${this.isOpen ? 'opacity-100' : 'opacity-0'}`, "data-name": "menu-content-wrapper" }, h("slot", { key: '11819943dcad539584bafbef4e1bc2bd08030495' }))));
     }
     static get is() { return "at-menu"; }
     static get properties() {

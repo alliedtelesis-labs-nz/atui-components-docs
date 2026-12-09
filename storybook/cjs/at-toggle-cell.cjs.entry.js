@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CMPxRcYS.js');
+var index = require('./index-DkjrfNE9.js');
 
 const AtToggleCell = class {
     constructor(hostRef) {
@@ -48,7 +48,7 @@ const AtToggleCell = class {
         this.timer = setTimeout(() => { }, 2000);
     }
     render() {
-        return (index.h(index.Host, { key: '42842f5e68e08385fc46a57e4b884c440fdd4965', class: "flex h-full items-center leading-[100%]" }, index.h("at-toggle-switch", { key: '61099f45b1de414f008c626ba33f99b644a2e6de', label: this.label, onChange: () => this.params.onTrigger?.(this.params), label_position: this.labelPosition, show_label: !!this.label, value: this.value, disabled: this.disabled })));
+        return (index.h(index.Host, { key: 'fd6bef4d301bcb300af963c0e468fca3419a929e', class: "flex h-full items-center leading-[100%]" }, index.h("at-toggle-switch", { key: '2620e906daf05e19ae2aa17e5f8030d208d9e4f9', label: this.label, onChange: () => this.params.onTrigger?.(this.params), label_position: this.labelPosition, show_label: !!this.label, value: this.value, disabled: this.disabled })));
     }
 };
 

@@ -299,7 +299,7 @@ export class AtPromptMessage {
             role: this.role,
             loading: this.loading,
         });
-        return (h(Host, { key: 'd5dd36057619dac14dfbd2c0d47e756ec8aa8e69', class: "flex w-full gap-8", "data-name": "message-container", "data-role": this.role }, h("div", { key: '6f21a6539a64e5975303718624c583fb0168621c', class: "flex flex-1 flex-col" }, this.name && (h("span", { key: 'a5217f7f96d40b85af544d544d7a9a7c394ba5e0', class: "text-muted self-start text-sm", "data-name": "message-name" }, this.name)), h("div", { key: '83aae591f92a019e161ed2ab0b95d3bc866fe990', class: messageClasses }, this.renderContent()), this.renderActions())));
+        return (h(Host, { key: 'f638e07613df075ad44418e8dc933252ddb8b893', class: "flex w-full gap-8", "data-name": "message-container", "data-role": this.role }, h("div", { key: '20dddedecb6de3b5425fa0da9b1d110c7147cb8b', class: "flex flex-1 flex-col" }, this.name && (h("span", { key: 'd8585d5448fe082d2f26a04c4cc5f6d2af8fe142', class: "text-muted self-start text-sm", "data-name": "message-name" }, this.name)), h("div", { key: '623228f4882bbaf86b76114a89c13a7670160680', class: messageClasses }, this.renderContent()), this.renderActions())));
     }
     static get is() { return "at-prompt-message"; }
     static get originalStyleUrls() {

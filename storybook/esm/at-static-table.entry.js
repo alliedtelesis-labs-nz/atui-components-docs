@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, h, H as Host } from './index-nsz9Elwb.js';
 
 const AtStaticTable = class {
     constructor(hostRef) {
@@ -56,7 +56,7 @@ const AtStaticTable = class {
         }
     }
     render() {
-        return (h(Host, { key: '82460862a22cb6b0b3dfce44b1df90401a7e58f6' }, this.show_column_manager && (h("at-table-actions", { key: '3f2df3c5a7f1b32a4506caa4ee772720bb78a283', ag_grid: this.agGrid }, h("at-column-manager", { key: 'a97b704d0cb593cd6a51d85b2f84b8fccb2b0fee', slot: "column-manager", col_defs: this.managerColDefs }))), h("at-table", { key: 'e2c70a677353f7c75188cf9a1507be5f8a29865f', ref: (el) => (this.tableEl = el), ag_grid: this.agGrid, table_data: this.table_data, col_defs: this.col_defs, page_size: this.page_size, use_custom_pagination: this.use_custom_pagination, can_auto_init: false, onAtColumnVisibilityChange: (event) => (this.hiddenFields = event.detail) })));
+        return (h(Host, { key: '50efe8ba1385ff5db39123f8769dc5783fd856ed' }, this.show_column_manager && (h("at-table-actions", { key: 'eb86c8c5a993776768a6413d9274423aa4c81b0e', ag_grid: this.agGrid }, h("at-column-manager", { key: '0f909c020cc055372410f9442bebc2cacce806a3', slot: "column-manager", col_defs: this.managerColDefs }))), h("at-table", { key: '8c56df08280dbe526cab4e30bd099006ed715770', ref: (el) => (this.tableEl = el), ag_grid: this.agGrid, table_data: this.table_data, col_defs: this.col_defs, page_size: this.page_size, use_custom_pagination: this.use_custom_pagination, can_auto_init: false, onAtColumnVisibilityChange: (event) => (this.hiddenFields = event.detail) })));
     }
     static get watchers() { return {
         "col_defs": [{

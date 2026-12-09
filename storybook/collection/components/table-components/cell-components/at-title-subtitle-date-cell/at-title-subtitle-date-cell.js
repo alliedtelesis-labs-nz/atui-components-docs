@@ -36,7 +36,7 @@ export class AtTitleSubtitleDateCell {
         return TimeDatePresentationUtil.getFormattedDate(this.value, DateFormat.YEAR_MONTH_DAY);
     }
     render() {
-        return (h(Host, { key: 'b2da531706d0db923ebba16ac92124436528c73f' }, h("div", { key: '01d3d79a22333019ffa7a02c951af3216ecb21a8', class: "flex h-full flex-col justify-center" }, h("div", { key: '9c54b5f11fd1e40d46ee62b9e375d0b87ade0837', class: "truncate text-sm leading-[100%]" }, this.hourMinuteSecond), h("div", { key: '15c6fb5e579ca001dc8029ff29935bf3bbc310ff', class: "text-secondary truncate text-xs leading-[100%] font-normal" }, this.yearMonthDay))));
+        return (h(Host, { key: 'c13f8ad95310240d5afd5bcb0145684b617c84ff' }, h("div", { key: 'e7211f39b89ac8b86601829bb897c49df4cc3fd5', class: "flex h-full flex-col justify-center" }, h("div", { key: '1b669002d9af76ff56dd524800e7c151e77cdb79', class: "truncate text-sm leading-[100%]" }, this.hourMinuteSecond), h("div", { key: '514458393f358ac1839aa8d91a763d4c965afebd', class: "text-secondary truncate text-xs leading-[100%] font-normal" }, this.yearMonthDay))));
     }
     static get is() { return "at-title-subtitle-date-cell"; }
     static get states() {

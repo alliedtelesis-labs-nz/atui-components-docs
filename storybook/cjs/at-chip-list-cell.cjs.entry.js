@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CMPxRcYS.js');
+var index = require('./index-DkjrfNE9.js');
 
 const AtChipListCell = class {
     constructor(hostRef) {
@@ -98,9 +98,9 @@ const AtChipListCell = class {
         // measures itself against; w-full stays as the fallback for when there
         // is no column to ask, such as in a story.
         const collapse = this.params?.show_overflow_counter ?? true;
-        return (index.h(index.Host, { key: 'c7b7599c0d599ad37be7aebd14fbdcb19b120672', class: `flex h-full w-full min-w-0 items-center ${collapse ? 'overflow-hidden' : ''}`, style: this.contentWidth
+        return (index.h(index.Host, { key: '5e5601cf1ade0dd627e7423b6f81f0720b9e4615', class: `flex h-full w-full min-w-0 items-center ${collapse ? 'overflow-hidden' : ''}`, style: this.contentWidth
                 ? { width: `${this.contentWidth}px` }
-                : undefined }, index.h("at-chip-list", { key: 'b7ca7714d309f91b57d6db923ea74d039f275cac', class: "w-full min-w-0", chips: this.chips, show_clear_all: false, readonly: true, show_overflow_counter: collapse })));
+                : undefined }, index.h("at-chip-list", { key: 'a930463a7fdeb892d33a4533e73fb3fa4a4ad522', class: "w-full min-w-0", chips: this.chips, show_clear_all: false, readonly: true, show_overflow_counter: collapse })));
     }
 };
 

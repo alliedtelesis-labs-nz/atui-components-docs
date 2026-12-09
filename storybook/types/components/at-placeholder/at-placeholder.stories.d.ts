@@ -21,3 +21,4 @@ export declare const NoData: any;
 export declare const NoResults: any;
 export declare const NoAccess: any;
 export declare const ChartNoData: any;
+export declare const XsWithAction: any;

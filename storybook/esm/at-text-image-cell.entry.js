@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
 
 const AtTextImageCell = class {
     constructor(hostRef) {
@@ -36,18 +36,18 @@ const AtTextImageCell = class {
         return this.params.imageSource(this.params.data);
     }
     render() {
-        return (h(Host, { key: 'cd66e459cd72c45a42fdf6b45a32a8cb78134c9d', class: "flex h-full min-w-0 items-center" }, h("at-tooltip", { key: 'e4bda128b2a070b8130a5efbcefdf7e1c1372b75', position: "top", disabled: !this.params?.generateTooltip, class: "h-fit min-w-0 self-center" }, h("div", { key: 'fbf253cd49200f837c81a6519b1cc898c372213c', class: "flex items-center gap-8", slot: "tooltip-trigger" }, this.imagePosition === 'before' &&
-            this.imageSource && (h("img", { key: 'f3de9e4e022f9f3617add0021e4bea82ab50ab8d', src: this.imageSource, style: {
+        return (h(Host, { key: 'afc0744d7075a6efb2f5f5fcec22f64281e9c0a8', class: "flex h-full min-w-0 items-center" }, h("at-tooltip", { key: '9b44a383fc21efb6b59cad51250428238c24e54e', position: "top", disabled: !this.params?.generateTooltip, class: "h-fit min-w-0 self-center" }, h("div", { key: '5caf460edda61db6cb2cc8555c9248d98e5fff10', class: "flex items-center gap-8", slot: "tooltip-trigger" }, this.imagePosition === 'before' &&
+            this.imageSource && (h("img", { key: 'd3a2af1f442d6af25f7737ab1d6f28f4d93b23b9', src: this.imageSource, style: {
                 height: `${this.imageHeight}px`,
                 width: this.imageWidth
                     ? `${this.imageWidth}px`
                     : undefined,
-            }, class: this.imageClass && this.imageClass, alt: "" })), this.text && h("span", { key: 'a9aa46738c8a6482f123485336320c0937fd897f', class: "truncate" }, this.text), this.imagePosition === 'after' && this.imageSource && (h("img", { key: 'fa59a4305f75d79de726370bd0b917039cfe1311', src: this.imageSource, style: {
+            }, class: this.imageClass && this.imageClass, alt: "" })), this.text && h("span", { key: 'a801cf9d262cb806fbb2a0b0888c68e74b19957c', class: "truncate" }, this.text), this.imagePosition === 'after' && this.imageSource && (h("img", { key: 'b681392c5836dbfed47714a3c1f82bb3e2894dd2', src: this.imageSource, style: {
                 height: `${this.imageHeight}px`,
                 width: this.imageWidth
                     ? `${this.imageWidth}px`
                     : undefined,
-            }, class: this.imageClass && this.imageClass, alt: "" }))), this.params?.generateTooltip && (h("span", { key: '2076be351db4d83099eb59edb4150db0af6c1c6c' }, this.params.generateTooltip(this.params))))));
+            }, class: this.imageClass && this.imageClass, alt: "" }))), this.params?.generateTooltip && (h("span", { key: 'dab2218be46394bca49f87b1a0f74f4c8b5c20e1' }, this.params.generateTooltip(this.params))))));
     }
 };
 

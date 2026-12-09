@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
 import { f as fetchTranslations } from './translation-VfNRVDC5.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 import { m as markPointerFocus, R as READONLY_FOCUS_CLASSES } from './readonly-focus-C7cKeRAJ.js';
@@ -399,16 +399,16 @@ const AtMultiSelectComponent = class {
         return result;
     }
     render() {
-        return (h(Host, { key: '51ad17f57d13f9c467c6abf43adf60d576f7f91f', class: "group/select", onFocusout: async (event) => {
+        return (h(Host, { key: 'f1693efa88000822a6393a948b87f7f567d8b0cd', class: "group/select", onFocusout: async (event) => {
                 const relatedTarget = event.relatedTarget;
                 if (!relatedTarget || !this.el.contains(relatedTarget)) {
                     setTimeout(async () => {
                         await this.menuRef?.closeMenu();
                     }, 100);
                 }
-            } }, this.renderLabel(), h("at-menu", { key: '3da8f321888a212bdf3adcd192baff769a7f0cae', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
+            } }, this.renderLabel(), h("at-menu", { key: '583c6dbca8ffa6eb47dc9aa63b061d2fd295e946', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
             ? this.renderOptions()
-            : null), h("div", { key: '65f24b58a86510a7ae7a472198ee1a69fb9252ee' }, this.error_text && this.invalid && (h("span", { key: '31572fe0911c3ade4fdee8e6d1f5cf8e8d403ab2', class: "text-error text-xs leading-tight", "data-name": "multi-select-error" }, this.error_text)))));
+            : null), h("div", { key: '9cfeda26b3577990eff9effa1b7363e2b9154f72' }, this.error_text && this.invalid && (h("span", { key: 'aea94eee12edeb140b06a755027a6d5877af818d', class: "text-error text-xs leading-tight", "data-name": "multi-select-error" }, this.error_text)))));
     }
     renderLabel() {
         if (this.selection_display === 'count') {

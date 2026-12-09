@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
 import { g as getRelativeTimeString, a as getRefreshDelay } from './relative-time.util-lJSYZp0N.js';
 
 const AtRelativeTimeComponent = class {
@@ -95,7 +95,7 @@ const AtRelativeTimeComponent = class {
         }
     }
     render() {
-        return (h(Host, { key: 'f4fd9e39c76cc0b440668b5da710efb86dfb945b', class: "inline-flex" }, h("at-tooltip", { key: '3699fb778ad17f19ea0ddab59799750fd59ccd8a', position: "top", disabled: !this.titleText }, h("time", { key: '33cb8fe4a43a0076f43bc724b2874c41f883f1f0', slot: "tooltip-trigger", part: "time", "data-name": "relative-time", dateTime: this.datetimeAttr }, this.relativeTimeText), this.titleText)));
+        return (h(Host, { key: '6731e1b3f9580f0a43bd44122afd0c79d51ebc91', class: "inline-flex" }, h("at-tooltip", { key: '6774b415d8c3a9adef02b00768f173aba12dd1ec', position: "top", disabled: !this.titleText }, h("time", { key: 'e27ddaf25bfa8f2e63a00909f21bc21cc25eac91', slot: "tooltip-trigger", part: "time", "data-name": "relative-time", dateTime: this.datetimeAttr }, this.relativeTimeText), this.titleText)));
     }
     static get watchers() { return {
         "timestamp": [{

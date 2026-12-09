@@ -30,8 +30,8 @@ export class AtBreadcrumbComponent {
             this.atuiClick.emit(idOfEventTarget);
     }
     render() {
-        return (h("nav", { key: 'a9873764f186c1d0737402fe333bdaeb7d0d798f', role: "navigation", "aria-label": "breadcrumb", class: "inline-flex items-center gap-8", onClick: (event) => this.handleClick(event) }, this.values &&
-            this.values.map((value, index) => (h(Fragment, null, h("at-breadcrumb-item", { label: `${this.get_prefix(index)}${this.prefix_delimiter}${value}`, is_active: index === this.values.length - 1 }), index < this.values.length - 1 && (h("at-icon", { "aria-hidden": "true", role: "presentation", class: "fill-muted", name: "chevron_right" }))))), h("slot", { key: '4a0cd83906a2ecfeaa321c547fb7b44030c7a14b' })));
+        return (h("nav", { key: '3e9d95835e7bce0b94a1648e28f45b5bca321367', role: "navigation", "aria-label": "breadcrumb", class: "inline-flex items-center gap-8", onClick: (event) => this.handleClick(event) }, this.values &&
+            this.values.map((value, index) => (h(Fragment, null, h("at-breadcrumb-item", { label: `${this.get_prefix(index)}${this.prefix_delimiter}${value}`, is_active: index === this.values.length - 1 }), index < this.values.length - 1 && (h("at-icon", { "aria-hidden": "true", role: "presentation", class: "fill-muted", name: "chevron_right" }))))), h("slot", { key: 'ba8ad0a6265e9098075ff2477ecf9b90a07aca49' })));
     }
     static get is() { return "at-breadcrumb"; }
     static get properties() {

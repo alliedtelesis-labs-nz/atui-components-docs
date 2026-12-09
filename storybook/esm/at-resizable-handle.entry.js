@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
 
 const atResizableHandleCss = () => `at-resizable-handle{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:transparent;outline:none;touch-action:none}at-resizable-handle::before{content:"";position:absolute;background:var(--token-border-muted);transition:background-color 0.15s ease}at-resizable-handle:hover::before,at-resizable-handle[data-dragging=true]::before{background:var(--token-color-brand-primary)}at-resizable-handle:focus-visible{background:var(--token-color-brand-active-light)}at-resizable-handle .grip{position:absolute;border-radius:999px;background:var(--token-border-muted)}at-resizable-handle[aria-orientation=horizontal]{width:8px;cursor:col-resize}at-resizable-handle[aria-orientation=horizontal]::before{top:0;bottom:0;left:3.5px;width:1px}at-resizable-handle[aria-orientation=horizontal] .grip{width:3px;height:24px}at-resizable-handle[aria-orientation=vertical]{height:8px;cursor:row-resize}at-resizable-handle[aria-orientation=vertical]::before{left:0;right:0;top:3.5px;height:1px}at-resizable-handle[aria-orientation=vertical] .grip{width:24px;height:3px}@media (prefers-reduced-motion: reduce){at-resizable-handle::before{transition:none}}`;
 
@@ -224,9 +224,9 @@ const AtResizableHandleComponent = class {
         this.group?.resetPair(this.handleIndex);
     };
     render() {
-        return (h(Host, { key: 'bf0f374170c39390baa497be9d00da949d725dfd', "data-name": "resizable-handle", "data-dragging": this.isDragging ? 'true' : 'false', role: "separator", "aria-orientation": this.direction, "aria-controls": [this.prevId, this.nextId]
+        return (h(Host, { key: '8871f3677da27516c92efc3cc90c83ee8f8aad89', "data-name": "resizable-handle", "data-dragging": this.isDragging ? 'true' : 'false', role: "separator", "aria-orientation": this.direction, "aria-controls": [this.prevId, this.nextId]
                 .filter(Boolean)
-                .join(' '), "aria-valuenow": this.prevState?.size ?? undefined, "aria-valuemin": this.prevState?.minSize ?? 0, "aria-valuemax": this.prevState?.maxSize ?? 100, tabindex: 0, onPointerDown: this.handlePointerDown, onKeyDown: this.handleKeyDown, onDblClick: this.handleDoubleClick }, this.has_grip && (h("div", { key: '3c46e3daa8cb5dd50967a2e7ec17776a3b1c2fd9', class: "grip", "aria-hidden": "true" }))));
+                .join(' '), "aria-valuenow": this.prevState?.size ?? undefined, "aria-valuemin": this.prevState?.minSize ?? 0, "aria-valuemax": this.prevState?.maxSize ?? 100, tabindex: 0, onPointerDown: this.handlePointerDown, onKeyDown: this.handleKeyDown, onDblClick: this.handleDoubleClick }, this.has_grip && (h("div", { key: '45bb29d3e865f895a8147f9a7c1205d9655b4f77', class: "grip", "aria-hidden": "true" }))));
     }
 };
 AtResizableHandleComponent.style = atResizableHandleCss();

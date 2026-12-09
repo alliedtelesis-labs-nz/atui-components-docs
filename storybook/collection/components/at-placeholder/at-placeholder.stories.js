@@ -7,6 +7,7 @@ const Template = (args) => `
     ${args.show_loading_spinner ? 'show_loading_spinner' : ''}
 >
     <at-icon slot="icon" name="${args.icon ?? ''}" />
+    ${args.actions ?? ''}
 </at-placeholder>
 `;
 export default {
@@ -64,4 +65,12 @@ ChartNoData.args = {
     content: 'No measurements were recorded for this period.',
     size: 'md',
     type: 'chart-no-data',
+};
+export const XsWithAction = Template.bind({});
+XsWithAction.args = {
+    message_title: 'No conditions',
+    content: 'This rule matches every event of the chosen types in its scope.',
+    size: 'xs',
+    type: 'no-data',
+    actions: '<at-button slot="actions" type="secondaryOutline" label="Add condition"><at-icon slot="icon" name="add"></at-icon></at-button>',
 };

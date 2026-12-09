@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CMPxRcYS.js');
+var index = require('./index-DkjrfNE9.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var readonlyFocus = require('./readonly-focus-DsZYE-LK.js');
 
@@ -114,11 +114,11 @@ const AtTextareaComponent = class {
             disabled: this.disabled,
             readonly: this.readonly,
         });
-        return (index.h(index.Host, { key: 'beeb12b52ff35cc1ec93ae809a44e7feb680aa4d' }, index.h("div", { key: '58d799e9854f717afe1a6cb9eeff08dc3759d092', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '84a91620b037c78c53051aad2ceb233f94a77aba', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: '0324fd483aa208ea4e7d8ac3567145a8f09d3247', label: this.label, for: this.textareaId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '51c93d6c2cc80b6534cc7ab10cfd2a69aff30f2e', class: "text-muted mb-8 inline-block text-xs leading-tight", "data-name": "textarea-hint" }, this.hint_text))), index.h("div", { key: 'bf26540838766713084cf8f80d64484d8d882d85', class: "grid" }, index.h("textarea", { key: '745c343df3e7004f4b4b17afd1b2ae619b7c3411', id: this.textareaId, "aria-label": this.aria_label ?? undefined, readonly: this.readonly ? true : undefined, onPointerDown: this.readonly ? readonlyFocus.markPointerFocus : undefined, disabled: this.disabled ? true : undefined, required: this.required, placeholder: this.placeholder, autocomplete: this.autocomplete, autocapitalize: "none", onInput: (event) => this.handleChange(event), onChange: (event) => this.handleChange(event), value: this.value, ref: (el) => (this.textareaEl = el), style: { gridArea: '1 / 1 / 2 / 2' }, class: classname, "data-name": "textarea-input" }), index.h("div", { key: '16e2fddc9f1cc328d4d41e588f04830bcca02a4f', "data-name": "textarea-resize-container", style: {
+        return (index.h(index.Host, { key: '6b042c0f3082fc5ee4059da325d9802b946f1739' }, index.h("div", { key: 'e1e468edc9b72fdf22b4369a3e148426685bf262', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '1e0149b1ef1d79ef8e0f3379de991c6f523e4bdb', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: '6eec25f3605be8e76f4d34616d91e9cd2ee0e197', label: this.label, for: this.textareaId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '655f7a680a1ac224d1048aa1270a7d5d93c0a8d6', class: "text-muted mb-8 inline-block text-xs leading-tight", "data-name": "textarea-hint" }, this.hint_text))), index.h("div", { key: '4bd4177258e3c0021091b03261590cfdefd77f94', class: "grid" }, index.h("textarea", { key: 'f85de311f671794acad63e05a1e2b4d49aa5e76b', id: this.textareaId, "aria-label": this.aria_label ?? undefined, readonly: this.readonly ? true : undefined, onPointerDown: this.readonly ? readonlyFocus.markPointerFocus : undefined, disabled: this.disabled ? true : undefined, required: this.required, placeholder: this.placeholder, autocomplete: this.autocomplete, autocapitalize: "none", onInput: (event) => this.handleChange(event), onChange: (event) => this.handleChange(event), value: this.value, ref: (el) => (this.textareaEl = el), style: { gridArea: '1 / 1 / 2 / 2' }, class: classname, "data-name": "textarea-input" }), index.h("div", { key: 'e1afc532b9fea6d62e6790da75a69c03a1d4ebc0', "data-name": "textarea-resize-container", style: {
                 gridArea: '1 / 1 / 2 / 2',
                 minHeight: `${this.min_rows * 1.5 + 1}rem`,
                 maxHeight: `${this.max_rows * 1.5 + 1}rem`,
-            }, class: "text-body invisible rounded-sm border px-8 py-[6px] break-all whitespace-pre-wrap" }, this.value)), this.error_text && this.invalid && (index.h("span", { key: 'e6ca9ce611318fa1ddd9ca21e4d189b7c1d9dd1d', class: "text-error text-xs leading-tight", "data-name": "textarea-error" }, this.error_text))));
+            }, class: "text-body invisible rounded-sm border px-8 py-[6px] break-all whitespace-pre-wrap" }, this.value)), this.error_text && this.invalid && (index.h("span", { key: '5edd242a1b454a4f07bc905b891407af892f1798', class: "text-error text-xs leading-tight", "data-name": "textarea-error" }, this.error_text))));
     }
 };
 

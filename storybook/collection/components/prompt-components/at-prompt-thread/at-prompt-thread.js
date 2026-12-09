@@ -235,7 +235,7 @@ export class AtPromptThread {
     }
     render() {
         const hasMessages = this.messages && this.messages.length > 0;
-        return (h(Host, { key: 'dec25077c80c060193a6e976461700946fefa015', class: "block h-full", "data-name": "thread-container" }, h("div", { key: '9c1ef62b1fdedfbc586060bc3e950e84802bae80', class: "flex h-full flex-col gap-16 overflow-y-auto scroll-smooth", ref: (el) => (this.scrollContainer = el), "data-name": "scroll-container" }, !hasMessages ? (h("slot", { name: "thread-empty-state" })) : (h("div", { "data-name": "thread-messages-container", class: "flex flex-col gap-16" }, this.renderMessages(), this.renderLoadingIndicator())), h("slot", { key: 'e8449fb41fda9876c017376f359c658b14f721fe', name: "thread-messages" }))));
+        return (h(Host, { key: '2725458fb0bd32db60fcefcd5d74efb1a7e38dbb', class: "block h-full", "data-name": "thread-container" }, h("div", { key: 'a3b295ce4d7279180c470717122119b306fe64d7', class: "flex h-full flex-col gap-16 overflow-y-auto scroll-smooth", ref: (el) => (this.scrollContainer = el), "data-name": "scroll-container" }, !hasMessages ? (h("slot", { name: "thread-empty-state" })) : (h("div", { "data-name": "thread-messages-container", class: "flex flex-col gap-16" }, this.renderMessages(), this.renderLoadingIndicator())), h("slot", { key: '000e4832fd5f9d271719de783cf40511dfab940f', name: "thread-messages" }))));
     }
     static get is() { return "at-prompt-thread"; }
     static get properties() {

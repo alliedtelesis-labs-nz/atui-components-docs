@@ -411,11 +411,11 @@ export class AtChartBarLine {
         }
     }
     render() {
-        return (h(Host, { key: 'a9e879ad29e1329e4e4a038e7e0d49ff0424d2bb', style: {
+        return (h(Host, { key: '8e36fc1db276de7c71bb64245c95036025e433f1', style: {
                 display: 'block',
                 height: heightVariants[this.height],
                 width: '100%',
-            } }, h("canvas", { key: '563e4e10d228b0f661977748cf332c91bcc0a5e7', ref: (el) => (this.canvasEl = el), class: "min-w-100", "data-name": "chart-canvas", role: this.aria_label ? 'img' : undefined, "aria-label": this.aria_label })));
+            } }, h("canvas", { key: 'eef92dc537683741acf79b628f80a24f0fb89787', ref: (el) => (this.canvasEl = el), class: "min-w-100", "data-name": "chart-canvas", role: this.aria_label ? 'img' : undefined, "aria-label": this.aria_label })));
     }
     static get is() { return "at-chart-bar-line"; }
     static get properties() {

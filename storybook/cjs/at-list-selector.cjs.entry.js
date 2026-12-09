@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CMPxRcYS.js');
+var index = require('./index-DkjrfNE9.js');
 
 const AtListSelector = class {
     constructor(hostRef) {
@@ -72,7 +72,7 @@ const AtListSelector = class {
                 item.id === this.selected_item_id, onClick: () => this.onSelect(item), tabindex: "0" }, index.h("at-icon", { slot: "icon", name: item.icon }), item.badgeText && item.badgeTooltip && (index.h("at-tooltip", { slot: "badge", position: "right" }, index.h("at-badge", { class: "ml-4", slot: "tooltip-trigger", impact: "high", type: "info", label: item.badgeText }), index.h("span", null, item.badgeTooltip))), item.hasInfoButton && (index.h("at-button", { slot: "info", size: "sm", type: "secondaryText", onClick: (event) => this.onClickInfoButton(event) }, index.h("at-icon", { slot: "icon", name: "help" }))))), index.h("span", null, item.tooltip))));
     }
     render() {
-        return (index.h(index.Host, { key: 'd9235e80406e3a60e9876b8f205735c3ef677b69', onKeyDown: (event) => this.handleKeyDown(event) }, index.h("slot", { key: '034cfb8201c9a9c8a4881dd4294dad06f9cf65a7', name: "header" }), !!this.options.length && (index.h("nav", { key: 'd92f556e9a3cebf9bd2e88154c34fd0e9e369392', class: "flex-fill overflow-visible pb-16" }, index.h("div", { key: '90792497ea38776258efc408a86e1c40d8648aa2', class: "flex flex-col", role: "menu" }, this.getListItems))), index.h("slot", { key: 'e0f6a9218a1bcbf525a8da2a92b9a60a78d8aba5' })));
+        return (index.h(index.Host, { key: 'c5cd82b603a6269862f5c8a901492885bc9ece7b', onKeyDown: (event) => this.handleKeyDown(event) }, index.h("slot", { key: '453c5109801deba6364f60a9a5804a646db2b91a', name: "header" }), !!this.options.length && (index.h("nav", { key: '603e1bcb0adedabab29403a6ab9191b5f9b05a13', class: "flex-fill overflow-visible pb-16" }, index.h("div", { key: 'd68c67fc99f83239a8c52f78695ab5992b021913', class: "flex flex-col", role: "menu" }, this.getListItems))), index.h("slot", { key: '0a8cdd065b45f3d6cf3d466af6e9f006804ad145' })));
     }
 };
 

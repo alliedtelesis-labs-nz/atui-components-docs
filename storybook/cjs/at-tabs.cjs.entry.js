@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CMPxRcYS.js');
+var index = require('./index-DkjrfNE9.js');
 
 const AtTabs = class {
     constructor(hostRef) {
@@ -213,7 +213,7 @@ const AtTabs = class {
         }
     }
     render() {
-        return index.h(index.Host, { key: '768a464584f50013a0f3dd6d753e6fd654759835' }, this.checkLayoutAndRender());
+        return index.h(index.Host, { key: '2d6104a06b3ff6bd354d0369b664bee875dff0e6' }, this.checkLayoutAndRender());
     }
     static get watchers() { return {
         "active_tab": [{

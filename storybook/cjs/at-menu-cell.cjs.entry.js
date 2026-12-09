@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CMPxRcYS.js');
+var index = require('./index-DkjrfNE9.js');
 var translation = require('./translation-CzIKMmtG.js');
 
 const AtMenuCell = class {
@@ -36,7 +36,7 @@ const AtMenuCell = class {
         const actions = typeof this.params.actions === 'function'
             ? this.params.actions(this.params)
             : this.params.actions;
-        return (index.h(index.Host, { key: '4fa24b11cd63119800c52bb431f30d6b752c7430', class: "flex h-full items-center gap-4" }, index.h("at-menu", { key: '6159ce43bf1b6bed27300094dc64c4168e2d38e6', width: "fit-content", position: "left" }, index.h("at-button", { key: '97dcdffcfc1ef3a94448d7bd6c5d9b11a3b3c5be', type: "secondaryText", slot: "menu-trigger", "aria-label": this.translations?.ATUI?.TABLE?.ROW_ACTIONS }, !this.params.icon && (index.h("at-icon", { key: 'fe430086ec86e8fef92b45e80a7c027bdfbd31dd', slot: "icon", name: "overflow_menu" }))), index.h("div", { key: 'b5671f224e1dff96d6c3580d3defb22e80329dad', class: "flex flex-col" }, actions &&
+        return (index.h(index.Host, { key: '1e8c3b57df71671f15662add5b07f7150ebe0419', class: "flex h-full items-center gap-4" }, index.h("at-menu", { key: '86080680b16b136ad6eb27268e67c1c39bc3f1bb', width: "fit-content", position: "left" }, index.h("at-button", { key: '8f1ccdb7d644a335151387c56d972f5bfe2f18ae', type: "secondaryText", slot: "menu-trigger", "aria-label": this.translations?.ATUI?.TABLE?.ROW_ACTIONS }, !this.params.icon && (index.h("at-icon", { key: '9a47cf65c0af947611f8a88bc899425464d7b5dd', slot: "icon", name: "overflow_menu" }))), index.h("div", { key: 'fc5d7617268bee92f31fa1ce750036c97b52a6ee', class: "flex flex-col" }, actions &&
             actions.map((action) => typeof action === 'object' &&
                 (action.disabled &&
                     action.disabled(this.params.data) &&

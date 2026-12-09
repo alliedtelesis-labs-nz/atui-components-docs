@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, h, H as Host } from './index-nsz9Elwb.js';
 
 const sizePx = {
     sm: 10,
@@ -34,7 +34,7 @@ const AtHealthDot = class {
         }
     }
     render() {
-        return (h(Host, { key: '224937c8ac12e675161bdc9d3dcb4a11fafce085', "data-name": "health-dot", class: "inline-flex h-full items-center justify-start", role: "img", "aria-label": statusLabels[this.status] }, this.renderGlyph(this.status, sizePx[this.size])));
+        return (h(Host, { key: 'b8a81a0536ab8a2e9bdb41c94bd218a2e2427912', "data-name": "health-dot", class: "inline-flex h-full items-center justify-start", role: "img", "aria-label": statusLabels[this.status] }, this.renderGlyph(this.status, sizePx[this.size])));
     }
 };
 

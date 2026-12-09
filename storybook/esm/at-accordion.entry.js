@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
 
 const AtAccordionComponent = class {
     constructor(hostRef) {
@@ -79,7 +79,7 @@ const AtAccordionComponent = class {
         return `${this.accordionId}-${itemId}`;
     }
     render() {
-        return (h(Host, { key: '38e8ec3d193f4e114a10d18e9e6ee4042a43c690', class: "flex flex-col gap-2" }, h("slot", { key: 'e83b3c170bcb77924eff9a006918b08531b7df48' }), this.items &&
+        return (h(Host, { key: '5ca4f60c345f934af2a0a9d96738bc8fa5349868', class: "flex flex-col gap-2" }, h("slot", { key: 'fdb5b7f0f9d2ee3ad892491104734a096c522b08' }), this.items &&
             this.items.map((item) => {
                 return (h("at-accordion-item", { item_id: this.prefixedItemId(item.item_id), label: item.label, content: item.content }));
             })));

@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CMPxRcYS.js');
+var index = require('./index-DkjrfNE9.js');
 var chartColor$1 = require('./chart-color-DUMPQJxl.js');
 var chartColor = require('./chart-color-CbbmT7Il.js');
 var chartDrawGate = require('./chart-draw-gate-DcjDmmL7.js');
@@ -644,7 +644,7 @@ const AtChartBreakdown = class {
         const typography = showSideText
             ? chartColor.readChartTypography(this.el)
             : undefined;
-        return (index.h(index.Host, { key: '0038e2f737ad013ed908e0e3034052cb7864e715', style: {
+        return (index.h(index.Host, { key: '7575c853b2a24212bff64fe6cf6804674e6d5bf4', style: {
                 height: '100%',
                 width: '100%',
                 minHeight: '65px',
@@ -652,24 +652,24 @@ const AtChartBreakdown = class {
                 display: 'flex',
                 flexDirection: 'row',
                 alignItems: 'flex-start',
-            } }, index.h("canvas", { key: '80c49eff4b3248bb6845259861c07da1b35d7419', class: heightVariants[this.height], style: {
+            } }, index.h("canvas", { key: '694eea4c1a409dc39d06fd61c5b0b30dfde22951', class: heightVariants[this.height], style: {
                 aspectRatio: '1 / 1',
                 flexShrink: '0',
             }, ref: (el) => {
                 if (el) {
                     this.canvasEl = el;
                 }
-            } }), showSideText && (index.h("div", { key: 'fe2b73fb19781e87f98c09ddfbe58c1170e35e4f', class: "flex flex-col justify-center ps-8", style: {
+            } }), showSideText && (index.h("div", { key: '35c268ab0e03725bd3ba86606d33378636f6f67a', class: "flex flex-col justify-center ps-8", style: {
                 position: 'absolute',
                 left: `${this.compactOffset}px`,
             }, ref: (el) => {
                 this.sideTextEl = el ?? undefined;
-            } }, this.center_value && (index.h("span", { key: '1d14af5061a97c53e824c00ed92de7592bef211b', style: {
+            } }, this.center_value && (index.h("span", { key: '1457706dd0972bc136a72793aebbb271cd66eccd', style: {
                 fontSize: `${typography.valueRem}rem`,
                 fontWeight: String(typography.weightBold),
                 lineHeight: '1.1',
                 color: 'var(--chart-title)',
-            } }, this.center_value)), this.center_text && (index.h("span", { key: '8c49445b1824d388b535e33692ffffd6e1f96fb4', style: {
+            } }, this.center_value)), this.center_text && (index.h("span", { key: '5bb66d778d2d3bd577b09367a17d7cc9f2374e8b', style: {
                 fontSize: `${typography.textRem}rem`,
                 fontWeight: String(typography.weightLight),
                 color: 'var(--chart-title)',

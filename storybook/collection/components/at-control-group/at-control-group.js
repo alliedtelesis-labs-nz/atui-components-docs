@@ -11,7 +11,7 @@ export class AtControlGroup {
      */
     direction = 'horizontal';
     render() {
-        return (h(Host, { key: '9bba06fbd94cb9e30345dc971f7bbdd5c4375d9c', class: `at-control-group at-control-group--${this.direction}` }, h("slot", { key: '4492ccd9773e7e6b4de6db673cb83c8f4d3143f9' })));
+        return (h(Host, { key: '3bc7cf824e987a68e9f1ceecf5c34162826f9615', class: `at-control-group at-control-group--${this.direction}` }, h("slot", { key: '026da9dabe13d43c3bd660020bce398d645bb9f1' })));
     }
     static get is() { return "at-control-group"; }
     static get originalStyleUrls() {

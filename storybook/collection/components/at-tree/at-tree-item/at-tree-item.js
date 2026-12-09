@@ -83,13 +83,13 @@ export class AtTreeItemComponent {
         const depth = this.depth ?? 0;
         const hasChildren = !!this.has_children;
         const indent = hasChildren ? `${depth * 20}px` : `${depth * 20 + 20}px`;
-        return (h(Host, { key: '0c8ff2acde6664f575178aca1b1050d909b6a288', class: classname, role: this.isInTree ? 'treeitem' : 'button', "aria-level": this.isInTree ? depth + 1 : undefined, "aria-expanded": this.has_children
+        return (h(Host, { key: 'c26dac925cdf7949a28539e4f3469a50f1d5f3c8', class: classname, role: this.isInTree ? 'treeitem' : 'button', "aria-level": this.isInTree ? depth + 1 : undefined, "aria-expanded": this.has_children
                 ? this.selected
                     ? 'true'
                     : 'false'
-                : undefined, "aria-disabled": this.disabled, onKeyDown: (event) => this.handleKeyDown(event), onClick: (event) => this.handleClick(event) }, h("div", { key: 'ffec68527ecb314f357b6f8285183569fb974b49', class: "z-20 flex h-full w-full items-center justify-between gap-4", style: { paddingLeft: indent } }, h("div", { key: 'e804d4a24925abb6079245dd6ecbbc854775e146', class: "flex gap-4" }, this.has_children && (h("at-icon", { key: 'dcab65f8937a3959b657b5d484279ed834ccffce', "data-name": "tree-item-indicator", name: this.selected
+                : undefined, "aria-disabled": this.disabled, onKeyDown: (event) => this.handleKeyDown(event), onClick: (event) => this.handleClick(event) }, h("div", { key: '4cfe604209f6a7dafc2556c5cee0082a37fccc29', class: "z-20 flex h-full w-full items-center justify-between gap-4", style: { paddingLeft: indent } }, h("div", { key: '8e8ef34c4dcfca65c2a81aff6f3df7dc146372eb', class: "flex gap-4" }, this.has_children && (h("at-icon", { key: '11b4f4d11f4158ccc27f6aec9028bd7351094a86', "data-name": "tree-item-indicator", name: this.selected
                 ? 'chevron_down'
-                : 'chevron_right' })), this.label && (h("span", { key: '0f10d7a5759a9bf225826f5ab36bff2dddd3d548', class: "leading-[16px]", "data-name": "tree-item-label" }, this.label)), h("slot", { key: 'f83546b73778647b995849a2e103fb1aa589a5d3', name: "label" })), h("slot", { key: 'a26002532590df997e7197ea2624a95164109068' })), h("div", { key: '1753b8f6cd3a1c653afe3e43f418d658ea5607f0', "data-name": "focus-indicator", role: "presentation", class: "pointer-events-none absolute top-0 left-0 z-10 h-full w-full transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out" })));
+                : 'chevron_right' })), this.label && (h("span", { key: 'c15e86fdff2267fe662f3ec36f0372c47fa5012d', class: "leading-[16px]", "data-name": "tree-item-label" }, this.label)), h("slot", { key: '414293afe42eaad85d4f77389db61971e3c71bdb', name: "label" })), h("slot", { key: '33582efa53adaf64cb6cc63490f3a33d5bf70e6e' })), h("div", { key: '3c98b8a72469c9dc38a307158a4e9dda33a0fbe1', "data-name": "focus-indicator", role: "presentation", class: "pointer-events-none absolute top-0 left-0 z-10 h-full w-full transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out" })));
     }
     static get is() { return "at-tree-item"; }
     static get properties() {

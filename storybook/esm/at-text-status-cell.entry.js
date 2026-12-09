@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
 
 const AtTextStatusCellComponent = class {
     constructor(hostRef) {
@@ -36,7 +36,7 @@ const AtTextStatusCellComponent = class {
         return badgeType || 'default';
     }
     render() {
-        return (h(Host, { key: 'a25d0fcc379266f1eddda5fb7ec384922a58cb15', class: "flex h-full items-center" }, this.showSimpleText && this.params && (h("span", { key: 'ecf8345c81488428f4d8cdc41f2a33044d66011e', class: "truncate text-sm" }, this.text)), !this.showSimpleText &&
+        return (h(Host, { key: '694d32de34654263dd69b56b70c4dfb4e0c7c0ea', class: "flex h-full items-center" }, this.showSimpleText && this.params && (h("span", { key: 'f8c224e90e547e72c6cad0fa53f659c041d0b811', class: "truncate text-sm" }, this.text)), !this.showSimpleText &&
             this.params &&
             (this.params.generateTooltip ? (h("at-tooltip", { position: "top", class: "h-fit self-center" }, h("at-badge", { slot: "tooltip-trigger", type: this.type, label: this.text }), h("span", { class: `${this.params.tooltipClass ?? ''} leading-normal` }, this.params.generateTooltip(this.params)))) : (h("at-badge", { type: this.type, label: this.text })))));
     }

@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CMPxRcYS.js');
+var index = require('./index-DkjrfNE9.js');
 
 const atResizablePanelCss = () => `at-resizable-panel{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:auto}at-resizable-panel.is-collapsed{overflow:hidden}`;
 
@@ -121,7 +121,7 @@ const AtResizablePanelComponent = class {
             this.applyGroupState(entry);
     };
     render() {
-        return (index.h(index.Host, { key: '9fb89750207093bcda5bbe14579cedaf74518ac9', "data-name": "resizable-panel", "data-collapsed": this.isCollapsed ? 'true' : 'false', role: "group" }, index.h("slot", { key: '9c428e51d0114e6c20ef595679467bdb5de22355' })));
+        return (index.h(index.Host, { key: '67e5d1498a8733107949433100e2cc16b71ea6ec', "data-name": "resizable-panel", "data-collapsed": this.isCollapsed ? 'true' : 'false', role: "group" }, index.h("slot", { key: 'ac2e9a5d2d0d03c2a0a18140c1bb63980d481835' })));
     }
 };
 AtResizablePanelComponent.style = atResizablePanelCss();

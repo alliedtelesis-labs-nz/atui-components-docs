@@ -196,7 +196,7 @@ export class AtTimeRangeComponent {
         }
     }
     render() {
-        return (h(Host, { key: 'b665c746ce88080bedfd84686d7bb8d55abec675', class: "relative flex justify-center" }, this.enable_relative_time
+        return (h(Host, { key: '0bd0a68a14151c62d2e067e9c4a2c7e59d909277', class: "relative flex justify-center" }, this.enable_relative_time
             ? this.renderRelativeTimeButtonGroup()
             : this.renderPredefinedTimeButtonGroup(), this.enable_relative_time && this.renderRelativeTimeMenu(), this.renderAbsoluteTimeMenu()));
     }

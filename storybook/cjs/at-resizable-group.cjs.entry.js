@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CMPxRcYS.js');
+var index = require('./index-DkjrfNE9.js');
 var resizeController = require('./resize-controller-DR3wSaF1.js');
 
 const atResizableGroupCss = () => `at-resizable-group{display:flex;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}at-resizable-group.direction-horizontal{flex-direction:row}at-resizable-group.direction-vertical{flex-direction:column}`;
@@ -189,7 +189,7 @@ const AtResizableGroupComponent = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: 'aea3bfe6fad58fcf768f1722fb20c8e787cf4f41', class: `direction-${this.direction}`, "data-name": "resizable-group" }, index.h("slot", { key: '7f7ade4f863775ba0624bf6d865befafb1d3fd32' })));
+        return (index.h(index.Host, { key: '034de5947179630defb923d6124b923b8708de46', class: `direction-${this.direction}`, "data-name": "resizable-group" }, index.h("slot", { key: '31d5ad2bf7d0ccaf57e3b22266c728970fdf5ff5' })));
     }
 };
 AtResizableGroupComponent.style = atResizableGroupCss();

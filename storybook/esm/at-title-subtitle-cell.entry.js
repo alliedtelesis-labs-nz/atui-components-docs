@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
 
 const AtTitleSubtitleCell = class {
     constructor(hostRef) {
@@ -34,7 +34,7 @@ const AtTitleSubtitleCell = class {
         }
     }
     render() {
-        return (h(Host, { key: 'efd1f601fc846eb884cbe8c9872fd7c683170513', class: "flex h-full min-w-0 items-center" }, h("at-tooltip", { key: '3eac305dd958768375b5034893eb039cc4348893', position: "top", disabled: !this.params?.generateTooltip, class: "h-fit min-w-0 self-center" }, h("div", { key: 'e05df902e679a48c5aa88ff0075d2380b4cc2250', class: "flex flex-col justify-center", slot: "tooltip-trigger" }, h("div", { key: 'c649fd0a7d4206833b2253e052c5e049ddad95f9', class: "truncate text-sm leading-normal" }, this.title), h("div", { key: '9f36117e3137adadb80213093276045fdaa92ba0', class: "text-secondary truncate text-xs leading-normal font-normal" }, this.subtitle)), this.params?.generateTooltip && (h("span", { key: '07362ca887fadc58d0de5948e5a1d699b8333532', class: "leading-normal" }, this.params.generateTooltip(this.params))))));
+        return (h(Host, { key: '0fefdf9396afa2e14f39127a87c910137d1a5746', class: "flex h-full min-w-0 items-center" }, h("at-tooltip", { key: '134bb2f6defb3eee8dadd83d5234472717a367f9', position: "top", disabled: !this.params?.generateTooltip, class: "h-fit min-w-0 self-center" }, h("div", { key: 'afccbdefe4dee08ed3dd6ab3520018fb129c07a9', class: "flex flex-col justify-center", slot: "tooltip-trigger" }, h("div", { key: '95b190e0da708290dd9e6e96528034498db3809b', class: "truncate text-sm leading-normal" }, this.title), h("div", { key: 'dd366ca4f0fa5dd1a44093cbeb913ebc2a8466b0', class: "text-secondary truncate text-xs leading-normal font-normal" }, this.subtitle)), this.params?.generateTooltip && (h("span", { key: '306035354227b5789d80022c6b02de87b9a9e95b', class: "leading-normal" }, this.params.generateTooltip(this.params))))));
     }
 };
 

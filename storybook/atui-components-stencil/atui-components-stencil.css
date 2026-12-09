@@ -3238,6 +3238,10 @@ at-dialog :where([data-name=card-content]) > at-card {
   flex: 1 1 0%;
 }
 
+.flex-\[1_1_12rem\] {
+  flex: 1 1 12rem;
+}
+
 .flex-auto {
   flex: 1 1 auto;
 }
