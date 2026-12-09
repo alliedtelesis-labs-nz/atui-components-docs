@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-BJPn9LbC.js');
+var index = require('./index-a_eNcEa8.js');
 var translation = require('./translation-CzIKMmtG.js');
 
 const AtMenuCell = class {

@@ -9,7 +9,7 @@ const layoutVariantsConfig = {
         },
     },
 };
-const getLayoutClass = classlist('gap-4 rounded-lg bg-surface-background p-4', layoutVariantsConfig);
+const getLayoutClass = classlist('gap-4 rounded-lg bg-surface-background p-4 [&_at-radio]:w-full', layoutVariantsConfig);
 /**
  * @category Form Controls
  * @description A radio button group component for selecting a single option from a predefined list. Provides grouped validation, labeling, and accessibility features for radio button collections.
@@ -214,8 +214,8 @@ export class AtRadioGroup {
         const classname = getLayoutClass({
             layout: this.layout,
         });
-        return (h(Host, { key: 'b08cffb0b865ac143b2f8164d335e807e0b672e3', role: "radiogroup", "aria-readonly": this.readonly ? 'true' : undefined, "aria-labelledby": this.label ? this.labelId : undefined, onKeyDown: (event) => this.handleKeyDown(event), class: "block w-full" }, h("div", { key: '61a9f61c3d89fb49eb2d8d2d77b85d14d8e89164', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: '64b610ad7f3cd004f489d6d6422b9bb89b56020c', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: '8304e329197a8b3c1ba41aa19d2dc1c3cfe556b5', id: this.labelId, label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (h("span", { key: '15b38990d7e8e50e6fb54733738aea3eca309b74', class: "text-muted inline-block text-xs leading-tight", "data-name": "radio-group-hint" }, this.hint_text))), h("div", { key: '31a5bd26f5efbcfa4c6b5397940d7db7550ead35', class: classname, "data-name": "radio-group-options" }, h("slot", { key: '767c3fce42eaa7d16314826e16d5d276f5b0f419' }), this.getRadios &&
-            this.getRadios.map((radio) => (h("div", { class: "flex", "data-name": "radio-group-option" }, radio)))), this.error_text && this.invalid && (h("span", { key: '15866643b31c7c9219c41acd0db3f62b5adb33bd', class: "text-error text-xs leading-tight", "data-name": "radio-group-error-text" }, this.error_text))));
+        return (h(Host, { key: '8d0f468978864a3cfd73d0f3ec9da29136262bda', role: "radiogroup", "aria-readonly": this.readonly ? 'true' : undefined, "aria-labelledby": this.label ? this.labelId : undefined, onKeyDown: (event) => this.handleKeyDown(event), class: "block w-full" }, h("div", { key: 'edf8160af7cab24d3944c5e77052c1920a98f527', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: 'e492088af634c2b52d003ec71913d80c343ee339', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: 'd5cf8ade301bb7446515e77f5841da3752fe183f', id: this.labelId, label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (h("span", { key: 'fdee3803de03ae0ed133c2dde2da858094a2a66a', class: "text-muted inline-block text-xs leading-tight", "data-name": "radio-group-hint" }, this.hint_text))), h("div", { key: '59850b8364194cf04276c6ce7ea38f4f54ea1e17', class: classname, "data-name": "radio-group-options" }, h("slot", { key: '032ba2746c013f7c75855a2b2be07a783a2e5523' }), this.getRadios &&
+            this.getRadios.map((radio) => (h("div", { class: "flex", "data-name": "radio-group-option" }, radio)))), this.error_text && this.invalid && (h("span", { key: '521c7138bb4107e1e70990b5c3d2a5f8c0afcb74', class: "text-error text-xs leading-tight", "data-name": "radio-group-error-text" }, this.error_text))));
     }
     static get is() { return "at-radio-group"; }
     static get properties() {

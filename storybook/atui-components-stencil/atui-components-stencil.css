@@ -2851,6 +2851,11 @@ at-dialog :where([data-name=card-content]) > at-card {
   display: none;
 }
 
+.size-16 {
+  width: 16px;
+  height: 16px;
+}
+
 .h-0 {
   height: 0;
 }
@@ -4415,6 +4420,10 @@ at-dialog :where([data-name=card-content]) > at-card {
   line-height: 1.1;
 }
 
+.leading-\[1\.4\] {
+  line-height: 1.4;
+}
+
 .leading-\[100\%\] {
   line-height: 100%;
 }
@@ -5377,6 +5386,14 @@ at-dialog :where([data-name=card-content]) > at-card {
 }
 
 .\[\&\>\[data-name\=tooltip-trigger\]\]\:w-full > [data-name=tooltip-trigger] {
+  width: 100%;
+}
+
+.\[\&_at-checkbox\]\:w-full at-checkbox {
+  width: 100%;
+}
+
+.\[\&_at-radio\]\:w-full at-radio {
   width: 100%;
 }
 

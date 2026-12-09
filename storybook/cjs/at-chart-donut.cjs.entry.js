@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-BJPn9LbC.js');
+var index = require('./index-a_eNcEa8.js');
 var chartColor$1 = require('./chart-color-DUMPQJxl.js');
 var chartColor = require('./chart-color-CbbmT7Il.js');
 var chartLegend = require('./chart-legend-ZRv8H6_T.js');

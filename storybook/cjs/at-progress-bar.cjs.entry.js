@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-BJPn9LbC.js');
+var index = require('./index-a_eNcEa8.js');
 
 const progressBarVariants = {
     success: 'bg-success-muted',

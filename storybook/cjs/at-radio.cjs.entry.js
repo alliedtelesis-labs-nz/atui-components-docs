@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-BJPn9LbC.js');
+var index = require('./index-a_eNcEa8.js');
 var classlist = require('./classlist-BPb95vgj.js');
 
 const variantsConfig = {
@@ -19,7 +19,7 @@ const variantsConfig = {
         },
     },
 };
-const getRadioClasses = classlist.classlist('focus-visible:ring-active-glow relative flex w-full cursor-pointer items-start gap-8 rounded-input p-8 outline-0 transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out focus:outline-none focus-visible:ring', variantsConfig);
+const getRadioClasses = classlist.classlist('focus-visible:ring-active-glow relative flex w-fit cursor-pointer items-start gap-8 rounded-input p-8 outline-0 transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out focus:outline-none focus-visible:ring', variantsConfig);
 const AtRadio = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
@@ -85,7 +85,7 @@ const AtRadio = class {
             checked: this.checked,
             readonly: this.readonly,
         });
-        return (index.h(index.Host, { key: '4e7ea1e0da6d3283bf2ec1a273775c30279860d8', "aria-checked": this.checked ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false', "aria-labelledby": this.label ? this.labelId : undefined, role: "radio", tabindex: this.readonly ? -1 : 0, class: classname, "data-name": "radio-container", onKeyDown: (event) => this.handleKeyDown(event), onClick: () => this.handleChange() }, !this.readonly && (index.h("input", { key: '60d74e0254e68b70fa2ca0915b20daee67d0d5f6', type: "radio", "data-name": "radio-input", inert: true, "aria-hidden": "true", name: this.group && this.group, checked: this.checked, value: this.value, id: this.inputId, disabled: this.readonly || this.disabled, ref: (el) => (this.radioEl = el) })), index.h("div", { key: '6cd2844e2b93c35e750dc2ea2d0a31ba52bc50c6', class: "pointer-events-none flex flex-col" }, this.label && (index.h("span", { key: 'bedf17205039db2af09aff18a7d46884111a9cb8', class: "mt-0 pl-4 text-xs font-medium", id: this.labelId, "data-name": "radio-label" }, this.label)), this.hint_text && (index.h("span", { key: 'f45a779d6a86c61f302105e7e57d76fabda595ff', class: "text-muted mt-0 pl-4 text-xs", "data-name": "radio-hint" }, this.hint_text)), index.h("slot", { key: '2ddeda0cc35104ade75a17d3ba8e08062b2cca5a' }))));
+        return (index.h(index.Host, { key: '0135478c5fb0f359440dcf166e50529a1894b81c', "aria-checked": this.checked ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false', "aria-labelledby": this.label ? this.labelId : undefined, role: "radio", tabindex: this.readonly ? -1 : 0, class: classname, "data-name": "radio-container", onKeyDown: (event) => this.handleKeyDown(event), onClick: () => this.handleChange() }, !this.readonly && (index.h("input", { key: '0947cd721a6de073786b27e437b7315667853ab5', type: "radio", class: "size-16 shrink-0", "data-name": "radio-input", inert: true, "aria-hidden": "true", name: this.group && this.group, checked: this.checked, value: this.value, id: this.inputId, disabled: this.readonly || this.disabled, ref: (el) => (this.radioEl = el) })), index.h("div", { key: 'd845a11eb788337def20dcef0315ceb914ccdb04', class: "pointer-events-none flex flex-col" }, this.label && (index.h("span", { key: 'f38f99c66b86dde2a5b85760676e45efecc1f0af', class: "mt-0 pl-4 text-xs leading-[1.4] font-medium", id: this.labelId, "data-name": "radio-label" }, this.label)), this.hint_text && (index.h("span", { key: 'dbb493fe2550be7b4d0eb97d2f5d286de2124c86', class: "text-muted mt-0 pl-4 text-xs", "data-name": "radio-hint" }, this.hint_text)), index.h("slot", { key: '978fb49a3a73b08e02bcf1f83bae8eab74011a7e' }))));
     }
 };
 

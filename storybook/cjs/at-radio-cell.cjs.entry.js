@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-BJPn9LbC.js');
+var index = require('./index-a_eNcEa8.js');
 
 const AtRadioCellComponent = class {
     constructor(hostRef) {
@@ -47,7 +47,7 @@ const AtRadioCellComponent = class {
         const isDisabled = this.params.getDisabled
             ? this.params.getDisabled(this.params.data)
             : false;
-        return (index.h(index.Host, { key: 'f1078f5bd3043677d3badcdfd91031d97048a2f4', class: "flex h-full items-center" }, index.h("at-radio", { key: '0b0cfbccfa3d5a83d93e436ff4c248c4ece7f3f7', class: "w-auto self-center", disabled: isDisabled, checked: isChecked, group: this.groupName(), value: String(this.params.node?.id ?? ''), onAtuiChange: () => this.setValue() })));
+        return (index.h(index.Host, { key: 'f1078f5bd3043677d3badcdfd91031d97048a2f4', class: "flex h-full items-center" }, index.h("at-radio", { key: 'd36703d8dcdd82a23ef5228e549af35f427f6507', class: "self-center", disabled: isDisabled, checked: isChecked, group: this.groupName(), value: String(this.params.node?.id ?? ''), onAtuiChange: () => this.setValue() })));
     }
 };
 

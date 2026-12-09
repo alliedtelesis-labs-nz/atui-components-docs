@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-CtHuP7W6.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-Qjyykuf9.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 import { f as fetchTranslations } from './translation-VfNRVDC5.js';
 import { a as agGridColumnId, r as resolveCellSearchText } from './ag-grid-column-id-CLcRs3DE.js';
@@ -189,11 +189,11 @@ const AtCheckboxGroup = class {
         this.atuiChange.emit(this.value);
     }
     render() {
-        const getLayoutClassname = classlist('gap-4 rounded-lg bg-surface-background p-4', layoutVariantsConfig);
+        const getLayoutClassname = classlist('gap-4 rounded-lg bg-surface-background p-4 [&_at-checkbox]:w-full', layoutVariantsConfig);
         const classname = getLayoutClassname({
             layout: this.layout,
         });
-        return (h(Host, { key: '3e0c064f6158873b0ee958a7d9100a52e21be7f9', role: "group", "aria-label": this.label, "aria-description": this.info_text, class: "flex w-full flex-col" }, h("div", { key: '6431a2bcc642f07801fc4bda6907506d56781801', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: '5b8ddb67644bb1fe8db7ad0289ab240a94f2212e', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: 'e2c29f72df4ebbc9725f4aa72ddfa6a5c1307084', label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (h("span", { key: 'ff36f576a52119e865ff1913a471d9bd03be3824', class: "text-muted inline-block text-xs leading-tight", "data-name": "checkbox-group-hint" }, this.hint_text))), h("div", { key: '07edc3488de2ce8ec3e372c29ea526541376d393', class: classname, "data-name": "checkbox-group-options" }, h("slot", { key: 'faf0e47bbce287edf6bece59926598f4bef2826a' }), this.options && this.renderOptions()), this.error_text && this.invalid && (h("span", { key: '75a50cc85e04f72eafa3b9aabd3d34fac895e4a1', class: "text-error text-xs leading-tight", "data-name": "checkbox-group-error-text" }, this.error_text))));
+        return (h(Host, { key: '0fb59a37f3d654d5f630dffec20a422822711135', role: "group", "aria-label": this.label, "aria-description": this.info_text, class: "flex w-full flex-col" }, h("div", { key: '6b5c98c0aebc282cfcd6c1126f26759e53baeb39', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: '4ff65f2fb34fcd4a874c6938c196ffa1ab231423', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: '474906a2aa14fe4e73e03d21f013b28915705657', label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (h("span", { key: '877e931bbd68126950e95e8dc06ea43cbb076128', class: "text-muted inline-block text-xs leading-tight", "data-name": "checkbox-group-hint" }, this.hint_text))), h("div", { key: '4c349a3294b0892fd74e94653c510a46072625b7', class: classname, "data-name": "checkbox-group-options" }, h("slot", { key: 'ea8a003fc7e3c22d4b37d217cb81d1d47693dbc3' }), this.options && this.renderOptions()), this.error_text && this.invalid && (h("span", { key: '4e9c7efb2d1167327d4c4c856ce3f5bdfd3c9ac4', class: "text-error text-xs leading-tight", "data-name": "checkbox-group-error-text" }, this.error_text))));
     }
     static get watchers() { return {
         "disabled": [{

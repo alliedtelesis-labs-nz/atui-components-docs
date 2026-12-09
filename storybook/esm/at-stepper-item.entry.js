@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-CtHuP7W6.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-Qjyykuf9.js';
 import { f as fetchTranslations } from './translation-VfNRVDC5.js';
 
 const dotVariants = {

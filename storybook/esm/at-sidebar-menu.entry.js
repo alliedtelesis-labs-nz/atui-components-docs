@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-CtHuP7W6.js';
+import { r as registerInstance, h, H as Host } from './index-Qjyykuf9.js';
 
 const atSidebarMenuCss = () => `.sc-at-sidebar-menu-h{display:flex;min-width:0;flex:1;flex-direction:column}`;
 
