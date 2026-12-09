@@ -1,7 +1,6 @@
 import { r as registerInstance, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
 import { L as LINK_CELL_CLASSES } from './link-cell-classes-CWHuGWOR.js';
 
-const EMPTY_TEXT = '-';
 const AtTextCellComponent = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
@@ -12,7 +11,6 @@ const AtTextCellComponent = class {
     textClass;
     isLink;
     textValue;
-    isEmpty;
     params;
     init(params) {
         const { size, color, textStyles, containerStyles, textClass, isLink } = params;
@@ -43,40 +41,25 @@ const AtTextCellComponent = class {
         this.textValue = params.textTransform
             ? params.textTransform(params.data, params.value)
             : this.getTextValue(params);
-        this.isEmpty = !params.textTransform && this.textValue === EMPTY_TEXT;
     }
     // If you are using objects for the value, they will appear as [object Object].
     // This indicates that you may need to use a valueGetter (see ag-grid API),
     // with a different cell type - this one is designed for displaying a single string value.
     getTextValue(params) {
         const { value } = params;
-        // A missing value reads as a dash. Reading it as anything else would
-        // throw, and a renderer that throws stops the grid drawing every row
-        // after this one.
-        if (value === '' || value === null || value === undefined) {
-            return EMPTY_TEXT;
+        if (value === null || value === undefined) {
+            return '';
         }
         if (Array.isArray(value)) {
-            return this.transferArrayValueToString(value);
+            return value.filter(Boolean).join(',');
         }
         return String(value);
     }
-    transferArrayValueToString(value) {
-        const compactValue = value.filter((val) => !!val);
-        if (!compactValue.length) {
-            return EMPTY_TEXT;
-        }
-        const textVal = compactValue.reduce((acc, current) => {
-            acc = acc ? `${acc},${current}` : `${current}`;
-            return acc;
-        });
-        return String(textVal);
-    }
     render() {
-        return (h(Host, { key: 'e032078576627b22a17ca97743bda1f772f96658', class: "flex h-full min-w-0 items-center" }, h("at-tooltip", { key: '3b55183b5f6c0913c259df5f154d17ed2aa49a56', position: "right", disabled: !this.params.generateTooltip, class: "h-fit min-w-0 self-center" }, h("span", { key: '4902468a4b482f85d586ad706968da312cb8fd50', slot: "tooltip-trigger", "data-index": `column-${this.params.rowIndex}-data`, style: this.textStyles, class: `${this.isLink ? LINK_CELL_CLASSES : ''} ${this.textClass ?? ''} ${this.isEmpty ? 'text-muted' : ''} block truncate`, onClick: () => {
+        return (h(Host, { key: 'a60e232b6a212d491282d32ed71b5bab3022c3af', class: "flex h-full min-w-0 items-center" }, h("at-tooltip", { key: 'd1d73673056c27f934a72f551884b6c7e6580b73', position: "right", disabled: !this.params.generateTooltip, class: "h-fit min-w-0 self-center" }, h("span", { key: '34ef8e5ca9d3a5bfee6c1633a746c8f6de953bb4', slot: "tooltip-trigger", "data-index": `column-${this.params.rowIndex}-data`, style: this.textStyles, class: `${this.isLink ? LINK_CELL_CLASSES : ''} ${this.textClass ?? ''} block truncate`, onClick: () => {
                 if (this.params.click)
                     this.params.click(this.params);
-            } }, this.textValue), this.params.generateTooltip && (h("span", { key: '72815edcafdd1a42b9051a1f03c7e2f191e9eef2', class: `${this.params.tooltipClass ?? ''} leading-normal` }, this.params.generateTooltip(this.params))))));
+            } }, this.textValue), this.params.generateTooltip && (h("span", { key: 'e1cd60fff2fd7bf079c2f2671db45cae591b3271', class: `${this.params.tooltipClass ?? ''} leading-normal` }, this.params.generateTooltip(this.params))))));
     }
 };
 
