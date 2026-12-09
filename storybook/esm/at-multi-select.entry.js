@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BW2XCpZf.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
 import { f as fetchTranslations } from './translation-VfNRVDC5.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 import { m as markPointerFocus, R as READONLY_FOCUS_CLASSES } from './readonly-focus-C7cKeRAJ.js';
@@ -408,7 +408,7 @@ const AtMultiSelectComponent = class {
                 }
             } }, this.renderLabel(), h("at-menu", { key: '3da8f321888a212bdf3adcd192baff769a7f0cae', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
             ? this.renderOptions()
-            : null), h("div", { key: '65f24b58a86510a7ae7a472198ee1a69fb9252ee' }, this.error_text && this.invalid && (h("span", { key: 'e93ed40dc07709c754a1d12d90867925f1b05cd5', "data-name": "multi-select-error", class: "text-error" }, this.error_text)))));
+            : null), h("div", { key: '65f24b58a86510a7ae7a472198ee1a69fb9252ee' }, this.error_text && this.invalid && (h("span", { key: '31572fe0911c3ade4fdee8e6d1f5cf8e8d403ab2', class: "text-error text-xs leading-tight", "data-name": "multi-select-error" }, this.error_text)))));
     }
     renderLabel() {
         if (this.selection_display === 'count') {

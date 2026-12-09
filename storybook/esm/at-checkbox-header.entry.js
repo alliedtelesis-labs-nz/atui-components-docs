@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h } from './index-BW2XCpZf.js';
+import { r as registerInstance, a as getElement, h } from './index-BdxKT-i0.js';
 
 const AtCheckboxHeaderComponent = class {
     constructor(hostRef) {

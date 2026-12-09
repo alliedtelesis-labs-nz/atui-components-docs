@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BW2XCpZf.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
 import { r as roundToDecimalPlaces, e as effectiveDecimalPlaces } from './decimal-places.util-BlwX_BBS.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 import { m as markPointerFocus, R as READONLY_FOCUS_CLASSES } from './readonly-focus-C7cKeRAJ.js';
@@ -223,7 +223,7 @@ const AtInputNumericComponent = class {
                 this.value === undefined ||
                 !isFinite(Number(this.value))
                 ? ''
-                : this.value, ref: (el) => (this.inputEl = el), class: classname, "data-name": "input" }), this.show_buttons && !this.disabled && !this.readonly && (h("at-button", { key: '823ae21d652724fb4af6e24307c7ac6111caa643', class: "border-input rounded-l-none rounded-r-md border-l border-solid", type: "secondaryText", onClick: this.handleIncrease, onKeyDown: (event) => this.handleStepKeyDown(event, this.handleIncrease), disabled: this.value >= this.max, "aria-label": "Add", "data-name": "input-add" }, h("at-icon", { key: 'a7dd3b9dbc3e40996d97d60dc84207880787e8ce', slot: "icon", name: "add" })))), this.error_text && this.invalid && (h("span", { key: '9f85e9ef6524353e4592a8a7872598157ff38890', class: "text-error text-sm", "data-name": "input-error" }, this.error_text))));
+                : this.value, ref: (el) => (this.inputEl = el), class: classname, "data-name": "input" }), this.show_buttons && !this.disabled && !this.readonly && (h("at-button", { key: '823ae21d652724fb4af6e24307c7ac6111caa643', class: "border-input rounded-l-none rounded-r-md border-l border-solid", type: "secondaryText", onClick: this.handleIncrease, onKeyDown: (event) => this.handleStepKeyDown(event, this.handleIncrease), disabled: this.value >= this.max, "aria-label": "Add", "data-name": "input-add" }, h("at-icon", { key: 'a7dd3b9dbc3e40996d97d60dc84207880787e8ce', slot: "icon", name: "add" })))), this.error_text && this.invalid && (h("span", { key: 'acd255a9448f6b5f2407b7e6e5d5e06a35c2e7a7', class: "text-error text-xs leading-tight", "data-name": "input-error" }, this.error_text))));
     }
 };
 AtInputNumericComponent.style = atInputNumericCss();

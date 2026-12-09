@@ -4507,12 +4507,6 @@ at-dialog :where([data-name=card-content]) > at-card {
   color: color-mix(in srgb, var(--token-state-error-accent) calc(var(--tw-text-opacity, 1) * 100%), transparent);
 }
 
-.text-error-foreground {
-  --tw-text-opacity:
-      1;
-  color: color-mix(in srgb, var(--token-state-error-foreground) calc(var(--tw-text-opacity, 1) * 100%), transparent);
-}
-
 .text-feedback-error-accent {
   --tw-text-opacity:
       1;

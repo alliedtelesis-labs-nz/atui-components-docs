@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-COMZY49T.js');
+var index = require('./index-CMPxRcYS.js');
 var translation = require('./translation-CzIKMmtG.js');
 
 const AtStepper = class {

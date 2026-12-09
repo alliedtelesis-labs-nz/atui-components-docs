@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-COMZY49T.js');
+var index = require('./index-CMPxRcYS.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var translation = require('./translation-CzIKMmtG.js');
 var agGridColumnId = require('./ag-grid-column-id-DxporS6H.js');
@@ -174,7 +174,7 @@ const AtCheckboxGroup = class {
             layout: this.layout,
         });
         return (index.h(index.Host, { key: '1c855326dcb451378552c6075d141d144e9fec7d', role: "group", "aria-label": this.label, "aria-description": this.info_text, class: "flex w-full flex-col" }, index.h("div", { key: 'f9183e7ef1b6182bd8f2316464b9cab82f3cea01', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '3711bf4d63081e28e858e6b121f46a9c53347e99', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: 'bd1f090bede0507e82cbb314ff64b9ec81e4b9e8', label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (index.h("span", { key: 'd056319c99879285ca69e60ca1e79f384519d4b1', class: "text-muted inline-block text-xs leading-tight", "data-name": "checkbox-group-hint" }, this.hint_text))), index.h("div", { key: '41a83e7a0b8e3dc6c248932b574e41c0ae3958d5', class: classname, "data-name": "checkbox-group-options" }, index.h("slot", { key: 'c7c802e3442a9d7bcf4b2bd949b73ccd8bab7f25' }), this.getCheckBoxes &&
-            this.getCheckBoxes.map((checkbox) => (index.h("div", { class: "flex" }, checkbox)))), this.error_text && this.invalid && (index.h("span", { key: '56b7cf6382f66faa9fef29839d58bce0aed5f75f', class: "text-error text-sm", "data-name": "checkbox-group-error-text" }, this.error_text))));
+            this.getCheckBoxes.map((checkbox) => (index.h("div", { class: "flex" }, checkbox)))), this.error_text && this.invalid && (index.h("span", { key: '2298101408ba11cfb4101cf5a1e4c4a3c7ff1388', class: "text-error text-xs leading-tight", "data-name": "checkbox-group-error-text" }, this.error_text))));
     }
     static get watchers() { return {
         "disabled": [{

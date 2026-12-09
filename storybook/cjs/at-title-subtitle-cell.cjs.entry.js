@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-COMZY49T.js');
+var index = require('./index-CMPxRcYS.js');
 
 const AtTitleSubtitleCell = class {
     constructor(hostRef) {

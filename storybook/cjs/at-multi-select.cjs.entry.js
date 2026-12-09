@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-COMZY49T.js');
+var index = require('./index-CMPxRcYS.js');
 var translation = require('./translation-CzIKMmtG.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var readonlyFocus = require('./readonly-focus-DsZYE-LK.js');
@@ -410,7 +410,7 @@ const AtMultiSelectComponent = class {
                 }
             } }, this.renderLabel(), index.h("at-menu", { key: '3da8f321888a212bdf3adcd192baff769a7f0cae', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
             ? this.renderOptions()
-            : null), index.h("div", { key: '65f24b58a86510a7ae7a472198ee1a69fb9252ee' }, this.error_text && this.invalid && (index.h("span", { key: 'e93ed40dc07709c754a1d12d90867925f1b05cd5', "data-name": "multi-select-error", class: "text-error" }, this.error_text)))));
+            : null), index.h("div", { key: '65f24b58a86510a7ae7a472198ee1a69fb9252ee' }, this.error_text && this.invalid && (index.h("span", { key: '31572fe0911c3ade4fdee8e6d1f5cf8e8d403ab2', class: "text-error text-xs leading-tight", "data-name": "multi-select-error" }, this.error_text)))));
     }
     renderLabel() {
         if (this.selection_display === 'count') {

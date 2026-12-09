@@ -172,7 +172,7 @@ export class AtInputComponent {
                 : 'pointer-events-none scale-90 opacity-0'}`, size: "sm", type: "secondaryText", onClick: (event) => {
                 event.stopPropagation();
                 this.handleClear();
-            }, "data-name": "input-clear" }, h("at-icon", { key: '416474d992db4c11dc750ee5dd65ee0eacf29af4', slot: "icon", name: "cancel" }))))), this.error_text && this.invalid && (h("span", { key: '80355c9960aa4c97fac66dbc37e069664df60150', class: "text-error text-sm", "data-name": "input-error" }, this.error_text))));
+            }, "data-name": "input-clear" }, h("at-icon", { key: '416474d992db4c11dc750ee5dd65ee0eacf29af4', slot: "icon", name: "cancel" }))))), this.error_text && this.invalid && (h("span", { key: '2c1b044e8ea3044344af2f3931689adaa992ff09', class: "text-error text-xs leading-tight", "data-name": "input-error" }, this.error_text))));
     }
     static get is() { return "at-input"; }
     static get properties() {

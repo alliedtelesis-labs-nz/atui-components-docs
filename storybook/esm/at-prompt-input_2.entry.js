@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BW2XCpZf.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BdxKT-i0.js';
 import { f as fetchTranslations } from './translation-VfNRVDC5.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 import { A as AtPromptResponseScore } from './prompt-CQKUaTzD.js';
@@ -191,7 +191,7 @@ const AtPromptInputComponent = class {
                 overflow: 'auto',
             }, "data-name": "prompt-input" }), h("div", { key: '1b55b9dd3f4d142ea5d308143b35af15d5b0e70b', class: "flex w-full items-center justify-between gap-1" }, h("div", { key: '50dc14b8cfe1271054a5d0c69177e1e2b151519c', class: "flex items-center gap-4" }, h("slot", { key: '399ce444d3d990a242f1eaeff9a9cffcd2e32f2e', name: "actions-left" })), h("div", { key: '448937d7ff9c380e01a8d1bd569f4db51a02bc97', class: "flex items-center gap-4 self-end" }, h("slot", { key: '857fa62fdc1634e77b81202dc7c53de33a7a07d1', name: "actions-right" }), h("at-button", { key: '955ccec59f8eac0223ebcaa5e9259ac8a3d60a7b', class: "rounded-lg", size: "sm", type: "primary", disabled: !canSend, "aria-label": this.in_progress
                 ? this.translations.ATUI.PROMPT.STOP
-                : this.translations.ATUI.PROMPT.SEND, onAtuiClick: () => this.sendMessage(), "data-name": "prompt-send-button" }, h("at-icon", { key: 'b35a9043f14a408d81a5f90806490a07367336b4', slot: "icon", name: this.in_progress ? 'stop' : 'send' }))))), h("slot", { key: '4f0346b8121562a96dc19268a71c954850562ee2', name: "footer" }), this.invalid && (h("span", { key: '3d908751a010536a05b9891afa0db787de83cd61', class: "text-error-foreground text-xs", "data-name": "error-text" }, this.error_text
+                : this.translations.ATUI.PROMPT.SEND, onAtuiClick: () => this.sendMessage(), "data-name": "prompt-send-button" }, h("at-icon", { key: 'b35a9043f14a408d81a5f90806490a07367336b4', slot: "icon", name: this.in_progress ? 'stop' : 'send' }))))), h("slot", { key: '4f0346b8121562a96dc19268a71c954850562ee2', name: "footer" }), this.invalid && (h("span", { key: '09bf5bd5a08d7c7369fc1874bee86f95e72d5680', class: "text-error text-xs leading-tight", "data-name": "error-text" }, this.error_text
             ? this.error_text
             : this.translations.ATUI.PROMPT.ERROR_MESSAGE))));
     }

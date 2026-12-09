@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-COMZY49T.js');
+var index = require('./index-CMPxRcYS.js');
 var decimalPlaces_util = require('./decimal-places.util-C7a0coy_.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var readonlyFocus = require('./readonly-focus-DsZYE-LK.js');
@@ -225,7 +225,7 @@ const AtInputNumericComponent = class {
                 this.value === undefined ||
                 !isFinite(Number(this.value))
                 ? ''
-                : this.value, ref: (el) => (this.inputEl = el), class: classname, "data-name": "input" }), this.show_buttons && !this.disabled && !this.readonly && (index.h("at-button", { key: '823ae21d652724fb4af6e24307c7ac6111caa643', class: "border-input rounded-l-none rounded-r-md border-l border-solid", type: "secondaryText", onClick: this.handleIncrease, onKeyDown: (event) => this.handleStepKeyDown(event, this.handleIncrease), disabled: this.value >= this.max, "aria-label": "Add", "data-name": "input-add" }, index.h("at-icon", { key: 'a7dd3b9dbc3e40996d97d60dc84207880787e8ce', slot: "icon", name: "add" })))), this.error_text && this.invalid && (index.h("span", { key: '9f85e9ef6524353e4592a8a7872598157ff38890', class: "text-error text-sm", "data-name": "input-error" }, this.error_text))));
+                : this.value, ref: (el) => (this.inputEl = el), class: classname, "data-name": "input" }), this.show_buttons && !this.disabled && !this.readonly && (index.h("at-button", { key: '823ae21d652724fb4af6e24307c7ac6111caa643', class: "border-input rounded-l-none rounded-r-md border-l border-solid", type: "secondaryText", onClick: this.handleIncrease, onKeyDown: (event) => this.handleStepKeyDown(event, this.handleIncrease), disabled: this.value >= this.max, "aria-label": "Add", "data-name": "input-add" }, index.h("at-icon", { key: 'a7dd3b9dbc3e40996d97d60dc84207880787e8ce', slot: "icon", name: "add" })))), this.error_text && this.invalid && (index.h("span", { key: 'acd255a9448f6b5f2407b7e6e5d5e06a35c2e7a7', class: "text-error text-xs leading-tight", "data-name": "input-error" }, this.error_text))));
     }
 };
 AtInputNumericComponent.style = atInputNumericCss();
