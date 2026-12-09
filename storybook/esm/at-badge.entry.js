@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-nsz9Elwb.js';
+import { r as registerInstance, h, H as Host } from './index-CtHuP7W6.js';
 
 const badgeVariants = {
     base: 'inline-flex rounded-badge cursor-default font-normal whitespace-nowrap leading-[0.9286rem] gap-2 items-center',

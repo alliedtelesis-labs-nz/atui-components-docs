@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-DkjrfNE9.js');
+var index = require('./index-BJPn9LbC.js');
 
 const atResizablePanelCss = () => `at-resizable-panel{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:auto}at-resizable-panel.is-collapsed{overflow:hidden}`;
 

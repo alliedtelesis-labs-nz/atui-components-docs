@@ -31,6 +31,7 @@ ${args.legend_options
 })();
 `
     : ''}
+${args.hidden_indices ? `document.querySelector('at-chart-breakdown').hidden_indices = ${JSON.stringify(args.hidden_indices)}` : ''}
 ${args.plugins ? `document.querySelector('at-chart-breakdown').plugins = ${JSON.stringify(args.plugins, null, 4)}` : ''}
 </script>
 `;
@@ -184,6 +185,27 @@ export const CenterText = {
         color_palette: 'device-status',
         center_value: '450',
         center_text: 'Devices',
+        data: {
+            labels: ['Up', 'Warning', 'Down', 'Unreachable', 'Info'],
+            datasets: [
+                {
+                    label: 'Device Status',
+                    data: [380, 42, 12, 8, 8],
+                    hoverOffset: 4,
+                },
+            ],
+        },
+    },
+    render: Template,
+};
+export const HiddenSegments = {
+    name: 'Hidden Segments',
+    args: {
+        height: 'md',
+        color_palette: 'device-status',
+        center_value: '70',
+        center_text: 'Devices',
+        hidden_indices: [0],
         data: {
             labels: ['Up', 'Warning', 'Down', 'Unreachable', 'Info'],
             datasets: [

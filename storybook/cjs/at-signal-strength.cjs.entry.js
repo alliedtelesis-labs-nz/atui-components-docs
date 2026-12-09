@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-DkjrfNE9.js');
+var index = require('./index-BJPn9LbC.js');
 var signalStrength = require('./signal-strength-CunZSyq8.js');
 
 const sizePx = {

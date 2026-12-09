@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-CtHuP7W6.js';
 
 const barColors = {
     good: 'var(--chart-alert-1, #4caf50)',

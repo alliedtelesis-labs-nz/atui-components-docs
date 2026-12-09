@@ -76,9 +76,21 @@ export declare class AtChartBreakdown {
      */
     segment_gap: number;
     /**
+     * Zero-based indexes of the segments to hide, as a legend click would. The
+     * chart applies it on load and whenever it changes, so a host can show a
+     * filter it holds elsewhere. Legend clicks still toggle segments on top of
+     * it and emit `atuiLegendToggle`; a host that tracks them passes the
+     * result back here.
+     */
+    hidden_indices: number[];
+    /**
      * Emitted when a legend item is toggled. The event detail contains the
      * zero-based `index` of the toggled segment and `visible` — true if the
      * segment is now visible, false if it was hidden.
+     *
+     * The click that toggled it still bubbles, with `defaultPrevented` set, so
+     * a host that acts on clicks around the chart (a clickable card) can tell
+     * a legend click from a click on the rest of the chart.
      */
     atuiLegendToggle: EventEmitter<{
         index: number;
@@ -93,6 +105,11 @@ export declare class AtChartBreakdown {
      * config itself doesn't need rebuilding).
      */
     private skipInitOnUpdate;
+    /**
+     * Set when a prop that shapes the chart changes, so a `hidden_indices` or
+     * `center_value` change in the same update cannot skip the rebuild.
+     */
+    private needsInit;
     /** Reference to the side-text div (center_value / center_text), used to
      *  detect overlap with the legend. */
     private sideTextEl?;
@@ -124,6 +141,25 @@ export declare class AtChartBreakdown {
      */
     toggleLegendItem(index: number): Promise<void>;
     private toggleItemVisibility;
+    /** No tooltip once every segment is hidden: there is nothing to point at. */
+    private syncTooltip;
+    /**
+     * Sets each segment's visibility from `hidden_indices`. Emits nothing:
+     * the host already knows what it passed.
+     */
+    private applyHiddenIndices;
+    /**
+     * `hidden_indices`, or none. A binding can pass null or undefined, and
+     * Stencil does not restore the default; reading `.length` on it inside
+     * the Chart constructor would leave a half-built chart on the canvas.
+     */
+    private hiddenIndices;
+    onChartShapeChanged(): void;
+    /**
+     * Updates the visible segments in place, so the ring animates the change
+     * rather than replaying its opening animation.
+     */
+    onHiddenIndicesChanged(): void;
     /**
      * When only center_value changes (e.g. because a legend item was toggled and
      * Angular recomputed the visible sum), we don't need to tear down and recreate
@@ -165,6 +201,20 @@ export declare class AtChartBreakdown {
      * gap tracks `hoverOffset` as segments lift.
      */
     private getSegmentGapPlugin;
+    /**
+     * Applies `hidden_indices` before the chart's first update. Applied after
+     * construction instead, the opening animation already targets every
+     * segment and draws them all until something else redraws the chart.
+     */
+    private getHiddenIndicesPlugin;
+    /**
+     * Marks a click on the built-in legend (top, bottom or left) as the
+     * legend's. Chart.js hands canvas events to the legend one animation
+     * frame late, after the click has bubbled, so `preventDefault()` in its
+     * `onClick` comes too late for a host to see. This listener runs during
+     * the click itself and hit-tests the same boxes the legend uses.
+     */
+    private getLegendClickMarkerPlugin;
     private getCompactOffsetPlugin;
     /**
      * Plugin that hides the built-in Chart.js legend before layout whenever the

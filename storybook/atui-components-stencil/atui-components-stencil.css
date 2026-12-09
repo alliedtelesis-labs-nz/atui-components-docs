@@ -2843,6 +2843,10 @@ at-dialog :where([data-name=card-content]) > at-card {
   display: list-item;
 }
 
+.\!hidden {
+  display: none !important;
+}
+
 .hidden {
   display: none;
 }

@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-nsz9Elwb.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-CtHuP7W6.js';
 import { C as Chart, D as DoughnutController, A as ArcElement, p as plugin_legend, a as plugin_tooltip, i as index, g as getChartColors, r as resolveSeriesColors } from './chart-color-DZR_knTu.js';
 import { A as AtChartColorPalette, r as readChartTextColors, a as readChartTypography } from './chart-color-PVoy06gY.js';
 import { C as ChartDrawGate } from './chart-draw-gate-CqV46vp0.js';
@@ -82,9 +82,21 @@ const AtChartBreakdown = class {
      */
     segment_gap = 0;
     /**
+     * Zero-based indexes of the segments to hide, as a legend click would. The
+     * chart applies it on load and whenever it changes, so a host can show a
+     * filter it holds elsewhere. Legend clicks still toggle segments on top of
+     * it and emit `atuiLegendToggle`; a host that tracks them passes the
+     * result back here.
+     */
+    hidden_indices = [];
+    /**
      * Emitted when a legend item is toggled. The event detail contains the
      * zero-based `index` of the toggled segment and `visible` — true if the
      * segment is now visible, false if it was hidden.
+     *
+     * The click that toggled it still bubbles, with `defaultPrevented` set, so
+     * a host that acts on clicks around the chart (a clickable card) can tell
+     * a legend click from a click on the rest of the chart.
      */
     atuiLegendToggle;
     get el() { return getElement(this); }
@@ -96,6 +108,11 @@ const AtChartBreakdown = class {
      * config itself doesn't need rebuilding).
      */
     skipInitOnUpdate = false;
+    /**
+     * Set when a prop that shapes the chart changes, so a `hidden_indices` or
+     * `center_value` change in the same update cannot skip the rebuild.
+     */
+    needsInit = false;
     /** Reference to the side-text div (center_value / center_text), used to
      *  detect overlap with the legend. */
     sideTextEl;
@@ -138,15 +155,57 @@ const AtChartBreakdown = class {
     }
     toggleItemVisibility(chart, idx) {
         chart.toggleDataVisibility(idx);
-        const anyVisible = chart.data.labels?.some((_, i) => chart.getDataVisibility(i));
-        if (chart.options.plugins?.tooltip) {
-            chart.options.plugins.tooltip.enabled = !!anyVisible;
-        }
+        this.syncTooltip(chart);
         chart.update();
         this.atuiLegendToggle.emit({
             index: idx,
             visible: chart.getDataVisibility(idx),
         });
+    }
+    /** No tooltip once every segment is hidden: there is nothing to point at. */
+    syncTooltip(chart) {
+        const anyVisible = chart.data.labels?.some((_, i) => chart.getDataVisibility(i));
+        if (chart.options.plugins?.tooltip) {
+            chart.options.plugins.tooltip.enabled = !!anyVisible;
+        }
+    }
+    /**
+     * Sets each segment's visibility from `hidden_indices`. Emits nothing:
+     * the host already knows what it passed.
+     */
+    applyHiddenIndices(chart) {
+        const hidden = this.hiddenIndices();
+        const count = chart.data.labels?.length ?? 0;
+        for (let i = 0; i < count; i++) {
+            const shouldShow = !hidden.includes(i);
+            if (chart.getDataVisibility(i) !== shouldShow) {
+                chart.toggleDataVisibility(i);
+            }
+        }
+        this.syncTooltip(chart);
+    }
+    /**
+     * `hidden_indices`, or none. A binding can pass null or undefined, and
+     * Stencil does not restore the default; reading `.length` on it inside
+     * the Chart constructor would leave a half-built chart on the canvas.
+     */
+    hiddenIndices() {
+        return this.hidden_indices ?? [];
+    }
+    onChartShapeChanged() {
+        this.needsInit = true;
+    }
+    /**
+     * Updates the visible segments in place, so the ring animates the change
+     * rather than replaying its opening animation.
+     */
+    onHiddenIndicesChanged() {
+        // A rebuild is coming in this update: it applies hidden_indices itself.
+        if (this.chart && !this.needsInit) {
+            this.skipInitOnUpdate = true;
+            this.applyHiddenIndices(this.chart);
+            this.chart.update();
+        }
     }
     /**
      * When only center_value changes (e.g. because a legend item was toggled and
@@ -172,7 +231,10 @@ const AtChartBreakdown = class {
      * and dimming), and hovering shows a pointer cursor.
      */
     getLeftAlignPlugin() {
+        // Each item's swatch and text, so only a click on the item itself
+        // toggles it, not one anywhere along its row.
         const hitRegions = [];
+        const hitAt = (x, y) => hitRegions.find((r) => y >= r.top && y <= r.bottom && x >= r.left && x <= r.right);
         let clickHandler = null;
         let mouseMoveHandler = null;
         return {
@@ -187,11 +249,13 @@ const AtChartBreakdown = class {
                     // Ignore clicks inside the donut area.
                     if (x < chart.chartArea.right)
                         return;
-                    for (const region of hitRegions) {
-                        if (y >= region.top && y <= region.bottom) {
-                            this.toggleItemVisibility(chart, region.index);
-                            break;
-                        }
+                    const region = hitAt(x, y);
+                    if (region) {
+                        // Marks the click as the legend's, so a host that
+                        // acts on clicks around the chart can skip it. It
+                        // still bubbles, for outside-click listeners.
+                        e.preventDefault();
+                        this.toggleItemVisibility(chart, region.index);
                     }
                 };
                 mouseMoveHandler = (e) => {
@@ -202,8 +266,7 @@ const AtChartBreakdown = class {
                         chart.canvas.style.cursor = '';
                         return;
                     }
-                    const hit = hitRegions.some((region) => y >= region.top && y <= region.bottom);
-                    chart.canvas.style.cursor = hit ? 'pointer' : '';
+                    chart.canvas.style.cursor = hitAt(x, y) ? 'pointer' : '';
                 };
                 chart.canvas.addEventListener('click', clickHandler);
                 chart.canvas.addEventListener('mousemove', mouseMoveHandler);
@@ -288,10 +351,17 @@ const AtChartBreakdown = class {
                     const color = bgColors?.[i] ?? '#ccc';
                     const centerY = legendY + i * lineHeight + lineHeight / 2;
                     const isHidden = !chart.getDataVisibility(i);
-                    // Register clickable area for this item.
+                    // Register clickable area for this item: its swatch
+                    // and text, with a little slack either side.
                     hitRegions.push({
                         top: legendY + i * lineHeight,
                         bottom: legendY + (i + 1) * lineHeight,
+                        left: legendX - 2,
+                        right: legendX +
+                            swatchSize +
+                            swatchGap +
+                            ctx.measureText(String(label)).width +
+                            2,
                         index: i,
                     });
                     // Dim hidden items to match built-in legend behaviour.
@@ -387,6 +457,56 @@ const AtChartBreakdown = class {
             },
         };
     }
+    /**
+     * Applies `hidden_indices` before the chart's first update. Applied after
+     * construction instead, the opening animation already targets every
+     * segment and draws them all until something else redraws the chart.
+     */
+    getHiddenIndicesPlugin() {
+        return {
+            id: 'hiddenIndices',
+            afterInit: (chart) => {
+                if (this.hiddenIndices().length) {
+                    this.applyHiddenIndices(chart);
+                }
+            },
+        };
+    }
+    /**
+     * Marks a click on the built-in legend (top, bottom or left) as the
+     * legend's. Chart.js hands canvas events to the legend one animation
+     * frame late, after the click has bubbled, so `preventDefault()` in its
+     * `onClick` comes too late for a host to see. This listener runs during
+     * the click itself and hit-tests the same boxes the legend uses.
+     */
+    getLegendClickMarkerPlugin() {
+        let marker = null;
+        return {
+            id: 'legendClickMarker',
+            afterInit: (chart) => {
+                marker = (e) => {
+                    const legend = chart.legend;
+                    if (!legend?.options?.display)
+                        return;
+                    const rect = chart.canvas.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const hit = legend.legendHitBoxes?.some((b) => x >= b.left &&
+                        x <= b.left + b.width &&
+                        y >= b.top &&
+                        y <= b.top + b.height);
+                    if (hit)
+                        e.preventDefault();
+                };
+                chart.canvas.addEventListener('click', marker);
+            },
+            beforeDestroy: (chart) => {
+                if (marker)
+                    chart.canvas.removeEventListener('click', marker);
+                marker = null;
+            },
+        };
+    }
     getCompactOffsetPlugin() {
         return {
             id: 'compactOffsetTracker',
@@ -479,8 +599,12 @@ const AtChartBreakdown = class {
         if (useLeftAlign) {
             plugins.push(this.getLeftAlignPlugin());
         }
+        else {
+            plugins.push(this.getLegendClickMarkerPlugin());
+        }
         plugins.push(this.getCompactOffsetPlugin());
         plugins.push(this.getLegendOverflowPlugin());
+        plugins.push(this.getHiddenIndicesPlugin());
         this.config = {
             type: 'doughnut',
             data: {
@@ -533,6 +657,8 @@ const AtChartBreakdown = class {
                             const idx = legendItem.index;
                             if (idx === undefined)
                                 return;
+                            // getLegendClickMarkerPlugin has already marked
+                            // the click: this runs a frame after it.
                             this.toggleItemVisibility(legend.chart, idx);
                         },
                         position: this.legend_position,
@@ -579,6 +705,7 @@ const AtChartBreakdown = class {
             },
             plugins,
         };
+        this.needsInit = false;
         if (this.chart) {
             this.chart.destroy();
         }
@@ -619,7 +746,7 @@ const AtChartBreakdown = class {
         this.drawGate.requestDraw();
     }
     componentDidUpdate() {
-        if (this.skipInitOnUpdate) {
+        if (this.skipInitOnUpdate && !this.needsInit) {
             this.skipInitOnUpdate = false;
             // Re-render so the custom legend picks up any DOM position changes
             // (e.g. sideTextEl shift after a compactOffset update) without
@@ -627,6 +754,7 @@ const AtChartBreakdown = class {
             this.chart?.render();
             return;
         }
+        this.skipInitOnUpdate = false;
         this.drawGate?.requestDraw();
     }
     /**
@@ -642,7 +770,7 @@ const AtChartBreakdown = class {
         const typography = showSideText
             ? readChartTypography(this.el)
             : undefined;
-        return (h(Host, { key: '7575c853b2a24212bff64fe6cf6804674e6d5bf4', style: {
+        return (h(Host, { key: '2b019ac7a51097f47e2d7b8852aa6a1b9d088ceb', style: {
                 height: '100%',
                 width: '100%',
                 minHeight: '65px',
@@ -650,30 +778,60 @@ const AtChartBreakdown = class {
                 display: 'flex',
                 flexDirection: 'row',
                 alignItems: 'flex-start',
-            } }, h("canvas", { key: '694eea4c1a409dc39d06fd61c5b0b30dfde22951', class: heightVariants[this.height], style: {
+            } }, h("canvas", { key: '67ddb58ce41ec9c73cd6f6f7848d46e9ffe93575', class: heightVariants[this.height], style: {
                 aspectRatio: '1 / 1',
                 flexShrink: '0',
             }, ref: (el) => {
                 if (el) {
                     this.canvasEl = el;
                 }
-            } }), showSideText && (h("div", { key: '35c268ab0e03725bd3ba86606d33378636f6f67a', class: "flex flex-col justify-center ps-8", style: {
+            } }), showSideText && (h("div", { key: 'bf4cd88b46ff4d1c21feabdef0f9d43bd15638ac', class: "flex flex-col justify-center ps-8", style: {
                 position: 'absolute',
                 left: `${this.compactOffset}px`,
             }, ref: (el) => {
                 this.sideTextEl = el ?? undefined;
-            } }, this.center_value && (h("span", { key: '1457706dd0972bc136a72793aebbb271cd66eccd', style: {
+            } }, this.center_value && (h("span", { key: '5534f04cc4f98b05d15c08dd99d15f40092218f1', style: {
                 fontSize: `${typography.valueRem}rem`,
                 fontWeight: String(typography.weightBold),
                 lineHeight: '1.1',
                 color: 'var(--chart-title)',
-            } }, this.center_value)), this.center_text && (h("span", { key: '5bb66d778d2d3bd577b09367a17d7cc9f2374e8b', style: {
+            } }, this.center_value)), this.center_text && (h("span", { key: '63e8351ba8266b3038bfff8804cb98412ff994cf', style: {
                 fontSize: `${typography.textRem}rem`,
                 fontWeight: String(typography.weightLight),
                 color: 'var(--chart-title)',
             } }, this.center_text))))));
     }
     static get watchers() { return {
+        "data": [{
+                "onChartShapeChanged": 0
+            }],
+        "options": [{
+                "onChartShapeChanged": 0
+            }],
+        "plugins": [{
+                "onChartShapeChanged": 0
+            }],
+        "color_palette": [{
+                "onChartShapeChanged": 0
+            }],
+        "refresh_theme": [{
+                "onChartShapeChanged": 0
+            }],
+        "legend_position": [{
+                "onChartShapeChanged": 0
+            }],
+        "legend_options": [{
+                "onChartShapeChanged": 0
+            }],
+        "tooltip_options": [{
+                "onChartShapeChanged": 0
+            }],
+        "cutout": [{
+                "onChartShapeChanged": 0
+            }],
+        "hidden_indices": [{
+                "onHiddenIndicesChanged": 0
+            }],
         "center_value": [{
                 "onCenterValueChanged": 0
             }]

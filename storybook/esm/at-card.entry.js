@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-nsz9Elwb.js';
+import { r as registerInstance, h, H as Host } from './index-CtHuP7W6.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 
 const validTitleSizes = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];

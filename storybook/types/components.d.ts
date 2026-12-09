@@ -640,6 +640,11 @@ export namespace Components {
          */
         "height": AtChartHeight;
         /**
+          * Zero-based indexes of the segments to hide, as a legend click would. The chart applies it on load and whenever it changes, so a host can show a filter it holds elsewhere. Legend clicks still toggle segments on top of it and emit `atuiLegendToggle`; a host that tracks them passes the result back here.
+          * @default []
+         */
+        "hidden_indices": number[];
+        /**
           * Options merged into the legend plugin config. ATUI defaults are preserved unless explicitly overridden.
          */
         "legend_options"?: object;
@@ -6782,6 +6787,11 @@ declare namespace LocalJSX {
          */
         "height"?: AtChartHeight;
         /**
+          * Zero-based indexes of the segments to hide, as a legend click would. The chart applies it on load and whenever it changes, so a host can show a filter it holds elsewhere. Legend clicks still toggle segments on top of it and emit `atuiLegendToggle`; a host that tracks them passes the result back here.
+          * @default []
+         */
+        "hidden_indices"?: number[];
+        /**
           * Options merged into the legend plugin config. ATUI defaults are preserved unless explicitly overridden.
          */
         "legend_options"?: object;
@@ -6791,7 +6801,7 @@ declare namespace LocalJSX {
          */
         "legend_position"?: AtLegendPosition;
         /**
-          * Emitted when a legend item is toggled. The event detail contains the zero-based `index` of the toggled segment and `visible` — true if the segment is now visible, false if it was hidden.
+          * Emitted when a legend item is toggled. The event detail contains the zero-based `index` of the toggled segment and `visible` — true if the segment is now visible, false if it was hidden.  The click that toggled it still bubbles, with `defaultPrevented` set, so a host that acts on clicks around the chart (a clickable card) can tell a legend click from a click on the rest of the chart.
          */
         "onAtuiLegendToggle"?: (event: AtChartBreakdownCustomEvent<{
         index: number;
