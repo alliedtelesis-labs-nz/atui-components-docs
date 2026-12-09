@@ -63,16 +63,20 @@ export declare class AtCheckboxGroup {
      */
     value: string[];
     el: HTMLAtCheckboxGroupElement;
-    checkboxEls: HTMLAtCheckboxElement[];
     onValueChange(): void;
     /**
      * Emits an event containing the 'selected' prop when changed
      */
     atuiChange: EventEmitter<string[]>;
-    private formControlSelected;
+    private hasLoaded;
+    private slottedCheckboxObserver;
+    connectedCallback(): void;
     componentDidLoad(): void;
-    get getCheckBoxes(): any;
-    private setupOptionElements;
+    disconnectedCallback(): void;
+    onSlottedCheckboxChange(event: CustomEvent<boolean>): void;
+    private observeSlottedCheckboxes;
+    private syncSlottedChecked;
+    private renderOptions;
     handleChange(event: CustomEvent, checkboxValue: string): void;
     render(): any;
 }

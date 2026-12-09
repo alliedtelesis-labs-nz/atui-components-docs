@@ -114,57 +114,79 @@ const AtCheckboxGroup = class {
      */
     value = [];
     get el() { return index.getElement(this); }
-    checkboxEls = [];
     onValueChange() {
         if (!this.options) {
-            this.el
-                .querySelectorAll('at-checkbox')
-                .forEach((checkboxEl) => {
-                checkboxEl.checked =
-                    this.value?.includes(checkboxEl.value) ?? false;
-            });
+            this.syncSlottedChecked();
         }
     }
     /**
      * Emits an event containing the 'selected' prop when changed
      */
     atuiChange;
-    formControlSelected = null;
+    hasLoaded = false;
+    slottedCheckboxObserver = new MutationObserver((mutations) => {
+        if (this.options)
+            return;
+        const addedCheckbox = mutations.some((mutation) => Array.from(mutation.addedNodes).some((node) => node instanceof HTMLElement &&
+            (node.matches('at-checkbox') ||
+                node.querySelector('at-checkbox') !== null)));
+        if (addedCheckbox) {
+            this.syncSlottedDisabled();
+            this.syncSlottedChecked();
+        }
+    });
+    connectedCallback() {
+        if (this.hasLoaded)
+            this.observeSlottedCheckboxes();
+    }
     componentDidLoad() {
+        this.hasLoaded = true;
+        this.observeSlottedCheckboxes();
         if (!this.options) {
             requestAnimationFrame(() => {
-                this.setupOptionElements();
+                this.syncSlottedDisabled();
+                this.syncSlottedChecked();
             });
         }
     }
-    get getCheckBoxes() {
-        if (this.options) {
-            if (this.formControlSelected !== null) {
-                this.value = this.formControlSelected;
-                this.formControlSelected = null;
-            }
-            return this.options.map((option) => (index.h("at-checkbox", { value: option.value, label: option.label, hint_text: option.hint_text, checked: this.value.includes(option.value), disabled: this.disabled, onAtuiChange: (event) => this.handleChange(event, option.value) })));
-        }
-        return '';
+    disconnectedCallback() {
+        this.slottedCheckboxObserver.disconnect();
     }
-    setupOptionElements() {
+    onSlottedCheckboxChange(event) {
+        if (this.options)
+            return;
+        const target = event.target;
+        if (target === this.el || target.tagName !== 'AT-CHECKBOX')
+            return;
+        this.handleChange(event, target.value);
+    }
+    observeSlottedCheckboxes() {
+        this.slottedCheckboxObserver.observe(this.el, {
+            childList: true,
+            subtree: true,
+        });
+    }
+    syncSlottedChecked() {
         this.el
-            .querySelectorAll('at-checkbox')
+            ?.querySelectorAll('at-checkbox')
             .forEach((checkboxEl) => {
-            checkboxEl.disabled = this.disabled;
             checkboxEl.checked =
                 this.value?.includes(checkboxEl.value) ?? false;
-            checkboxEl.addEventListener('atuiChange', (event) => this.handleChange(event, checkboxEl.value));
         });
+    }
+    renderOptions() {
+        const selected = this.value ?? [];
+        return this.options.map((option) => (index.h("div", { class: "flex" }, index.h("at-checkbox", { value: option.value, label: option.label, hint_text: option.hint_text, checked: selected.includes(option.value), disabled: this.disabled, onAtuiChange: (event) => this.handleChange(event, option.value) }))));
     }
     handleChange(event, checkboxValue) {
         event.stopPropagation();
         const isChecked = event.detail;
-        if (isChecked && !this.value.includes(checkboxValue)) {
-            this.value = [...this.value, checkboxValue];
+        const current = this.value ?? [];
+        if (isChecked && !current.includes(checkboxValue)) {
+            this.value = [...current, checkboxValue];
         }
         else if (!isChecked) {
-            this.value = this.value.filter((v) => v !== checkboxValue);
+            this.value = current.filter((v) => v !== checkboxValue);
         }
         this.atuiChange.emit(this.value);
     }
@@ -173,8 +195,7 @@ const AtCheckboxGroup = class {
         const classname = getLayoutClassname({
             layout: this.layout,
         });
-        return (index.h(index.Host, { key: '8d996fc7a71b983e91a152ca9079a5cdeb40b616', role: "group", "aria-label": this.label, "aria-description": this.info_text, class: "flex w-full flex-col" }, index.h("div", { key: 'f0a4590ceb3a799b51a763663526568b7930dc98', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '4f7cf3420fd6f49f283916f85fd38db9fd3caed6', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: '95f925d51208bc841e85e0e83c541a8a9627226e', label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '9a85ea422d304fc52a163d00531b8e77531f9f62', class: "text-muted inline-block text-xs leading-tight", "data-name": "checkbox-group-hint" }, this.hint_text))), index.h("div", { key: 'ac9024e3a3ad77c9312330ab57af502c3585e030', class: classname, "data-name": "checkbox-group-options" }, index.h("slot", { key: 'c54a285ae4f9e2fc1ecc65f1b5e7221baf0156c5' }), this.getCheckBoxes &&
-            this.getCheckBoxes.map((checkbox) => (index.h("div", { class: "flex" }, checkbox)))), this.error_text && this.invalid && (index.h("span", { key: 'be328b0135fa3d8dccb510159bb17b75f13a6f09', class: "text-error text-xs leading-tight", "data-name": "checkbox-group-error-text" }, this.error_text))));
+        return (index.h(index.Host, { key: '3e0c064f6158873b0ee958a7d9100a52e21be7f9', role: "group", "aria-label": this.label, "aria-description": this.info_text, class: "flex w-full flex-col" }, index.h("div", { key: '6431a2bcc642f07801fc4bda6907506d56781801', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '5b8ddb67644bb1fe8db7ad0289ab240a94f2212e', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: 'e2c29f72df4ebbc9725f4aa72ddfa6a5c1307084', label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (index.h("span", { key: 'ff36f576a52119e865ff1913a471d9bd03be3824', class: "text-muted inline-block text-xs leading-tight", "data-name": "checkbox-group-hint" }, this.hint_text))), index.h("div", { key: '07edc3488de2ce8ec3e372c29ea526541376d393', class: classname, "data-name": "checkbox-group-options" }, index.h("slot", { key: 'faf0e47bbce287edf6bece59926598f4bef2826a' }), this.options && this.renderOptions()), this.error_text && this.invalid && (index.h("span", { key: '75a50cc85e04f72eafa3b9aabd3d34fac895e4a1', class: "text-error text-xs leading-tight", "data-name": "checkbox-group-error-text" }, this.error_text))));
     }
     static get watchers() { return {
         "disabled": [{
