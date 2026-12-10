@@ -2,6 +2,7 @@ import { r as registerInstance, c as createEvent, a as getElement, h, H as Host 
 import { r as roundToDecimalPlaces, e as effectiveDecimalPlaces } from './decimal-places.util-BlwX_BBS.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 import { m as markPointerFocus, R as READONLY_FOCUS_CLASSES } from './readonly-focus-C7cKeRAJ.js';
+import { s as slottedLabelId } from './slotted-label-id-yAuyDwgx.js';
 
 const atInputNumericCss = () => `input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield}`;
 
@@ -146,6 +147,10 @@ const AtInputNumericComponent = class {
      */
     atuiChange;
     inputId = `input-${Math.random().toString(36).substring(2, 11)}`;
+    slottedLabelId;
+    componentWillRender() {
+        this.slottedLabelId = slottedLabelId(this.el, `${this.inputId}-slotted-label`);
+    }
     handleChange(event) {
         event.stopPropagation();
         const input = event.target;
@@ -219,11 +224,13 @@ const AtInputNumericComponent = class {
             readonly: this.readonly,
             showButtons: this.show_buttons,
         });
-        return (h(Host, { key: '90105114b504f6c2214c532ab99a77ece6d06d38', class: "w-full" }, h("div", { key: 'ed6a2276b5754e2c7ed95c83bbdb63f58b589386', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: 'b04eab8f19c1dbbc3d922513010d76f61c824588', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: 'f270e4fda819d5fa27bf25e547a18593e8c8823d', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: '29b3cbbd28ca8db07ecf24912f073624c90d15f0', class: "text-muted inline-block text-xs leading-tight", "data-name": "input-hint" }, this.hint_text))), h("div", { key: '5b7d8908caa50382bbb36b2181a1d01cf8c51506', class: containerClassname }, this.show_buttons && !this.disabled && !this.readonly && (h("at-button", { key: '1be50a6c07dac4539f0a1ad6b2ad0068e4548583', class: "border-input rounded-l-md rounded-r-none border-r border-solid", type: "secondaryText", onClick: this.handleDecrease, onKeyDown: (event) => this.handleStepKeyDown(event, this.handleDecrease), disabled: this.value <= this.min, "aria-label": "Subtract", "data-name": "input-subtract" }, h("at-icon", { key: '77d005d5fe66e88c70ea54695e4d09e616d11537', slot: "icon", name: "subtract" }))), h("input", { key: '2ac175ef0755878811c54644c85ccc0112531e83', id: this.inputId, "aria-label": this.aria_label ?? undefined, readonly: this.readonly ? true : undefined, onPointerDown: this.readonly ? markPointerFocus : undefined, disabled: this.disabled ? true : undefined, required: this.required, type: "number", min: this.min, max: this.max, step: this.step, placeholder: `${this.placeholder}`, onKeyDown: this.handleKeyDown, onPaste: this.handlePaste, onInput: (event) => this.handleInput(event), onChange: (event) => this.handleChange(event), value: this.value === null ||
+        return (h(Host, { key: 'e291fef975c830b58f837a376b3dbaa092ccaa9c', class: "w-full" }, h("div", { key: '073c550538121ee263e5de5adf794889ab46b804', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: '78027f7f610f4fe87a48b5c784d5a58fa984665a', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: 'cb8823246d17fbc2e4aeaf426174e5c0f0b5303d', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: 'c43a7c5e590e9400a46d1772c9f3457994577abf', class: "text-muted inline-block text-xs leading-tight", "data-name": "input-hint" }, this.hint_text))), h("div", { key: '56e9699709ccd8795af355369d2d189301c2a0d1', class: containerClassname }, this.show_buttons && !this.disabled && !this.readonly && (h("at-button", { key: 'ca6dac7ea8663be3c329c82606cfb50794f34232', class: "border-input rounded-l-md rounded-r-none border-r border-solid", type: "secondaryText", onClick: this.handleDecrease, onKeyDown: (event) => this.handleStepKeyDown(event, this.handleDecrease), disabled: this.value <= this.min, "aria-label": "Subtract", "data-name": "input-subtract" }, h("at-icon", { key: 'f9a3f29b51a1a96a97dc478935515f265e625ee2', slot: "icon", name: "subtract" }))), h("input", { key: 'df9fadc30c63f4281d8bc1760ed075fefd9ecd69', id: this.inputId, "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label || this.label
+                ? undefined
+                : this.slottedLabelId, readonly: this.readonly ? true : undefined, onPointerDown: this.readonly ? markPointerFocus : undefined, disabled: this.disabled ? true : undefined, required: this.required, type: "number", min: this.min, max: this.max, step: this.step, placeholder: `${this.placeholder}`, onKeyDown: this.handleKeyDown, onPaste: this.handlePaste, onInput: (event) => this.handleInput(event), onChange: (event) => this.handleChange(event), value: this.value === null ||
                 this.value === undefined ||
                 !isFinite(Number(this.value))
                 ? ''
-                : this.value, ref: (el) => (this.inputEl = el), class: classname, "data-name": "input" }), this.show_buttons && !this.disabled && !this.readonly && (h("at-button", { key: '1b578e8000cf576eef147cf4d67f3039eeefd5df', class: "border-input rounded-l-none rounded-r-md border-l border-solid", type: "secondaryText", onClick: this.handleIncrease, onKeyDown: (event) => this.handleStepKeyDown(event, this.handleIncrease), disabled: this.value >= this.max, "aria-label": "Add", "data-name": "input-add" }, h("at-icon", { key: 'e5e7b40d7f38840f20c869f28ddeee2a09c7b6f5', slot: "icon", name: "add" })))), this.error_text && this.invalid && (h("span", { key: '996193c8c74a13c33dce29f669531b51e5ef7c25', class: "text-error text-xs leading-tight", "data-name": "input-error" }, this.error_text))));
+                : this.value, ref: (el) => (this.inputEl = el), class: classname, "data-name": "input" }), this.show_buttons && !this.disabled && !this.readonly && (h("at-button", { key: 'c69e23c3a9e1f1c8f30d8112c50fd901858acc1f', class: "border-input rounded-l-none rounded-r-md border-l border-solid", type: "secondaryText", onClick: this.handleIncrease, onKeyDown: (event) => this.handleStepKeyDown(event, this.handleIncrease), disabled: this.value >= this.max, "aria-label": "Add", "data-name": "input-add" }, h("at-icon", { key: '121269cf2df2fd58de48aae0b2f0b11affbf6e57', slot: "icon", name: "add" })))), this.error_text && this.invalid && (h("span", { key: 'b37b97bfe885d55ef4da45c580ef587420aeb287', class: "text-error text-xs leading-tight", "data-name": "input-error" }, this.error_text))));
     }
 };
 AtInputNumericComponent.style = atInputNumericCss();

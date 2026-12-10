@@ -75,6 +75,8 @@ export declare class AtInputComponent {
      */
     atuiChange: EventEmitter<string | number>;
     private inputId;
+    private slottedLabelId?;
+    componentWillRender(): void;
     handleChange(event: Event): void;
     private get hasDecimalLimit();
     private isNumericText;

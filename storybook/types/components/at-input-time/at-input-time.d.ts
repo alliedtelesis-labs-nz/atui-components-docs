@@ -46,6 +46,8 @@ export declare class AtInputTime {
     /** Emits when value changes (normalized string or null) */
     atuiChange: EventEmitter<string | null>;
     private inputId;
+    private slottedLabelId?;
+    componentWillRender(): void;
     private normalizeTimeString;
     componentWillLoad(): Promise<void>;
     private get isOutOfRange();

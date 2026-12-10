@@ -1,5 +1,6 @@
 import { h, Host, } from "@stencil/core";
 import { classlist } from "../../utils/classlist";
+import { slottedLabelId } from "../../utils/slotted-label-id";
 const layoutVariantsConfig = {
     variants: {
         layout: {
@@ -115,6 +116,11 @@ export class AtCheckboxGroup {
         if (this.hasLoaded)
             this.observeSlottedCheckboxes();
     }
+    checkboxGroupId = `checkbox-group-${Math.random().toString(36).substring(2, 11)}`;
+    slottedLabelId;
+    componentWillRender() {
+        this.slottedLabelId = slottedLabelId(this.el, `${this.checkboxGroupId}-slotted-label`);
+    }
     componentDidLoad() {
         this.hasLoaded = true;
         this.observeSlottedCheckboxes();
@@ -171,7 +177,7 @@ export class AtCheckboxGroup {
         const classname = getLayoutClassname({
             layout: this.layout,
         });
-        return (h(Host, { key: 'c218699b456287e4f839a0ab6bbe2293a9a1c239', role: "group", "aria-label": this.label, "aria-description": this.info_text, class: "flex w-full flex-col" }, h("div", { key: '36a44bd68a16c27e11a052306333fb60ddd5ad3a', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: '8951e26ceb3d613e5c067bce94c933712b9a974f', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: 'd268a214cde849259c1c5febb72c01828270d7f5', label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (h("span", { key: 'ef4c9d6e92a65f8486cf00abb467d1975c170f79', class: "text-muted inline-block text-xs leading-tight", "data-name": "checkbox-group-hint" }, this.hint_text))), h("div", { key: 'd2e02d9136b8b3506ce2c4c1f3fea8b2a98b9342', class: classname, "data-name": "checkbox-group-options" }, h("slot", { key: '51322a063fe77780557614437c72e3152a3b4f68' }), this.options && this.renderOptions()), this.error_text && this.invalid && (h("span", { key: '4a4128371ea62d72e1ca58fd103a479793c924e2', class: "text-error text-xs leading-tight", "data-name": "checkbox-group-error-text" }, this.error_text))));
+        return (h(Host, { key: '31ccc880f53c2ff8442532b4a8ec8d4b816d31ab', role: "group", "aria-label": this.label, "aria-labelledby": this.label ? undefined : this.slottedLabelId, "aria-description": this.info_text, class: "flex w-full flex-col" }, h("div", { key: '0143b626465ae85957e0716b37fe14706379e7ef', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: '21ebf90cb1d58e9300970263e1311cd459e7a43d', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: '250144bc72da862b92dc2cacd1c28be65378fcbc', label: this.label, required: this.required, info_text: this.info_text })), this.hint_text && (h("span", { key: 'aa5f61e498327cf5076f50b1486a1b326edcb674', class: "text-muted inline-block text-xs leading-tight", "data-name": "checkbox-group-hint" }, this.hint_text))), h("div", { key: '4ea1ac0dea238c7a90fe263b6ef00c1819790b9a', class: classname, "data-name": "checkbox-group-options" }, h("slot", { key: '48fd5cfb085dbc86f2a3ba96353484876f8b65e2' }), this.options && this.renderOptions()), this.error_text && this.invalid && (h("span", { key: 'd916534decd97f9612d1bf5947e2371681185cc1', class: "text-error text-xs leading-tight", "data-name": "checkbox-group-error-text" }, this.error_text))));
     }
     static get is() { return "at-checkbox-group"; }
     static get properties() {

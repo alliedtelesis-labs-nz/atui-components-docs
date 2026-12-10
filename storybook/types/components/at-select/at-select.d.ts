@@ -110,6 +110,8 @@ export declare class AtSelectComponent {
     el: HTMLElement;
     private menuId;
     private inputId;
+    private slottedLabelId?;
+    componentWillRender(): void;
     private menuRef;
     private optionEls;
     private searchInputEl;

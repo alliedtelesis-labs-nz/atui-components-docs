@@ -93,6 +93,8 @@ export declare class AtMultiSelectComponent {
     el: HTMLElement;
     private menuId;
     private inputId;
+    private slottedLabelId?;
+    componentWillRender(): void;
     private menuRef;
     private optionEls;
     private searchInputEl;
@@ -137,6 +139,7 @@ export declare class AtMultiSelectComponent {
     get hasSearchField(): boolean;
     get hasAnyOptions(): boolean;
     render(): any;
+    private comboboxLabelledBy;
     renderLabel(): any;
     renderInput(): any;
     private renderChipSelection;

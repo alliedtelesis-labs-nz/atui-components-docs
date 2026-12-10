@@ -2,6 +2,7 @@ import { h, Host, } from "@stencil/core";
 import { fetchTranslations } from "../../utils/translation";
 import { classlist } from "../../utils/classlist";
 import { READONLY_FOCUS_CLASSES, markPointerFocus, } from "../../utils/readonly-focus";
+import { slottedLabelId } from "../../utils/slotted-label-id";
 import { handleArrowNavigation, handleHomeEndNavigation, } from "../../utils/keyboard-navigation";
 const inputVariantsConfig = {
     variants: {
@@ -122,6 +123,10 @@ export class AtMultiSelectComponent {
     el;
     menuId = `dropdown-${Math.random().toString(36).substring(2, 11)}`;
     inputId = `${this.menuId}-input`;
+    slottedLabelId;
+    componentWillRender() {
+        this.slottedLabelId = slottedLabelId(this.el, `${this.inputId}-slotted-label`);
+    }
     menuRef;
     optionEls = [];
     searchInputEl;
@@ -399,16 +404,23 @@ export class AtMultiSelectComponent {
         return result;
     }
     render() {
-        return (h(Host, { key: 'cf65e0daf9ecde9c75c75f59bd4e4a6804bac799', class: "group/select", onFocusout: async (event) => {
+        return (h(Host, { key: '349f41dd4c1e380a877f4aa296249062b6bb1ff2', class: "group/select", onFocusout: async (event) => {
                 const relatedTarget = event.relatedTarget;
                 if (!relatedTarget || !this.el.contains(relatedTarget)) {
                     setTimeout(async () => {
                         await this.menuRef?.closeMenu();
                     }, 100);
                 }
-            } }, this.renderLabel(), h("at-menu", { key: '7d7376555f6cdc67ec45ca12525d048b0ced8cb2', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
+            } }, this.renderLabel(), h("at-menu", { key: 'bc465f7c3a5a578dc12073576d5fb5f5d69884d6', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
             ? this.renderOptions()
-            : null), h("div", { key: '96251c84467d10407dbae2d94fbbd8ef14adf051' }, this.error_text && this.invalid && (h("span", { key: '99678561c817778ab20bbd0328e37cd5c1f9f4fb', class: "text-error text-xs leading-tight", "data-name": "multi-select-error" }, this.error_text)))));
+            : null), h("div", { key: '3044d235138a57a4d0b085a380f1d8b4b1ec8f1e' }, this.error_text && this.invalid && (h("span", { key: '3ccff1055d224d1217a9da0766ad768e23153c6b', class: "text-error text-xs leading-tight", "data-name": "multi-select-error" }, this.error_text)))));
+    }
+    comboboxLabelledBy() {
+        if (!this.label)
+            return this.slottedLabelId;
+        return this.selection_display === 'count'
+            ? undefined
+            : `${this.menuId}-label`;
     }
     renderLabel() {
         if (this.selection_display === 'count') {
@@ -424,9 +436,7 @@ export class AtMultiSelectComponent {
             readonly: this.readonly,
             typeahead: this.typeahead,
         });
-        return (h("div", { id: this.inputId, class: classname, slot: "menu-trigger", "data-name": "multi-select-input-container", tabindex: 0, onPointerDown: this.readonly ? markPointerFocus : undefined, role: "combobox", "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": this.menuId, "aria-label": this.selection_display === 'count' ? this.label : undefined, "aria-labelledby": this.label && this.selection_display !== 'count'
-                ? `${this.menuId}-label`
-                : undefined }, this.selection_display === 'count'
+        return (h("div", { id: this.inputId, class: classname, slot: "menu-trigger", "data-name": "multi-select-input-container", tabindex: 0, onPointerDown: this.readonly ? markPointerFocus : undefined, role: "combobox", "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": this.menuId, "aria-label": this.selection_display === 'count' ? this.label : undefined, "aria-labelledby": this.comboboxLabelledBy() }, this.selection_display === 'count'
             ? this.renderCountSelection()
             : this.renderChipSelection(), !this.readonly && !this.disabled && (h("div", { class: "user-select-none pointer-events-none absolute right-4 flex items-center bg-transparent p-4", "data-name": "expand-button", role: "presentation", tabindex: -1 }, h("at-icon", { class: "fill-foreground", name: this.isOpen ? 'caret_up' : 'caret_down' })))));
     }

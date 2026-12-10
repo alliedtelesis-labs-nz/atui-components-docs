@@ -77,6 +77,8 @@ export declare class AtPromptInputComponent {
      * @slot label - Custom label content (alternative to using the label prop)
      */
     private inputId;
+    private slottedLabelId?;
+    componentWillRender(): void;
     componentWillLoad(): Promise<void>;
     private focusInput;
     handleInput(event: Event): void;

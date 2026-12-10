@@ -101,6 +101,8 @@ export declare class AtInputRangeComponent {
     el: HTMLElement;
     private sliderContainerRef;
     private sliderId;
+    private slottedLabelId?;
+    componentWillRender(): void;
     onChange(inputVal: number): void;
     render(): any;
 }

@@ -1,5 +1,6 @@
 import { h, Host, } from "@stencil/core";
 import { effectiveDecimalPlaces, roundToDecimalPlaces, } from "../../utils/decimal-places.util";
+import { slottedLabelId } from "../../utils/slotted-label-id";
 /**
  * @category Form Controls
  * @description A range input component for selecting a value within a specified range.
@@ -106,6 +107,10 @@ export class AtInputRangeComponent {
     el;
     sliderContainerRef;
     sliderId = `slider-${Math.random().toString(36).substring(2, 11)}`;
+    slottedLabelId;
+    componentWillRender() {
+        this.slottedLabelId = slottedLabelId(this.el, `${this.sliderId}-slotted-label`);
+    }
     onChange(inputVal) {
         const clamped = Math.max(this.min, Math.min(this.max, inputVal)); // Clamp value
         const newValue = roundToDecimalPlaces(clamped, effectiveDecimalPlaces(this.decimal_places, this.step));
@@ -113,7 +118,7 @@ export class AtInputRangeComponent {
         this.atuiChange.emit(this.value);
     }
     render() {
-        return (h(Host, { key: 'df1db2691d9c64dd8fc79658592bb49ddeac11f0' }, h("div", { key: 'c7bea2718e9a483d988357fc7ca6c0d15eb47cba', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: '65e8b5586c0203bf17be8a0c16a834e97a14fcfc', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: '772a893df374221b827619d2b1213cd62867f6a2', label: this.label, for: this.sliderId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: '3135d7f48aca0cb996c1398ff9cf32533fcfc103', class: "text-muted inline-block text-xs leading-tight", "data-name": "slider-hint" }, this.hint_text)), this.error_text && this.invalid && (h("span", { key: '8b8786e39773b583a280fbf01b0ea588d9d1a460', class: "text-error text-xs leading-tight", "data-name": "slider-error" }, this.error_text)), this.warning_text && !this.invalid && (h("span", { key: 'b8cc79a6c4ab9bc26825ec308ed7bbf7ab5feafe', class: "text-warning-foreground text-xs font-normal", "data-name": "slider-warning" }, this.warning_text))), h("div", { key: '011bfcf00c57c72e3d413aa4b5780c20139faf56', class: `mt-4 flex items-start gap-8 ${this.label_position == 'before' ? 'flex-row-reverse' : 'flex-row'}` }, h("div", { key: '2df4ded7acea56be0d1f82408ab40b75c829c31d', class: "flex flex-grow flex-col" }, h("div", { key: 'd0d5f1c325a21ceef91ca942820fc3b7af501dec', class: "flex flex-grow" }, h("div", { key: '115c96c1c03ebb2c1b5c675a42fdd53b273d6444', class: "range-slider", style: {
+        return (h(Host, { key: 'e6feac572c1ff377b32073d33556638bb0bdd909' }, h("div", { key: 'fabe3e197adcb39c0f5de07d33527e9c726eb43a', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: '18f381752f3d0de1984b3dd5150df9ca05cb9530', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: '7c992bafce98e0802cfbac5c42b097bf819b64d2', label: this.label, for: this.sliderId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: 'cac908e062a2671b1f6a06e930c595a3478e3329', class: "text-muted inline-block text-xs leading-tight", "data-name": "slider-hint" }, this.hint_text)), this.error_text && this.invalid && (h("span", { key: '0e3af81589c3caef5238d2e756f4d4943a6c21ae', class: "text-error text-xs leading-tight", "data-name": "slider-error" }, this.error_text)), this.warning_text && !this.invalid && (h("span", { key: 'e040f2dfc1bdda56a659220f4d570ed85d05c9ae', class: "text-warning-foreground text-xs font-normal", "data-name": "slider-warning" }, this.warning_text))), h("div", { key: 'fee6f9c8582425955a7dd2d418da46f951c5c02b', class: `mt-4 flex items-start gap-8 ${this.label_position == 'before' ? 'flex-row-reverse' : 'flex-row'}` }, h("div", { key: 'e25fe94baaa852fe8463864934ecc7351b31466f', class: "flex flex-grow flex-col" }, h("div", { key: '3806a23e3127ae84ea6859e9248daf7be9405eda', class: "flex flex-grow" }, h("div", { key: '32460879cc52742f677b83fd03530f048693b42d', class: "range-slider", style: {
                 '--min': `${this.min}`,
                 '--max': `${this.max}`,
                 '--step': `${this.step}`,
@@ -123,7 +128,9 @@ export class AtInputRangeComponent {
                 ...(this.show_ticks
                     ? {}
                     : { '--ticks-height': '0px' }),
-            }, ref: (el) => (this.sliderContainerRef = el) }, h("input", { key: '1adff43421b11e215f4b680c20bf7c5f358ab88f', type: "range", "aria-label": this.aria_label ?? undefined, min: this.min, max: this.max, step: this.step, disabled: this.disabled || this.readonly
+            }, ref: (el) => (this.sliderContainerRef = el) }, h("input", { key: '6fc5ab898c02f4d49142ddbe3d79734cd2aaee98', type: "range", "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label || this.label
+                ? undefined
+                : this.slottedLabelId, min: this.min, max: this.max, step: this.step, disabled: this.disabled || this.readonly
                 ? true
                 : undefined, id: this.sliderId, value: this.value, class: "custom-slider", "data-name": "slider-range-input", onInput: (event) => {
                 const sliderValue = event.target.value;
@@ -132,7 +139,7 @@ export class AtInputRangeComponent {
                 this.onChange(newValue);
                 this.sliderContainerRef.style.setProperty('--value', String(this.value));
                 this.sliderContainerRef.style.setProperty('--text-value', JSON.stringify(this.value));
-            } }), this.show_value && (h("output", { key: '244cc1ef01d398edc71e47613145d28f6fa9bc5a', class: "text-sm" }, this.value)), h("div", { key: '7d0ba056b2ee4284d803fd156fa4a28ca03eab29', class: "range-slider__progress" })))), this.show_input && (h("div", { key: 'd6530b31d07576809b702273e5b2c8f459bb2b47', class: "relative flex w-80 flex-row items-center gap-8" }, h("at-input-numeric", { key: '17520adf4a0441cc6c75862c3108c3ba7b39396b', readonly: this.readonly, disabled: this.disabled, invalid: this.invalid, min: this.min, max: this.max, step: this.step, decimal_places: this.decimal_places, value: this.value, show_buttons: false, "data-name": "slider-text-input", onAtuiChange: (event) => this.onChange(event.detail) }), this.suffix && (h("span", { key: 'c12a7b10bede740c75a6ea3847460e2bfc167a8c', "data-name": "slider-suffix", class: "text-muted absolute top-1/2 right-[36px] -translate-y-1/2" }, this.suffix)))))));
+            } }), this.show_value && (h("output", { key: '9ef7e009125cd691ca675be9d235b72faf8e2518', class: "text-sm" }, this.value)), h("div", { key: '5130c8f3775b2e257a7bc985b6af87e9da328370', class: "range-slider__progress" })))), this.show_input && (h("div", { key: '97c07551954918afa106f7ead8f0fe4ccc5739a4', class: "relative flex w-80 flex-row items-center gap-8" }, h("at-input-numeric", { key: '82f9aaa830699d668a16e2127d64cce8f37a57d1', readonly: this.readonly, disabled: this.disabled, invalid: this.invalid, min: this.min, max: this.max, step: this.step, decimal_places: this.decimal_places, value: this.value, show_buttons: false, "data-name": "slider-text-input", onAtuiChange: (event) => this.onChange(event.detail) }), this.suffix && (h("span", { key: '0fea73b3ca76961ec8b7cdfe9248fe4561b769a4', "data-name": "slider-suffix", class: "text-muted absolute top-1/2 right-[36px] -translate-y-1/2" }, this.suffix)))))));
     }
     static get is() { return "at-input-range"; }
     static get originalStyleUrls() {

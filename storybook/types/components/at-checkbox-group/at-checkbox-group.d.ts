@@ -71,6 +71,9 @@ export declare class AtCheckboxGroup {
     private hasLoaded;
     private slottedCheckboxObserver;
     connectedCallback(): void;
+    private checkboxGroupId;
+    private slottedLabelId?;
+    componentWillRender(): void;
     componentDidLoad(): void;
     disconnectedCallback(): void;
     onSlottedCheckboxChange(event: CustomEvent<boolean>): void;

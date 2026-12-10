@@ -77,6 +77,8 @@ export declare class AtInputNumericComponent {
      */
     atuiChange: EventEmitter<string | number>;
     private inputId;
+    private slottedLabelId?;
+    componentWillRender(): void;
     handleChange(event: Event): void;
     handleInput(event: Event): void;
     private get allowedCharacters();

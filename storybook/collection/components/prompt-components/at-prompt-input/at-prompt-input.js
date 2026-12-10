@@ -1,6 +1,7 @@
 import { h, Host, } from "@stencil/core";
 import { fetchTranslations } from "../../../utils/translation";
 import { classlist } from "../../../utils/classlist";
+import { slottedLabelId } from "../../../utils/slotted-label-id";
 const promptInputContainerVariants = classlist('relative flex flex-col items-end gap-2 rounded-lg border border-solid p-8 transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out', {
     variants: {
         invalid: {
@@ -117,6 +118,10 @@ export class AtPromptInputComponent {
      * @slot label - Custom label content (alternative to using the label prop)
      */
     inputId = `prompt-input-${Math.random().toString(36).substring(2, 11)}`;
+    slottedLabelId;
+    componentWillRender() {
+        this.slottedLabelId = slottedLabelId(this.el, `${this.inputId}-slotted-label`);
+    }
     async componentWillLoad() {
         this.translations = await fetchTranslations(this.el);
     }
@@ -183,14 +188,18 @@ export class AtPromptInputComponent {
             invalid: this.invalid,
             disabled: this.disabled,
         });
-        return (h(Host, { key: '5bfa387f7b64c205b049024ef40e37d5ce588cd9', id: this.inputId + '-container', class: "w-full px-16" }, h("div", { key: '35b366f0f27da32b2908d55fb1641d6fbcae1cc7', class: "flex flex-col empty:hidden" }, h("slot", { key: '6d27fc37aa0f548df3d71462e09f2254e34977d5', name: "label" }), (this.label || this.info_text) && (h("at-form-label", { key: '130b1a9f7196ef015f94f7082ebfd9eab2dadd47', label: this.label, for: this.inputId, info_text: this.info_text, "data-name": "prompt-input-label" })), this.hint_text && (h("span", { key: '88c9937ba83e5fc8a0ea689ea301528d48fb6dd9', class: "text-muted mb-8 inline-block text-xs leading-tight", "data-name": "prompt-input-hint" }, this.hint_text))), h("div", { key: '194cd2448172031491cd1688f0ba188ace4621ac', class: containerClass }, h("textarea", { key: 'c1b4fe0c189c4456ead4cb24086a2d9ddbf08a44', class: inputClass, disabled: this.disabled, id: this.inputId, "aria-label": this.aria_label ??
-                (this.label ? undefined : this.placeholder), placeholder: this.placeholder, onInput: (event) => this.handleInput(event), onKeyDown: (event) => this.handleKeyDown(event), value: this.value, ref: (el) => (this.textareaEl = el), style: {
+        return (h(Host, { key: '2a8c0c5e977fd99216c1910a2f301db17fa5509a', id: this.inputId + '-container', class: "w-full px-16" }, h("div", { key: 'e581370445936641abaa9d9b4e752f5ca3a19173', class: "flex flex-col empty:hidden" }, h("slot", { key: '8b31477eb7dec41e9a974be86f051a9e58af22a9', name: "label" }), (this.label || this.info_text) && (h("at-form-label", { key: '332825ce9139d40e476a855d74bdddf2d3a128ba', label: this.label, for: this.inputId, info_text: this.info_text, "data-name": "prompt-input-label" })), this.hint_text && (h("span", { key: '3f89068e1ab5a6230a75b907204a948ab5280f7f', class: "text-muted mb-8 inline-block text-xs leading-tight", "data-name": "prompt-input-hint" }, this.hint_text))), h("div", { key: '7b40f93d5fb2acafdbfcf6e64c2868ed025a7ae1', class: containerClass }, h("textarea", { key: 'a5026f918783548f842e06e08047fd6a5132a424', class: inputClass, disabled: this.disabled, id: this.inputId, "aria-label": this.aria_label ??
+                (this.label || this.slottedLabelId
+                    ? undefined
+                    : this.placeholder), "aria-labelledby": this.aria_label || this.label
+                ? undefined
+                : this.slottedLabelId, placeholder: this.placeholder, onInput: (event) => this.handleInput(event), onKeyDown: (event) => this.handleKeyDown(event), value: this.value, ref: (el) => (this.textareaEl = el), style: {
                 minHeight: '44px',
                 maxHeight: this.max_height + 'px',
                 overflow: 'auto',
-            }, "data-name": "prompt-input" }), h("div", { key: '27ed88cee9328ca0b98d1ac482f2e17dc1f1f4df', class: "flex w-full items-center justify-between gap-1" }, h("div", { key: '7796f96cc40ef05158dca4bd72a4b94d3a4f3301', class: "flex items-center gap-4" }, h("slot", { key: '79545757ea0493b49f84ac24fc3bd2e4491d8123', name: "actions-left" })), h("div", { key: '046eefc19f45a223f760df0eab4eb03478aafbc2', class: "flex items-center gap-4 self-end" }, h("slot", { key: '837029633a02d0ce86c8668b513104fedef95d34', name: "actions-right" }), h("at-button", { key: 'c9dcdaf28870b91aff6cb522d961e1bd8e02d0cb', class: "rounded-lg", size: "sm", type: "primary", disabled: !canSend, "aria-label": this.in_progress
+            }, "data-name": "prompt-input" }), h("div", { key: 'b2e38423ad54215c36aa221dab4c5946e2b252ef', class: "flex w-full items-center justify-between gap-1" }, h("div", { key: 'a9a23f4d12b45980105e1a8228e7f55c9dedfc4d', class: "flex items-center gap-4" }, h("slot", { key: '5a225f4d75b7fc09a0fd06c704f3702b75ded72c', name: "actions-left" })), h("div", { key: '9a8b06b120ddcb59b6606d1fe969e1cfaa8a7079', class: "flex items-center gap-4 self-end" }, h("slot", { key: 'ce3bcbc1fed7ceff2fc4425df0dd652f42519ca9', name: "actions-right" }), h("at-button", { key: '57a6a526354717d6dfaa1270e9aa237f50ffc47b', class: "rounded-lg", size: "sm", type: "primary", disabled: !canSend, "aria-label": this.in_progress
                 ? this.translations.ATUI.PROMPT.STOP
-                : this.translations.ATUI.PROMPT.SEND, onAtuiClick: () => this.sendMessage(), "data-name": "prompt-send-button" }, h("at-icon", { key: 'b421ebaf0256767c459ec37e36dc1065a979638d', slot: "icon", name: this.in_progress ? 'stop' : 'send' }))))), h("slot", { key: 'b6747bd8e28f96bb7296f61a9b2ffccb1bfac6cd', name: "footer" }), this.invalid && (h("span", { key: 'cd6d09cae28bf9a14394463385b190c960e59a2e', class: "text-error text-xs leading-tight", "data-name": "error-text" }, this.error_text
+                : this.translations.ATUI.PROMPT.SEND, onAtuiClick: () => this.sendMessage(), "data-name": "prompt-send-button" }, h("at-icon", { key: '5b9988130888cabb7e6208cbc4b68303bbfe5353', slot: "icon", name: this.in_progress ? 'stop' : 'send' }))))), h("slot", { key: '78b2b3ccfdc1770b23e11054200170441e290e55', name: "footer" }), this.invalid && (h("span", { key: 'c183513e4c77b89df0a065d5a8d9b43cae0efb36', class: "text-error text-xs leading-tight", "data-name": "error-text" }, this.error_text
             ? this.error_text
             : this.translations.ATUI.PROMPT.ERROR_MESSAGE))));
     }

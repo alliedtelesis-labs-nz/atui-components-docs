@@ -69,6 +69,8 @@ export declare class AtTextareaComponent {
      */
     atuiChange: EventEmitter<string>;
     private textareaId;
+    private slottedLabelId?;
+    componentWillRender(): void;
     handleChange(event: Event): void;
     render(): any;
 }
