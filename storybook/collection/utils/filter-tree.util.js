@@ -13,6 +13,9 @@ export function flattenFilterConditions(node) {
 export function countFilterConditions(node) {
     return flattenFilterConditions(node).length;
 }
+export function hasAppliedCondition(node) {
+    return flattenFilterConditions(node).some((condition) => !!condition.id && !!condition.value);
+}
 /** Checks if every condition in the tree has both an `id` and a `value` set. */
 export function everyConditionValid(node) {
     if (!isFilterGroup(node)) {

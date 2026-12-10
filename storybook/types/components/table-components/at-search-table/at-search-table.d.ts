@@ -187,6 +187,11 @@ export declare class AtSearchTable {
      */
     no_data_message?: string;
     /**
+     * Set when the host filters `table_data` itself, so an empty table shows the
+     * no-results state rather than the first-use no-data state.
+     */
+    is_filtered: boolean;
+    /**
      * Event emitted when search params change in server-side mode.
      * Contains filters, search text, pagination info
      */
@@ -270,7 +275,7 @@ export declare class AtSearchTable {
      * `componentDidRender` by a cycle.
      */
     get emptyState(): AtITableEmptyState;
-    get hasActiveSearch(): boolean;
+    get isFilteredView(): boolean;
     /**
      * A consumer-supplied `search_info_tooltip` always wins. Otherwise the tooltip is
      * derived from visible columns flagged `excludeFromGlobalSearch`, so the info icon

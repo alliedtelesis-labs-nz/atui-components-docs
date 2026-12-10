@@ -1,7 +1,7 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BwlZezBZ.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 import { s as slottedLabelId } from './slotted-label-id-yAuyDwgx.js';
-import { f as fetchTranslations } from './translation-VfNRVDC5.js';
+import { f as fetchTranslations } from './translation-D3OPjq-F.js';
 
 const variantsConfig = {
     variants: {

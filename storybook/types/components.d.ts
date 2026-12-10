@@ -2693,6 +2693,11 @@ export namespace Components {
          */
         "has_updates"?: boolean;
         /**
+          * Set when the host filters `table_data` itself, so an empty table shows the no-results state rather than the first-use no-data state.
+          * @default false
+         */
+        "is_filtered": boolean;
+        /**
           * If true, displays a loading placeholder and hides table content. Used for server-side data fetching to indicate loading state.
           * @default false
          */
@@ -8882,6 +8887,11 @@ declare namespace LocalJSX {
          */
         "has_updates"?: boolean;
         /**
+          * Set when the host filters `table_data` itself, so an empty table shows the no-results state rather than the first-use no-data state.
+          * @default false
+         */
+        "is_filtered"?: boolean;
+        /**
           * If true, displays a loading placeholder and hides table content. Used for server-side data fetching to indicate loading state.
           * @default false
          */
@@ -10801,6 +10811,7 @@ declare namespace LocalJSX {
         "server_side_mode": boolean;
         "is_loading": boolean;
         "no_data_message": string;
+        "is_filtered": boolean;
     }
     interface AtSelectAttributes {
         "value": string;

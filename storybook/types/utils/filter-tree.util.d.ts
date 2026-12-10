@@ -5,6 +5,7 @@ export declare function isFilterGroup(node: AtIFilter | AtIFilterGroup): node is
 export declare function flattenFilterConditions(node: AtIFilter | AtIFilterGroup): AtIFilter[];
 /** Counts how many conditions exist anywhere in the tree. */
 export declare function countFilterConditions(node: AtIFilter | AtIFilterGroup): number;
+export declare function hasAppliedCondition(node: AtIFilter | AtIFilterGroup): boolean;
 /** Checks if every condition in the tree has both an `id` and a `value` set. */
 export declare function everyConditionValid(node: AtIFilter | AtIFilterGroup): boolean;
 /**
