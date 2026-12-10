@@ -11,7 +11,7 @@
         "DISABLED": "Disabled",
         "SEARCH": "Search",
         "NO_ITEMS_FOUND": "No Items Found",
-        "NO_RESULTS_FOUND": "No Results Found",
+        "NO_RESULTS_FOUND": "No results found",
         "NO_PERMISSION_EDIT_SETTING": "You must be an administrator to change the settings",
         "TABLE": {
             "LOADING_DATA": "Loading data...",
