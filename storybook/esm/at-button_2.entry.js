@@ -1,7 +1,7 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-Qjyykuf9.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-R_CrFXvz.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 
-const atButtonCss = () => `at-button:not(:has([data-name=button-label])):not(:has(span:not([data-name]):not([slot]))):has([slot=icon]){padding-inline:0;aspect-ratio:1}`;
+const atButtonCss = () => `at-button.px-button-sm:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon]){padding-inline-start:var(--token-button-px-icon-sm)}at-button.px-button-sm:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon_after]){padding-inline-end:var(--token-button-px-icon-sm)}at-button.px-button-md:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon]){padding-inline-start:var(--token-button-px-icon-md)}at-button.px-button-md:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon_after]){padding-inline-end:var(--token-button-px-icon-md)}at-button.px-button-lg:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon]){padding-inline-start:var(--token-button-px-icon-lg)}at-button.px-button-lg:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon_after]){padding-inline-end:var(--token-button-px-icon-lg)}at-button:not(:has([data-name=button-label])):not(:has(span:not([data-name]):not([slot]))):has([slot=icon]){padding-inline:0;aspect-ratio:1}`;
 
 const buttonVariantsConfig = {
     variants: {

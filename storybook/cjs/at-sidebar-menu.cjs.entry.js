@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-a_eNcEa8.js');
+var index = require('./index-CiVhNF3R.js');
 
 const atSidebarMenuCss = () => `.sc-at-sidebar-menu-h{display:flex;min-width:0;flex:1;flex-direction:column}`;
 

@@ -14,9 +14,13 @@ const variantsConfig = {
             true: '!text-disabled pointer-events-none',
             false: null,
         },
+        iconOnly: {
+            true: 'aspect-square justify-center px-0',
+            false: 'px-12',
+        },
     },
 };
-const getButtonClasses = classlist('focus-visible:border-active-accent focus-visible:ring-active-glow cursor-pointer relative flex items-center gap-4 rounded-input border border-solid border-transparent px-12 py-[4px] leading-none font-normal transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out outline-none focus-visible:z-20 focus-visible:ring focus-visible:ring-offset-0', variantsConfig);
+const getButtonClasses = classlist('focus-visible:border-active-accent focus-visible:ring-active-glow cursor-pointer relative flex items-center gap-4 rounded-input border border-solid border-transparent py-[4px] leading-none font-normal transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out outline-none focus-visible:z-20 focus-visible:ring focus-visible:ring-offset-0', variantsConfig);
 /**
  * @category Form Controls
  * @description A button group option component for the button group.
@@ -82,13 +86,14 @@ export class AtButtonGroupOption {
         return !!iconEl;
     }
     render() {
+        const hasIcon = this.hasIcon();
         const classname = getButtonClasses({
             active: this.is_active,
             disabled: this.disabled,
             hostDisabled: this.host_disabled,
+            iconOnly: hasIcon && !this.label,
         });
-        const hasIcon = this.hasIcon();
-        return (h(Host, { key: 'a6afe84a2aa8fb5b1b2167785cc479b4d1ce0459', class: classname, role: this.inMultipleGroup ? 'checkbox' : 'radio', tabindex: 0, "aria-checked": this.is_active ? 'true' : 'false', "aria-disabled": this.disabled || this.host_disabled ? 'true' : undefined, onClick: (event) => this.handleClick(event), onKeyDown: (event) => this.handleKeydown(event), "data-name": "button-group-option" }, h("slot", { key: '95a3c7ec10dae27e755210268a8c593647afa3c2', name: "icon", "data-name": "button-group-option-icon" }), h("slot", { key: '8c682dbd5c430e3843abd967874574e5b7823225' }), this.label ? this.label : hasIcon ? '' : this.value, h("slot", { key: '14edb0e6b7a239746da87e15709145e2286d78fa', name: "after" })));
+        return (h(Host, { key: '85167904f117e0b1ecc9b89890960bcde068c1c9', class: classname, role: this.inMultipleGroup ? 'checkbox' : 'radio', tabindex: 0, "aria-checked": this.is_active ? 'true' : 'false', "aria-disabled": this.disabled || this.host_disabled ? 'true' : undefined, onClick: (event) => this.handleClick(event), onKeyDown: (event) => this.handleKeydown(event), "data-name": "button-group-option" }, h("slot", { key: 'dedb2fa075e0c5b5c25d2616725064bb9f609714', name: "icon", "data-name": "button-group-option-icon" }), h("slot", { key: '7cec58b8149e5f21b538e91cdf5be8753d21ec14' }), this.label ? this.label : hasIcon ? '' : this.value, h("slot", { key: '94dad2c4205621459dc928bf38af0d5e5bf508f2', name: "after" })));
     }
     static get is() { return "at-button-group-option"; }
     static get properties() {

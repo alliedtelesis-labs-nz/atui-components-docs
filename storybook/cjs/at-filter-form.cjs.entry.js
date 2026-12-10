@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-a_eNcEa8.js');
+var index = require('./index-CiVhNF3R.js');
 var filterTree_util = require('./filter-tree.util-DfYwq3Yg.js');
 var filterLabels_util = require('./filter-labels.util-Ck6_8xod.js');
 var translation = require('./translation-CzIKMmtG.js');

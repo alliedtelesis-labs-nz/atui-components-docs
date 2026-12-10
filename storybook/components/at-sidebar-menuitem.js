@@ -1,1 +1,1 @@
-import{A as o,d as s}from"./p-C80WJXMS.js";const p=o,r=s;export{p as AtSidebarMenuitem,r as defineCustomElement}
+import{A as o,d as s}from"./p-2C3Vcny_.js";const p=o,r=s;export{p as AtSidebarMenuitem,r as defineCustomElement}

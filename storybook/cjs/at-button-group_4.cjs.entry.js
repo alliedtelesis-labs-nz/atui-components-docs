@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-a_eNcEa8.js');
+var index = require('./index-CiVhNF3R.js');
 var slottedLabelId = require('./slotted-label-id-D9J5SVli.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var readonlyFocus = require('./readonly-focus-DsZYE-LK.js');
@@ -212,8 +212,8 @@ const AtButtonGroup = class {
         this.atuiIndexChange.emit(index);
     }
     render() {
-        return (index.h(index.Host, { key: 'f78c0da89db2754f00ecb6d5999abfa316514be1', role: this.multiple ? 'group' : 'radiogroup', "aria-labelledby": this.label ? this.labelId : this.slottedLabelId }, index.h("div", { key: 'e6e24e73caff4dff0a88ca436a07cf50c2d00aca', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: 'b4db145db967251e42e7b6be12730324a67a00b1', name: "label" }), (this.label || this.info_text) && (index.h("at-form-label", { key: '9ffcc2e7bcfa3ba00489e161ca52d9dac477ad49', id: this.labelId, label: this.label, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '29b501b976868e96f3296b8df7599438406cdbae', class: "text-muted inline-block text-xs leading-tight", "data-name": "button-group-hint" }, this.hint_text))), index.h("div", { key: '582eb17c95685dc8214a212a3e435a63c1d2c770', class: "border-input h-input bg-surface-background rounded-input relative w-fit border p-[2px] inset-shadow-xs" }, index.h("ul", { key: '70bd96aea6c06de65719e085f049ea30f7e253a5', class: "relative z-20 flex h-full flex-row", "data-name": "button-group-options" }, index.h("slot", { key: 'd9b96b1adc45d68039788318dad1971e36b7c889' }), this.getButtonGroupOptions &&
-            this.getButtonGroupOptions.map((button) => (index.h("li", { class: "relative z-10 mr-[-1px] flex" }, button))))), this.error_text && (index.h("span", { key: '4b1cab5a800e366caad2ae3be4f500fb2f972cca', class: "text-error text-xs leading-tight", "data-name": "button-group-error-text" }, this.error_text))));
+        return (index.h(index.Host, { key: 'f78c0da89db2754f00ecb6d5999abfa316514be1', role: this.multiple ? 'group' : 'radiogroup', "aria-labelledby": this.label ? this.labelId : this.slottedLabelId }, index.h("div", { key: 'e6e24e73caff4dff0a88ca436a07cf50c2d00aca', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: 'b4db145db967251e42e7b6be12730324a67a00b1', name: "label" }), (this.label || this.info_text) && (index.h("at-form-label", { key: '9ffcc2e7bcfa3ba00489e161ca52d9dac477ad49', id: this.labelId, label: this.label, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '29b501b976868e96f3296b8df7599438406cdbae', class: "text-muted inline-block text-xs leading-tight", "data-name": "button-group-hint" }, this.hint_text))), index.h("div", { key: 'a0fa49a73858b84970675135dc600fc2425834ad', "data-name": "button-group-container", class: "border-input h-input bg-surface-background rounded-input relative box-border w-fit border p-[2px] inset-shadow-xs" }, index.h("ul", { key: '2f0da1ae5e857d4cc79e9471699ea7e78dd6c3c1', class: "relative z-20 flex h-full flex-row gap-[1px]", "data-name": "button-group-options" }, index.h("slot", { key: 'b0454f7bda77d48be9f16cdcde0e7ad4cec289e3' }), this.getButtonGroupOptions &&
+            this.getButtonGroupOptions.map((button) => (index.h("li", { class: "relative z-10 flex" }, button))))), this.error_text && (index.h("span", { key: 'da50da5fdcc31b7982c9c5088dd41e44471ea09a', class: "text-error text-xs leading-tight", "data-name": "button-group-error-text" }, this.error_text))));
     }
     static get watchers() { return {
         "disabled": [{
@@ -245,9 +245,13 @@ const variantsConfig = {
             true: '!text-disabled pointer-events-none',
             false: null,
         },
+        iconOnly: {
+            true: 'aspect-square justify-center px-0',
+            false: 'px-12',
+        },
     },
 };
-const getButtonClasses = classlist.classlist('focus-visible:border-active-accent focus-visible:ring-active-glow cursor-pointer relative flex items-center gap-4 rounded-input border border-solid border-transparent px-12 py-[4px] leading-none font-normal transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out outline-none focus-visible:z-20 focus-visible:ring focus-visible:ring-offset-0', variantsConfig);
+const getButtonClasses = classlist.classlist('focus-visible:border-active-accent focus-visible:ring-active-glow cursor-pointer relative flex items-center gap-4 rounded-input border border-solid border-transparent py-[4px] leading-none font-normal transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out outline-none focus-visible:z-20 focus-visible:ring focus-visible:ring-offset-0', variantsConfig);
 const AtButtonGroupOption = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
@@ -309,13 +313,14 @@ const AtButtonGroupOption = class {
         return !!iconEl;
     }
     render() {
+        const hasIcon = this.hasIcon();
         const classname = getButtonClasses({
             active: this.is_active,
             disabled: this.disabled,
             hostDisabled: this.host_disabled,
+            iconOnly: hasIcon && !this.label,
         });
-        const hasIcon = this.hasIcon();
-        return (index.h(index.Host, { key: 'a6afe84a2aa8fb5b1b2167785cc479b4d1ce0459', class: classname, role: this.inMultipleGroup ? 'checkbox' : 'radio', tabindex: 0, "aria-checked": this.is_active ? 'true' : 'false', "aria-disabled": this.disabled || this.host_disabled ? 'true' : undefined, onClick: (event) => this.handleClick(event), onKeyDown: (event) => this.handleKeydown(event), "data-name": "button-group-option" }, index.h("slot", { key: '95a3c7ec10dae27e755210268a8c593647afa3c2', name: "icon", "data-name": "button-group-option-icon" }), index.h("slot", { key: '8c682dbd5c430e3843abd967874574e5b7823225' }), this.label ? this.label : hasIcon ? '' : this.value, index.h("slot", { key: '14edb0e6b7a239746da87e15709145e2286d78fa', name: "after" })));
+        return (index.h(index.Host, { key: '85167904f117e0b1ecc9b89890960bcde068c1c9', class: classname, role: this.inMultipleGroup ? 'checkbox' : 'radio', tabindex: 0, "aria-checked": this.is_active ? 'true' : 'false', "aria-disabled": this.disabled || this.host_disabled ? 'true' : undefined, onClick: (event) => this.handleClick(event), onKeyDown: (event) => this.handleKeydown(event), "data-name": "button-group-option" }, index.h("slot", { key: 'dedb2fa075e0c5b5c25d2616725064bb9f609714', name: "icon", "data-name": "button-group-option-icon" }), index.h("slot", { key: '7cec58b8149e5f21b538e91cdf5be8753d21ec14' }), this.label ? this.label : hasIcon ? '' : this.value, index.h("slot", { key: '94dad2c4205621459dc928bf38af0d5e5bf508f2', name: "after" })));
     }
 };
 

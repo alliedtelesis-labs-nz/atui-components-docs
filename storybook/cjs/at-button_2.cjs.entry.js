@@ -1,9 +1,9 @@
 'use strict';
 
-var index = require('./index-a_eNcEa8.js');
+var index = require('./index-CiVhNF3R.js');
 var classlist = require('./classlist-BPb95vgj.js');
 
-const atButtonCss = () => `at-button:not(:has([data-name=button-label])):not(:has(span:not([data-name]):not([slot]))):has([slot=icon]){padding-inline:0;aspect-ratio:1}`;
+const atButtonCss = () => `at-button.px-button-sm:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon]){padding-inline-start:var(--token-button-px-icon-sm)}at-button.px-button-sm:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon_after]){padding-inline-end:var(--token-button-px-icon-sm)}at-button.px-button-md:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon]){padding-inline-start:var(--token-button-px-icon-md)}at-button.px-button-md:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon_after]){padding-inline-end:var(--token-button-px-icon-md)}at-button.px-button-lg:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon]){padding-inline-start:var(--token-button-px-icon-lg)}at-button.px-button-lg:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon_after]){padding-inline-end:var(--token-button-px-icon-lg)}at-button:not(:has([data-name=button-label])):not(:has(span:not([data-name]):not([slot]))):has([slot=icon]){padding-inline:0;aspect-ratio:1}`;
 
 const buttonVariantsConfig = {
     variants: {

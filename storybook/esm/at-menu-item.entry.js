@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, h, H as Host } from './index-Qjyykuf9.js';
+import { r as registerInstance, c as createEvent, h, H as Host } from './index-R_CrFXvz.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 
 const variantsConfig = {

@@ -1026,6 +1026,9 @@
   --token-button-px-sm: 8px;
   --token-button-px-md: 8px;
   --token-button-px-lg: 12px;
+  --token-button-px-icon-sm: 6px;
+  --token-button-px-icon-md: 6px;
+  --token-button-px-icon-lg: 8px;
   --token-button-height-sm: calc(2 * var(--token-button-py-sm) + 16px);
   --token-button-height-md: calc(2 * var(--token-button-py-md) + 16px);
   --token-button-height-lg: calc(2 * var(--token-button-py-lg) + 16px);
@@ -2756,10 +2759,6 @@ at-dialog :where([data-name=card-content]) > at-card {
   margin-right: 8px;
 }
 
-.mr-\[-1px\] {
-  margin-right: -1px;
-}
-
 .mr-\[16px\] {
   margin-right: 16px;
 }
@@ -2849,6 +2848,10 @@ at-dialog :where([data-name=card-content]) > at-card {
 
 .hidden {
   display: none;
+}
+
+.aspect-square {
+  aspect-ratio: 1/1;
 }
 
 .size-16 {
@@ -3505,6 +3508,10 @@ at-dialog :where([data-name=card-content]) > at-card {
 
 .gap-8 {
   gap: 8px;
+}
+
+.gap-\[1px\] {
+  gap: 1px;
 }
 
 .space-y-2 > :not([hidden]) ~ :not([hidden]) {

@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, f as forceUpdate, h, H as Host } from './index-Qjyykuf9.js';
+import { r as registerInstance, a as getElement, f as forceUpdate, h, H as Host } from './index-R_CrFXvz.js';
 
 // Vertical padding only: the container (e.g. `at-card`, which already applies
 // 16px of content padding) owns the horizontal inset, so rows sit flush with the

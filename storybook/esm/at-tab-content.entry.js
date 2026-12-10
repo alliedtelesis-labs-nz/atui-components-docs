@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h } from './index-Qjyykuf9.js';
+import { r as registerInstance, c as createEvent, a as getElement, h } from './index-R_CrFXvz.js';
 
 const AtTabContent = class {
     constructor(hostRef) {

@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host, c as createEvent } from './index-Qjyykuf9.js';
+import { r as registerInstance, h, H as Host, c as createEvent } from './index-R_CrFXvz.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 
 const AtSelectGroupComponent = class {
