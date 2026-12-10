@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CiVhNF3R.js');
+var index = require('./index-C-DTFreU.js');
 
 const atMessageCss = () => `at-message [slot=actions]{align-self:start}`;
 

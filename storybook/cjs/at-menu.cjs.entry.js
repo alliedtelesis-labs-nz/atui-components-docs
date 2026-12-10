@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CiVhNF3R.js');
+var index = require('./index-C-DTFreU.js');
 var slottedTriggerTarget = require('./slotted-trigger-target-em1lTJcf.js');
 
 const AtMenu = class {

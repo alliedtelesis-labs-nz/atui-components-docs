@@ -5396,6 +5396,12 @@ at-dialog :where([data-name=card-content]) > at-card {
   width: 100%;
 }
 
+.\[\&_\[data-name\=badge-label\]\]\:truncate [data-name=badge-label] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .\[\&_at-checkbox\]\:w-full at-checkbox {
   width: 100%;
 }

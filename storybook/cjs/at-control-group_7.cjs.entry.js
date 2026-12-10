@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CiVhNF3R.js');
+var index = require('./index-C-DTFreU.js');
 var translation = require('./translation-CzIKMmtG.js');
 var index$1 = require('./index-CmXMuEr6.js');
 var filterTree_util = require('./filter-tree.util-DfYwq3Yg.js');
@@ -276,14 +276,14 @@ const AtTableFilters = class {
     };
     renderConditionChip(filter) {
         const label = this.chipLabel(filter);
-        return (index.h("at-badge", { class: "border-active-accent flex cursor-pointer items-center gap-4 text-center", rounded: true, "data-name": "filter-chip", label: label, role: "button", tabindex: "0", "aria-label": `Edit ${label}`, onClick: () => this.atFilterClick.emit(filter), onKeyDown: (event) => {
+        return (index.h("at-badge", { class: "border-active-accent flex max-w-full min-w-0 cursor-pointer items-center gap-4 text-center [&_[data-name=badge-label]]:truncate", rounded: true, "data-name": "filter-chip", label: label, title: label, role: "button", tabindex: "0", "aria-label": `Edit ${label}`, onClick: () => this.atFilterClick.emit(filter), onKeyDown: (event) => {
                 if (event.target !== event.currentTarget)
                     return;
                 if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
                     this.atFilterClick.emit(filter);
                 }
-            } }, index.h("button", { type: "button", class: "text-foreground/40 hover:text-foreground inline-flex h-16 w-16 cursor-pointer items-center justify-center border-0 bg-transparent p-0 transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out", "data-name": "filter-chip-remove", "aria-label": `Remove ${label}`, onClick: (event) => {
+            } }, index.h("button", { type: "button", class: "text-foreground/40 hover:text-foreground inline-flex h-16 w-16 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out", "data-name": "filter-chip-remove", "aria-label": `Remove ${label}`, onClick: (event) => {
                 event.stopPropagation();
                 this.removeCondition(filter);
             } }, index.h("at-icon", { name: "cancel" }))));
@@ -296,7 +296,7 @@ const AtTableFilters = class {
             if (index$1 > 0) {
                 items.push(index.h("span", { class: "text-muted text-xs font-semibold", "data-name": "filter-chip-operator" }, filterLabels_util.filterLogicalOperatorLabel(this.translations, group.logical_operator)));
             }
-            items.push(filterTree_util.isFilterGroup(child) ? (index.h("span", { class: `flex items-center gap-4 rounded-full p-2 ${bgClass}`, "data-name": "filter-chip-group" }, this.renderGroupChips(child, depth + 1))) : (this.renderConditionChip(child)));
+            items.push(filterTree_util.isFilterGroup(child) ? (index.h("span", { class: `rounded-badge flex max-w-full min-w-0 flex-wrap items-center gap-4 p-2 ${bgClass}`, "data-name": "filter-chip-group" }, this.renderGroupChips(child, depth + 1))) : (this.renderConditionChip(child)));
             return items;
         });
     }
@@ -305,7 +305,7 @@ const AtTableFilters = class {
             return index.h(index.Host, null);
         }
         const conditionCount = filterTree_util.flattenFilterConditions(this.filters).filter((condition) => condition.id && condition.value).length;
-        return (index.h(index.Host, { class: "flex items-start gap-8" }, index.h("div", { class: "flex h-full flex-wrap items-center gap-4", "data-name": "filter-chip-list" }, this.renderGroupChips(this.filters), conditionCount > 1 && (index.h("at-button", { size: "sm", type: "secondaryText", "data-name": "clear-all", "aria-label": "Clear all chips", onAtuiClick: () => this.clearAll() }, index.h("at-icon", { slot: "icon", name: "backspace" }))))));
+        return (index.h(index.Host, { class: "flex min-w-0 items-start gap-8" }, index.h("div", { class: "flex h-full min-w-0 flex-wrap items-center gap-4", "data-name": "filter-chip-list" }, this.renderGroupChips(this.filters), conditionCount > 1 && (index.h("at-button", { size: "sm", type: "secondaryText", "data-name": "clear-all", "aria-label": "Clear all chips", onAtuiClick: () => this.clearAll() }, index.h("at-icon", { slot: "icon", name: "backspace" }))))));
     }
 };
 

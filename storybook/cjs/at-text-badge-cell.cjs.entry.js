@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CiVhNF3R.js');
+var index = require('./index-C-DTFreU.js');
 var linkCellClasses = require('./link-cell-classes-B8BItcUk.js');
 
 const AtTextBadgeCell = class {

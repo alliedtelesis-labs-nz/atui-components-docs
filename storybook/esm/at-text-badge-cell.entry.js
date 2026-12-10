@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-R_CrFXvz.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-BwlZezBZ.js';
 import { L as LINK_CELL_CLASSES } from './link-cell-classes-CWHuGWOR.js';
 
 const AtTextBadgeCell = class {

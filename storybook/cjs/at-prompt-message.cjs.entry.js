@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-CiVhNF3R.js');
+var index = require('./index-C-DTFreU.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var translation = require('./translation-CzIKMmtG.js');
 var prompt = require('./prompt-DoMXcdvl.js');
