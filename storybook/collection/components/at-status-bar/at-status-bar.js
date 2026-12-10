@@ -37,17 +37,26 @@ export class AtStatusBar {
     segment_gap = 0;
     el;
     themeObserver;
+    isContrastStale = true;
+    markContrastStale() {
+        this.isContrastStale = true;
+    }
     connectedCallback() {
         this.themeObserver?.disconnect();
-        this.themeObserver = new MutationObserver(() => this.applyContrast());
+        this.themeObserver = new MutationObserver(() => {
+            this.isContrastStale = true;
+            this.applyContrast();
+        });
         this.themeObserver.observe(document.documentElement, {
             attributes: true,
             attributeFilter: ['class', 'data-theme'],
         });
+        this.isContrastStale = true;
         this.applyContrast();
     }
     componentDidRender() {
-        this.applyContrast();
+        if (this.isContrastStale)
+            this.applyContrast();
     }
     disconnectedCallback() {
         this.themeObserver?.disconnect();
@@ -56,11 +65,11 @@ export class AtStatusBar {
         if (!this.show_internal_value) {
             return;
         }
-        this.el
-            .querySelectorAll('[data-name="status-bar-segment"]')
-            .forEach((segment) => {
+        const segments = this.el.querySelectorAll('[data-name="status-bar-segment"]');
+        segments.forEach((segment) => {
             segment.style.color = contrastTextColor(getComputedStyle(segment).backgroundColor);
         });
+        this.isContrastStale = segments.length === 0;
     }
     get statusBarClass() {
         if (this.show_internal_value) {
@@ -270,4 +279,19 @@ export class AtStatusBar {
         };
     }
     static get elementRef() { return "el"; }
+    static get watchers() {
+        return [{
+                "propName": "status_bar",
+                "methodName": "markContrastStale",
+                "handlerOptions": {
+                    "immediate": true
+                }
+            }, {
+                "propName": "show_internal_value",
+                "methodName": "markContrastStale",
+                "handlerOptions": {
+                    "immediate": true
+                }
+            }];
+    }
 }

@@ -1,1 +1,1 @@
-import{A as o,d as s}from"./p-DqlxTIGI.js";const p=o,r=s;export{p as AtTable,r as defineCustomElement}
+import{A as o,d as s}from"./p-B7YjJGiq.js";const p=o,r=s;export{p as AtTable,r as defineCustomElement}

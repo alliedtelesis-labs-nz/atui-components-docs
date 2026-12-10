@@ -1,6 +1,6 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-Qjyykuf9.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
-import { f as fetchTranslations } from './translation-VfNRVDC5.js';
+import { g as getElementTranslations, f as fetchTranslations } from './translation-VfNRVDC5.js';
 import { a as agGridColumnId, r as resolveCellSearchText } from './ag-grid-column-id-CLcRs3DE.js';
 import { A as AvailableCells, a as AvailableHeaders } from './index-CXLyuXhr.js';
 import { at_checkbox_cell as AtCheckboxCellComponent } from './at-checkbox-cell.entry.js';
@@ -220,8 +220,8 @@ const AtColumnManagerComponent = class {
     get el() { return getElement(this); }
     translations;
     checkedColumns = [];
-    async componentWillLoad() {
-        this.translations = await fetchTranslations(this.el);
+    componentWillLoad() {
+        this.translations = getElementTranslations(this.el);
         this.initializeCheckedColumns();
     }
     colDefsChanged() {
@@ -263,7 +263,7 @@ const AtColumnManagerComponent = class {
         this.checkedColumns = selectedColumns;
     }
     render() {
-        return (h("at-menu", { key: 'db5a64be69aa89811ef5afc1c182c46213ecab81', autoclose: false, width: "fit-content", position: "bottom", align: "end" }, h("div", { key: '1e1dabd5fc3d64cbf2fa195e6cc8c8243b46ff46', slot: "menu-trigger" }, h("at-tooltip", { key: '2005eeb7c7f56c6decf5f9224767c4360d4e2a71', position: "top" }, h("at-button", { key: 'dd0fd93763c88ea830959f219e89906f4199f997', slot: "tooltip-trigger", type: "secondaryText", "data-name": "column-manager-trigger", "aria-label": this.translations.ATUI.TABLE.MANAGE_COLUMNS }, h("at-icon", { key: 'c290d469f8f3e7534b4236d057057361d8c47890', slot: "icon", name: "column" })), h("span", { key: '551d4b39dbaa4a3620397ca7ffb05a55acb43b45' }, this.translations.ATUI.TABLE.MANAGE_COLUMNS))), h("at-checkbox-group", { key: '095acf64dafef770d52337eb4fa85d8341f03bc7', class: "w-fit", options: this.col_defs
+        return (h("at-menu", { key: '88fdea9b3072d71537982b9a65558a3a0a756a3e', autoclose: false, width: "fit-content", position: "bottom", align: "end" }, h("div", { key: 'b145ef620597f7f229e6fcd7a82c22c7a4afd264', slot: "menu-trigger" }, h("at-tooltip", { key: 'd8fb154f6199250626b9fc77b677308228591419', position: "top" }, h("at-button", { key: 'ebcb9f70f47920df2c2ec88a2f0a71c200515acb', slot: "tooltip-trigger", type: "secondaryText", "data-name": "column-manager-trigger", "aria-label": this.translations.ATUI.TABLE.MANAGE_COLUMNS }, h("at-icon", { key: '1cff086bef7ba5a326299e51a9744d8a8b621eec', slot: "icon", name: "column" })), h("span", { key: '436729df5edf0e462a053cf9c73dfaf242876079' }, this.translations.ATUI.TABLE.MANAGE_COLUMNS))), h("at-checkbox-group", { key: '13e1ef477d25f59bdb0f140f3331a5ffe0a49c80', class: "w-fit", options: this.col_defs
                 ? this.col_defs
                     .filter((colDef) => colDef.headerName &&
                     colDef.headerName.trim() !== '')

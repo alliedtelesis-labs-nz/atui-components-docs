@@ -259,7 +259,7 @@ const AtChartGauge = class {
                 if (!ctx || !arc) {
                     return;
                 }
-                ctx.restore();
+                ctx.save();
                 const innerRadius = arc.innerRadius;
                 const fontFamily = chartColor.readChartFontFamily();
                 const { remPx } = typography;
@@ -353,7 +353,7 @@ const AtChartGauge = class {
                         draw(this.center_value, baseValuePx, typography.weightBold, 0.85);
                     }
                 }
-                ctx.save();
+                ctx.restore();
             },
         };
     }

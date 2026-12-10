@@ -1,5 +1,5 @@
 import { r as registerInstance, a as getElement, h, H as Host } from './index-Qjyykuf9.js';
-import { f as fetchTranslations } from './translation-VfNRVDC5.js';
+import { g as getElementTranslations } from './translation-VfNRVDC5.js';
 
 const AtMenuCell = class {
     constructor(hostRef) {
@@ -8,8 +8,8 @@ const AtMenuCell = class {
     get el() { return getElement(this); }
     params;
     translations;
-    async componentWillLoad() {
-        this.translations = await fetchTranslations(this.el);
+    componentWillLoad() {
+        this.translations = getElementTranslations(this.el);
     }
     init(params) {
         this.params = params;
@@ -34,7 +34,7 @@ const AtMenuCell = class {
         const actions = typeof this.params.actions === 'function'
             ? this.params.actions(this.params)
             : this.params.actions;
-        return (h(Host, { key: '1e8c3b57df71671f15662add5b07f7150ebe0419', class: "flex h-full items-center gap-4" }, h("at-menu", { key: '86080680b16b136ad6eb27268e67c1c39bc3f1bb', width: "fit-content", position: "left" }, h("at-button", { key: '8f1ccdb7d644a335151387c56d972f5bfe2f18ae', type: "secondaryText", slot: "menu-trigger", "aria-label": this.translations?.ATUI?.TABLE?.ROW_ACTIONS }, !this.params.icon && (h("at-icon", { key: '9a47cf65c0af947611f8a88bc899425464d7b5dd', slot: "icon", name: "overflow_menu" }))), h("div", { key: 'fc5d7617268bee92f31fa1ce750036c97b52a6ee', class: "flex flex-col" }, actions &&
+        return (h(Host, { key: 'd253af7cc0aebec4345918d35d57b4c33db5b66b', class: "flex h-full items-center gap-4" }, h("at-menu", { key: '6e5e9b3718d7b13700a79a76241ca64796fbcde9', width: "fit-content", position: "left" }, h("at-button", { key: '0a8abc56d03e86b8dcc6c1462f49a6fbebf1ea50', type: "secondaryText", slot: "menu-trigger", "aria-label": this.translations?.ATUI?.TABLE?.ROW_ACTIONS }, !this.params.icon && (h("at-icon", { key: 'af13e9016c774e3be6a9ca6dd0257e31fcc54a37', slot: "icon", name: "overflow_menu" }))), h("div", { key: '4207a82958e6dc3ebe8b1451caf5c2ec04dea9b8', class: "flex flex-col" }, actions &&
             actions.map((action) => typeof action === 'object' &&
                 (action.disabled &&
                     action.disabled(this.params.data) &&

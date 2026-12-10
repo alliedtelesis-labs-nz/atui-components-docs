@@ -11,7 +11,7 @@ export declare class AtSidebarTriggerComponent {
     private updateIsOpen;
     private toggleSidebar;
     private handleKeyDown;
-    componentWillLoad(): Promise<void>;
+    componentWillLoad(): void;
     componentDidLoad(): Promise<void>;
     /**
      * The target at-sidebar can still be registering its trigger_id (still

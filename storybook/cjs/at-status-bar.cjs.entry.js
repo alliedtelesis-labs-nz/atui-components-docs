@@ -82,17 +82,26 @@ const AtStatusBar = class {
     segment_gap = 0;
     get el() { return index.getElement(this); }
     themeObserver;
+    isContrastStale = true;
+    markContrastStale() {
+        this.isContrastStale = true;
+    }
     connectedCallback() {
         this.themeObserver?.disconnect();
-        this.themeObserver = new MutationObserver(() => this.applyContrast());
+        this.themeObserver = new MutationObserver(() => {
+            this.isContrastStale = true;
+            this.applyContrast();
+        });
         this.themeObserver.observe(document.documentElement, {
             attributes: true,
             attributeFilter: ['class', 'data-theme'],
         });
+        this.isContrastStale = true;
         this.applyContrast();
     }
     componentDidRender() {
-        this.applyContrast();
+        if (this.isContrastStale)
+            this.applyContrast();
     }
     disconnectedCallback() {
         this.themeObserver?.disconnect();
@@ -101,11 +110,11 @@ const AtStatusBar = class {
         if (!this.show_internal_value) {
             return;
         }
-        this.el
-            .querySelectorAll('[data-name="status-bar-segment"]')
-            .forEach((segment) => {
+        const segments = this.el.querySelectorAll('[data-name="status-bar-segment"]');
+        segments.forEach((segment) => {
             segment.style.color = contrastTextColor(getComputedStyle(segment).backgroundColor);
         });
+        this.isContrastStale = segments.length === 0;
     }
     get statusBarClass() {
         if (this.show_internal_value) {
@@ -176,6 +185,14 @@ const AtStatusBar = class {
         }
         return (index.h(index.Host, { class: this.statusBarClass }, index.h("div", { class: "flex flex-1 items-stretch justify-start overflow-visible", style: { gap: `${this.segment_gap}px` } }, this.segments, this.hasRemainder && this.renderRemainder())));
     }
+    static get watchers() { return {
+        "status_bar": [{
+                "markContrastStale": 1
+            }],
+        "show_internal_value": [{
+                "markContrastStale": 1
+            }]
+    }; }
 };
 
 exports.at_status_bar = AtStatusBar;

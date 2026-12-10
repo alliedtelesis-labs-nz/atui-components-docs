@@ -12,7 +12,7 @@ export declare class AtColumnManagerComponent {
     el: HTMLElement;
     translations: any;
     checkedColumns: string[];
-    componentWillLoad(): Promise<void>;
+    componentWillLoad(): void;
     colDefsChanged(): void;
     private initializeCheckedColumns;
     /**

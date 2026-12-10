@@ -22,7 +22,7 @@ export declare class AtMenuCell implements ICellRendererComp {
     el: HTMLElement;
     params: AtIMenuCellParams;
     translations: any;
-    componentWillLoad(): Promise<void>;
+    componentWillLoad(): void;
     init(params: ICellRendererParams): void;
     getGui(): HTMLElement;
     /**

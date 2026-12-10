@@ -28,6 +28,7 @@ const inputVariantsConfig = {
         invalid: false,
     },
 };
+const SLOTTED_OPTION_SELECTOR = 'at-select-option:not([data-name="select-menu-option"]):not([data-name="select-custom-option"])';
 /**
  * @category Form Controls
  * @description A dropdown selection component for choosing single values from a list of options. Features search functionality, keyboard navigation, and accessibility support.
@@ -208,8 +209,8 @@ export class AtSelectComponent {
             const optionsChanged = records.some((record) => Array.from(record.addedNodes)
                 .concat(Array.from(record.removedNodes))
                 .some((node) => node instanceof HTMLElement &&
-                (node.matches('at-select-option') ||
-                    !!node.querySelector('at-select-option'))));
+                (node.matches(SLOTTED_OPTION_SELECTOR) ||
+                    !!node.querySelector(SLOTTED_OPTION_SELECTOR))));
             if (optionsChanged)
                 this.setupOptionElements();
         });
@@ -221,7 +222,7 @@ export class AtSelectComponent {
     setupOptionElements() {
         this.slottedOptionLabels.clear();
         this.optionEls = [];
-        const slottedOptions = this.el.querySelectorAll('at-select-option:not([data-name="select-menu-option"]):not([data-name="select-custom-option"])');
+        const slottedOptions = this.el.querySelectorAll(SLOTTED_OPTION_SELECTOR);
         slottedOptions.forEach((option) => {
             const optionEl = option;
             const label = optionEl.label;
@@ -503,14 +504,14 @@ export class AtSelectComponent {
         return !this.disabled && !this.readonly;
     }
     render() {
-        return (h(Host, { key: '267958fa90984bc1113b1061d26f65232a9abfdb', class: "group/select", onFocusout: async (event) => {
+        return (h(Host, { key: '4b23de516e57dd49cb7858701999d7d45a035dd2', class: "group/select", onFocusout: async (event) => {
                 const relatedTarget = event.relatedTarget;
                 if (!relatedTarget || !this.el.contains(relatedTarget)) {
                     setTimeout(async () => {
                         await this.menuRef?.closeMenu();
                     }, 100);
                 }
-            } }, this.renderLabel(), h("at-menu", { key: '78fc603284cd6d6b386ff1a8a00c4aefdd4aa850', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), this.rendersListbox ? this.renderOptions() : null), h("div", { key: '98a44894a9c44845e4737d9019b37ec4a85d9521' }, this.error_text && this.invalid && (h("span", { key: '9f1079e7364904b7c0597ef96dd4320d083886ab', class: "text-error text-xs leading-tight", "data-name": "select-error" }, this.error_text)))));
+            } }, this.renderLabel(), h("at-menu", { key: '80a9dcda7286d46ab4c059e80a229b03c5971817', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), this.rendersListbox ? this.renderOptions() : null), h("div", { key: '0cd193bdad8660cff22c01fe12271e16bacaf9b3' }, this.error_text && this.invalid && (h("span", { key: 'a5d7524dde8d5e673803cd998556c1bcafdc0aaf', class: "text-error text-xs leading-tight", "data-name": "select-error" }, this.error_text)))));
     }
     renderLabel() {
         return (h("div", { class: "mb-4 flex flex-col empty:hidden" }, h("slot", { name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { for: this.inputId, label: this.label, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { class: "text-muted inline-block text-xs leading-tight", "data-name": "select-hint" }, this.hint_text))));

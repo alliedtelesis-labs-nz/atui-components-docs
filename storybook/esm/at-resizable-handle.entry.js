@@ -22,10 +22,15 @@ const AtResizableHandleComponent = class {
     hasLoaded = false;
     cachedHandleIndex;
     get handleIndex() {
-        this.cachedHandleIndex ??= Array.from(this.el.parentElement?.children ?? [])
+        if (this.cachedHandleIndex !== undefined) {
+            return this.cachedHandleIndex;
+        }
+        const index = Array.from(this.el.parentElement?.children ?? [])
             .filter((child) => child.tagName.toLowerCase() === 'at-resizable-handle')
             .indexOf(this.el);
-        return this.cachedHandleIndex;
+        if (index !== -1)
+            this.cachedHandleIndex = index;
+        return index;
     }
     componentWillLoad() {
         this.findGroup();
@@ -224,9 +229,9 @@ const AtResizableHandleComponent = class {
         this.group?.resetPair(this.handleIndex);
     };
     render() {
-        return (h(Host, { key: '8871f3677da27516c92efc3cc90c83ee8f8aad89', "data-name": "resizable-handle", "data-dragging": this.isDragging ? 'true' : 'false', role: "separator", "aria-orientation": this.direction, "aria-controls": [this.prevId, this.nextId]
+        return (h(Host, { key: 'd979282ca455ee1ce82590502d843bbffb00cd75', "data-name": "resizable-handle", "data-dragging": this.isDragging ? 'true' : 'false', role: "separator", "aria-orientation": this.direction, "aria-controls": [this.prevId, this.nextId]
                 .filter(Boolean)
-                .join(' '), "aria-valuenow": this.prevState?.size ?? undefined, "aria-valuemin": this.prevState?.minSize ?? 0, "aria-valuemax": this.prevState?.maxSize ?? 100, tabindex: 0, onPointerDown: this.handlePointerDown, onKeyDown: this.handleKeyDown, onDblClick: this.handleDoubleClick }, this.has_grip && (h("div", { key: '45bb29d3e865f895a8147f9a7c1205d9655b4f77', class: "grip", "aria-hidden": "true" }))));
+                .join(' '), "aria-valuenow": this.prevState?.size ?? undefined, "aria-valuemin": this.prevState?.minSize ?? 0, "aria-valuemax": this.prevState?.maxSize ?? 100, tabindex: 0, onPointerDown: this.handlePointerDown, onKeyDown: this.handleKeyDown, onDblClick: this.handleDoubleClick }, this.has_grip && (h("div", { key: '6b87fa6b958b3eb4a4a9449848c21d29488bb51c', class: "grip", "aria-hidden": "true" }))));
     }
 };
 AtResizableHandleComponent.style = atResizableHandleCss();

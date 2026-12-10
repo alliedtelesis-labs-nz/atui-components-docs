@@ -59,13 +59,13 @@ export class AtBadgeComponent {
         return `${badgeVariants.base} ${this.rounded ? badgeVariants.rounded : ''}`;
     }
     get variantClasses() {
-        return badgeVariants.contrast[this.impact][this.type];
+        return badgeVariants.contrast[this.impact]?.[this.type] ?? '';
     }
     get sizeClasses() {
-        return badgeVariants.size[this.size];
+        return badgeVariants.size[this.size] ?? '';
     }
     render() {
-        return (h(Host, { key: '62320da2aa04a3c6db247ff368d39bdaed243fcb', class: `${this.baseClasses} ${this.variantClasses} ${this.sizeClasses}` }, h("slot", { key: 'e44f54810ee67b77bfbb5f2d96c4c0c8fadf0af4', name: "icon" }), h("span", { key: 'a53f6967b930203efa4833d853323009ee0c363d', "data-name": "badge-label" }, this.label), h("slot", { key: '304845017ddede528ff00ab719bbbf1444e62630' })));
+        return (h(Host, { key: '90589217693e0b7d81282a395c1bdb5208755af9', class: `${this.baseClasses} ${this.variantClasses} ${this.sizeClasses}` }, h("slot", { key: 'c2dc342a1b2a7affdb2e1a9ad7df6c4c41ccdde8', name: "icon" }), h("span", { key: 'a6c5a73d0b8e290aeda976ce8a082f40c571935d', "data-name": "badge-label" }, this.label), h("slot", { key: '05caa3c59872db3c4bf2e275bf32b9f150c3474d' })));
     }
     static get is() { return "at-badge"; }
     static get properties() {

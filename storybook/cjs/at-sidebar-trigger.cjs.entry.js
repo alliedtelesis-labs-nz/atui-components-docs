@@ -32,8 +32,8 @@ const AtSidebarTriggerComponent = class {
             this.el.click();
         }
     };
-    async componentWillLoad() {
-        this.translations = await translation.fetchTranslations(this.el);
+    componentWillLoad() {
+        this.translations = translation.getElementTranslations(this.el);
     }
     async componentDidLoad() {
         const remoteId = this.el.dataset.sidebar;
@@ -93,7 +93,7 @@ const AtSidebarTriggerComponent = class {
         this.isOpen = event.detail;
     };
     render() {
-        return (index.h(index.Host, { key: '06ed2ca4573c4146174798f4b9186e5d4e2d6018', role: "button", "data-name": "sidebar-trigger", tabIndex: 0, "aria-label": this.translations?.ATUI?.SIDEBAR?.TOGGLE, onKeyDown: this.handleKeyDown, onClick: () => this.toggleSidebar() }, this.isOpen !== undefined && (index.h("at-icon", { key: '589169986f1a0929c029c333d70fc55615d752fd', name: this.isOpen ? 'menu_collapse' : 'menu_expand', size: "22" })), index.h("div", { key: 'f5d30f71a2b9fe554ec12cb2d4eb1140e4cc8510', class: "focus-indicator", "data-name": "focus-indicator", role: "presentation" })));
+        return (index.h(index.Host, { key: 'fae79d1e3fd3fd8014f6757794ac7e513fbed387', role: "button", "data-name": "sidebar-trigger", tabIndex: 0, "aria-label": this.translations?.ATUI?.SIDEBAR?.TOGGLE, onKeyDown: this.handleKeyDown, onClick: () => this.toggleSidebar() }, this.isOpen !== undefined && (index.h("at-icon", { key: '49fbe36f6ac891c21b7db26b660cc9b0af06f45f', name: this.isOpen ? 'menu_collapse' : 'menu_expand', size: "22" })), index.h("div", { key: '9819325de88e64485426cfb542efb194f1adf7c9', class: "focus-indicator", "data-name": "focus-indicator", role: "presentation" })));
     }
 };
 AtSidebarTriggerComponent.style = atSidebarTriggerCss();

@@ -30,6 +30,7 @@ const inputVariantsConfig = {
         typeahead: false,
     },
 };
+const SLOTTED_OPTION_SELECTOR = 'at-select-option:not([data-name="multi-select-option"]):not([data-name="multi-select-custom-option"])';
 const AtMultiSelectComponent = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
@@ -215,8 +216,8 @@ const AtMultiSelectComponent = class {
             const optionsChanged = records.some((record) => Array.from(record.addedNodes)
                 .concat(Array.from(record.removedNodes))
                 .some((node) => node instanceof HTMLElement &&
-                (node.matches('at-select-option') ||
-                    !!node.querySelector('at-select-option'))));
+                (node.matches(SLOTTED_OPTION_SELECTOR) ||
+                    !!node.querySelector(SLOTTED_OPTION_SELECTOR))));
             if (optionsChanged)
                 this.setupOptionElements();
         });
@@ -228,7 +229,7 @@ const AtMultiSelectComponent = class {
     setupOptionElements() {
         this.slottedOptionLabels.clear();
         this.optionEls = [];
-        const slottedOptions = this.el.querySelectorAll('at-select-option:not([data-name="multi-select-option"]):not([data-name="multi-select-custom-option"])');
+        const slottedOptions = this.el.querySelectorAll(SLOTTED_OPTION_SELECTOR);
         slottedOptions.forEach((option) => {
             const optionEl = option;
             const label = optionEl.label;
@@ -399,16 +400,16 @@ const AtMultiSelectComponent = class {
         return result;
     }
     render() {
-        return (h(Host, { key: 'f1693efa88000822a6393a948b87f7f567d8b0cd', class: "group/select", onFocusout: async (event) => {
+        return (h(Host, { key: 'cb788498f4aff37a44df5b6658a5e6f6305ba920', class: "group/select", onFocusout: async (event) => {
                 const relatedTarget = event.relatedTarget;
                 if (!relatedTarget || !this.el.contains(relatedTarget)) {
                     setTimeout(async () => {
                         await this.menuRef?.closeMenu();
                     }, 100);
                 }
-            } }, this.renderLabel(), h("at-menu", { key: '583c6dbca8ffa6eb47dc9aa63b061d2fd295e946', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
+            } }, this.renderLabel(), h("at-menu", { key: '921ea81e2a1e1e3be6dc40e4d34299649ae1c962', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
             ? this.renderOptions()
-            : null), h("div", { key: '9cfeda26b3577990eff9effa1b7363e2b9154f72' }, this.error_text && this.invalid && (h("span", { key: 'aea94eee12edeb140b06a755027a6d5877af818d', class: "text-error text-xs leading-tight", "data-name": "multi-select-error" }, this.error_text)))));
+            : null), h("div", { key: 'd33340b6030a4736b0d7505497c58339afcb4bb2' }, this.error_text && this.invalid && (h("span", { key: 'ce1be029e12d981600c2f073ee2051ca52adf2c7', class: "text-error text-xs leading-tight", "data-name": "multi-select-error" }, this.error_text)))));
     }
     renderLabel() {
         if (this.selection_display === 'count') {

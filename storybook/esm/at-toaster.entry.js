@@ -265,7 +265,7 @@ const AtToasterComponent = class {
         return (h("div", { key: '515374883086400d404a095ab05067080cca8298', class: `at-toaster ${this.position}`, role: "status", "aria-live": "polite", "data-name": "toaster" }, this.toasts.map((toast) => (h("div", { class: this.classSet(toast), key: toast.id, "data-id": toast.id, onClick: () => this.tapToast(toast), onMouseEnter: () => this.setHoverHold(toast, true), onMouseLeave: () => this.setHoverHold(toast, false) }, h("at-message", { type: toast.type, message_title: toast.title, content: toast.message }, toast.action && (h("at-button", { slot: "actions", type: "secondaryText", size: "sm", "data-name": "toast-action", label: toast.action.label, onClick: (event) => {
                 event.stopPropagation();
                 this.clickActionButton(toast);
-            } })), toast.closeButton && (h("at-button", { slot: "actions", type: "secondaryText", size: "sm", "data-name": "toast-close", "aria-label": this.translations?.ATUI.CLOSE, onClick: (event) => {
+            } })), toast.closeButton && (h("at-button", { slot: "actions", type: "secondaryText", size: "sm", "data-name": "toast-close", "aria-label": this.translations?.ATUI?.CLOSE, onClick: (event) => {
                 event.stopPropagation();
                 this.clickCloseButton(toast);
             } }, h("at-icon", { slot: "icon", name: "close" })))), this.hasCountdown(toast) && (h("div", { class: "at-toast-progress", "data-name": "toast-progress", "aria-hidden": "true" }, h("div", { class: `at-toast-progress-fill ${toast.type}`, ref: (el) => this.attachBar(toast.id, el) }))))))));
