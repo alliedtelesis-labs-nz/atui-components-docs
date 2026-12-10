@@ -16,6 +16,10 @@ export declare class AtSelectOptionComponent {
      */
     label?: string;
     /**
+     * Muted second line under the label, shown in the menu only.
+     */
+    hint_text?: string;
+    /**
      * Indicates if the option is part of an option group
      */
     option_group?: boolean;

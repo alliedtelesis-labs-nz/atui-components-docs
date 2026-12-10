@@ -36,7 +36,7 @@ const AtMenuCell = class {
         const actions = typeof this.params.actions === 'function'
             ? this.params.actions(this.params)
             : this.params.actions;
-        return (index.h(index.Host, { key: 'd253af7cc0aebec4345918d35d57b4c33db5b66b', class: "flex h-full items-center gap-4" }, index.h("at-menu", { key: '6e5e9b3718d7b13700a79a76241ca64796fbcde9', width: "fit-content", position: "left" }, index.h("at-button", { key: '0a8abc56d03e86b8dcc6c1462f49a6fbebf1ea50', type: "secondaryText", slot: "menu-trigger", "aria-label": this.translations?.ATUI?.TABLE?.ROW_ACTIONS }, !this.params.icon && (index.h("at-icon", { key: 'af13e9016c774e3be6a9ca6dd0257e31fcc54a37', slot: "icon", name: "overflow_menu" }))), index.h("div", { key: '4207a82958e6dc3ebe8b1451caf5c2ec04dea9b8', class: "flex flex-col" }, actions &&
+        return (index.h(index.Host, { key: 'd10a93eccdd428bf5c5124cef9d3c5ca68f174ae', class: "flex h-full items-center gap-4" }, index.h("at-menu", { key: '7a460e9c7a98514d76d29cad6f5ba1104142b51c', width: "fit-content", position: "left" }, index.h("at-button", { key: '1795a66dee36c33cdf9ffecd2efb1d46d6f19fa4', type: "secondaryText", slot: "menu-trigger", "aria-label": this.translations?.ATUI?.TABLE?.ROW_ACTIONS }, !this.params.icon && (index.h("at-icon", { key: '5b85e721d911afdbc26b9c42ce551c6351d12440', slot: "icon", name: "overflow_menu" }))), index.h("div", { key: '3ba0a22adb21016af41acbe22c6c303aa761b849', class: "flex flex-col" }, actions &&
             actions.map((action) => typeof action === 'object' &&
                 (action.disabled &&
                     action.disabled(this.params.data) &&

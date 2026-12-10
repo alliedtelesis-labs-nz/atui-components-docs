@@ -400,16 +400,16 @@ const AtMultiSelectComponent = class {
         return result;
     }
     render() {
-        return (h(Host, { key: 'cb788498f4aff37a44df5b6658a5e6f6305ba920', class: "group/select", onFocusout: async (event) => {
+        return (h(Host, { key: 'cf65e0daf9ecde9c75c75f59bd4e4a6804bac799', class: "group/select", onFocusout: async (event) => {
                 const relatedTarget = event.relatedTarget;
                 if (!relatedTarget || !this.el.contains(relatedTarget)) {
                     setTimeout(async () => {
                         await this.menuRef?.closeMenu();
                     }, 100);
                 }
-            } }, this.renderLabel(), h("at-menu", { key: '921ea81e2a1e1e3be6dc40e4d34299649ae1c962', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
+            } }, this.renderLabel(), h("at-menu", { key: '7d7376555f6cdc67ec45ca12525d048b0ced8cb2', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
             ? this.renderOptions()
-            : null), h("div", { key: 'd33340b6030a4736b0d7505497c58339afcb4bb2' }, this.error_text && this.invalid && (h("span", { key: 'ce1be029e12d981600c2f073ee2051ca52adf2c7', class: "text-error text-xs leading-tight", "data-name": "multi-select-error" }, this.error_text)))));
+            : null), h("div", { key: '96251c84467d10407dbae2d94fbbd8ef14adf051' }, this.error_text && this.invalid && (h("span", { key: '99678561c817778ab20bbd0328e37cd5c1f9f4fb', class: "text-error text-xs leading-tight", "data-name": "multi-select-error" }, this.error_text)))));
     }
     renderLabel() {
         if (this.selection_display === 'count') {
@@ -482,10 +482,10 @@ const AtMultiSelectComponent = class {
             option.children.length === 0) {
             return null;
         }
-        return (h("at-select-group", { key: option.value, label: option.label || option.value }, option.children.map((child) => (h("at-select-option", { key: child.value, value: child.value, label: child.label || child.value, disabled: child.disabled, is_active: this.value.includes(child.value), "data-name": "multi-select-option", option_group: true, onAtuiClick: () => this.handleChange(child.value) })))));
+        return (h("at-select-group", { key: option.value, label: option.label || option.value }, option.children.map((child) => (h("at-select-option", { key: child.value, value: child.value, label: child.label || child.value, hint_text: child.hint_text, disabled: child.disabled, is_active: this.value.includes(child.value), "data-name": "multi-select-option", option_group: true, onAtuiClick: () => this.handleChange(child.value) })))));
     }
     renderOption(option) {
-        return (h("at-select-option", { key: option.value, value: option.value, label: option.label || option.value, disabled: option.disabled, is_active: this.value.includes(option.value), "data-name": "multi-select-option", onAtuiClick: () => this.handleChange(option.value) }));
+        return (h("at-select-option", { key: option.value, value: option.value, label: option.label || option.value, hint_text: option.hint_text, disabled: option.disabled, is_active: this.value.includes(option.value), "data-name": "multi-select-option", onAtuiClick: () => this.handleChange(option.value) }));
     }
     static get watchers() { return {
         "value": [{

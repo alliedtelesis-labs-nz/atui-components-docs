@@ -46,7 +46,7 @@ export class AtToggleCell {
         this.timer = setTimeout(() => { }, 2000);
     }
     render() {
-        return (h(Host, { key: 'fd6bef4d301bcb300af963c0e468fca3419a929e', class: "flex h-full items-center leading-[100%]" }, h("at-toggle-switch", { key: '2620e906daf05e19ae2aa17e5f8030d208d9e4f9', label: this.label, onChange: () => this.params.onTrigger?.(this.params), label_position: this.labelPosition, show_label: !!this.label, value: this.value, disabled: this.disabled })));
+        return (h(Host, { key: 'a321b6d59d08e15637fe1a8634ecfccd027a2c9f', class: "flex h-full items-center leading-[100%]" }, h("at-toggle-switch", { key: '7db4333bb93776492568f6f9ddfedded9ea776bf', label: this.label, onChange: () => this.params.onTrigger?.(this.params), label_position: this.labelPosition, show_label: !!this.label, value: this.value, disabled: this.disabled })));
     }
     static get is() { return "at-toggle-cell"; }
     static get states() {

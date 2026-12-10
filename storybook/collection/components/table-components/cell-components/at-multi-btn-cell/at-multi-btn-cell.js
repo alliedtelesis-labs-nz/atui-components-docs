@@ -37,7 +37,7 @@ export class AtMultiBtnCell {
         });
     }
     render() {
-        return (h(Host, { key: '563c52a7bfd145cb210fb3135027673a9020989c', class: "flex h-full items-center" }, this.buttonsToRender));
+        return (h(Host, { key: 'ef4cc5cf9c646c5a21c33883da1991ca6f7cca1a', class: "flex h-full items-center" }, this.buttonsToRender));
     }
     static get is() { return "at-multi-btn-cell"; }
     static get states() {

@@ -30,7 +30,7 @@ export class AtCheckboxCellComponent {
         const isDisabled = this.params.getDisabled
             ? this.params.getDisabled(this.params.data)
             : false;
-        return (h(Host, { key: '86ab6a7326765d4db51e0fb4fa44731835009f1f', class: "flex h-full items-center" }, h("at-checkbox", { key: 'fc892a0e47157df506a63426f596244210cf9d4c', class: "self-center", disabled: isDisabled, checked: isChecked, onAtuiChange: (event) => this.setValue(event.detail) })));
+        return (h(Host, { key: '8c09d17a7bdab7ad008596bed9154ba6c07fdce0', class: "flex h-full items-center" }, h("at-checkbox", { key: '1d4828b2b2bf50b24974bf5fc17837a0e96bd632', class: "self-center", disabled: isDisabled, checked: isChecked, onAtuiChange: (event) => this.setValue(event.detail) })));
     }
     static get is() { return "at-checkbox-cell"; }
     static get states() {

@@ -221,7 +221,7 @@ export class AtTabs {
         }
     }
     render() {
-        return h(Host, { key: '2d6104a06b3ff6bd354d0369b664bee875dff0e6' }, this.checkLayoutAndRender());
+        return h(Host, { key: '5b3387a79a342a267b6dc7e18ebb4b95565246c0' }, this.checkLayoutAndRender());
     }
     static get is() { return "at-tabs"; }
     static get properties() {

@@ -89,7 +89,7 @@ export class AtSidebarTriggerComponent {
         this.isOpen = event.detail;
     };
     render() {
-        return (h(Host, { key: 'fae79d1e3fd3fd8014f6757794ac7e513fbed387', role: "button", "data-name": "sidebar-trigger", tabIndex: 0, "aria-label": this.translations?.ATUI?.SIDEBAR?.TOGGLE, onKeyDown: this.handleKeyDown, onClick: () => this.toggleSidebar() }, this.isOpen !== undefined && (h("at-icon", { key: '49fbe36f6ac891c21b7db26b660cc9b0af06f45f', name: this.isOpen ? 'menu_collapse' : 'menu_expand', size: "22" })), h("div", { key: '9819325de88e64485426cfb542efb194f1adf7c9', class: "focus-indicator", "data-name": "focus-indicator", role: "presentation" })));
+        return (h(Host, { key: 'dcfb28befdbe1ecc77d3d1a7fb136f4d87719b1c', role: "button", "data-name": "sidebar-trigger", tabIndex: 0, "aria-label": this.translations?.ATUI?.SIDEBAR?.TOGGLE, onKeyDown: this.handleKeyDown, onClick: () => this.toggleSidebar() }, this.isOpen !== undefined && (h("at-icon", { key: '343c6b7f5d01ded9988226bfdca7412e8fc209cf', name: this.isOpen ? 'menu_collapse' : 'menu_expand', size: "22" })), h("div", { key: 'd720be4458ef8d1d261ce37aab3419fb8b4064a3', class: "focus-indicator", "data-name": "focus-indicator", role: "presentation" })));
     }
     static get is() { return "at-sidebar-trigger"; }
     static get encapsulation() { return "scoped"; }

@@ -771,7 +771,7 @@ export class AtChartBreakdown {
         const typography = showSideText
             ? readChartTypography(this.el)
             : undefined;
-        return (h(Host, { key: '2b019ac7a51097f47e2d7b8852aa6a1b9d088ceb', style: {
+        return (h(Host, { key: 'ee67dc2cf4fea01adb14e861770b844d51393098', style: {
                 height: '100%',
                 width: '100%',
                 minHeight: '65px',
@@ -779,24 +779,24 @@ export class AtChartBreakdown {
                 display: 'flex',
                 flexDirection: 'row',
                 alignItems: 'flex-start',
-            } }, h("canvas", { key: '67ddb58ce41ec9c73cd6f6f7848d46e9ffe93575', class: heightVariants[this.height], style: {
+            } }, h("canvas", { key: 'c6a094c7943b98a66db9d82af9edde10b43367aa', class: heightVariants[this.height], style: {
                 aspectRatio: '1 / 1',
                 flexShrink: '0',
             }, ref: (el) => {
                 if (el) {
                     this.canvasEl = el;
                 }
-            } }), showSideText && (h("div", { key: 'bf4cd88b46ff4d1c21feabdef0f9d43bd15638ac', class: "flex flex-col justify-center ps-8", style: {
+            } }), showSideText && (h("div", { key: '9b74bc7f123ff7b11010daf0b089cdb571a5b728', class: "flex flex-col justify-center ps-8", style: {
                 position: 'absolute',
                 left: `${this.compactOffset}px`,
             }, ref: (el) => {
                 this.sideTextEl = el ?? undefined;
-            } }, this.center_value && (h("span", { key: '5534f04cc4f98b05d15c08dd99d15f40092218f1', style: {
+            } }, this.center_value && (h("span", { key: 'b9eb185e9c6374f592dcf00bd3642fade3a96501', style: {
                 fontSize: `${typography.valueRem}rem`,
                 fontWeight: String(typography.weightBold),
                 lineHeight: '1.1',
                 color: 'var(--chart-title)',
-            } }, this.center_value)), this.center_text && (h("span", { key: '63e8351ba8266b3038bfff8804cb98412ff994cf', style: {
+            } }, this.center_value)), this.center_text && (h("span", { key: '8862087827ce6d6d2d9bc97bf72dc9a69a1fe44b', style: {
                 fontSize: `${typography.textRem}rem`,
                 fontWeight: String(typography.weightLight),
                 color: 'var(--chart-title)',

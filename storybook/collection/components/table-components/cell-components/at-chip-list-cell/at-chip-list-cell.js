@@ -96,9 +96,9 @@ export class AtChipListCell {
         // measures itself against; w-full stays as the fallback for when there
         // is no column to ask, such as in a story.
         const collapse = this.params?.show_overflow_counter ?? true;
-        return (h(Host, { key: '5e5601cf1ade0dd627e7423b6f81f0720b9e4615', class: `flex h-full w-full min-w-0 items-center ${collapse ? 'overflow-hidden' : ''}`, style: this.contentWidth
+        return (h(Host, { key: 'b493eba0ddba4143a59ce48f034d0dc62e089545', class: `flex h-full w-full min-w-0 items-center ${collapse ? 'overflow-hidden' : ''}`, style: this.contentWidth
                 ? { width: `${this.contentWidth}px` }
-                : undefined }, h("at-chip-list", { key: 'a930463a7fdeb892d33a4533e73fb3fa4a4ad522', class: "w-full min-w-0", chips: this.chips, show_clear_all: false, readonly: true, show_overflow_counter: collapse })));
+                : undefined }, h("at-chip-list", { key: 'c3ca6a2631ea17e90e76b46cc3c88d276e33066b', class: "w-full min-w-0", chips: this.chips, show_clear_all: false, readonly: true, show_overflow_counter: collapse })));
     }
     static get is() { return "at-chip-list-cell"; }
     static get states() {

@@ -36,7 +36,7 @@ const AtTextStatusCellComponent = class {
         return badgeType || 'default';
     }
     render() {
-        return (h(Host, { key: '694d32de34654263dd69b56b70c4dfb4e0c7c0ea', class: "flex h-full items-center" }, this.showSimpleText && this.params && (h("span", { key: 'f8c224e90e547e72c6cad0fa53f659c041d0b811', class: "truncate text-sm" }, this.text)), !this.showSimpleText &&
+        return (h(Host, { key: '3d3176f0e1ba585e6e9f4891cba14ba7713e6da6', class: "flex h-full items-center" }, this.showSimpleText && this.params && (h("span", { key: 'f88d8b839f81436b2c6e8d16b047aaaf507d924c', class: "truncate text-sm" }, this.text)), !this.showSimpleText &&
             this.params &&
             (this.params.generateTooltip ? (h("at-tooltip", { position: "top", class: "h-fit self-center" }, h("at-badge", { slot: "tooltip-trigger", type: this.type, label: this.text }), h("span", { class: `${this.params.tooltipClass ?? ''} leading-normal` }, this.params.generateTooltip(this.params)))) : (h("at-badge", { type: this.type, label: this.text })))));
     }

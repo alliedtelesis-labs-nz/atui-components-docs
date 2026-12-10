@@ -29,6 +29,10 @@ export class AtSelectOptionComponent {
      */
     label;
     /**
+     * Muted second line under the label, shown in the menu only.
+     */
+    hint_text;
+    /**
      * Indicates if the option is part of an option group
      */
     option_group = false;
@@ -56,7 +60,7 @@ export class AtSelectOptionComponent {
             active: this.is_active,
             group_option: this.option_group,
         })} ${disabledClass}`;
-        return (h("li", { key: '8cfdb7d47c4baa2539e91bf3c679d3793001e3d9', role: "option", value: this.value, "data-name": "select-option", "aria-selected": this.is_active ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false', tabIndex: this.disabled ? -1 : 0, class: classname, onClick: this.disabled ? undefined : () => this.handleClick() }, h("slot", { key: '3936e6aff5cbd0991151570d328c8ed30c135751' }), h("span", { key: '31a8b5b50c3fece753cb07f915583573e63515ff', class: "min-w-0 flex-1 truncate", "data-name": "select-option-label" }, this.label || this.value), h("slot", { key: '696ba7296397d384209bfc2a9407ee1a5d53fe63', name: "after" })));
+        return (h("li", { key: '0076cb294ba4f9b72c317f29f0552d7f24668c57', role: "option", value: this.value, "data-name": "select-option", "aria-selected": this.is_active ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false', tabIndex: this.disabled ? -1 : 0, class: classname, onClick: this.disabled ? undefined : () => this.handleClick() }, h("slot", { key: '30b7ed6d4c2518f7dfc9497d39b996aed0d165e3' }), this.hint_text ? (h("span", { class: "flex min-w-0 flex-1 flex-col" }, h("span", { class: "truncate", "data-name": "select-option-label" }, this.label || this.value), h("span", { class: "text-muted truncate text-xs", "data-name": "select-option-hint" }, this.hint_text))) : (h("span", { class: "min-w-0 flex-1 truncate", "data-name": "select-option-label" }, this.label || this.value)), h("slot", { key: 'b2cb63f99bfbcf8f4549b40e0d28748fc483be7f', name: "after" })));
     }
     static get is() { return "at-select-option"; }
     static get properties() {
@@ -98,6 +102,25 @@ export class AtSelectOptionComponent {
                 "setter": false,
                 "reflect": false,
                 "attribute": "label"
+            },
+            "hint_text": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Muted second line under the label, shown in the menu only."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "hint_text"
             },
             "option_group": {
                 "type": "boolean",

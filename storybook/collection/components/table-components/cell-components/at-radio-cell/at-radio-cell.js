@@ -45,7 +45,7 @@ export class AtRadioCellComponent {
         const isDisabled = this.params.getDisabled
             ? this.params.getDisabled(this.params.data)
             : false;
-        return (h(Host, { key: 'f1078f5bd3043677d3badcdfd91031d97048a2f4', class: "flex h-full items-center" }, h("at-radio", { key: 'd36703d8dcdd82a23ef5228e549af35f427f6507', class: "self-center", disabled: isDisabled, checked: isChecked, group: this.groupName(), value: String(this.params.node?.id ?? ''), onAtuiChange: () => this.setValue() })));
+        return (h(Host, { key: '420d33fd8d86e377043b8bad69cc2fb7d2e7c065', class: "flex h-full items-center" }, h("at-radio", { key: '73c83c3b09899e8e423781b059e909a5d42eb055', class: "self-center", disabled: isDisabled, checked: isChecked, group: this.groupName(), value: String(this.params.node?.id ?? ''), onAtuiChange: () => this.setValue() })));
     }
     static get is() { return "at-radio-cell"; }
     static get states() {

@@ -23,7 +23,7 @@ const AtSignalStrengthCell = class {
         return true;
     }
     render() {
-        return (h(Host, { key: '6b44584b413da27279a1316212022a46af363e76', class: "flex h-full items-center" }, h("at-signal-strength", { key: '6f672c20a5e4c8973d278fa5cdf4ea0ec234f136', rssi: this.rssi, thresholds: this.params?.thresholds, variant: this.params?.variant ?? 'status', size: this.params?.size ?? 'md', show_value: this.params?.show_value ?? true })));
+        return (h(Host, { key: '24f7e6a5f647a497497ce899c157a463056b6b4b', class: "flex h-full items-center" }, h("at-signal-strength", { key: '36c876d9bb0d73321cebf166176ec972b848c005', rssi: this.rssi, thresholds: this.params?.thresholds, variant: this.params?.variant ?? 'status', size: this.params?.size ?? 'md', show_value: this.params?.show_value ?? true })));
     }
 };
 

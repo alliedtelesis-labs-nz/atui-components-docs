@@ -57,7 +57,7 @@ export class AtAvatar {
             size: this.size,
             variant: this.variant,
         });
-        return (h(Host, { key: '72eb3d39e832c170aebca66a4e11ce3ffe13a7ed', class: classes, "data-name": "avatar-container" }, this.src && (h("img", { key: 'c8bda56a18c6eb26b87817a7fd4eb15d15255beb', src: this.src, alt: this.alt || 'Avatar', class: "h-full w-full object-cover", "data-name": "avatar-image" })), !this.src && this.initials && (h("span", { key: '9779fd652a8eecefa48541a6974b812bd9363d57', "data-name": "avatar-initials" }, this.initials)), h("slot", { key: '5cc5b205cae88ee9d92928a0fc570dabc440e5c1' })));
+        return (h(Host, { key: '5609981666e58648a95961b2374f9d331164b12d', class: classes, "data-name": "avatar-container" }, this.src && (h("img", { key: 'f259c93ed2531c73faa7162be98be3074973f04e', src: this.src, alt: this.alt || 'Avatar', class: "h-full w-full object-cover", "data-name": "avatar-image" })), !this.src && this.initials && (h("span", { key: '633a7fe400bebb99933c03987079fc898a941e67', "data-name": "avatar-initials" }, this.initials)), h("slot", { key: '6b27d2656a8686db264780741717f67db82c6bab' })));
     }
     static get is() { return "at-avatar"; }
     static get properties() {

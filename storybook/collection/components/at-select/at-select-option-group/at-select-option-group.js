@@ -10,7 +10,7 @@ export class AtSelectGroupComponent {
      */
     label;
     render() {
-        return (h(Host, { key: '635ee7081fa7fcf3fe2eee34c9308ba5bb4dc173', role: "group", "aria-labelledby": this.label, "data-name": "select-option-group" }, h("div", { key: 'f1ba866549a84501ff5cf16238b77047a4d8f189', role: "group", "aria-labelledby": this.label }, h("li", { key: '2846a4feb35eaa98f78125a2542510f990b95f3f', id: this.label, class: "text-muted border-muted border-b px-0 pt-8 pb-4 text-sm", "data-name": "select-option-group-title" }, this.label), h("slot", { key: '5d6d234d8f31c4b75822937ff74da287a93a363c' }))));
+        return (h(Host, { key: 'f6f599eb4552e62a455124b36ca8f5676a47689e', role: "group", "aria-labelledby": this.label, "data-name": "select-option-group" }, h("div", { key: '56626addda90b6480fc3e7bdf4b4a033509f25d7', role: "group", "aria-labelledby": this.label }, h("li", { key: '8cbc0970213fd731db44e1c0aa9f3924d9e3c044', id: this.label, class: "text-muted border-muted border-b px-0 pt-8 pb-4 text-sm", "data-name": "select-option-group-title" }, this.label), h("slot", { key: 'cc14045e6582e66b6e35d6906499ae74cdd48c7d' }))));
     }
     static get is() { return "at-select-group"; }
     static get properties() {

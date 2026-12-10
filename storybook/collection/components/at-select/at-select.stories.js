@@ -87,6 +87,32 @@ NoTypeahead.args = {
     hint_text: 'Enter, Space or Down Arrow opens the list',
     typeahead: false,
 };
+export const WithOptionHints = Template.bind({});
+WithOptionHints.storyName = 'With Option Hints';
+WithOptionHints.args = {
+    ...Primary.args,
+    options: [
+        {
+            value: 'node-down',
+            label: 'Node down',
+            hint_text: 'device.node.down',
+        },
+        {
+            value: 'node-up',
+            label: 'Node up',
+            hint_text: 'device.node.up',
+        },
+        {
+            value: 'link-down',
+            label: 'Link down',
+            hint_text: 'device.link.down',
+        },
+    ],
+    label: 'Event type',
+    hint_text: 'The option hint shows in the menu only; search matches the label',
+    error_text: '',
+    required: false,
+};
 export const GroupedNoTypeahead = Template.bind({});
 GroupedNoTypeahead.storyName = 'Grouped, No Typeahead';
 GroupedNoTypeahead.args = {

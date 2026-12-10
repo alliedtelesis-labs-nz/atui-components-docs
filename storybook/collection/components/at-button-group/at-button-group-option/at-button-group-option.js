@@ -93,7 +93,7 @@ export class AtButtonGroupOption {
             hostDisabled: this.host_disabled,
             iconOnly: hasIcon && !this.label,
         });
-        return (h(Host, { key: '85167904f117e0b1ecc9b89890960bcde068c1c9', class: classname, role: this.inMultipleGroup ? 'checkbox' : 'radio', tabindex: 0, "aria-checked": this.is_active ? 'true' : 'false', "aria-disabled": this.disabled || this.host_disabled ? 'true' : undefined, onClick: (event) => this.handleClick(event), onKeyDown: (event) => this.handleKeydown(event), "data-name": "button-group-option" }, h("slot", { key: 'dedb2fa075e0c5b5c25d2616725064bb9f609714', name: "icon", "data-name": "button-group-option-icon" }), h("slot", { key: '7cec58b8149e5f21b538e91cdf5be8753d21ec14' }), this.label ? this.label : hasIcon ? '' : this.value, h("slot", { key: '94dad2c4205621459dc928bf38af0d5e5bf508f2', name: "after" })));
+        return (h(Host, { key: '58d07402fc78ee53fc46e4eb6cc8e937eed79d85', class: classname, role: this.inMultipleGroup ? 'checkbox' : 'radio', tabindex: 0, "aria-checked": this.is_active ? 'true' : 'false', "aria-disabled": this.disabled || this.host_disabled ? 'true' : undefined, onClick: (event) => this.handleClick(event), onKeyDown: (event) => this.handleKeydown(event), "data-name": "button-group-option" }, h("slot", { key: 'c5985b32bc49ff37fd627a92821f6c9e59cad4db', name: "icon", "data-name": "button-group-option-icon" }), h("slot", { key: 'fa37c0ddf763d7d8f994141d878cfb514feda884' }), this.label ? this.label : hasIcon ? '' : this.value, h("slot", { key: '28ef43e20be16453aacdd29364e90c8fa4d00bc8', name: "after" })));
     }
     static get is() { return "at-button-group-option"; }
     static get properties() {

@@ -202,11 +202,11 @@ const AtChartSparkline = class {
         this.drawGate?.requestDraw();
     }
     render() {
-        return (index.h(index.Host, { key: '2c10dce7d0db72c63b3f39ad1f317c682aec7699', style: {
+        return (index.h(index.Host, { key: 'ebeeca253ebf570ae3142eeccdd52377f0e84554', style: {
                 display: 'block',
                 height: heightVariants[this.height],
                 width: '100%',
-            } }, index.h("canvas", { key: '96b9585ab483a35b57775218a6748feae6582d2b', ref: (el) => (this.canvasEl = el), "data-name": "sparkline-canvas" })));
+            } }, index.h("canvas", { key: '7c7fc866e9342c18c38894de16cf51d7ae8a7317', ref: (el) => (this.canvasEl = el), "data-name": "sparkline-canvas" })));
     }
 };
 

@@ -86,7 +86,7 @@ const AtTabContent = class {
         this.setIsActive(event.detail);
     };
     render() {
-        return (h("div", { key: '4b19df7fb47b52cb09291d536808b19a5c107f8b', class: `${this.isActive ? 'flex flex-col focus-visible:outline-none' : 'hidden'}`, role: "tabpanel", id: `panel-${this.tab_id}`, "aria-labelledby": `tab-${this.tab_id}`, tabIndex: this.isActive ? 0 : -1, "aria-hidden": !this.isActive }, h("slot", { key: '2aedf14b7d3a3a44e641135afab043f13cbc9ff3' })));
+        return (h("div", { key: '6cf44db7863a4ae4553b47b4f3f2681cec30e1d9', class: `${this.isActive ? 'flex flex-col focus-visible:outline-none' : 'hidden'}`, role: "tabpanel", id: `panel-${this.tab_id}`, "aria-labelledby": `tab-${this.tab_id}`, tabIndex: this.isActive ? 0 : -1, "aria-hidden": !this.isActive }, h("slot", { key: 'e7d0f8546166809a80f60ea1f07f024612f7681a' })));
     }
     static get watchers() { return {
         "has_activated": [{

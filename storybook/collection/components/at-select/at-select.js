@@ -504,14 +504,14 @@ export class AtSelectComponent {
         return !this.disabled && !this.readonly;
     }
     render() {
-        return (h(Host, { key: '4b23de516e57dd49cb7858701999d7d45a035dd2', class: "group/select", onFocusout: async (event) => {
+        return (h(Host, { key: 'a4ae00ddb260883b44971ba72882fd0947f4d05a', class: "group/select", onFocusout: async (event) => {
                 const relatedTarget = event.relatedTarget;
                 if (!relatedTarget || !this.el.contains(relatedTarget)) {
                     setTimeout(async () => {
                         await this.menuRef?.closeMenu();
                     }, 100);
                 }
-            } }, this.renderLabel(), h("at-menu", { key: '80a9dcda7286d46ab4c059e80a229b03c5971817', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), this.rendersListbox ? this.renderOptions() : null), h("div", { key: '0cd193bdad8660cff22c01fe12271e16bacaf9b3' }, this.error_text && this.invalid && (h("span", { key: 'a5d7524dde8d5e673803cd998556c1bcafdc0aaf', class: "text-error text-xs leading-tight", "data-name": "select-error" }, this.error_text)))));
+            } }, this.renderLabel(), h("at-menu", { key: '1d2be4a1c65cf2cff62d7866630e93bbdbe74326', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), this.rendersListbox ? this.renderOptions() : null), h("div", { key: '8d2d3e6e65fb115c97c3fd452599d87ea9a96013' }, this.error_text && this.invalid && (h("span", { key: 'ef75cf15e1ad3b3f956560b3317457290f642d3d', class: "text-error text-xs leading-tight", "data-name": "select-error" }, this.error_text)))));
     }
     renderLabel() {
         return (h("div", { class: "mb-4 flex flex-col empty:hidden" }, h("slot", { name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { for: this.inputId, label: this.label, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { class: "text-muted inline-block text-xs leading-tight", "data-name": "select-hint" }, this.hint_text))));
@@ -570,7 +570,7 @@ export class AtSelectComponent {
             'No options available'))));
     }
     renderOption(option) {
-        return (h("at-select-option", { key: option.value, value: option.value, label: option.label || option.value, is_active: this.value === option.value, disabled: option.disabled, "data-name": "select-menu-option", onAtuiClick: () => this.handleChange(option.value), onMouseDown: () => {
+        return (h("at-select-option", { key: option.value, value: option.value, label: option.label || option.value, hint_text: option.hint_text, is_active: this.value === option.value, disabled: option.disabled, "data-name": "select-menu-option", onAtuiClick: () => this.handleChange(option.value), onMouseDown: () => {
                 if (!option.disabled)
                     this.handleChange(option.value);
             } }));
@@ -581,7 +581,7 @@ export class AtSelectComponent {
             option.children.length === 0) {
             return null;
         }
-        return (h("at-select-group", { key: option.value, label: option.label || option.value }, option.children.map((child) => (h("at-select-option", { value: child.value, label: child.label || child.value, is_active: this.value === child.value, disabled: child.disabled, "data-name": "select-menu-option", option_group: true, onAtuiClick: () => this.handleChange(child.value) })))));
+        return (h("at-select-group", { key: option.value, label: option.label || option.value }, option.children.map((child) => (h("at-select-option", { value: child.value, label: child.label || child.value, hint_text: child.hint_text, is_active: this.value === child.value, disabled: child.disabled, "data-name": "select-menu-option", option_group: true, onAtuiClick: () => this.handleChange(child.value) })))));
     }
     static get is() { return "at-select"; }
     static get properties() {

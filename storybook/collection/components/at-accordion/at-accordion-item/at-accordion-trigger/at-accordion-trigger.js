@@ -8,7 +8,7 @@ export class AtAccordionTriggerComponent {
      */
     label;
     render() {
-        return (h(Host, { key: 'd6520885019c395f3f8cca20e917410ab6fc23be', class: "group flex flex-1 items-center justify-between p-8", "data-name": "accordion-trigger" }, this.label && (h("span", { key: '19e53cd5065699bf6db0907156fb75804a580c80', class: "flex flex-grow truncate text-sm font-medium group-hover:underline" }, this.label)), h("slot", { key: '7f2f7b0438ac62f6962bd2a386b297ada3c65eb2' }), h("at-icon", { key: '186ea33771ec6515b6f38ea8f80fc8dd7ea28a97', role: "presentation", "aria-hidden": "true", class: "fill-foreground group-data-[state=expanded]/accordion-item:rotate-180", name: "chevron_down" })));
+        return (h(Host, { key: 'ec9f4870ccf0889672dfb476665aaea3407d3127', class: "group flex flex-1 items-center justify-between p-8", "data-name": "accordion-trigger" }, this.label && (h("span", { key: '35e36a1f885b0451411b98349c83f67bf33d0216', class: "flex flex-grow truncate text-sm font-medium group-hover:underline" }, this.label)), h("slot", { key: '85698b407b67a2c8bb86e925d74694c859db38d9' }), h("at-icon", { key: '0bcd3b51de7e98435047df8e296b17fa487e81cd', role: "presentation", "aria-hidden": "true", class: "fill-foreground group-data-[state=expanded]/accordion-item:rotate-180", name: "chevron_down" })));
     }
     static get is() { return "at-accordion-trigger"; }
     static get properties() {

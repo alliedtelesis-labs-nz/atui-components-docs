@@ -524,7 +524,7 @@ export class AtChartDonut {
         }
     }
     render() {
-        return (h(Host, { key: 'a90010be1bbe54e9a6086db7010ae95abdb3dd98', style: { display: 'block', height: '100%', width: '100%' } }, h("canvas", { key: '7d36ce3ea098a089e6e2a132488283efc9c45a56', class: `w-full ${heightVariants[this.height]}`, ref: (el) => (this.canvasEl = el) })));
+        return (h(Host, { key: '723d56ba54e8af7cad66b24b4239ee42da7aa5f1', style: { display: 'block', height: '100%', width: '100%' } }, h("canvas", { key: '479ec4421ec47983d7e964258531ce28b1239fb3', class: `w-full ${heightVariants[this.height]}`, ref: (el) => (this.canvasEl = el) })));
     }
     static get is() { return "at-chart-donut"; }
     static get properties() {

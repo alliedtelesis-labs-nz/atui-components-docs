@@ -87,13 +87,13 @@ const AtTreeItemComponent = class {
         const depth = this.depth ?? 0;
         const hasChildren = !!this.has_children;
         const indent = hasChildren ? `${depth * 20}px` : `${depth * 20 + 20}px`;
-        return (index.h(index.Host, { key: 'c26dac925cdf7949a28539e4f3469a50f1d5f3c8', class: classname, role: this.isInTree ? 'treeitem' : 'button', "aria-level": this.isInTree ? depth + 1 : undefined, "aria-expanded": this.has_children
+        return (index.h(index.Host, { key: 'd4c08380689fae1018b9782d857005a7f0c340ea', class: classname, role: this.isInTree ? 'treeitem' : 'button', "aria-level": this.isInTree ? depth + 1 : undefined, "aria-expanded": this.has_children
                 ? this.selected
                     ? 'true'
                     : 'false'
-                : undefined, "aria-disabled": this.disabled, onKeyDown: (event) => this.handleKeyDown(event), onClick: (event) => this.handleClick(event) }, index.h("div", { key: '4cfe604209f6a7dafc2556c5cee0082a37fccc29', class: "z-20 flex h-full w-full items-center justify-between gap-4", style: { paddingLeft: indent } }, index.h("div", { key: '8e8ef34c4dcfca65c2a81aff6f3df7dc146372eb', class: "flex gap-4" }, this.has_children && (index.h("at-icon", { key: '11b4f4d11f4158ccc27f6aec9028bd7351094a86', "data-name": "tree-item-indicator", name: this.selected
+                : undefined, "aria-disabled": this.disabled, onKeyDown: (event) => this.handleKeyDown(event), onClick: (event) => this.handleClick(event) }, index.h("div", { key: 'bfe2eaf319c0e925457015a0be30790c985d1025', class: "z-20 flex h-full w-full items-center justify-between gap-4", style: { paddingLeft: indent } }, index.h("div", { key: 'f2b3b1d42a70a81b595a5b984863c43020c31e48', class: "flex gap-4" }, this.has_children && (index.h("at-icon", { key: '7245c333a01bc9b5f012b59c47ae635821fbf35c', "data-name": "tree-item-indicator", name: this.selected
                 ? 'chevron_down'
-                : 'chevron_right' })), this.label && (index.h("span", { key: 'c15e86fdff2267fe662f3ec36f0372c47fa5012d', class: "leading-[16px]", "data-name": "tree-item-label" }, this.label)), index.h("slot", { key: '414293afe42eaad85d4f77389db61971e3c71bdb', name: "label" })), index.h("slot", { key: '33582efa53adaf64cb6cc63490f3a33d5bf70e6e' })), index.h("div", { key: '3c98b8a72469c9dc38a307158a4e9dda33a0fbe1', "data-name": "focus-indicator", role: "presentation", class: "pointer-events-none absolute top-0 left-0 z-10 h-full w-full transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out" })));
+                : 'chevron_right' })), this.label && (index.h("span", { key: '33ce953d75bbe555c0d458f803fc15d53a5803ac', class: "leading-[16px]", "data-name": "tree-item-label" }, this.label)), index.h("slot", { key: '86424c13164aac51cac456b31d35c0043037c191', name: "label" })), index.h("slot", { key: '89d3f31fab8cf9c96922c9eb3312f1a013059a21' })), index.h("div", { key: 'aeed505fbdfc65259d8566b4223f48a69a8d1559', "data-name": "focus-indicator", role: "presentation", class: "pointer-events-none absolute top-0 left-0 z-10 h-full w-full transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out" })));
     }
 };
 

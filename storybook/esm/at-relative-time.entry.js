@@ -95,7 +95,7 @@ const AtRelativeTimeComponent = class {
         }
     }
     render() {
-        return (h(Host, { key: '6731e1b3f9580f0a43bd44122afd0c79d51ebc91', class: "inline-flex" }, h("at-tooltip", { key: '6774b415d8c3a9adef02b00768f173aba12dd1ec', position: "top", disabled: !this.titleText }, h("time", { key: 'e27ddaf25bfa8f2e63a00909f21bc21cc25eac91', slot: "tooltip-trigger", part: "time", "data-name": "relative-time", dateTime: this.datetimeAttr }, this.relativeTimeText), this.titleText)));
+        return (h(Host, { key: '4c1bb6b77008550ced909a0b0d7e1dc47014fe42', class: "inline-flex" }, h("at-tooltip", { key: '11325deb415392cc856d81836fe53dc6bd79da43', position: "top", disabled: !this.titleText }, h("time", { key: '68fcbeb142621ef9b72efbfbe5e4c96fc7a77089', slot: "tooltip-trigger", part: "time", "data-name": "relative-time", dateTime: this.datetimeAttr }, this.relativeTimeText), this.titleText)));
     }
     static get watchers() { return {
         "timestamp": [{

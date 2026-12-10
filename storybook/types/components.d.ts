@@ -2939,6 +2939,10 @@ export namespace Components {
          */
         "disabled"?: boolean;
         /**
+          * Muted second line under the label, shown in the menu only.
+         */
+        "hint_text"?: string;
+        /**
           * Will apply the active styling to the select option
           * @default false
          */
@@ -9139,6 +9143,10 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * Muted second line under the label, shown in the menu only.
+         */
+        "hint_text"?: string;
+        /**
           * Will apply the active styling to the select option
           * @default false
          */
@@ -10820,6 +10828,7 @@ declare namespace LocalJSX {
     interface AtSelectOptionAttributes {
         "value": string;
         "label": string;
+        "hint_text": string;
         "option_group": boolean;
         "is_active": boolean;
         "disabled": boolean;

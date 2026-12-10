@@ -10,7 +10,7 @@ const AtSelectGroupComponent = class {
      */
     label;
     render() {
-        return (h(Host, { key: '635ee7081fa7fcf3fe2eee34c9308ba5bb4dc173', role: "group", "aria-labelledby": this.label, "data-name": "select-option-group" }, h("div", { key: 'f1ba866549a84501ff5cf16238b77047a4d8f189', role: "group", "aria-labelledby": this.label }, h("li", { key: '2846a4feb35eaa98f78125a2542510f990b95f3f', id: this.label, class: "text-muted border-muted border-b px-0 pt-8 pb-4 text-sm", "data-name": "select-option-group-title" }, this.label), h("slot", { key: '5d6d234d8f31c4b75822937ff74da287a93a363c' }))));
+        return (h(Host, { key: 'f6f599eb4552e62a455124b36ca8f5676a47689e', role: "group", "aria-labelledby": this.label, "data-name": "select-option-group" }, h("div", { key: '56626addda90b6480fc3e7bdf4b4a033509f25d7', role: "group", "aria-labelledby": this.label }, h("li", { key: '8cbc0970213fd731db44e1c0aa9f3924d9e3c044', id: this.label, class: "text-muted border-muted border-b px-0 pt-8 pb-4 text-sm", "data-name": "select-option-group-title" }, this.label), h("slot", { key: 'cc14045e6582e66b6e35d6906499ae74cdd48c7d' }))));
     }
 };
 
@@ -40,6 +40,10 @@ const AtSelectOptionComponent = class {
      */
     label;
     /**
+     * Muted second line under the label, shown in the menu only.
+     */
+    hint_text;
+    /**
      * Indicates if the option is part of an option group
      */
     option_group = false;
@@ -67,7 +71,7 @@ const AtSelectOptionComponent = class {
             active: this.is_active,
             group_option: this.option_group,
         })} ${disabledClass}`;
-        return (h("li", { key: '8cfdb7d47c4baa2539e91bf3c679d3793001e3d9', role: "option", value: this.value, "data-name": "select-option", "aria-selected": this.is_active ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false', tabIndex: this.disabled ? -1 : 0, class: classname, onClick: this.disabled ? undefined : () => this.handleClick() }, h("slot", { key: '3936e6aff5cbd0991151570d328c8ed30c135751' }), h("span", { key: '31a8b5b50c3fece753cb07f915583573e63515ff', class: "min-w-0 flex-1 truncate", "data-name": "select-option-label" }, this.label || this.value), h("slot", { key: '696ba7296397d384209bfc2a9407ee1a5d53fe63', name: "after" })));
+        return (h("li", { key: '0076cb294ba4f9b72c317f29f0552d7f24668c57', role: "option", value: this.value, "data-name": "select-option", "aria-selected": this.is_active ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false', tabIndex: this.disabled ? -1 : 0, class: classname, onClick: this.disabled ? undefined : () => this.handleClick() }, h("slot", { key: '30b7ed6d4c2518f7dfc9497d39b996aed0d165e3' }), this.hint_text ? (h("span", { class: "flex min-w-0 flex-1 flex-col" }, h("span", { class: "truncate", "data-name": "select-option-label" }, this.label || this.value), h("span", { class: "text-muted truncate text-xs", "data-name": "select-option-hint" }, this.hint_text))) : (h("span", { class: "min-w-0 flex-1 truncate", "data-name": "select-option-label" }, this.label || this.value)), h("slot", { key: 'b2cb63f99bfbcf8f4549b40e0d28748fc483be7f', name: "after" })));
     }
 };
 

@@ -21875,11 +21875,11 @@ const AtChartBarLine = class {
         }
     }
     render() {
-        return (h(Host, { key: '8e36fc1db276de7c71bb64245c95036025e433f1', style: {
+        return (h(Host, { key: '19f96e42ae6496251517513da0057a29360303b6', style: {
                 display: 'block',
                 height: heightVariants[this.height],
                 width: '100%',
-            } }, h("canvas", { key: 'eef92dc537683741acf79b628f80a24f0fb89787', ref: (el) => (this.canvasEl = el), class: "min-w-100", "data-name": "chart-canvas", role: this.aria_label ? 'img' : undefined, "aria-label": this.aria_label })));
+            } }, h("canvas", { key: 'd906dc88b7f197265bc416c944d7daa2a0fd3b94', ref: (el) => (this.canvasEl = el), class: "min-w-100", "data-name": "chart-canvas", role: this.aria_label ? 'img' : undefined, "aria-label": this.aria_label })));
     }
 };
 

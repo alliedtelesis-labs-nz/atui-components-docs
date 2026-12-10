@@ -125,7 +125,7 @@ export class AtInputTime {
             disabled: !!this.disabled,
             readonly: !!this.readonly,
         });
-        return (h(Host, { key: 'e0d0a6918a5f3e446fb9bee74fb90a6422d80964' }, h("style", { key: '52008bc3ed97346cf6286449a0432218a8a532c7' }, `
+        return (h(Host, { key: '9d09b4832495ac2cce12d5a97aceeaf2a2435ade' }, h("style", { key: '85bb6daff4ca72cc94f00fcea468f673e8b01fd1' }, `
                 input[data-name="timepicker"]::-webkit-calendar-picker-indicator {
                     cursor: pointer;
                     position: absolute;
@@ -137,9 +137,9 @@ export class AtInputTime {
                     padding-right: 32px;
                     position: relative;
                 }
-                `), h("div", { key: '8a3be2f37ed4bc8cc8a61da3bfff218e64c1044a', class: "flex flex-col" }, h("div", { key: '066bcf18db3a2f8f3a68570db981274d373b04e6', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: '499bd3a9b0f960312f9db2f48f1c844b2b375e82', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: '89ae93cffb6cc586c1eaec58952319bf1cb2eac6', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: 'e197c90f85b46e37b85ad837c02123db0209f09b', class: "text-muted inline-block text-xs leading-tight", "data-name": "timepicker-hint" }, this.hint_text))), h("div", { key: '9d304ef9a7fd242d80f0c60c8d82e3d03c1cd2fc', class: classname }, h("input", { key: 'a2c22e8d5cc75b71a9a5b7b6487d5bf419ddf702', type: "time", id: this.inputId, "aria-label": this.aria_label ?? undefined, name: "timePicker", class: "py-input-y px-input-x flex w-full cursor-pointer outline-0", readOnly: this.readonly ? true : undefined, onPointerDown: this.readonly ? markPointerFocus : undefined, disabled: this.disabled ? true : undefined, required: this.required, value: this.value ?? '', min: this.min, max: this.max, step: this.step, "data-name": "timepicker", "aria-invalid": this.invalid || this.rangeErrorText
+                `), h("div", { key: '1aa6629cf6a46b94091cc85adc516ce9646bb36c', class: "flex flex-col" }, h("div", { key: 'f7e3353780d16941d54ad45ead050dad38e11330', class: "mb-4 flex flex-col empty:hidden" }, h("slot", { key: '25776bdc7063491fe456e88f9f74f68ded1e1b20', name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { key: 'c108c389ff5ed1c01276b347f547ef62a500c17e', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { key: 'efd8ba3192208f2ea16e45425593b8cc7ca96437', class: "text-muted inline-block text-xs leading-tight", "data-name": "timepicker-hint" }, this.hint_text))), h("div", { key: 'c08862acf2ef00f8c0803b909e3a90ff939dd628', class: classname }, h("input", { key: '272441d95eb9f2364f704b8745eff9eb7f3b055e', type: "time", id: this.inputId, "aria-label": this.aria_label ?? undefined, name: "timePicker", class: "py-input-y px-input-x flex w-full cursor-pointer outline-0", readOnly: this.readonly ? true : undefined, onPointerDown: this.readonly ? markPointerFocus : undefined, disabled: this.disabled ? true : undefined, required: this.required, value: this.value ?? '', min: this.min, max: this.max, step: this.step, "data-name": "timepicker", "aria-invalid": this.invalid || this.rangeErrorText
                 ? 'true'
-                : undefined, onInput: this.onInput, onBlur: this.onBlur })), this.errorText && (h("span", { key: '4c870a976c4d6f51268c44153b0ef0751b41ca82', class: "text-error text-xs leading-tight", "data-name": "timepicker-error" }, this.errorText)))));
+                : undefined, onInput: this.onInput, onBlur: this.onBlur })), this.errorText && (h("span", { key: '1b1e12283d4cd3bbfb82dfe4440f97378885707f', class: "text-error text-xs leading-tight", "data-name": "timepicker-error" }, this.errorText)))));
     }
     static get is() { return "at-input-time"; }
     static get properties() {

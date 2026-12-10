@@ -14,7 +14,7 @@ const AtBreadcrumbItem = class {
     label;
     get el() { return getElement(this); }
     render() {
-        return (h(Host, { key: '3f658d38c6eca7d4b8bcbc60b53bde9ad1daacf3', class: "flex w-fit items-center" }, this.is_active ? (h("span", { "aria-current": "page", class: "text-active cursor-default rounded-lg py-2" }, this.label)) : (h("a", { role: "link", tabIndex: 0, onKeyDown: (event) => {
+        return (h(Host, { key: 'e82402bdcdae0568aaba37a05b6958407404ef25', class: "flex w-fit items-center" }, this.is_active ? (h("span", { "aria-current": "page", class: "text-active cursor-default rounded-lg py-2" }, this.label)) : (h("a", { role: "link", tabIndex: 0, onKeyDown: (event) => {
                 if (event.key === 'Enter') {
                     event.preventDefault();
                     event.target.click();

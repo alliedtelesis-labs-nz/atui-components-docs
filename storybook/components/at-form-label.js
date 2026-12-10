@@ -1,1 +1,1 @@
-import{A as o,d as s}from"./p-RNwt-fK4.js";const t=o,p=s;export{t as AtFormLabel,p as defineCustomElement}
+import{A as o,d as s}from"./p-CWWJmbEH.js";const m=o,p=s;export{m as AtFormLabel,p as defineCustomElement}
