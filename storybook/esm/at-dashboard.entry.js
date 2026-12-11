@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, a as getElement, h } from './index-BwlZezBZ.js';
-import { f as fetchTranslations } from './translation-fYlenWag.js';
+import { f as fetchTranslations } from './translation-BUKby5ys.js';
 
 /**
  * utils.ts 12.4.1

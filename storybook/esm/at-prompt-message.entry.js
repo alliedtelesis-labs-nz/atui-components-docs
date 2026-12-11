@@ -1,6 +1,6 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, F as Fragment, H as Host } from './index-BwlZezBZ.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
-import { f as fetchTranslations } from './translation-fYlenWag.js';
+import { f as fetchTranslations } from './translation-BUKby5ys.js';
 import { A as AtPromptResponseScore } from './prompt-CQKUaTzD.js';
 
 /**

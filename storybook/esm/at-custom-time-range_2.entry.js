@@ -1,6 +1,6 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, F as Fragment } from './index-BwlZezBZ.js';
 import { a as AtTimeDateUtil, D as Duration, d as dayjs, T as TimeExtraOptions } from './at-time-date.util-Bfdzn_RG.js';
-import { f as fetchTranslations } from './translation-fYlenWag.js';
+import { f as fetchTranslations } from './translation-BUKby5ys.js';
 import { T as TimeDatePresentationUtil } from './time-date-presentation.util-H5gcGi8Y.js';
 import { d as atFormatDuration, c as atGetRelativeRangeLabel } from './time-range-label.util-Dfl9xhH_.js';
 import { M as MIN_DATE, T as TimeRangeDisplay } from './date-C3LwY5aR.js';

@@ -2,7 +2,7 @@
 
 var index = require('./index-C-DTFreU.js');
 var classlist = require('./classlist-BPb95vgj.js');
-var translation = require('./translation-Uazd0eMw.js');
+var translation = require('./translation-DA2tjHn9.js');
 var prompt = require('./prompt-DoMXcdvl.js');
 
 /**
