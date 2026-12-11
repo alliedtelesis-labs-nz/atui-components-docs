@@ -1,7 +1,7 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BwlZezBZ.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-GTr05QJF.js';
 import { c as countFilterConditions, f as flattenSingleChildAndRemoveEmptyGroups, a as flattenSingleChildGroup, e as everyConditionValid, i as isFilterGroup } from './filter-tree.util-BzW1a22S.js';
-import { f as filterOperatorLabel } from './filter-labels.util-Bzz-UjU8.js';
-import { f as fetchTranslations } from './translation-BUKby5ys.js';
+import { f as filterOperatorLabel } from './filter-labels.util-B4HCMlaM.js';
+import { f as fetchTranslations } from './translation-1Y2pbC-S.js';
 
 const MAX_GROUP_LEVELS = 3;
 const ROW_GRID = 'grid grid-cols-[minmax(200px,1fr)_120px_minmax(200px,1fr)_40px] gap-8';

@@ -1,10 +1,11 @@
 'use strict';
 
-var index = require('./index-C-DTFreU.js');
+var index = require('./index-BKYJP74Y.js');
+var describedBy = require('./described-by-DvQTua3Z.js');
 var slottedLabelId = require('./slotted-label-id-D9J5SVli.js');
 var classlist = require('./classlist-BPb95vgj.js');
-var readonlyFocus = require('./readonly-focus-DsZYE-LK.js');
-var translation = require('./translation-DA2tjHn9.js');
+var readonlyFocus = require('./readonly-focus-CbZ5X51l.js');
+var translation = require('./translation-BGAsyBVM.js');
 var keyboardNavigation = require('./keyboard-navigation-DKLJuNMB.js');
 
 const AtButtonGroup = class {
@@ -212,8 +213,8 @@ const AtButtonGroup = class {
         this.atuiIndexChange.emit(index);
     }
     render() {
-        return (index.h(index.Host, { key: '73142ce3c19d6983d53225eee2b8ddb473893427', role: this.multiple ? 'group' : 'radiogroup', "aria-labelledby": this.label ? this.labelId : this.slottedLabelId }, index.h("div", { key: '3a5f507dec643c87d40d93f352880629a6f23960', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '3e30e62985814272d0107ce4f8a3b3ad1323a5ae', name: "label" }), (this.label || this.info_text) && (index.h("at-form-label", { key: '7a99412cd11e74e000391b25f4e7dd3c323ed208', id: this.labelId, label: this.label, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '754e31d93ed2bac4f011cab15eca49ae6a6bd5d0', class: "text-muted inline-block text-xs leading-tight", "data-name": "button-group-hint" }, this.hint_text))), index.h("div", { key: '63b6cee5c0b3a1032145286163d64ccb7cd3e1be', "data-name": "button-group-container", class: "border-input h-input bg-surface-background rounded-input relative box-border w-fit border p-[2px] inset-shadow-xs" }, index.h("ul", { key: 'e9569ff4ece11b7ba33803ac1315e4bb0fe9ec5d', class: "relative z-20 flex h-full flex-row gap-[1px]", "data-name": "button-group-options" }, index.h("slot", { key: '63ccd998abde9c95047de5ea548ffac8e8302050' }), this.getButtonGroupOptions &&
-            this.getButtonGroupOptions.map((button) => (index.h("li", { class: "relative z-10 flex" }, button))))), this.error_text && (index.h("span", { key: '9b95682705bc8aeaac0cec7e6a409c40c5ff3fe4', class: "text-error text-xs leading-tight", "data-name": "button-group-error-text" }, this.error_text))));
+        return (index.h(index.Host, { key: 'aa1ff0b4afc5b042cfbcb04375a4b9374229e1c3', role: this.multiple ? 'group' : 'radiogroup', "aria-describedby": describedBy.describedBy(this.hint_text && `${this.buttonGroupId}-hint`, this.error_text && `${this.buttonGroupId}-error`), "aria-labelledby": this.label ? this.labelId : this.slottedLabelId }, index.h("div", { key: '05c95c5ae3a97af1d5734d4c66ed4cf130839d82', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '155800d36dcbc362629c9e41de9abd419b26f219', name: "label" }), (this.label || this.info_text) && (index.h("at-form-label", { key: '1fde1746d5a65b9eb8e1d0d30f86dac0246422d4', id: this.labelId, label: this.label, info_text: this.info_text })), this.hint_text && (index.h("span", { key: '17364e03c9ef0ca72b3778696dbd28e7e862aaf3', class: "text-muted inline-block text-xs leading-tight", id: `${this.buttonGroupId}-hint`, "data-name": "button-group-hint" }, this.hint_text))), index.h("div", { key: 'f48d7672ff1f2ed68621fcd9f91f0c0ebd2530cb', "data-name": "button-group-container", class: "border-input h-input bg-surface-background rounded-input relative box-border w-fit border p-[2px] inset-shadow-xs" }, index.h("ul", { key: '918d5251d2e22a72ddf33a48c7fac3416c82db7e', class: "relative z-20 flex h-full flex-row gap-[1px]", "data-name": "button-group-options" }, index.h("slot", { key: '63bba83c47b3367fcfac031a72d6f7d999d258ea' }), this.getButtonGroupOptions &&
+            this.getButtonGroupOptions.map((button) => (index.h("li", { class: "relative z-10 flex" }, button))))), this.error_text && (index.h("span", { key: '874743c810e0a8ad2e27d225df97f8af7b96ff17', class: "text-error text-xs leading-tight", id: `${this.buttonGroupId}-error`, "data-name": "button-group-error-text" }, this.error_text))));
     }
     static get watchers() { return {
         "disabled": [{
@@ -481,17 +482,19 @@ const AtInputComponent = class {
             disabled: this.disabled,
             readonly: this.readonly,
         });
-        return (index.h(index.Host, { key: '5338c349d4af8d48a40250b014fdb3462bf0fb32' }, index.h("div", { key: 'e55bdbd58ba58813bc66cbffacc97c39c0e0a492', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '662ff3096b4b0f130f31117eef6d3002c8281f96', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: '4fdda49cb6182d623312c7f867ae4f8acc499bac', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (index.h("span", { key: 'e478a284022e1d7127ebe5e2fa253da0844b8d8d', class: "text-muted mb-2 inline-block text-xs leading-tight", "data-name": "input-hint" }, this.hint_text))), index.h("div", { key: '89b05ede25eb8299e880e2545b60e1ffa86e10d2', class: classname }, index.h("input", { key: '6bfc1fe5b3e6b33cd0b5bfce2d0ac591817809b6', class: "py-input-y pl-input-x flex w-full min-w-0 text-ellipsis outline-0", id: this.inputId, "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label || this.label
+        return (index.h(index.Host, { key: 'a1439cde764da41dccffc533e3388e0ab9e8da3a' }, index.h("div", { key: '04a3b06fd95d5479d4b8467cd55eda2b154d6aca', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '38a1b2472ecf307cca81aa1140f7131072e3387a', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: '8d0f0803a2646392403ae8da73d22c4b838edb9e', label: this.label, for: this.inputId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (index.h("span", { key: 'b06adb4d028ff66ca0908597c04f1ee27d484821', class: "text-muted mb-2 inline-block text-xs leading-tight", id: `${this.inputId}-hint`, "data-name": "input-hint" }, this.hint_text))), index.h("div", { key: '6b4033d985afd67f40b0551a7ddc14d2bfe9bb6b', class: classname }, index.h("input", { key: 'fe14d2926485ff81620ca818e0a8477eb3a596f7', class: "py-input-y pl-input-x flex w-full min-w-0 text-ellipsis outline-0", id: this.inputId, "aria-describedby": describedBy.describedBy(this.hint_text && `${this.inputId}-hint`, this.error_text &&
+                this.invalid &&
+                `${this.inputId}-error`), "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label || this.label
                 ? undefined
                 : this.slottedLabelId, readonly: this.readonly ? true : undefined, onPointerDown: this.readonly ? readonlyFocus.markPointerFocus : undefined, disabled: this.disabled ? true : undefined, required: this.required, type: this.type, placeholder: `${this.placeholder}`, autocomplete: this.autocomplete, autocapitalize: "none", step: this.hasDecimalLimit
                 ? String(10 ** -Math.max(0, this.decimal_places))
                 : undefined, onKeyDown: (event) => this.handleKeyDown(event), onInput: (event) => this.handleChange(event), onChange: (event) => this.handleChange(event), value: this.type === 'number' &&
                 !this.isNumericText(this.value)
                 ? ''
-                : this.value, ref: (el) => (this.inputEl = el), "data-name": "input" }), index.h("div", { key: '61e01ed3903db679ea0c45db6a8a90090d03d149', class: "flex items-center py-4 pr-4" }, index.h("slot", { key: '80df2c4951faa65e2faae18130614e0fed21e0b0', name: "input-actions" }), this.clearable &&
+                : this.value, ref: (el) => (this.inputEl = el), "data-name": "input" }), index.h("div", { key: '9ec56effe97409cf22e525d11e40660d6d29601c', class: "flex items-center py-4 pr-4" }, index.h("slot", { key: '307334de6bac5bf330fbfc551b56cfd5e44a4620', name: "input-actions" }), this.clearable &&
             !this.readonly &&
             !this.disabled &&
-            this.value && (index.h("at-button", { key: '7897892f7b0f02e77ae2f862deca75f6ea3c71a2', class: `transition-[opacity,transform] duration-150 ease-in-out ${this.clearable &&
+            this.value && (index.h("at-button", { key: '9e7f0f360d64e442e57f1867ecfc50f4d604870d', class: `transition-[opacity,transform] duration-150 ease-in-out ${this.clearable &&
                 !this.readonly &&
                 !this.disabled &&
                 this.value
@@ -499,7 +502,7 @@ const AtInputComponent = class {
                 : 'pointer-events-none scale-90 opacity-0'}`, size: "sm", type: "secondaryText", onClick: (event) => {
                 event.stopPropagation();
                 this.handleClear();
-            }, "data-name": "input-clear" }, index.h("at-icon", { key: '00e9add1d528834c27e8b20d1e6c4b8326ac0f09', slot: "icon", name: "cancel" }))))), this.error_text && this.invalid && (index.h("span", { key: '84c2f8a765952904dc3c2fe09d06fe66583ffe62', class: "text-error text-xs leading-tight", "data-name": "input-error" }, this.error_text))));
+            }, "data-name": "input-clear" }, index.h("at-icon", { key: '4ace385667dd9e8bfcd1de9d94dae00a43920acf', slot: "icon", name: "cancel" }))))), this.error_text && this.invalid && (index.h("span", { key: '380ceeb36228c5cdf2674a5c0ea924b819b4b6f0', class: "text-error text-xs leading-tight", id: `${this.inputId}-error`, "data-name": "input-error" }, this.error_text))));
     }
 };
 
@@ -1007,17 +1010,17 @@ const AtSelectComponent = class {
         return !this.disabled && !this.readonly;
     }
     render() {
-        return (index.h(index.Host, { key: '29e97bd2ac9578e1dac7cf797ba052ca797e9b66', class: "group/select", onFocusout: async (event) => {
+        return (index.h(index.Host, { key: '8499e6c65526d9061c73bcd614f072ec4b1eed37', class: "group/select", onFocusout: async (event) => {
                 const relatedTarget = event.relatedTarget;
                 if (!relatedTarget || !this.el.contains(relatedTarget)) {
                     setTimeout(async () => {
                         await this.menuRef?.closeMenu();
                     }, 100);
                 }
-            } }, this.renderLabel(), index.h("at-menu", { key: '3fb713a2a3a9ea32aae0bf379e5d4067a0e1adb2', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), this.rendersListbox ? this.renderOptions() : null), index.h("div", { key: '7f03c872193e60afb3245f355708838518c3647d' }, this.error_text && this.invalid && (index.h("span", { key: 'fa75359382edcd1f9e5f6184270204578c4fba64', class: "text-error text-xs leading-tight", "data-name": "select-error" }, this.error_text)))));
+            } }, this.renderLabel(), index.h("at-menu", { key: '781876a1d10fd47fa30cfb8c72a305805fa0e03a', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), this.rendersListbox ? this.renderOptions() : null), index.h("div", { key: '06dae0759e17f166fab3f915675d20be5ba536d0' }, this.error_text && this.invalid && (index.h("span", { key: '319456567ebcd86110e685332da6003176403dfc', class: "text-error text-xs leading-tight", id: `${this.inputId}-error`, "data-name": "select-error" }, this.error_text)))));
     }
     renderLabel() {
-        return (index.h("div", { class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { for: this.inputId, label: this.label, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (index.h("span", { class: "text-muted inline-block text-xs leading-tight", "data-name": "select-hint" }, this.hint_text))));
+        return (index.h("div", { class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { for: this.inputId, label: this.label, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (index.h("span", { class: "text-muted inline-block text-xs leading-tight", id: `${this.inputId}-hint`, "data-name": "select-hint" }, this.hint_text))));
     }
     renderInput() {
         const getClassname = classlist.classlist(`transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out placeholder-text-muted group/select:focus-within:ring w-full cursor-pointer rounded-input border border-solid h-input min-h-input py-input-y px-input-x text-ellipsis outline-0 select-none focus:ring focus:z-10`, inputVariantsConfig);
@@ -1033,7 +1036,9 @@ const AtSelectComponent = class {
             disabled: this.disabled,
             readonly: this.readonly,
         })} ${trailingPaddingClass}`;
-        return (index.h("div", { class: "h-input min-h-input relative flex items-center gap-4", slot: "menu-trigger", "data-name": "select-input-container" }, index.h("input", { id: this.inputId, class: classname, role: "combobox", "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label || this.label
+        return (index.h("div", { class: "h-input min-h-input relative flex items-center gap-4", slot: "menu-trigger", "data-name": "select-input-container" }, index.h("input", { id: this.inputId, "aria-describedby": describedBy.describedBy(this.hint_text && `${this.inputId}-hint`, this.error_text &&
+                this.invalid &&
+                `${this.inputId}-error`), class: classname, role: "combobox", "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label || this.label
                 ? undefined
                 : this.slottedLabelId, "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": this.rendersListbox ? this.menuId : undefined, "aria-autocomplete": this.isEditable ? 'list' : undefined, autoComplete: "off", type: "text", readonly: !this.isEditable, onPointerDown: this.readonly ? readonlyFocus.markPointerFocus : undefined, "aria-disabled": this.disabled ? 'true' : undefined, disabled: this.disabled, placeholder: this.placeholder, value: this.inputValue, "data-name": "select-input", onInput: (event) => this.handleSearchInput(event), onClick: (event) => {
                 if (this.isEditable && this.isOpen) {

@@ -12,6 +12,7 @@
         "ENABLED": "有効",
         "DISABLED": "無効",
         "SEARCH": "検索",
+        "CLEAR_SEARCH": "検索をクリア",
         "CHIP_LIST": {
             "REMOVE_CHIP": "{chip} を削除",
             "CLEAR_ALL": "すべてのチップをクリア"

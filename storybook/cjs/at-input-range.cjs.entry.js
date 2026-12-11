@@ -1,6 +1,7 @@
 'use strict';
 
-var index = require('./index-C-DTFreU.js');
+var index = require('./index-BKYJP74Y.js');
+var describedBy = require('./described-by-DvQTua3Z.js');
 var decimalPlaces_util = require('./decimal-places.util-C7a0coy_.js');
 var slottedLabelId = require('./slotted-label-id-D9J5SVli.js');
 
@@ -122,7 +123,7 @@ const AtInputRangeComponent = class {
         this.atuiChange.emit(this.value);
     }
     render() {
-        return (index.h(index.Host, { key: 'e6feac572c1ff377b32073d33556638bb0bdd909' }, index.h("div", { key: 'fabe3e197adcb39c0f5de07d33527e9c726eb43a', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '18f381752f3d0de1984b3dd5150df9ca05cb9530', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: '7c992bafce98e0802cfbac5c42b097bf819b64d2', label: this.label, for: this.sliderId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (index.h("span", { key: 'cac908e062a2671b1f6a06e930c595a3478e3329', class: "text-muted inline-block text-xs leading-tight", "data-name": "slider-hint" }, this.hint_text)), this.error_text && this.invalid && (index.h("span", { key: '0e3af81589c3caef5238d2e756f4d4943a6c21ae', class: "text-error text-xs leading-tight", "data-name": "slider-error" }, this.error_text)), this.warning_text && !this.invalid && (index.h("span", { key: 'e040f2dfc1bdda56a659220f4d570ed85d05c9ae', class: "text-warning-foreground text-xs font-normal", "data-name": "slider-warning" }, this.warning_text))), index.h("div", { key: 'fee6f9c8582425955a7dd2d418da46f951c5c02b', class: `mt-4 flex items-start gap-8 ${this.label_position == 'before' ? 'flex-row-reverse' : 'flex-row'}` }, index.h("div", { key: 'e25fe94baaa852fe8463864934ecc7351b31466f', class: "flex flex-grow flex-col" }, index.h("div", { key: '3806a23e3127ae84ea6859e9248daf7be9405eda', class: "flex flex-grow" }, index.h("div", { key: '32460879cc52742f677b83fd03530f048693b42d', class: "range-slider", style: {
+        return (index.h(index.Host, { key: 'febf14ad93c34302f2d25cababbbda4023dfad22' }, index.h("div", { key: 'e8267c71590d56542a69468f0eebc49058b97e9d', class: "mb-4 flex flex-col empty:hidden" }, index.h("slot", { key: '23f2e2581b8d1b1b360b7ce2bba77bb720e72e4e', name: "label" }), (this.label || this.required || this.info_text) && (index.h("at-form-label", { key: '9bf8087939458ba87c5576201b9ff21c6b735534', label: this.label, for: this.sliderId, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (index.h("span", { key: 'cb93062cacb691326fc8eee614a6b1c5feeee62e', class: "text-muted inline-block text-xs leading-tight", id: `${this.sliderId}-hint`, "data-name": "slider-hint" }, this.hint_text)), this.error_text && this.invalid && (index.h("span", { key: '9b44ffe80d1796ef8b40d7bb6c7f1230cdd6e3c6', class: "text-error text-xs leading-tight", id: `${this.sliderId}-error`, "data-name": "slider-error" }, this.error_text)), this.warning_text && !this.invalid && (index.h("span", { key: 'a6d8f8443e057b4f58f3daf69831303f714a33bf', class: "text-warning-foreground text-xs font-normal", "data-name": "slider-warning" }, this.warning_text))), index.h("div", { key: '740e0955fc5da7fe5b2dfc38c22eddaa53cf63ea', class: `mt-4 flex items-start gap-8 ${this.label_position == 'before' ? 'flex-row-reverse' : 'flex-row'}` }, index.h("div", { key: '661cf139312a4e6e1870d3c779e89542fe2b713a', class: "flex flex-grow flex-col" }, index.h("div", { key: '7efc9edde76113eb47e375478c6fbc4050902bb6', class: "flex flex-grow" }, index.h("div", { key: 'cc6914d847963b33f4d200e792ecf042a517faf3', class: "range-slider", style: {
                 '--min': `${this.min}`,
                 '--max': `${this.max}`,
                 '--step': `${this.step}`,
@@ -132,18 +133,21 @@ const AtInputRangeComponent = class {
                 ...(this.show_ticks
                     ? {}
                     : { '--ticks-height': '0px' }),
-            }, ref: (el) => (this.sliderContainerRef = el) }, index.h("input", { key: '6fc5ab898c02f4d49142ddbe3d79734cd2aaee98', type: "range", "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label || this.label
+            }, ref: (el) => (this.sliderContainerRef = el) }, index.h("input", { key: 'eb1076c1bfbb951e28857ef058fbb8f26b94288a', type: "range", "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label || this.label
                 ? undefined
                 : this.slottedLabelId, min: this.min, max: this.max, step: this.step, disabled: this.disabled || this.readonly
                 ? true
-                : undefined, id: this.sliderId, value: this.value, class: "custom-slider", "data-name": "slider-range-input", onInput: (event) => {
+                : undefined, id: this.sliderId, "aria-describedby": describedBy.describedBy(this.hint_text &&
+                `${this.sliderId}-hint`, this.error_text &&
+                this.invalid &&
+                `${this.sliderId}-error`), value: this.value, class: "custom-slider", "data-name": "slider-range-input", onInput: (event) => {
                 const sliderValue = event.target.value;
                 const newValue = Number(sliderValue);
                 this.value = newValue;
                 this.onChange(newValue);
                 this.sliderContainerRef.style.setProperty('--value', String(this.value));
                 this.sliderContainerRef.style.setProperty('--text-value', JSON.stringify(this.value));
-            } }), this.show_value && (index.h("output", { key: '9ef7e009125cd691ca675be9d235b72faf8e2518', class: "text-sm" }, this.value)), index.h("div", { key: '5130c8f3775b2e257a7bc985b6af87e9da328370', class: "range-slider__progress" })))), this.show_input && (index.h("div", { key: '97c07551954918afa106f7ead8f0fe4ccc5739a4', class: "relative flex w-80 flex-row items-center gap-8" }, index.h("at-input-numeric", { key: '82f9aaa830699d668a16e2127d64cce8f37a57d1', readonly: this.readonly, disabled: this.disabled, invalid: this.invalid, min: this.min, max: this.max, step: this.step, decimal_places: this.decimal_places, value: this.value, show_buttons: false, "data-name": "slider-text-input", onAtuiChange: (event) => this.onChange(event.detail) }), this.suffix && (index.h("span", { key: '0fea73b3ca76961ec8b7cdfe9248fe4561b769a4', "data-name": "slider-suffix", class: "text-muted absolute top-1/2 right-[36px] -translate-y-1/2" }, this.suffix)))))));
+            } }), this.show_value && (index.h("output", { key: '45ed2f3cc18543d078beb7ee3920c46348963d07', class: "text-sm" }, this.value)), index.h("div", { key: '3f98d3fc9f489ade0beeaccbb17a169965d84de5', class: "range-slider__progress" })))), this.show_input && (index.h("div", { key: '1b1f8b872b398b7236b7020f63fff2c707054241', class: "relative flex w-80 flex-row items-center gap-8" }, index.h("at-input-numeric", { key: 'd9f495176d771735d0488f9e9c7ff26d87f7eae9', readonly: this.readonly, disabled: this.disabled, invalid: this.invalid, min: this.min, max: this.max, step: this.step, decimal_places: this.decimal_places, value: this.value, show_buttons: false, "data-name": "slider-text-input", onAtuiChange: (event) => this.onChange(event.detail) }), this.suffix && (index.h("span", { key: '147fea3bf9a45b29591972f013f72c80390c075e', "data-name": "slider-suffix", class: "text-muted absolute top-1/2 right-[36px] -translate-y-1/2" }, this.suffix)))))));
     }
 };
 AtInputRangeComponent.style = atInputRangeCss();

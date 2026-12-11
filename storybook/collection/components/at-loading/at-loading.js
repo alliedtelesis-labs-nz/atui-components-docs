@@ -41,6 +41,7 @@ export class AtLoadingComponent {
      * Size of the loading indicator
      */
     size = 'md';
+    el;
     get typeClasses() {
         return loadingVariants.type[this.type];
     }
@@ -49,6 +50,12 @@ export class AtLoadingComponent {
     }
     get spinnerSizeClasses() {
         return loadingVariants.spinnerSize[this.size];
+    }
+    get hasSlottedLabel() {
+        return !!this.el.textContent?.trim();
+    }
+    get defaultLabel() {
+        return this.variant === 'typing' ? 'Typing' : 'Loading';
     }
     renderSpinner() {
         const borderColor = spinnerBorderPerType[this.type];
@@ -60,18 +67,18 @@ export class AtLoadingComponent {
     renderIndicator() {
         switch (this.variant) {
             case 'typing':
-                return this.renderShapes('loading-typing', 'h-4 w-4 animate-[typing_1s_infinite]', [0, 250, 500]);
+                return this.renderShapes('loading-typing', 'h-4 w-4 animate-[typing_1s_infinite] motion-reduce:animate-none', [0, 250, 500]);
             case 'dots':
-                return this.renderShapes('loading-dots', 'h-4 w-4 animate-[bounce-dots_1s_infinite]', [0, 250, 500]);
+                return this.renderShapes('loading-dots', 'h-4 w-4 animate-[bounce-dots_1s_infinite] motion-reduce:animate-none', [0, 250, 500]);
             case 'wave':
-                return this.renderShapes('loading-wave', 'h-16 w-4 animate-[wave_1s_infinite]', [0, 100, 200, 300, 400]);
+                return this.renderShapes('loading-wave', 'h-16 w-4 animate-[wave_1s_infinite] motion-reduce:animate-none', [0, 100, 200, 300, 400]);
             case 'spinner':
             default:
                 return this.renderSpinner();
         }
     }
     render() {
-        return (h(Host, { key: 'cd65caebbe3edc40e6db40cf908e109f221cdaeb', class: `${this.sizeClasses} inline-flex items-center gap-8`, role: "status", "aria-label": this.variant === 'typing' ? 'Typing' : 'Loading' }, this.renderIndicator(), h("slot", { key: 'b2530c3677ab4efeb4484a763803aaaf5df9188c' })));
+        return (h(Host, { key: '7dc7cf3357b98ab62a44101d9df99da2fa7156ee', class: `${this.sizeClasses} inline-flex items-center gap-8`, role: "status", "aria-label": this.hasSlottedLabel ? undefined : this.defaultLabel }, this.renderIndicator(), h("slot", { key: 'e0d9c4e4461d3012bef4b99cc78797b589334df6' })));
     }
     static get is() { return "at-loading"; }
     static get originalStyleUrls() {
@@ -166,4 +173,5 @@ export class AtLoadingComponent {
             }
         };
     }
+    static get elementRef() { return "el"; }
 }

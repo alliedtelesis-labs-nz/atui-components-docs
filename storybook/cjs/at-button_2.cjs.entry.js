@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-C-DTFreU.js');
+var index = require('./index-BKYJP74Y.js');
 var classlist = require('./classlist-BPb95vgj.js');
 
 const atButtonCss = () => `at-button.px-button-sm:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon]){padding-inline-start:var(--token-button-px-icon-sm)}at-button.px-button-sm:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon_after]){padding-inline-end:var(--token-button-px-icon-sm)}at-button.px-button-md:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon]){padding-inline-start:var(--token-button-px-icon-md)}at-button.px-button-md:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon_after]){padding-inline-end:var(--token-button-px-icon-md)}at-button.px-button-lg:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon]){padding-inline-start:var(--token-button-px-icon-lg)}at-button.px-button-lg:has([data-name=button-label],span:not([data-name]):not([slot])):has([slot=icon_after]){padding-inline-end:var(--token-button-px-icon-lg)}at-button:not(:has([data-name=button-label])):not(:has(span:not([data-name]):not([slot]))):has([slot=icon]){padding-inline:0;aspect-ratio:1}`;
@@ -226,6 +226,7 @@ const AtLoadingComponent = class {
      * Size of the loading indicator
      */
     size = 'md';
+    get el() { return index.getElement(this); }
     get typeClasses() {
         return loadingVariants.type[this.type];
     }
@@ -234,6 +235,12 @@ const AtLoadingComponent = class {
     }
     get spinnerSizeClasses() {
         return loadingVariants.spinnerSize[this.size];
+    }
+    get hasSlottedLabel() {
+        return !!this.el.textContent?.trim();
+    }
+    get defaultLabel() {
+        return this.variant === 'typing' ? 'Typing' : 'Loading';
     }
     renderSpinner() {
         const borderColor = spinnerBorderPerType[this.type];
@@ -245,18 +252,18 @@ const AtLoadingComponent = class {
     renderIndicator() {
         switch (this.variant) {
             case 'typing':
-                return this.renderShapes('loading-typing', 'h-4 w-4 animate-[typing_1s_infinite]', [0, 250, 500]);
+                return this.renderShapes('loading-typing', 'h-4 w-4 animate-[typing_1s_infinite] motion-reduce:animate-none', [0, 250, 500]);
             case 'dots':
-                return this.renderShapes('loading-dots', 'h-4 w-4 animate-[bounce-dots_1s_infinite]', [0, 250, 500]);
+                return this.renderShapes('loading-dots', 'h-4 w-4 animate-[bounce-dots_1s_infinite] motion-reduce:animate-none', [0, 250, 500]);
             case 'wave':
-                return this.renderShapes('loading-wave', 'h-16 w-4 animate-[wave_1s_infinite]', [0, 100, 200, 300, 400]);
+                return this.renderShapes('loading-wave', 'h-16 w-4 animate-[wave_1s_infinite] motion-reduce:animate-none', [0, 100, 200, 300, 400]);
             case 'spinner':
             default:
                 return this.renderSpinner();
         }
     }
     render() {
-        return (index.h(index.Host, { key: 'cd65caebbe3edc40e6db40cf908e109f221cdaeb', class: `${this.sizeClasses} inline-flex items-center gap-8`, role: "status", "aria-label": this.variant === 'typing' ? 'Typing' : 'Loading' }, this.renderIndicator(), index.h("slot", { key: 'b2530c3677ab4efeb4484a763803aaaf5df9188c' })));
+        return (index.h(index.Host, { key: '7dc7cf3357b98ab62a44101d9df99da2fa7156ee', class: `${this.sizeClasses} inline-flex items-center gap-8`, role: "status", "aria-label": this.hasSlottedLabel ? undefined : this.defaultLabel }, this.renderIndicator(), index.h("slot", { key: 'e0d9c4e4461d3012bef4b99cc78797b589334df6' })));
     }
 };
 AtLoadingComponent.style = atLoadingCss();

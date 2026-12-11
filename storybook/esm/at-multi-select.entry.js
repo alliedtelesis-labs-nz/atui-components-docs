@@ -1,7 +1,8 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BwlZezBZ.js';
-import { f as fetchTranslations } from './translation-BUKby5ys.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-GTr05QJF.js';
+import { d as describedBy } from './described-by-DLgxW7DM.js';
+import { f as fetchTranslations } from './translation-1Y2pbC-S.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
-import { m as markPointerFocus, R as READONLY_FOCUS_CLASSES } from './readonly-focus-C7cKeRAJ.js';
+import { m as markPointerFocus, R as READONLY_FOCUS_CLASSES } from './readonly-focus-FmC_h8t4.js';
 import { s as slottedLabelId } from './slotted-label-id-yAuyDwgx.js';
 import { h as handleArrowNavigation, a as handleHomeEndNavigation } from './keyboard-navigation-CF3ljWUs.js';
 
@@ -405,16 +406,16 @@ const AtMultiSelectComponent = class {
         return result;
     }
     render() {
-        return (h(Host, { key: '349f41dd4c1e380a877f4aa296249062b6bb1ff2', class: "group/select", onFocusout: async (event) => {
+        return (h(Host, { key: 'a40d388df84c8f02bc163f7aae30150c4a30115f', class: "group/select", onFocusout: async (event) => {
                 const relatedTarget = event.relatedTarget;
                 if (!relatedTarget || !this.el.contains(relatedTarget)) {
                     setTimeout(async () => {
                         await this.menuRef?.closeMenu();
                     }, 100);
                 }
-            } }, this.renderLabel(), h("at-menu", { key: 'bc465f7c3a5a578dc12073576d5fb5f5d69884d6', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
+            } }, this.renderLabel(), h("at-menu", { key: '92bc06d60f51338ba868bb11be0eaaa1ee067e30', ref: (el) => (this.menuRef = el), trigger: "click", align: "start", width: this.parentWidth, max_height: this.menu_max_height, role: "presentation", autoclose: false, disabled: this.disabled || this.readonly, onAtuiMenuStateChange: (event) => this.updateIsOpenState(event) }, this.renderInput(), !this.disabled && !this.readonly
             ? this.renderOptions()
-            : null), h("div", { key: '3044d235138a57a4d0b085a380f1d8b4b1ec8f1e' }, this.error_text && this.invalid && (h("span", { key: '3ccff1055d224d1217a9da0766ad768e23153c6b', class: "text-error text-xs leading-tight", "data-name": "multi-select-error" }, this.error_text)))));
+            : null), h("div", { key: '715183bb2f1ff7af7e14e9234318386af4167cb8' }, this.error_text && this.invalid && (h("span", { key: 'cb5a6ed2072dbe6f37dd3ffee7f225d222074f07', class: "text-error text-xs leading-tight", id: `${this.inputId}-error`, "data-name": "multi-select-error" }, this.error_text)))));
     }
     comboboxLabelledBy() {
         if (!this.label)
@@ -427,7 +428,7 @@ const AtMultiSelectComponent = class {
         if (this.selection_display === 'count') {
             return null;
         }
-        return (h("div", { class: "mb-4 flex flex-col empty:hidden" }, h("slot", { name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { id: `${this.menuId}-label`, for: this.inputId, label: this.label, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { class: "text-secondary text-xs leading-tight", "data-name": "multi-select-hint" }, this.hint_text))));
+        return (h("div", { class: "mb-4 flex flex-col empty:hidden" }, h("slot", { name: "label" }), (this.label || this.required || this.info_text) && (h("at-form-label", { id: `${this.menuId}-label`, for: this.inputId, label: this.label, required: this.required && !this.readonly, info_text: this.info_text })), this.hint_text && (h("span", { class: "text-secondary text-xs leading-tight", id: `${this.inputId}-hint`, "data-name": "multi-select-hint" }, this.hint_text))));
     }
     renderInput() {
         const getClassname = classlist(`placeholder-text-muted transition-[color,background-color,border-color,box-shadow,fill] duration-150 ease-in-out relative flex min-h-input w-full items-center gap-4 rounded-input border border-solid py-2 pr-24 pl-input-x outline-none focus-within:ring focus-within:outline-0 focus-within:z-10`, inputVariantsConfig);
@@ -437,7 +438,7 @@ const AtMultiSelectComponent = class {
             readonly: this.readonly,
             typeahead: this.typeahead,
         });
-        return (h("div", { id: this.inputId, class: classname, slot: "menu-trigger", "data-name": "multi-select-input-container", tabindex: 0, onPointerDown: this.readonly ? markPointerFocus : undefined, role: "combobox", "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": this.menuId, "aria-label": this.selection_display === 'count' ? this.label : undefined, "aria-labelledby": this.comboboxLabelledBy() }, this.selection_display === 'count'
+        return (h("div", { id: this.inputId, "aria-describedby": describedBy(this.hint_text && `${this.inputId}-hint`, this.error_text && this.invalid && `${this.inputId}-error`), class: classname, slot: "menu-trigger", "data-name": "multi-select-input-container", tabindex: 0, onPointerDown: this.readonly ? markPointerFocus : undefined, role: "combobox", "aria-haspopup": "listbox", "aria-expanded": this.isOpen ? 'true' : 'false', "aria-controls": this.menuId, "aria-label": this.selection_display === 'count' ? this.label : undefined, "aria-labelledby": this.comboboxLabelledBy() }, this.selection_display === 'count'
             ? this.renderCountSelection()
             : this.renderChipSelection(), !this.readonly && !this.disabled && (h("div", { class: "user-select-none pointer-events-none absolute right-4 flex items-center bg-transparent p-4", "data-name": "expand-button", role: "presentation", tabindex: -1 }, h("at-icon", { class: "fill-foreground", name: this.isOpen ? 'caret_up' : 'caret_down' })))));
     }

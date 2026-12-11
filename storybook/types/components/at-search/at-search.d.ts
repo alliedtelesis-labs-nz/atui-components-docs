@@ -25,7 +25,12 @@ export declare class AtSearch {
      */
     model?: string;
     searchEl: HTMLInputElement;
+    el: HTMLAtSearchElement;
     private inputId;
+    private translations;
+    componentWillLoad(): void;
+    private get hasValue();
+    private get hintId();
     /**
      * Emits an event when the input is changed. Used by atui-table.
      */

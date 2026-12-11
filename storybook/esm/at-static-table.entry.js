@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-BwlZezBZ.js';
+import { r as registerInstance, h, H as Host } from './index-GTr05QJF.js';
 
 const AtStaticTable = class {
     constructor(hostRef) {

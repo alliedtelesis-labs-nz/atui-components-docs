@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-C-DTFreU.js');
+var index = require('./index-BKYJP74Y.js');
 
 const AtTabContent = class {
     constructor(hostRef) {

@@ -4643,12 +4643,6 @@ at-dialog :where([data-name=card-content]) > at-card {
   color: color-mix(in srgb, var(--token-text-secondary) calc(var(--tw-text-opacity, 1) * 100%), transparent);
 }
 
-.text-slate-300 {
-  --tw-text-opacity:
-      1;
-  color: rgb(203, 213, 225, var(--tw-text-opacity, 1));
-}
-
 .text-success {
   --tw-text-opacity:
       1;
@@ -5378,6 +5372,9 @@ at-dialog :where([data-name=card-content]) > at-card {
   }
   .motion-reduce\:animate-\[spin_1\.5s_linear_infinite\] {
     animation: spin 1.5s linear infinite;
+  }
+  .motion-reduce\:animate-none {
+    animation: none;
   }
 }
 .\[\&\:is\(\[data-pointer-focus\]\,\:has\(\[data-pointer-focus\]\)\)\]\:\!ring-0:is([data-pointer-focus], :has([data-pointer-focus])) {

@@ -1,5 +1,5 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BwlZezBZ.js';
-import { f as fetchTranslations } from './translation-BUKby5ys.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-GTr05QJF.js';
+import { f as fetchTranslations } from './translation-1Y2pbC-S.js';
 
 const AtStepper = class {
     constructor(hostRef) {

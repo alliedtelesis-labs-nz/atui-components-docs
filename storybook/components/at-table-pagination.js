@@ -1,1 +1,1 @@
-import{A as s,d as o}from"./p-0DbSeLes.js";const e=s,p=o;export{e as AtTablePagination,p as defineCustomElement}
+import{A as s,d as o}from"./p-BiGaR7_s.js";const a=s,p=o;export{a as AtTablePagination,p as defineCustomElement}

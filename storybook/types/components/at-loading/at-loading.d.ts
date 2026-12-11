@@ -19,9 +19,12 @@ export declare class AtLoadingComponent {
      * Size of the loading indicator
      */
     size: AtLoadingSize;
+    el: HTMLAtLoadingElement;
     get typeClasses(): string;
     get sizeClasses(): string;
     get spinnerSizeClasses(): string;
+    private get hasSlottedLabel();
+    private get defaultLabel();
     private renderSpinner;
     private renderShapes;
     private renderIndicator;

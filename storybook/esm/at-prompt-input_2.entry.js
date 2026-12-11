@@ -1,5 +1,6 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BwlZezBZ.js';
-import { f as fetchTranslations } from './translation-BUKby5ys.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-GTr05QJF.js';
+import { d as describedBy } from './described-by-DLgxW7DM.js';
+import { f as fetchTranslations } from './translation-1Y2pbC-S.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 import { s as slottedLabelId } from './slotted-label-id-yAuyDwgx.js';
 import { A as AtPromptResponseScore } from './prompt-CQKUaTzD.js';
@@ -189,7 +190,7 @@ const AtPromptInputComponent = class {
             invalid: this.invalid,
             disabled: this.disabled,
         });
-        return (h(Host, { key: '2a8c0c5e977fd99216c1910a2f301db17fa5509a', id: this.inputId + '-container', class: "w-full px-16" }, h("div", { key: 'e581370445936641abaa9d9b4e752f5ca3a19173', class: "flex flex-col empty:hidden" }, h("slot", { key: '8b31477eb7dec41e9a974be86f051a9e58af22a9', name: "label" }), (this.label || this.info_text) && (h("at-form-label", { key: '332825ce9139d40e476a855d74bdddf2d3a128ba', label: this.label, for: this.inputId, info_text: this.info_text, "data-name": "prompt-input-label" })), this.hint_text && (h("span", { key: '3f89068e1ab5a6230a75b907204a948ab5280f7f', class: "text-muted mb-8 inline-block text-xs leading-tight", "data-name": "prompt-input-hint" }, this.hint_text))), h("div", { key: '7b40f93d5fb2acafdbfcf6e64c2868ed025a7ae1', class: containerClass }, h("textarea", { key: 'a5026f918783548f842e06e08047fd6a5132a424', class: inputClass, disabled: this.disabled, id: this.inputId, "aria-label": this.aria_label ??
+        return (h(Host, { key: '4f11295c9a311772c74ededf5435b65d9cfd9f87', id: this.inputId + '-container', class: "w-full px-16" }, h("div", { key: '1e4f9767fcdce9581477badcb6cd3b280ad2db2f', class: "flex flex-col empty:hidden" }, h("slot", { key: '735990a5c94b0f065bcd1c7d7871a8dbb5e3b931', name: "label" }), (this.label || this.info_text) && (h("at-form-label", { key: '30417104a5fb594b97bb5d13c126848c2bdf1fa8', label: this.label, for: this.inputId, info_text: this.info_text, "data-name": "prompt-input-label" })), this.hint_text && (h("span", { key: '5d227a1a16afb3a3e5da68707da24b2d65c23ed3', class: "text-muted mb-8 inline-block text-xs leading-tight", id: `${this.inputId}-hint`, "data-name": "prompt-input-hint" }, this.hint_text))), h("div", { key: '5faa3147cb99b38e6d0ff6318b54a8b5fa4b990c', class: containerClass }, h("textarea", { key: 'b14dc86c6627cb5378e8dace294ae5a9239572b5', class: inputClass, disabled: this.disabled, id: this.inputId, "aria-describedby": describedBy(this.hint_text && `${this.inputId}-hint`, this.invalid && `${this.inputId}-error`), "aria-label": this.aria_label ??
                 (this.label || this.slottedLabelId
                     ? undefined
                     : this.placeholder), "aria-labelledby": this.aria_label || this.label
@@ -198,9 +199,9 @@ const AtPromptInputComponent = class {
                 minHeight: '44px',
                 maxHeight: this.max_height + 'px',
                 overflow: 'auto',
-            }, "data-name": "prompt-input" }), h("div", { key: 'b2e38423ad54215c36aa221dab4c5946e2b252ef', class: "flex w-full items-center justify-between gap-1" }, h("div", { key: 'a9a23f4d12b45980105e1a8228e7f55c9dedfc4d', class: "flex items-center gap-4" }, h("slot", { key: '5a225f4d75b7fc09a0fd06c704f3702b75ded72c', name: "actions-left" })), h("div", { key: '9a8b06b120ddcb59b6606d1fe969e1cfaa8a7079', class: "flex items-center gap-4 self-end" }, h("slot", { key: 'ce3bcbc1fed7ceff2fc4425df0dd652f42519ca9', name: "actions-right" }), h("at-button", { key: '57a6a526354717d6dfaa1270e9aa237f50ffc47b', class: "rounded-lg", size: "sm", type: "primary", disabled: !canSend, "aria-label": this.in_progress
+            }, "data-name": "prompt-input" }), h("div", { key: 'a747cbebb1adb0ece04968e2f2c16538309540dc', class: "flex w-full items-center justify-between gap-1" }, h("div", { key: '95d73327679afaaf2c2e896e429e2134b95bb967', class: "flex items-center gap-4" }, h("slot", { key: '3adcdda2cee400cde42d67680a0a4fc3f8991663', name: "actions-left" })), h("div", { key: 'd25101511851f9ac196b62b57236deb51d8fc332', class: "flex items-center gap-4 self-end" }, h("slot", { key: '51fbac5d9f805afe34d17aca8c32cfb5802c34c4', name: "actions-right" }), h("at-button", { key: '74dfca46ac27dce34ca550cee6928fe28b11d792', class: "rounded-lg", size: "sm", type: "primary", disabled: !canSend, "aria-label": this.in_progress
                 ? this.translations.ATUI.PROMPT.STOP
-                : this.translations.ATUI.PROMPT.SEND, onAtuiClick: () => this.sendMessage(), "data-name": "prompt-send-button" }, h("at-icon", { key: '5b9988130888cabb7e6208cbc4b68303bbfe5353', slot: "icon", name: this.in_progress ? 'stop' : 'send' }))))), h("slot", { key: '78b2b3ccfdc1770b23e11054200170441e290e55', name: "footer" }), this.invalid && (h("span", { key: 'c183513e4c77b89df0a065d5a8d9b43cae0efb36', class: "text-error text-xs leading-tight", "data-name": "error-text" }, this.error_text
+                : this.translations.ATUI.PROMPT.SEND, onAtuiClick: () => this.sendMessage(), "data-name": "prompt-send-button" }, h("at-icon", { key: '2de6e26df161de46889085df73b025fe4d8bdde1', slot: "icon", name: this.in_progress ? 'stop' : 'send' }))))), h("slot", { key: '7c27d40cad5feccca87633edfb82073f42b6a698', name: "footer" }), this.invalid && (h("span", { key: '12572f35673503402e1fb783086ddc4480b9483c', class: "text-error text-xs leading-tight", id: `${this.inputId}-error`, "data-name": "error-text" }, this.error_text
             ? this.error_text
             : this.translations.ATUI.PROMPT.ERROR_MESSAGE))));
     }

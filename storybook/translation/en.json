@@ -12,6 +12,7 @@
         "ENABLED": "Enabled",
         "DISABLED": "Disabled",
         "SEARCH": "Search",
+        "CLEAR_SEARCH": "Clear search",
         "CHIP_LIST": {
             "REMOVE_CHIP": "Remove {chip}",
             "CLEAR_ALL": "Clear all chips"

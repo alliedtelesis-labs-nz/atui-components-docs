@@ -165,6 +165,7 @@ export class AtTooltip {
     cleanupExternalTriggerListeners() {
         this.externalTriggerListeners.forEach(({ element, event, handler }) => {
             element.removeEventListener(event, handler);
+            removeIdRef(element, 'aria-describedby', this.popoverId);
         });
         this.externalTriggerListeners = [];
     }
@@ -231,7 +232,7 @@ export class AtTooltip {
                 event: 'focusout',
                 handler: hideHandler,
             });
-            el.setAttribute('aria-describedby', this.popoverId);
+            addIdRef(el, 'aria-describedby', this.popoverId);
         });
     }
     async showHandler() {
@@ -358,9 +359,9 @@ export class AtTooltip {
         return `${position}-${align}`;
     }
     render() {
-        return (h(Host, { key: '0ff3058dfc39fa205197826aebdf02179c0d20d1', class: "relative" }, !this.trigger_id && (h("div", { key: 'b3fb1636883d76cf6e224712764d8a37fdc4662a', "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
+        return (h(Host, { key: 'c1dd03a34ebf7c0acf27d31268e2710f58d186de', class: "relative" }, !this.trigger_id && (h("div", { key: '2a205d50c403b693c23841841331d8aed1ad94ea', "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
                 ? this.showHandler()
-                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, h("slot", { key: 'a5516b6f320b42ba4383f36c89a79e8c15ba1e5c', name: "tooltip-trigger" }))), h("div", { key: 'd324c712a12720146e962383746831d5bb188939', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, h("slot", { key: 'aa485a8ce97ccea0abf14808611ff84e87893331' }))));
+                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, h("slot", { key: '7366e7a447bfb6f7a06c69736457054fc41032f4', name: "tooltip-trigger" }))), h("div", { key: 'f81d6217d41064cd4b344af118ea41fc09da0ed8', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, h("slot", { key: '57d22060dc3505dc041467f8d0d51ed3d4d96621' }))));
     }
     static get is() { return "at-tooltip"; }
     static get properties() {

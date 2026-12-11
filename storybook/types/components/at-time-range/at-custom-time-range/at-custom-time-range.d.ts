@@ -79,6 +79,7 @@ export declare class AtCustomTimeRangeComponent {
     get isFromOutsideBounds(): boolean;
     get isToOutsideBounds(): boolean;
     get isRangeInvalid(): boolean;
+    private get timeRequiredText();
     get toTimeMin(): string | undefined;
     get toTimeMax(): string | undefined;
     /**

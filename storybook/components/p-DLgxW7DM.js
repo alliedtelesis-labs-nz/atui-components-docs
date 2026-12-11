@@ -1,0 +1,1 @@
+function n(...n){const o=n.filter((n=>!!n));return o.length>0?o.join(" "):void 0}export{n as d}

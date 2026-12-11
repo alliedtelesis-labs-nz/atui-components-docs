@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-BwlZezBZ.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-GTr05QJF.js';
 import { L as LINK_CELL_CLASSES } from './link-cell-classes-CWHuGWOR.js';
 
 const AtTextCellComponent = class {

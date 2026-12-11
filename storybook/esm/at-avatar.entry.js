@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-BwlZezBZ.js';
+import { r as registerInstance, h, H as Host } from './index-GTr05QJF.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 
 const avatarVariantsConfig = {

@@ -10,8 +10,9 @@
  * CSS alone cannot tell those apart: browsers match `:focus-visible` on every
  * text input, read-only or not, including on a mouse click. Instead,
  * `markPointerFocus` marks the control with `data-pointer-focus` when a pointer
- * presses it, and removes the mark on blur. `READONLY_FOCUS_CLASSES` hides the
- * ring while the mark is present. Keyboard focus never sets the mark.
+ * presses it, and removes the mark on blur, or on release when the press did
+ * not focus the control. `READONLY_FOCUS_CLASSES` hides the ring while the mark
+ * is present. Keyboard focus never sets the mark.
  */
 /**
  * Classes for a read-only control's `readonly: true` variant. They work whether
@@ -29,5 +30,19 @@ export function markPointerFocus(event) {
         return;
     }
     element.setAttribute(POINTER_FOCUS_ATTRIBUTE, '');
-    element.addEventListener('blur', () => element.removeAttribute(POINTER_FOCUS_ATTRIBUTE), { once: true });
+    const clearMark = () => element.removeAttribute(POINTER_FOCUS_ATTRIBUTE);
+    element.addEventListener('blur', clearMark, { once: true });
+    const pressEnded = new AbortController();
+    const clearMarkUnlessFocused = () => {
+        pressEnded.abort();
+        if (!element.matches(':focus-within')) {
+            clearMark();
+        }
+    };
+    for (const type of ['pointerup', 'pointercancel']) {
+        element.ownerDocument.addEventListener(type, clearMarkUnlessFocused, {
+            capture: true,
+            signal: pressEnded.signal,
+        });
+    }
 }
