@@ -1,4 +1,5 @@
 import { h, } from "@stencil/core";
+import { tabPanelId, tabTriggerId } from "../../../utils/tabset-ids";
 /**
  * @category Navigation
  * @description A tab content component for the tab selector.
@@ -62,7 +63,7 @@ export class AtTabContent {
             trigger.tab_id === this.tab_id)
             .forEach((trigger) => {
             if (isLinked) {
-                trigger.setAttribute('aria-controls', `panel-${this.tab_id}`);
+                trigger.setAttribute('aria-controls', tabPanelId(this.tabSelector, this.tab_id));
             }
             else {
                 trigger.removeAttribute('aria-controls');
@@ -87,7 +88,7 @@ export class AtTabContent {
         this.setIsActive(event.detail);
     };
     render() {
-        return (h("div", { key: '6cf44db7863a4ae4553b47b4f3f2681cec30e1d9', class: `${this.isActive ? 'flex flex-col focus-visible:outline-none' : 'hidden'}`, role: "tabpanel", id: `panel-${this.tab_id}`, "aria-labelledby": `tab-${this.tab_id}`, tabIndex: this.isActive ? 0 : -1, "aria-hidden": !this.isActive }, h("slot", { key: 'e7d0f8546166809a80f60ea1f07f024612f7681a' })));
+        return (h("div", { key: '07c9f626a602403d0c63eb9c5af9c25eb9168b67', class: `${this.isActive ? 'flex flex-col focus-visible:outline-none' : 'hidden'}`, role: "tabpanel", id: tabPanelId(this.el.closest('at-tabs'), this.tab_id), "aria-labelledby": tabTriggerId(this.el.closest('at-tabs'), this.tab_id), tabIndex: this.isActive ? 0 : -1, "aria-hidden": !this.isActive }, h("slot", { key: '45d07116a1235129afbf36e668677519bbf4a4c7' })));
     }
     static get is() { return "at-tab-content"; }
     static get properties() {

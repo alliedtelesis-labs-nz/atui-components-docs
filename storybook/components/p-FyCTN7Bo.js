@@ -1,0 +1,1 @@
+const t=Symbol.for("atuiTabsetId");function n(n){return n?(n[t]??=`tabs-${Math.random().toString(36).substring(2,11)}-`,n[t]):""}function a(t,a){return`${n(t)}tab-${a}`}function r(t,a){return`${n(t)}panel-${a}`}export{a,r as t}

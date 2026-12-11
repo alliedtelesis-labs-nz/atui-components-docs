@@ -1,5 +1,6 @@
 import { h, Host } from "@stencil/core";
 import { classlist } from "../../../utils/classlist";
+import { tabPanelId, tabTriggerId } from "../../../utils/tabset-ids";
 const variantsConfig = {
     variants: {
         layout: {
@@ -34,6 +35,10 @@ export class AtTabTrigger {
      * ID of the tab
      */
     tab_id;
+    onTabIdChange() {
+        if (this.hasLoaded)
+            this.syncPanelReference();
+    }
     /**
      * Title to be displayed in the tab
      */
@@ -52,8 +57,14 @@ export class AtTabTrigger {
      */
     fill = false;
     el;
-    componentDidRender() {
+    hasLoaded = false;
+    componentDidLoad() {
+        this.hasLoaded = true;
         this.syncPanelReference();
+    }
+    connectedCallback() {
+        if (this.hasLoaded)
+            this.syncPanelReference();
     }
     syncPanelReference() {
         const tabset = this.el.closest('at-tabs');
@@ -61,7 +72,7 @@ export class AtTabTrigger {
             Array.from(tabset.querySelectorAll('at-tab-content')).some((panel) => panel.closest('at-tabs') === tabset &&
                 panel.tab_id === this.tab_id);
         if (hasPanel) {
-            this.el.setAttribute('aria-controls', `panel-${this.tab_id}`);
+            this.el.setAttribute('aria-controls', tabPanelId(tabset, this.tab_id));
         }
         else {
             this.el.removeAttribute('aria-controls');
@@ -79,7 +90,7 @@ export class AtTabTrigger {
             layout: this.layout,
             active: this.is_active,
         });
-        return (h(Host, { key: '314e3069db9db02307169ad3c6a99d41b49c06d3', role: "tab", id: `tab-${this.tab_id}`, tabindex: "0", "aria-selected": this.is_active ? 'true' : 'false', "data-active": this.is_active ? 'true' : 'false', "data-name": `tab-${this.tab_id}`, onKeyDown: (event) => this.handleKeyDown(event), class: `${classname} ${this.fill ? 'flex-1' : ''}` }, this.tab_title, h("slot", { key: 'c0ee7e18dfb08568c325bfe722eaf872967d4477' })));
+        return (h(Host, { key: '0851527d87444b0e6a542f346e0dd861a606d324', role: "tab", id: tabTriggerId(this.el.closest('at-tabs'), this.tab_id), tabindex: "0", "aria-selected": this.is_active ? 'true' : 'false', "data-active": this.is_active ? 'true' : 'false', "data-name": `tab-${this.tab_id}`, onKeyDown: (event) => this.handleKeyDown(event), class: `${classname} ${this.fill ? 'flex-1' : ''}` }, this.tab_title, h("slot", { key: 'c013c48d5afcebac4db7c22d23a4cd9d9c2f0141' })));
     }
     static get is() { return "at-tab-trigger"; }
     static get properties() {
@@ -190,4 +201,13 @@ export class AtTabTrigger {
         };
     }
     static get elementRef() { return "el"; }
+    static get watchers() {
+        return [{
+                "propName": "tab_id",
+                "methodName": "onTabIdChange",
+                "handlerOptions": {
+                    "immediate": true
+                }
+            }];
+    }
 }

@@ -1,0 +1,14 @@
+const TABSET_ID = Symbol.for('atuiTabsetId');
+function tabsetPrefix(tabset) {
+    if (!tabset)
+        return '';
+    tabset[TABSET_ID] ??=
+        `tabs-${Math.random().toString(36).substring(2, 11)}-`;
+    return tabset[TABSET_ID];
+}
+export function tabTriggerId(tabset, tabId) {
+    return `${tabsetPrefix(tabset)}tab-${tabId}`;
+}
+export function tabPanelId(tabset, tabId) {
+    return `${tabsetPrefix(tabset)}panel-${tabId}`;
+}

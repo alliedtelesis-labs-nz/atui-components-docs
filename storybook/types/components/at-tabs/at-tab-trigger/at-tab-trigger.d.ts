@@ -9,6 +9,7 @@ export declare class AtTabTrigger {
      * ID of the tab
      */
     tab_id: string;
+    onTabIdChange(): void;
     /**
      * Title to be displayed in the tab
      */
@@ -27,7 +28,9 @@ export declare class AtTabTrigger {
      */
     fill: boolean;
     el: HTMLElement;
-    componentDidRender(): void;
+    private hasLoaded;
+    componentDidLoad(): void;
+    connectedCallback(): void;
     private syncPanelReference;
     handleKeyDown(event: KeyboardEvent): void;
     render(): any;

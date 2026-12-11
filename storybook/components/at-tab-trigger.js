@@ -1,1 +1,1 @@
-import{A as o,d as r}from"./p-AnQcBGrR.js";const s=o,p=r;export{s as AtTabTrigger,p as defineCustomElement}
+import{A as o,d as r}from"./p-D_b1aIrj.js";const s=o,a=r;export{s as AtTabTrigger,a as defineCustomElement}

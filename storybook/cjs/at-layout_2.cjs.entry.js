@@ -2,6 +2,7 @@
 
 var index = require('./index-BKYJP74Y.js');
 var classlist = require('./classlist-BPb95vgj.js');
+var tabsetIds = require('./tabset-ids-CiHsOlK0.js');
 
 const AtLayout = class {
     constructor(hostRef) {
@@ -62,6 +63,10 @@ const AtTabTrigger = class {
      * ID of the tab
      */
     tab_id;
+    onTabIdChange() {
+        if (this.hasLoaded)
+            this.syncPanelReference();
+    }
     /**
      * Title to be displayed in the tab
      */
@@ -80,8 +85,14 @@ const AtTabTrigger = class {
      */
     fill = false;
     get el() { return index.getElement(this); }
-    componentDidRender() {
+    hasLoaded = false;
+    componentDidLoad() {
+        this.hasLoaded = true;
         this.syncPanelReference();
+    }
+    connectedCallback() {
+        if (this.hasLoaded)
+            this.syncPanelReference();
     }
     syncPanelReference() {
         const tabset = this.el.closest('at-tabs');
@@ -89,7 +100,7 @@ const AtTabTrigger = class {
             Array.from(tabset.querySelectorAll('at-tab-content')).some((panel) => panel.closest('at-tabs') === tabset &&
                 panel.tab_id === this.tab_id);
         if (hasPanel) {
-            this.el.setAttribute('aria-controls', `panel-${this.tab_id}`);
+            this.el.setAttribute('aria-controls', tabsetIds.tabPanelId(tabset, this.tab_id));
         }
         else {
             this.el.removeAttribute('aria-controls');
@@ -107,8 +118,13 @@ const AtTabTrigger = class {
             layout: this.layout,
             active: this.is_active,
         });
-        return (index.h(index.Host, { key: '314e3069db9db02307169ad3c6a99d41b49c06d3', role: "tab", id: `tab-${this.tab_id}`, tabindex: "0", "aria-selected": this.is_active ? 'true' : 'false', "data-active": this.is_active ? 'true' : 'false', "data-name": `tab-${this.tab_id}`, onKeyDown: (event) => this.handleKeyDown(event), class: `${classname} ${this.fill ? 'flex-1' : ''}` }, this.tab_title, index.h("slot", { key: 'c0ee7e18dfb08568c325bfe722eaf872967d4477' })));
+        return (index.h(index.Host, { key: '0851527d87444b0e6a542f346e0dd861a606d324', role: "tab", id: tabsetIds.tabTriggerId(this.el.closest('at-tabs'), this.tab_id), tabindex: "0", "aria-selected": this.is_active ? 'true' : 'false', "data-active": this.is_active ? 'true' : 'false', "data-name": `tab-${this.tab_id}`, onKeyDown: (event) => this.handleKeyDown(event), class: `${classname} ${this.fill ? 'flex-1' : ''}` }, this.tab_title, index.h("slot", { key: 'c013c48d5afcebac4db7c22d23a4cd9d9c2f0141' })));
     }
+    static get watchers() { return {
+        "tab_id": [{
+                "onTabIdChange": 1
+            }]
+    }; }
 };
 
 exports.at_layout = AtLayout;
