@@ -7,7 +7,7 @@
 
 /* eslint-disable */
 
-import { type AtButtonCustomEvent, type AtButtonGroupOptionCustomEvent, type AtColumnManagerCustomEvent, type AtCustomTimeRangeCustomEvent, type AtDashboardCustomEvent, type AtDialogCloseReason, type AtDialogCustomEvent, type AtEvent, type AtFilterFormCustomEvent, type AtIColumnDetails, type AtIColumnManagerChangeEvent, type AtICustomGridStackItem, type AtIDateRangeStrings, type AtIExternalFiltersChange, type AtIFilter, type AtIFilterGroup, type AtIListSelectorItem, type AtIPaginationParams, type AtISearchTableParams, type AtISelection, type AtITimeWithUnit, type AtITreeNode, type AtInputDateCustomEvent, type AtListSelectorCustomEvent, type AtMenuItemCustomEvent, type AtResizableChangeEntry, type AtResizableGroupCustomEvent, type AtSearchTableCustomEvent, type AtSelectedTimeRangeExtended, type AtSidebarMenuitemCustomEvent, type AtSidebarProviderChangeDetail, type AtSidebarProviderCustomEvent, type AtTableCustomEvent, type AtTableFilterMenuCustomEvent, type AtTableFiltersCustomEvent, type AtTimeRangeCustomEvent, type AtTimeWithUnitCustomEvent, type AtTreeCustomEvent, type AtTreeItemCustomEvent, type GridApi, type TimeRangeDisplay } from "@alliedtelesis-labs-nz/atui-components-stencil";
+import { type AtButtonCustomEvent, type AtButtonGroupOptionCustomEvent, type AtColumnManagerCustomEvent, type AtCustomTimeRangeCustomEvent, type AtDashboardCustomEvent, type AtDialogCloseReason, type AtDialogCloseRefusedReason, type AtDialogCustomEvent, type AtEvent, type AtFilterFormCustomEvent, type AtIColumnDetails, type AtIColumnManagerChangeEvent, type AtICustomGridStackItem, type AtIDateRangeStrings, type AtIExternalFiltersChange, type AtIFilter, type AtIFilterGroup, type AtIListSelectorItem, type AtIPaginationParams, type AtISearchTableParams, type AtISelection, type AtITimeWithUnit, type AtITreeNode, type AtInputDateCustomEvent, type AtListSelectorCustomEvent, type AtMenuItemCustomEvent, type AtResizableChangeEntry, type AtResizableGroupCustomEvent, type AtSearchTableCustomEvent, type AtSelectedTimeRangeExtended, type AtSidePanelCloseRefusedReason, type AtSidePanelCustomEvent, type AtSidebarMenuitemCustomEvent, type AtSidebarProviderChangeDetail, type AtSidebarProviderCustomEvent, type AtTableCustomEvent, type AtTableFilterMenuCustomEvent, type AtTableFiltersCustomEvent, type AtTimeRangeCustomEvent, type AtTimeWithUnitCustomEvent, type AtTreeCustomEvent, type AtTreeItemCustomEvent, type GridApi, type TimeRangeDisplay } from "@alliedtelesis-labs-nz/atui-components-stencil";
 import { AtAccordionItem as AtAccordionItemElement, defineCustomElement as defineAtAccordionItem } from "@alliedtelesis-labs-nz/atui-components-stencil/dist/components/at-accordion-item.js";
 import { AtAccordionTrigger as AtAccordionTriggerElement, defineCustomElement as defineAtAccordionTrigger } from "@alliedtelesis-labs-nz/atui-components-stencil/dist/components/at-accordion-trigger.js";
 import { AtAccordion as AtAccordionElement, defineCustomElement as defineAtAccordion } from "@alliedtelesis-labs-nz/atui-components-stencil/dist/components/at-accordion.js";
@@ -491,7 +491,10 @@ export const AtDashboard: StencilReactComponent<AtDashboardElement, AtDashboardE
 
 type AtDialogEvents = {
     onAtuiDialogChange: EventName<CustomEvent<boolean>>,
-    onAtuiDialogClose: EventName<AtDialogCustomEvent<{ reason: AtDialogCloseReason }>>
+    onAtuiDialogClose: EventName<AtDialogCustomEvent<{ reason: AtDialogCloseReason }>>,
+    onAtuiDialogCloseRefused: EventName<AtDialogCustomEvent<{
+        reason: AtDialogCloseRefusedReason;
+    }>>
 };
 
 export const AtDialog: StencilReactComponent<AtDialogElement, AtDialogEvents> = /*@__PURE__*/ createComponent<AtDialogElement, AtDialogEvents>({
@@ -501,7 +504,8 @@ export const AtDialog: StencilReactComponent<AtDialogElement, AtDialogEvents> = 
     react: React,
     events: {
         onAtuiDialogChange: 'atuiDialogChange',
-        onAtuiDialogClose: 'atuiDialogClose'
+        onAtuiDialogClose: 'atuiDialogClose',
+        onAtuiDialogCloseRefused: 'atuiDialogCloseRefused'
     } as AtDialogEvents,
     defineCustomElement: defineAtDialog
 });
@@ -1086,14 +1090,22 @@ export const AtSelectOption: StencilReactComponent<AtSelectOptionElement, AtSele
     defineCustomElement: defineAtSelectOption
 });
 
-type AtSidePanelEvents = { onAtuiSidepanelChange: EventName<CustomEvent<any>> };
+type AtSidePanelEvents = {
+    onAtuiSidepanelChange: EventName<CustomEvent<any>>,
+    onAtuiSidepanelCloseRefused: EventName<AtSidePanelCustomEvent<{
+        reason: AtSidePanelCloseRefusedReason;
+    }>>
+};
 
 export const AtSidePanel: StencilReactComponent<AtSidePanelElement, AtSidePanelEvents> = /*@__PURE__*/ createComponent<AtSidePanelElement, AtSidePanelEvents>({
     tagName: 'at-side-panel',
     elementClass: AtSidePanelElement,
     // @ts-ignore - React type of Stencil Output Target may differ from the React version used in the Nuxt.js project, this can be ignored.
     react: React,
-    events: { onAtuiSidepanelChange: 'atuiSidepanelChange' } as AtSidePanelEvents,
+    events: {
+        onAtuiSidepanelChange: 'atuiSidepanelChange',
+        onAtuiSidepanelCloseRefused: 'atuiSidepanelCloseRefused'
+    } as AtSidePanelEvents,
     defineCustomElement: defineAtSidePanel
 });
 

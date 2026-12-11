@@ -74,6 +74,60 @@ const LongContentTemplate = (args) => `
     </at-card>
 </at-dialog>
 `;
+const UnsavedChangesTemplate = () => `
+<at-button label="Edit site" type="primary" onclick="document.getElementById('unsaved-dialog').openDialog()"></at-button>
+<at-dialog id="unsaved-dialog" close_backdrop="false">
+    <at-card card_title="Edit site" class="w-panel-md">
+        <at-input id="unsaved-dialog-name" label="Name" value="Harbour Road"></at-input>
+        <div slot="card-footer" class="flex justify-end gap-8">
+            <at-button id="unsaved-dialog-cancel" label="Cancel" type="secondaryOutline"></at-button>
+            <at-button id="unsaved-dialog-save" label="Save" type="primary"></at-button>
+        </div>
+    </at-card>
+</at-dialog>
+<at-dialog id="unsaved-dialog-discard" role="alertdialog" close_backdrop="false">
+    <at-card card_title="Discard unsaved changes" class="w-panel-md">
+        <p class="text-sm">Your changes to the site are not saved. Discarding them cannot be undone.</p>
+        <div slot="card-footer" class="flex justify-end gap-8">
+            <at-button id="unsaved-dialog-keep" label="Keep editing" type="secondaryOutline"></at-button>
+            <at-button id="unsaved-dialog-discard-confirm" label="Discard" type="destructive"></at-button>
+        </div>
+    </at-card>
+</at-dialog>
+<script>
+    (() => {
+        const overlay = document.getElementById('unsaved-dialog');
+        const confirm = document.getElementById('unsaved-dialog-discard');
+        const input = document.getElementById('unsaved-dialog-name');
+        const pristine = input.getAttribute('value');
+        const setDirty = (value) => {
+            overlay.has_unsaved_changes = value !== pristine;
+        };
+        const reset = () => {
+            input.value = pristine;
+            overlay.has_unsaved_changes = false;
+        };
+        input.addEventListener('atuiChange', (event) => setDirty(event.detail));
+        overlay.addEventListener('atuiDialogCloseRefused', (event) => {
+            if (event.detail.reason === 'esc') confirm.openDialog();
+        });
+        document.getElementById('unsaved-dialog-keep').addEventListener('atuiClick', () => confirm.closeDialog());
+        document.getElementById('unsaved-dialog-discard-confirm').addEventListener('atuiClick', () => {
+            confirm.closeDialog();
+            reset();
+            overlay.closeDialog();
+        });
+        document.getElementById('unsaved-dialog-cancel').addEventListener('atuiClick', () => {
+            reset();
+            overlay.closeDialog();
+        });
+        document.getElementById('unsaved-dialog-save').addEventListener('atuiClick', () => {
+            overlay.has_unsaved_changes = false;
+            overlay.closeDialog();
+        });
+    })();
+</script>
+`;
 export default {
     title: 'Components/Dialog',
 };
@@ -106,6 +160,15 @@ LongContent.parameters = {
     docs: {
         description: {
             story: 'A slotted at-card is capped to the dialog less a 16px gutter on each side. Its content area scrolls while the header and footer stay in view. The card needs no max-h-* or overflow-y-auto classes.',
+        },
+    },
+};
+export const UnsavedChanges = UnsavedChangesTemplate.bind({});
+UnsavedChanges.storyName = 'Unsaved Changes';
+UnsavedChanges.parameters = {
+    docs: {
+        description: {
+            story: 'Escape on a form with unsaved input opens the host\'s discard confirm instead of closing (docs/ux-patterns/confirmations.md § 4). The host tracks the form\'s dirty state and binds `has_unsaved_changes` to it. The component then refuses Escape and a click outside and emits `atuiDialogCloseRefused`. The host opens its own "Discard unsaved changes" confirm on the `esc` reason and closes the dialog with `closeDialog()` if the user discards. Cancel closes the form with no confirm, because it is a decision. Type in the field, then press Escape.',
         },
     },
 };

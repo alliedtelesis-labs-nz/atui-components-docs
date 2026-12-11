@@ -1,10 +1,12 @@
 import { h, Host, } from "@stencil/core";
+import { isInDialogStackedAbove } from "../../utils/stacked-dialog";
 /**
  * @category Overlays
  * @description A modal dialog component for displaying content that requires user interaction or attention. Features backdrop click handling, escape key support, and programmatic open/close control. Content is capped to the dialog less a 16px gutter on each side; a slotted `at-card` scrolls its body within that cap, so it needs no `max-h-*` or `overflow-y-auto` classes.
  *
  * @Event - atuiDialogChange: Emitted when dialog is opened/closed.
  * @Event - atuiDialogClose: Emitted once per close, carrying the reason the dialog closed.
+ * @Event - atuiDialogCloseRefused: Emitted when the dialog stays open on Escape or a backdrop click, carrying the reason.
  *
  * @slot - Display content within the dialog
  *
@@ -24,11 +26,18 @@ export class AtDialogComponent {
      */
     close_backdrop = false;
     /**
-     * Whether pressing Escape dismisses the dialog. Set to `false` alongside
-     * `close_backdrop={false}` for a flow that must confirm before closing, such
-     * as an unsaved-changes guard — the host then closes it via `closeDialog()`.
+     * Whether pressing Escape dismisses the dialog. For a form holding unsaved
+     * input, set `has_unsaved_changes` instead.
      */
     close_esc = true;
+    /**
+     * Set while the dialog holds input the user has not saved. Escape and a
+     * click outside then leave the dialog open and emit
+     * `atuiDialogCloseRefused`, where the host opens its discard confirm and
+     * closes the dialog via `closeDialog()` if the user discards. The close
+     * icon, Cancel and `closeDialog()` still close it.
+     */
+    has_unsaved_changes = false;
     /**
      * Data-id of an external element to use as the trigger. When provided, clicking the trigger will toggle the dialog.
      */
@@ -55,6 +64,20 @@ export class AtDialogComponent {
      * dialog close. Run a dialog's cleanup here, whatever the reason.
      */
     atuiDialogClose;
+    /**
+     * Emits when the user tries to dismiss the dialog with Escape or a click
+     * outside and it stays open, because of `has_unsaved_changes`, `close_esc`
+     * or `close_backdrop`. `event.detail.reason` names the path. A host guarding
+     * unsaved input opens its discard confirm here. Does not bubble, so an
+     * outer dialog never hears a nested dialog refuse.
+     */
+    atuiDialogCloseRefused;
+    get closesOnEsc() {
+        return this.close_esc && !this.has_unsaved_changes;
+    }
+    get closesOnBackdrop() {
+        return this.close_backdrop && !this.has_unsaved_changes;
+    }
     dialogId = `dialog-${Math.random().toString(36).substring(2, 11)}`;
     dialog;
     dialogWrapper;
@@ -170,7 +193,7 @@ export class AtDialogComponent {
      * Escape is handled here rather than left to the browser so the close carries
      * a reason and can be suppressed. `preventDefault()` runs on both branches:
      * without it the browser would close the dialog itself, which would either
-     * bypass `close_esc={false}` or report the close as `'close'`.
+     * bypass a refused Escape or report the close as `'close'`.
      *
      * An Escape that arrives already `defaultPrevented` was spent by an inner
      * layer (an open menu, tooltip or nested dialog) dismissing itself.
@@ -180,26 +203,38 @@ export class AtDialogComponent {
             return;
         }
         event.preventDefault();
-        if (this.close_esc) {
+        if (this.closesOnEsc) {
             this.dismiss('esc');
+        }
+        else {
+            this.atuiDialogCloseRefused.emit({ reason: 'esc' });
         }
     };
     /**
      * The browser's own Escape handling surfaces as `cancel` and can reach the
      * dialog without a keydown this component sees. Suppress it too, so
-     * `close_esc={false}` holds however Escape arrives.
+     * a refused Escape holds however it arrives.
      */
     handleCancel = (event) => {
         event.preventDefault();
-        if (this.close_esc) {
+        if (this.closesOnEsc) {
             this.dismiss('esc');
+        }
+        else if (this.isOpen) {
+            this.atuiDialogCloseRefused.emit({ reason: 'esc' });
         }
     };
     offClickHandler(event) {
-        if (!this.close_backdrop || !this.dialog?.open)
+        if (!this.dialog?.open || this.dialogWrapper?.contains(event.target)) {
             return;
-        if (!this.dialogWrapper?.contains(event.target)) {
+        }
+        if (isInDialogStackedAbove(event.target, this.dialog))
+            return;
+        if (this.closesOnBackdrop) {
             this.dismiss('backdrop');
+        }
+        else if (this.backdrop || this.close_backdrop) {
+            this.atuiDialogCloseRefused.emit({ reason: 'backdrop' });
         }
     }
     async componentDidLoad() {
@@ -245,7 +280,7 @@ export class AtDialogComponent {
         });
     }
     render() {
-        return (h(Host, { key: 'e6a37f9e98354f6b4f5b079a696ea09498632c6b', "data-open": this.isOpen }, h("dialog", { key: '34aa6f63b0124853983948406d527bb7c8c4dd22', ref: (el) => (this.dialog = el), "data-name": "dialog", class: `${this.backdrop ? 'backdrop' : ''} ${this.isContainedToSidebarInset ? 'contained' : ''}`, role: this.role, "aria-modal": "true", "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label ? undefined : this.labelledById, onClose: this.handleDialogClose, onCancel: this.handleCancel, onKeyDown: this.handleKeyDown }, h("div", { key: 'f749664fd70f2c92fa8bbeb822f40d2d63b4432c', "data-name": "content", ref: (el) => (this.dialogWrapper = el) }, h("slot", { key: 'e544bdae32101f44d45d76d5993e5f86d418fe53' })))));
+        return (h(Host, { key: '50e7ef242455ffaa2c108ff7cd27e4ce52c70e7a', "data-open": this.isOpen }, h("dialog", { key: '3fe4359131a2b577c254d06a0ff743bc0d29241c', ref: (el) => (this.dialog = el), "data-name": "dialog", class: `${this.backdrop ? 'backdrop' : ''} ${this.isContainedToSidebarInset ? 'contained' : ''}`, role: this.role, "aria-modal": "true", "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label ? undefined : this.labelledById, onClose: this.handleDialogClose, onCancel: this.handleCancel, onKeyDown: this.handleKeyDown }, h("div", { key: '7ba97b51aaf86e471c365571dd01f0998cf817cb', "data-name": "content", ref: (el) => (this.dialogWrapper = el) }, h("slot", { key: '440f04ac6b8c51023e6db26dca11fa1cef6522c4' })))));
     }
     static get is() { return "at-dialog"; }
     static get encapsulation() { return "scoped"; }
@@ -333,13 +368,33 @@ export class AtDialogComponent {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "Whether pressing Escape dismisses the dialog. Set to `false` alongside\n`close_backdrop={false}` for a flow that must confirm before closing, such\nas an unsaved-changes guard \u2014 the host then closes it via `closeDialog()`."
+                    "text": "Whether pressing Escape dismisses the dialog. For a form holding unsaved\ninput, set `has_unsaved_changes` instead."
                 },
                 "getter": false,
                 "setter": false,
                 "reflect": true,
                 "attribute": "close_esc",
                 "defaultValue": "true"
+            },
+            "has_unsaved_changes": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "Set while the dialog holds input the user has not saved. Escape and a\nclick outside then leave the dialog open and emit\n`atuiDialogCloseRefused`, where the host opens its discard confirm and\ncloses the dialog via `closeDialog()` if the user discards. The close\nicon, Cancel and `closeDialog()` still close it."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": true,
+                "attribute": "has_unsaved_changes",
+                "defaultValue": "false"
             },
             "trigger_id": {
                 "type": "string",
@@ -421,6 +476,27 @@ export class AtDialogComponent {
                             "location": "local",
                             "path": "/home/runner/work/atui-components/atui-components/atui-components-stencil/src/components/at-dialog/at-dialog.tsx",
                             "id": "src/components/at-dialog/at-dialog.tsx::AtDialogCloseReason"
+                        }
+                    }
+                }
+            }, {
+                "method": "atuiDialogCloseRefused",
+                "name": "atuiDialogCloseRefused",
+                "bubbles": false,
+                "cancelable": true,
+                "composed": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Emits when the user tries to dismiss the dialog with Escape or a click\noutside and it stays open, because of `has_unsaved_changes`, `close_esc`\nor `close_backdrop`. `event.detail.reason` names the path. A host guarding\nunsaved input opens its discard confirm here. Does not bubble, so an\nouter dialog never hears a nested dialog refuse."
+                },
+                "complexType": {
+                    "original": "{\n        reason: AtDialogCloseRefusedReason;\n    }",
+                    "resolved": "{ reason: AtDialogCloseRefusedReason; }",
+                    "references": {
+                        "AtDialogCloseRefusedReason": {
+                            "location": "local",
+                            "path": "/home/runner/work/atui-components/atui-components/atui-components-stencil/src/components/at-dialog/at-dialog.tsx",
+                            "id": "src/components/at-dialog/at-dialog.tsx::AtDialogCloseRefusedReason"
                         }
                     }
                 }

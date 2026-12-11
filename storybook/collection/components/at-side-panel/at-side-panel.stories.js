@@ -123,6 +123,64 @@ const FlushContentTemplate = (args) => `
     </div>
 </at-side-panel>
 `;
+const UnsavedChangesTemplate = () => `
+<at-button data-sidepanel="unsaved-panel-trigger" label="Edit site" type="primary"></at-button>
+<at-side-panel
+    id="unsaved-panel"
+    trigger_id="unsaved-panel-trigger"
+    panel_title="Edit site"
+    panel_subtitle="Harbour Road"
+    size="md"
+>
+    <at-input id="unsaved-panel-name" label="Name" value="Harbour Road"></at-input>
+    <div slot="footer" class="flex justify-end gap-8">
+        <at-button id="unsaved-panel-cancel" label="Cancel" type="secondaryOutline"></at-button>
+        <at-button id="unsaved-panel-save" label="Save" type="primary"></at-button>
+    </div>
+</at-side-panel>
+<at-dialog id="unsaved-panel-discard" role="alertdialog" close_backdrop="false">
+    <at-card card_title="Discard unsaved changes" class="w-panel-md">
+        <p class="text-sm">Your changes to the site are not saved. Discarding them cannot be undone.</p>
+        <div slot="card-footer" class="flex justify-end gap-8">
+            <at-button id="unsaved-panel-keep" label="Keep editing" type="secondaryOutline"></at-button>
+            <at-button id="unsaved-panel-discard-confirm" label="Discard" type="destructive"></at-button>
+        </div>
+    </at-card>
+</at-dialog>
+<script>
+    (() => {
+        const overlay = document.getElementById('unsaved-panel');
+        const confirm = document.getElementById('unsaved-panel-discard');
+        const input = document.getElementById('unsaved-panel-name');
+        const pristine = input.getAttribute('value');
+        const setDirty = (value) => {
+            overlay.has_unsaved_changes = value !== pristine;
+        };
+        const reset = () => {
+            input.value = pristine;
+            overlay.has_unsaved_changes = false;
+        };
+        input.addEventListener('atuiChange', (event) => setDirty(event.detail));
+        overlay.addEventListener('atuiSidepanelCloseRefused', (event) => {
+            if (event.detail.reason === 'esc') confirm.openDialog();
+        });
+        document.getElementById('unsaved-panel-keep').addEventListener('atuiClick', () => confirm.closeDialog());
+        document.getElementById('unsaved-panel-discard-confirm').addEventListener('atuiClick', () => {
+            confirm.closeDialog();
+            reset();
+            overlay.closeSidePanel();
+        });
+        document.getElementById('unsaved-panel-cancel').addEventListener('atuiClick', () => {
+            reset();
+            overlay.closeSidePanel();
+        });
+        document.getElementById('unsaved-panel-save').addEventListener('atuiClick', () => {
+            overlay.has_unsaved_changes = false;
+            overlay.closeSidePanel();
+        });
+    })();
+</script>
+`;
 export const Default = Template.bind({});
 Default.args = {
     panel_id: 'panel',
@@ -177,6 +235,15 @@ FlushContent.parameters = {
     docs: {
         description: {
             story: 'The content area is padded by default. Set `padding="false"` when the slotted content pads itself -- a peek view rendering a page summary usually spaces at the page component, and would otherwise be indented twice.',
+        },
+    },
+};
+export const UnsavedChanges = UnsavedChangesTemplate.bind({});
+UnsavedChanges.storyName = 'Unsaved Changes';
+UnsavedChanges.parameters = {
+    docs: {
+        description: {
+            story: 'Escape on a form with unsaved input opens the host\'s discard confirm instead of closing (docs/ux-patterns/confirmations.md § 4). The host tracks the form\'s dirty state and binds `has_unsaved_changes` to it. The component then refuses Escape and a click outside and emits `atuiSidepanelCloseRefused`. The host opens its own "Discard unsaved changes" confirm on the `esc` reason and closes the panel with `closeSidePanel()` if the user discards. Cancel and the close button close the form with no confirm, because each is a decision. Type in the field, then press Escape.',
         },
     },
 };

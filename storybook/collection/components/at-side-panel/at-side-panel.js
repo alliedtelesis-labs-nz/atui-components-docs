@@ -1,4 +1,5 @@
 import { h, Host, } from "@stencil/core";
+import { isInDialogStackedAbove } from "../../utils/stacked-dialog";
 import { getElementTranslations } from "../../utils/translation";
 /**
  * @category Overlays
@@ -65,12 +66,19 @@ export class AtSidePanelComponent {
      */
     close_backdrop = false;
     /**
-     * Whether pressing Escape dismisses the side panel. Set to `false` for a
-     * flow that must confirm before closing, such as an unsaved-changes guard.
-     * The host then closes it via `closeSidePanel()`. The close button is
+     * Whether pressing Escape dismisses the side panel. For a form holding
+     * unsaved input, set `has_unsaved_changes` instead. The close button is
      * unaffected.
      */
     close_esc = true;
+    /**
+     * Set while the panel holds input the user has not saved. Escape and a
+     * click outside then leave the panel open and emit
+     * `atuiSidepanelCloseRefused`, where the host opens its discard confirm and
+     * closes the panel via `closeSidePanel()` if the user discards. The close
+     * button, Cancel and `closeSidePanel()` still close it.
+     */
+    has_unsaved_changes = false;
     /**
      * Target an external element to use as the trigger. When provided, clicking an element wia matching data-sidepanel attribute value will toggle the side panel.
      */
@@ -89,6 +97,20 @@ export class AtSidePanelComponent {
      * Emits an event when the side panel is toggled, with `event.detail` being true if the panel is now open
      */
     atuiSidepanelChange;
+    /**
+     * Emits when the user tries to dismiss the panel with Escape or a click
+     * outside and it stays open, because of `has_unsaved_changes`, `close_esc`
+     * or `close_backdrop`. `event.detail.reason` names the path. A host guarding
+     * unsaved input opens its discard confirm here. Does not bubble, so an
+     * outer panel never hears a nested overlay refuse.
+     */
+    atuiSidepanelCloseRefused;
+    get closesOnEsc() {
+        return this.close_esc && !this.has_unsaved_changes;
+    }
+    get closesOnBackdrop() {
+        return this.close_backdrop && !this.has_unsaved_changes;
+    }
     sidePanelWrapper;
     footerObserver;
     panelDialog;
@@ -209,7 +231,7 @@ export class AtSidePanelComponent {
     };
     /**
      * `preventDefault()` runs whether or not the panel closes, so the browser
-     * never closes a modal panel behind `close_esc={false}`. An Escape that
+     * never closes a modal panel on an Escape it refuses. An Escape that
      * arrives already `defaultPrevented` was spent by an inner layer (an open
      * menu, tooltip or dialog) dismissing itself.
      */
@@ -220,8 +242,11 @@ export class AtSidePanelComponent {
             return;
         }
         event.preventDefault();
-        if (this.close_esc) {
+        if (this.closesOnEsc) {
             this.closeSidePanel();
+        }
+        else {
+            this.atuiSidepanelCloseRefused.emit({ reason: 'esc' });
         }
     };
     /**
@@ -230,18 +255,30 @@ export class AtSidePanelComponent {
      */
     handleCancel = (event) => {
         event.preventDefault();
-        if (this.close_esc && this.isExpanded) {
+        if (!this.isExpanded)
+            return;
+        if (this.closesOnEsc) {
             this.closeSidePanel();
+        }
+        else {
+            this.atuiSidepanelCloseRefused.emit({ reason: 'esc' });
         }
     };
     offClickHandler(event) {
-        if (!this.close_backdrop || !this.panelDialog?.open)
+        if (!this.panelDialog?.open)
             return;
         if (this.triggerEls.some((trigger) => trigger.contains(event.target))) {
             return;
         }
-        if (!this.sidePanelWrapper?.contains(event.target)) {
+        if (this.sidePanelWrapper?.contains(event.target))
+            return;
+        if (isInDialogStackedAbove(event.target, this.panelDialog))
+            return;
+        if (this.closesOnBackdrop) {
             this.handleClose();
+        }
+        else if (this.backdrop || this.close_backdrop) {
+            this.atuiSidepanelCloseRefused.emit({ reason: 'backdrop' });
         }
     }
     componentWillLoad() {
@@ -461,7 +498,7 @@ export class AtSidePanelComponent {
         });
     }
     render() {
-        return (h(Host, { key: '335c0ca37287ca11e96768502a463a6a6e5cdd7d', "data-open": this.isOpen }, h("dialog", { key: 'f0f75e218d594fd95e45be9235285c797626ed81', ref: (el) => (this.panelDialog = el), class: `${this.backdrop ? 'backdrop' : ''} position-${this.position}`, onClose: this.handleDialogClose, onCancel: this.handleCancel, onKeyDown: this.handleKeyDown, "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label ? undefined : this.labelledById }, h("div", { key: 'dd23704dce32ad2a0eb576459e5bcccb01110195', "data-scrollable": this.has_scrollbar, "data-open": this.isOpen, "data-has-footer": this.hasFooter ? 'true' : null, class: `container origin-${this.origin} width-${this.size} size-${this.size} position-${this.position}`, ref: (el) => (this.sidePanelWrapper = el), "data-name": "container" }, h("header", { key: '3898234e4d660d95c57d53dc4da0e63d5996df65', class: "header", "data-name": "header" }, h("div", { key: 'cad53d5cf62396cfde625f0ad4e59226f2258be6' }, h("slot", { key: '8016683ce1d002df5d141593f8c327746dec523c', name: "title" }), this.panel_title && (h("h3", { key: 'd31b35201b594c45507ff7366a935a3fbeedf79c', class: "title", id: `${this.panelId}-title` }, this.panel_title)), this.panel_subtitle && (h("p", { key: '2c9c72889dcc529d100d2e5008f6a5a8d63061c0', class: "subtitle" }, this.panel_subtitle))), h("div", { key: '820cbe383b9770b61e982cc442c7803c482066ff' }, h("slot", { key: '99b0845426ef1c6ed5cdc540bafcd6693c024545', name: "actions" }), this.has_close_button && (h("at-button", { key: '85f3fa64ac68527eecccde34082eddc92cf8063e', size: "md", type: "secondaryText", "data-name": "panel-close", "aria-label": this.translations?.ATUI?.CLOSE, onClick: this.handleClose }, h("at-icon", { key: '17cfe5a446898e890d64f1b9b4875ae4dad6855d', slot: "icon", name: "close" }))))), h("div", { key: '1ec4d1f4cbcaca12a9c16b43126770b2155dc1c4', "data-name": "content", class: `content ${this.padding ? 'padded' : ''}` }, h("slot", { key: 'a3814eda536ebf333e4914e1be29e5e9b4f3ad67' })), h("div", { key: 'f35539d622e6e2c04bbdcce6a8a854def497f04c', "data-name": "footer", class: "footer" }, h("slot", { key: '1c80b08be2bc041e84fa49165ef9d0269e350cfc', name: "footer" }))))));
+        return (h(Host, { key: '1739c2c167cf3d1ebb537bba0f3f605e2aa94bf4', "data-open": this.isOpen }, h("dialog", { key: '3217dc152557eca0e4768de8d22acacbd9eacbe6', ref: (el) => (this.panelDialog = el), class: `${this.backdrop ? 'backdrop' : ''} position-${this.position}`, onClose: this.handleDialogClose, onCancel: this.handleCancel, onKeyDown: this.handleKeyDown, "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label ? undefined : this.labelledById }, h("div", { key: '0c7c5b9fe79c3bc6e007562eb854e20cf374249b', "data-scrollable": this.has_scrollbar, "data-open": this.isOpen, "data-has-footer": this.hasFooter ? 'true' : null, class: `container origin-${this.origin} width-${this.size} size-${this.size} position-${this.position}`, ref: (el) => (this.sidePanelWrapper = el), "data-name": "container" }, h("header", { key: '899798cc4ee1183dcd497da830e2d480144b3264', class: "header", "data-name": "header" }, h("div", { key: 'dcd2afc997438fbf2dccef30681203ae1a31fc56' }, h("slot", { key: '925442b198cdb36ef2560062a47c33a6a23113fd', name: "title" }), this.panel_title && (h("h3", { key: '3a0e6988ecbf641f29dba3362d147045bad4c56e', class: "title", id: `${this.panelId}-title` }, this.panel_title)), this.panel_subtitle && (h("p", { key: '48616439740cc90d5cbf95ca3ac65697b21b7af6', class: "subtitle" }, this.panel_subtitle))), h("div", { key: 'c4950b6d661531c2185830dc11dfeed2fcfc970a' }, h("slot", { key: '78503c16bf9f94133706a08271e9c0b398f28d0d', name: "actions" }), this.has_close_button && (h("at-button", { key: '0481ffadcaaeb2fe6662930d8de280f936612a8c', size: "md", type: "secondaryText", "data-name": "panel-close", "aria-label": this.translations?.ATUI?.CLOSE, onClick: this.handleClose }, h("at-icon", { key: '7dc2ca4f97dd0340f30c723c4df27973429c8427', slot: "icon", name: "close" }))))), h("div", { key: '5ef6e0d258490f79c8c9a691cb829be090c60dd5', "data-name": "content", class: `content ${this.padding ? 'padded' : ''}` }, h("slot", { key: '93e0ee7cabc198920b43477f70a7abde897f4227' })), h("div", { key: '26d7050157058fffce83c89eb74a7037d3a80a0f', "data-name": "footer", class: "footer" }, h("slot", { key: 'e40c8320acf6b50b751acc7eaa165dce3565a49b', name: "footer" }))))));
     }
     static get is() { return "at-side-panel"; }
     static get encapsulation() { return "scoped"; }
@@ -705,13 +742,33 @@ export class AtSidePanelComponent {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "Whether pressing Escape dismisses the side panel. Set to `false` for a\nflow that must confirm before closing, such as an unsaved-changes guard.\nThe host then closes it via `closeSidePanel()`. The close button is\nunaffected."
+                    "text": "Whether pressing Escape dismisses the side panel. For a form holding\nunsaved input, set `has_unsaved_changes` instead. The close button is\nunaffected."
                 },
                 "getter": false,
                 "setter": false,
                 "reflect": true,
                 "attribute": "close_esc",
                 "defaultValue": "true"
+            },
+            "has_unsaved_changes": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "Set while the panel holds input the user has not saved. Escape and a\nclick outside then leave the panel open and emit\n`atuiSidepanelCloseRefused`, where the host opens its discard confirm and\ncloses the panel via `closeSidePanel()` if the user discards. The close\nbutton, Cancel and `closeSidePanel()` still close it."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": true,
+                "attribute": "has_unsaved_changes",
+                "defaultValue": "false"
             },
             "trigger_id": {
                 "type": "string",
@@ -777,6 +834,27 @@ export class AtSidePanelComponent {
                     "original": "any",
                     "resolved": "any",
                     "references": {}
+                }
+            }, {
+                "method": "atuiSidepanelCloseRefused",
+                "name": "atuiSidepanelCloseRefused",
+                "bubbles": false,
+                "cancelable": true,
+                "composed": true,
+                "docs": {
+                    "tags": [],
+                    "text": "Emits when the user tries to dismiss the panel with Escape or a click\noutside and it stays open, because of `has_unsaved_changes`, `close_esc`\nor `close_backdrop`. `event.detail.reason` names the path. A host guarding\nunsaved input opens its discard confirm here. Does not bubble, so an\nouter panel never hears a nested overlay refuse."
+                },
+                "complexType": {
+                    "original": "{\n        reason: AtSidePanelCloseRefusedReason;\n    }",
+                    "resolved": "{ reason: AtSidePanelCloseRefusedReason; }",
+                    "references": {
+                        "AtSidePanelCloseRefusedReason": {
+                            "location": "local",
+                            "path": "/home/runner/work/atui-components/atui-components/atui-components-stencil/src/components/at-side-panel/at-side-panel.tsx",
+                            "id": "src/components/at-side-panel/at-side-panel.tsx::AtSidePanelCloseRefusedReason"
+                        }
+                    }
                 }
             }];
     }

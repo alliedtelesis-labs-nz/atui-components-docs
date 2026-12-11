@@ -3,6 +3,15 @@ export type AtSidePanelDirection = 'left' | 'right';
 export type AtSidePanelSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 export type AtSidePanelPosition = 'absolute' | 'fixed';
 /**
+ * Why a side panel stayed open when the user tried to dismiss it.
+ *
+ * - `esc`: the user pressed Escape while `close_esc` is false or
+ *   `has_unsaved_changes` is true.
+ * - `backdrop`: the user clicked outside a modal panel that does not close
+ *   on it, or outside any panel that would close but has unsaved changes.
+ */
+export type AtSidePanelCloseRefusedReason = 'esc' | 'backdrop';
+/**
  * @category Overlays
  * @description A sliding side panel component for displaying secondary content or forms. Features customizable positioning, backdrop, and animation options.
  *
@@ -67,12 +76,19 @@ export declare class AtSidePanelComponent {
      */
     close_backdrop: boolean;
     /**
-     * Whether pressing Escape dismisses the side panel. Set to `false` for a
-     * flow that must confirm before closing, such as an unsaved-changes guard.
-     * The host then closes it via `closeSidePanel()`. The close button is
+     * Whether pressing Escape dismisses the side panel. For a form holding
+     * unsaved input, set `has_unsaved_changes` instead. The close button is
      * unaffected.
      */
     close_esc: boolean;
+    /**
+     * Set while the panel holds input the user has not saved. Escape and a
+     * click outside then leave the panel open and emit
+     * `atuiSidepanelCloseRefused`, where the host opens its discard confirm and
+     * closes the panel via `closeSidePanel()` if the user discards. The close
+     * button, Cancel and `closeSidePanel()` still close it.
+     */
+    has_unsaved_changes: boolean;
     /**
      * Target an external element to use as the trigger. When provided, clicking an element wia matching data-sidepanel attribute value will toggle the side panel.
      */
@@ -91,6 +107,18 @@ export declare class AtSidePanelComponent {
      * Emits an event when the side panel is toggled, with `event.detail` being true if the panel is now open
      */
     atuiSidepanelChange: EventEmitter;
+    /**
+     * Emits when the user tries to dismiss the panel with Escape or a click
+     * outside and it stays open, because of `has_unsaved_changes`, `close_esc`
+     * or `close_backdrop`. `event.detail.reason` names the path. A host guarding
+     * unsaved input opens its discard confirm here. Does not bubble, so an
+     * outer panel never hears a nested overlay refuse.
+     */
+    atuiSidepanelCloseRefused: EventEmitter<{
+        reason: AtSidePanelCloseRefusedReason;
+    }>;
+    private get closesOnEsc();
+    private get closesOnBackdrop();
     private sidePanelWrapper;
     private footerObserver;
     private panelDialog;
@@ -137,7 +165,7 @@ export declare class AtSidePanelComponent {
     private handleDialogClose;
     /**
      * `preventDefault()` runs whether or not the panel closes, so the browser
-     * never closes a modal panel behind `close_esc={false}`. An Escape that
+     * never closes a modal panel on an Escape it refuses. An Escape that
      * arrives already `defaultPrevented` was spent by an inner layer (an open
      * menu, tooltip or dialog) dismissing itself.
      */

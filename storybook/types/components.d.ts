@@ -31,7 +31,7 @@ import { AtIColumnManagerChangeEvent } from "./components/table-components/at-co
 import { AtControlGroupDirection } from "./components/at-control-group/at-control-group";
 import { AtIColumnDetails, AtIDateRangeStrings, AtIFilter, AtIFilterGroup, AtIPaginationParams, AtIPromptMessage, AtISearchTableParams, AtISelection, AtPromptResponseAnimation, AtPromptResponseScore, AtPromptUserRole, AtSelectionMode } from "./types";
 import { AtICustomGridStackItem } from "./components/at-dashboard/at-dashboard";
-import { AtDialogCloseReason } from "./components/at-dialog/at-dialog";
+import { AtDialogCloseReason, AtDialogCloseRefusedReason } from "./components/at-dialog/at-dialog";
 import { AtHeaderSizes as AtHeaderSizes1 } from "./components/at-header/at-header";
 import { AtHealthDotSize, AtHealthDotStatus } from "./components/at-health-dot/at-health-dot";
 import { AtInputType } from "./components/at-input/at-input";
@@ -48,7 +48,7 @@ import { AtIRadioOption, AtRadioLayout } from "./components/at-radio-group/at-ra
 import { AtResizableChangeEntry, ResizablePanelConfig, ResizeDirection } from "./utils/resize-controller";
 import { AtITableColumnDef, AtITableEmptyState } from "./models/searchTableModel";
 import { AtIExternalFiltersChange } from "./types/filter";
-import { AtSidePanelDirection, AtSidePanelPosition, AtSidePanelSize } from "./components/at-side-panel/at-side-panel";
+import { AtSidePanelCloseRefusedReason, AtSidePanelDirection, AtSidePanelPosition, AtSidePanelSize } from "./components/at-side-panel/at-side-panel";
 import { AtSideBarWidth } from "./components/at-sidebar/at-sidebar";
 import { AtSidebarProviderChangeDetail, AtSidebarProviderPanelState } from "./components/at-sidebar/at-sidebar-provider/at-sidebar-provider";
 import { AtSignalStrengthSize, AtSignalStrengthVariant } from "./components/at-signal-strength/at-signal-strength";
@@ -93,7 +93,7 @@ export { AtIColumnManagerChangeEvent } from "./components/table-components/at-co
 export { AtControlGroupDirection } from "./components/at-control-group/at-control-group";
 export { AtIColumnDetails, AtIDateRangeStrings, AtIFilter, AtIFilterGroup, AtIPaginationParams, AtIPromptMessage, AtISearchTableParams, AtISelection, AtPromptResponseAnimation, AtPromptResponseScore, AtPromptUserRole, AtSelectionMode } from "./types";
 export { AtICustomGridStackItem } from "./components/at-dashboard/at-dashboard";
-export { AtDialogCloseReason } from "./components/at-dialog/at-dialog";
+export { AtDialogCloseReason, AtDialogCloseRefusedReason } from "./components/at-dialog/at-dialog";
 export { AtHeaderSizes as AtHeaderSizes1 } from "./components/at-header/at-header";
 export { AtHealthDotSize, AtHealthDotStatus } from "./components/at-health-dot/at-health-dot";
 export { AtInputType } from "./components/at-input/at-input";
@@ -110,7 +110,7 @@ export { AtIRadioOption, AtRadioLayout } from "./components/at-radio-group/at-ra
 export { AtResizableChangeEntry, ResizablePanelConfig, ResizeDirection } from "./utils/resize-controller";
 export { AtITableColumnDef, AtITableEmptyState } from "./models/searchTableModel";
 export { AtIExternalFiltersChange } from "./types/filter";
-export { AtSidePanelDirection, AtSidePanelPosition, AtSidePanelSize } from "./components/at-side-panel/at-side-panel";
+export { AtSidePanelCloseRefusedReason, AtSidePanelDirection, AtSidePanelPosition, AtSidePanelSize } from "./components/at-side-panel/at-side-panel";
 export { AtSideBarWidth } from "./components/at-sidebar/at-sidebar";
 export { AtSidebarProviderChangeDetail, AtSidebarProviderPanelState } from "./components/at-sidebar/at-sidebar-provider/at-sidebar-provider";
 export { AtSignalStrengthSize, AtSignalStrengthVariant } from "./components/at-signal-strength/at-signal-strength";
@@ -1179,6 +1179,7 @@ export namespace Components {
      * @description A modal dialog component for displaying content that requires user interaction or attention. Features backdrop click handling, escape key support, and programmatic open/close control. Content is capped to the dialog less a 16px gutter on each side; a slotted `at-card` scrolls its body within that cap, so it needs no `max-h-*` or `overflow-y-auto` classes.
      * @Event - atuiDialogChange: Emitted when dialog is opened/closed.
      * @Event - atuiDialogClose: Emitted once per close, carrying the reason the dialog closed.
+     * @Event - atuiDialogCloseRefused: Emitted when the dialog stays open on Escape or a backdrop click, carrying the reason.
      */
     interface AtDialog {
         /**
@@ -1201,7 +1202,7 @@ export namespace Components {
          */
         "close_backdrop": boolean;
         /**
-          * Whether pressing Escape dismisses the dialog. Set to `false` alongside `close_backdrop={false}` for a flow that must confirm before closing, such as an unsaved-changes guard — the host then closes it via `closeDialog()`.
+          * Whether pressing Escape dismisses the dialog. For a form holding unsaved input, set `has_unsaved_changes` instead.
           * @default true
          */
         "close_esc": boolean;
@@ -1210,6 +1211,11 @@ export namespace Components {
           * @returns The current open state of the dialog
          */
         "getIsOpen": () => Promise<boolean>;
+        /**
+          * Set while the dialog holds input the user has not saved. Escape and a click outside then leave the dialog open and emit `atuiDialogCloseRefused`, where the host opens its discard confirm and closes the dialog via `closeDialog()` if the user discards. The close icon, Cancel and `closeDialog()` still close it.
+          * @default false
+         */
+        "has_unsaved_changes": boolean;
         /**
           * Opens the dialog modal
           * @returns Promise that resolves when the dialog is opened
@@ -3000,7 +3006,7 @@ export namespace Components {
          */
         "close_backdrop": boolean;
         /**
-          * Whether pressing Escape dismisses the side panel. Set to `false` for a flow that must confirm before closing, such as an unsaved-changes guard. The host then closes it via `closeSidePanel()`. The close button is unaffected.
+          * Whether pressing Escape dismisses the side panel. For a form holding unsaved input, set `has_unsaved_changes` instead. The close button is unaffected.
           * @default true
          */
         "close_esc": boolean;
@@ -3019,6 +3025,11 @@ export namespace Components {
           * @default true
          */
         "has_scrollbar": boolean;
+        /**
+          * Set while the panel holds input the user has not saved. Escape and a click outside then leave the panel open and emit `atuiSidepanelCloseRefused`, where the host opens its discard confirm and closes the panel via `closeSidePanel()` if the user discards. The close button, Cancel and `closeSidePanel()` still close it.
+          * @default false
+         */
+        "has_unsaved_changes": boolean;
         /**
           * Opens the side panel
           * @returns Promise that resolves when the panel is opened
@@ -4786,12 +4797,16 @@ declare global {
     interface HTMLAtDialogElementEventMap {
         "atuiDialogChange": boolean;
         "atuiDialogClose": { reason: AtDialogCloseReason };
+        "atuiDialogCloseRefused": {
+        reason: AtDialogCloseRefusedReason;
+    };
     }
     /**
      * @category Overlays
      * @description A modal dialog component for displaying content that requires user interaction or attention. Features backdrop click handling, escape key support, and programmatic open/close control. Content is capped to the dialog less a 16px gutter on each side; a slotted `at-card` scrolls its body within that cap, so it needs no `max-h-*` or `overflow-y-auto` classes.
      * @Event - atuiDialogChange: Emitted when dialog is opened/closed.
      * @Event - atuiDialogClose: Emitted once per close, carrying the reason the dialog closed.
+     * @Event - atuiDialogCloseRefused: Emitted when the dialog stays open on Escape or a backdrop click, carrying the reason.
      */
     interface HTMLAtDialogElement extends Components.AtDialog, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAtDialogElementEventMap>(type: K, listener: (this: HTMLAtDialogElement, ev: AtDialogCustomEvent<HTMLAtDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -5543,6 +5558,9 @@ declare global {
     };
     interface HTMLAtSidePanelElementEventMap {
         "atuiSidepanelChange": any;
+        "atuiSidepanelCloseRefused": {
+        reason: AtSidePanelCloseRefusedReason;
+    };
     }
     /**
      * @category Overlays
@@ -7350,6 +7368,7 @@ declare namespace LocalJSX {
      * @description A modal dialog component for displaying content that requires user interaction or attention. Features backdrop click handling, escape key support, and programmatic open/close control. Content is capped to the dialog less a 16px gutter on each side; a slotted `at-card` scrolls its body within that cap, so it needs no `max-h-*` or `overflow-y-auto` classes.
      * @Event - atuiDialogChange: Emitted when dialog is opened/closed.
      * @Event - atuiDialogClose: Emitted once per close, carrying the reason the dialog closed.
+     * @Event - atuiDialogCloseRefused: Emitted when the dialog stays open on Escape or a backdrop click, carrying the reason.
      */
     interface AtDialog {
         /**
@@ -7367,10 +7386,15 @@ declare namespace LocalJSX {
          */
         "close_backdrop"?: boolean;
         /**
-          * Whether pressing Escape dismisses the dialog. Set to `false` alongside `close_backdrop={false}` for a flow that must confirm before closing, such as an unsaved-changes guard — the host then closes it via `closeDialog()`.
+          * Whether pressing Escape dismisses the dialog. For a form holding unsaved input, set `has_unsaved_changes` instead.
           * @default true
          */
         "close_esc"?: boolean;
+        /**
+          * Set while the dialog holds input the user has not saved. Escape and a click outside then leave the dialog open and emit `atuiDialogCloseRefused`, where the host opens its discard confirm and closes the dialog via `closeDialog()` if the user discards. The close icon, Cancel and `closeDialog()` still close it.
+          * @default false
+         */
+        "has_unsaved_changes"?: boolean;
         /**
           * Emits an event when the dialog is toggled, with `event.detail` being true if the dialog is now open. Emitted exactly once per open and once per close, whichever path caused it.
          */
@@ -7379,6 +7403,12 @@ declare namespace LocalJSX {
           * Emits once each time the dialog closes, with `event.detail.reason` describing which path closed it. Always accompanies an `atuiDialogChange(false)`. Does not bubble, so a listener on an outer dialog never hears a nested dialog close. Run a dialog's cleanup here, whatever the reason.
          */
         "onAtuiDialogClose"?: (event: AtDialogCustomEvent<{ reason: AtDialogCloseReason }>) => void;
+        /**
+          * Emits when the user tries to dismiss the dialog with Escape or a click outside and it stays open, because of `has_unsaved_changes`, `close_esc` or `close_backdrop`. `event.detail.reason` names the path. A host guarding unsaved input opens its discard confirm here. Does not bubble, so an outer dialog never hears a nested dialog refuse.
+         */
+        "onAtuiDialogCloseRefused"?: (event: AtDialogCustomEvent<{
+        reason: AtDialogCloseRefusedReason;
+    }>) => void;
         /**
           * Role of the dialog element. Can be either 'dialog' or 'alertdialog'
           * @default 'dialog'
@@ -9216,7 +9246,7 @@ declare namespace LocalJSX {
          */
         "close_backdrop"?: boolean;
         /**
-          * Whether pressing Escape dismisses the side panel. Set to `false` for a flow that must confirm before closing, such as an unsaved-changes guard. The host then closes it via `closeSidePanel()`. The close button is unaffected.
+          * Whether pressing Escape dismisses the side panel. For a form holding unsaved input, set `has_unsaved_changes` instead. The close button is unaffected.
           * @default true
          */
         "close_esc"?: boolean;
@@ -9231,9 +9261,20 @@ declare namespace LocalJSX {
          */
         "has_scrollbar"?: boolean;
         /**
+          * Set while the panel holds input the user has not saved. Escape and a click outside then leave the panel open and emit `atuiSidepanelCloseRefused`, where the host opens its discard confirm and closes the panel via `closeSidePanel()` if the user discards. The close button, Cancel and `closeSidePanel()` still close it.
+          * @default false
+         */
+        "has_unsaved_changes"?: boolean;
+        /**
           * Emits an event when the side panel is toggled, with `event.detail` being true if the panel is now open
          */
         "onAtuiSidepanelChange"?: (event: AtSidePanelCustomEvent<any>) => void;
+        /**
+          * Emits when the user tries to dismiss the panel with Escape or a click outside and it stays open, because of `has_unsaved_changes`, `close_esc` or `close_backdrop`. `event.detail.reason` names the path. A host guarding unsaved input opens its discard confirm here. Does not bubble, so an outer panel never hears a nested overlay refuse.
+         */
+        "onAtuiSidepanelCloseRefused"?: (event: AtSidePanelCustomEvent<{
+        reason: AtSidePanelCloseRefusedReason;
+    }>) => void;
         /**
           * Position of the side panel
           * @default 'right'
@@ -10507,6 +10548,7 @@ declare namespace LocalJSX {
         "backdrop": boolean;
         "close_backdrop": boolean;
         "close_esc": boolean;
+        "has_unsaved_changes": boolean;
         "trigger_id": string;
         "aria_label": string;
     }
@@ -10874,6 +10916,7 @@ declare namespace LocalJSX {
         "backdrop": boolean;
         "close_backdrop": boolean;
         "close_esc": boolean;
+        "has_unsaved_changes": boolean;
         "trigger_id": string;
         "aria_label": string;
     }
@@ -11349,6 +11392,7 @@ declare module "@stencil/core" {
              * @description A modal dialog component for displaying content that requires user interaction or attention. Features backdrop click handling, escape key support, and programmatic open/close control. Content is capped to the dialog less a 16px gutter on each side; a slotted `at-card` scrolls its body within that cap, so it needs no `max-h-*` or `overflow-y-auto` classes.
              * @Event - atuiDialogChange: Emitted when dialog is opened/closed.
              * @Event - atuiDialogClose: Emitted once per close, carrying the reason the dialog closed.
+             * @Event - atuiDialogCloseRefused: Emitted when the dialog stays open on Escape or a backdrop click, carrying the reason.
              */
             "at-dialog": LocalJSX.IntrinsicElements["at-dialog"] & JSXBase.HTMLAttributes<HTMLAtDialogElement>;
             /**

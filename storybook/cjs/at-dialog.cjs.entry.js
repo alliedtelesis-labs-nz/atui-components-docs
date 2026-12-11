@@ -1,6 +1,7 @@
 'use strict';
 
 var index = require('./index-BKYJP74Y.js');
+var stackedDialog = require('./stacked-dialog-l5_mhtbZ.js');
 
 const atDialogCss = () => `@keyframes fadeIn{from{opacity:0}to{opacity:1}}.fade-in.sc-at-dialog{animation:fadeIn 0.2s ease-in}@keyframes fadeOut{from{opacity:1}to{opacity:0}}.fade-out.sc-at-dialog{animation:fadeOut 0.2s ease-out forwards}@keyframes fadeInBackdrop{from{background-color:rgba(0, 0, 0, 0)}to{background-color:var(--token-surface-backdrop, rgba(0, 0, 0, 0.1))}}@keyframes animInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes animOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(0.95)}}dialog.backdrop.sc-at-dialog::backdrop{margin:0;inset:0;background:var(--token-surface-backdrop, rgba(0, 0, 0, 0.1));animation:fadeInBackdrop 0.3s ease forwards;transition:opacity var(--token-transition-time) ease-in-out allow-discrete}dialog.backdrop.sc-at-dialog::backdrop{z-index:var(--z-backdrop, 1000)}.sc-at-dialog-h{display:contents}.sc-at-dialog-h dialog.sc-at-dialog{position:fixed;inset:0;margin:0;display:none;align-items:center;justify-content:center;min-width:100dvw;min-height:100dvh;width:100dvw;height:100dvh;overflow:hidden;container-type:size;border:0;padding:0;background:transparent;z-index:var(--token-z-index-modal);transform-origin:center;opacity:0;transition:translate 0.15s ease, scale 0.15s ease, opacity 0.15s ease, display 0.15s allow-discrete}.sc-at-dialog-h dialog.contained.sc-at-dialog{position:absolute;min-width:100%;min-height:100%;width:100%;height:100%}.sc-at-dialog-h dialog[open].sc-at-dialog{display:flex;translate:0 0;scale:1;opacity:1;transition:translate 0.15s ease, scale 0.15s ease, opacity 0.15s ease, display 0.15s allow-discrete}@starting-style{.sc-at-dialog-h dialog[open]{opacity:0}}.sc-at-dialog-h dialog.sc-at-dialog:not([open]){opacity:0;pointer-events:none}.sc-at-dialog-h dialog.sc-at-dialog [data-name=content].sc-at-dialog{--at-dialog-max-height:calc(100cqh - 32px);--at-dialog-max-width:calc(100cqw - 32px);--at-card-content-overflow:auto;max-width:var(--at-dialog-max-width);max-height:var(--at-dialog-max-height);border-radius:var(--token-card-radius);box-shadow:var(--token-shadow-lg)}`;
 
@@ -9,6 +10,7 @@ const AtDialogComponent = class {
         index.registerInstance(this, hostRef);
         this.atuiDialogChange = index.createEvent(this, "atuiDialogChange", 7);
         this.atuiDialogClose = index.createEvent(this, "atuiDialogClose", 3);
+        this.atuiDialogCloseRefused = index.createEvent(this, "atuiDialogCloseRefused", 3);
     }
     get el() { return index.getElement(this); }
     /**
@@ -24,11 +26,18 @@ const AtDialogComponent = class {
      */
     close_backdrop = false;
     /**
-     * Whether pressing Escape dismisses the dialog. Set to `false` alongside
-     * `close_backdrop={false}` for a flow that must confirm before closing, such
-     * as an unsaved-changes guard — the host then closes it via `closeDialog()`.
+     * Whether pressing Escape dismisses the dialog. For a form holding unsaved
+     * input, set `has_unsaved_changes` instead.
      */
     close_esc = true;
+    /**
+     * Set while the dialog holds input the user has not saved. Escape and a
+     * click outside then leave the dialog open and emit
+     * `atuiDialogCloseRefused`, where the host opens its discard confirm and
+     * closes the dialog via `closeDialog()` if the user discards. The close
+     * icon, Cancel and `closeDialog()` still close it.
+     */
+    has_unsaved_changes = false;
     /**
      * Data-id of an external element to use as the trigger. When provided, clicking the trigger will toggle the dialog.
      */
@@ -55,6 +64,20 @@ const AtDialogComponent = class {
      * dialog close. Run a dialog's cleanup here, whatever the reason.
      */
     atuiDialogClose;
+    /**
+     * Emits when the user tries to dismiss the dialog with Escape or a click
+     * outside and it stays open, because of `has_unsaved_changes`, `close_esc`
+     * or `close_backdrop`. `event.detail.reason` names the path. A host guarding
+     * unsaved input opens its discard confirm here. Does not bubble, so an
+     * outer dialog never hears a nested dialog refuse.
+     */
+    atuiDialogCloseRefused;
+    get closesOnEsc() {
+        return this.close_esc && !this.has_unsaved_changes;
+    }
+    get closesOnBackdrop() {
+        return this.close_backdrop && !this.has_unsaved_changes;
+    }
     dialogId = `dialog-${Math.random().toString(36).substring(2, 11)}`;
     dialog;
     dialogWrapper;
@@ -170,7 +193,7 @@ const AtDialogComponent = class {
      * Escape is handled here rather than left to the browser so the close carries
      * a reason and can be suppressed. `preventDefault()` runs on both branches:
      * without it the browser would close the dialog itself, which would either
-     * bypass `close_esc={false}` or report the close as `'close'`.
+     * bypass a refused Escape or report the close as `'close'`.
      *
      * An Escape that arrives already `defaultPrevented` was spent by an inner
      * layer (an open menu, tooltip or nested dialog) dismissing itself.
@@ -180,26 +203,38 @@ const AtDialogComponent = class {
             return;
         }
         event.preventDefault();
-        if (this.close_esc) {
+        if (this.closesOnEsc) {
             this.dismiss('esc');
+        }
+        else {
+            this.atuiDialogCloseRefused.emit({ reason: 'esc' });
         }
     };
     /**
      * The browser's own Escape handling surfaces as `cancel` and can reach the
      * dialog without a keydown this component sees. Suppress it too, so
-     * `close_esc={false}` holds however Escape arrives.
+     * a refused Escape holds however it arrives.
      */
     handleCancel = (event) => {
         event.preventDefault();
-        if (this.close_esc) {
+        if (this.closesOnEsc) {
             this.dismiss('esc');
+        }
+        else if (this.isOpen) {
+            this.atuiDialogCloseRefused.emit({ reason: 'esc' });
         }
     };
     offClickHandler(event) {
-        if (!this.close_backdrop || !this.dialog?.open)
+        if (!this.dialog?.open || this.dialogWrapper?.contains(event.target)) {
             return;
-        if (!this.dialogWrapper?.contains(event.target)) {
+        }
+        if (stackedDialog.isInDialogStackedAbove(event.target, this.dialog))
+            return;
+        if (this.closesOnBackdrop) {
             this.dismiss('backdrop');
+        }
+        else if (this.backdrop || this.close_backdrop) {
+            this.atuiDialogCloseRefused.emit({ reason: 'backdrop' });
         }
     }
     async componentDidLoad() {
@@ -245,7 +280,7 @@ const AtDialogComponent = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: 'e6a37f9e98354f6b4f5b079a696ea09498632c6b', "data-open": this.isOpen }, index.h("dialog", { key: '34aa6f63b0124853983948406d527bb7c8c4dd22', ref: (el) => (this.dialog = el), "data-name": "dialog", class: `${this.backdrop ? 'backdrop' : ''} ${this.isContainedToSidebarInset ? 'contained' : ''}`, role: this.role, "aria-modal": "true", "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label ? undefined : this.labelledById, onClose: this.handleDialogClose, onCancel: this.handleCancel, onKeyDown: this.handleKeyDown }, index.h("div", { key: 'f749664fd70f2c92fa8bbeb822f40d2d63b4432c', "data-name": "content", ref: (el) => (this.dialogWrapper = el) }, index.h("slot", { key: 'e544bdae32101f44d45d76d5993e5f86d418fe53' })))));
+        return (index.h(index.Host, { key: '50e7ef242455ffaa2c108ff7cd27e4ce52c70e7a', "data-open": this.isOpen }, index.h("dialog", { key: '3fe4359131a2b577c254d06a0ff743bc0d29241c', ref: (el) => (this.dialog = el), "data-name": "dialog", class: `${this.backdrop ? 'backdrop' : ''} ${this.isContainedToSidebarInset ? 'contained' : ''}`, role: this.role, "aria-modal": "true", "aria-label": this.aria_label ?? undefined, "aria-labelledby": this.aria_label ? undefined : this.labelledById, onClose: this.handleDialogClose, onCancel: this.handleCancel, onKeyDown: this.handleKeyDown }, index.h("div", { key: '7ba97b51aaf86e471c365571dd01f0998cf817cb', "data-name": "content", ref: (el) => (this.dialogWrapper = el) }, index.h("slot", { key: '440f04ac6b8c51023e6db26dca11fa1cef6522c4' })))));
     }
 };
 AtDialogComponent.style = atDialogCss();

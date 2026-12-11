@@ -10,11 +10,21 @@ import { EventEmitter } from '../../stencil-public-runtime';
  */
 export type AtDialogCloseReason = 'backdrop' | 'esc' | 'close' | 'programmatic';
 /**
+ * Why a dialog stayed open when the user tried to dismiss it.
+ *
+ * - `esc`: the user pressed Escape while `close_esc` is false or
+ *   `has_unsaved_changes` is true.
+ * - `backdrop`: the user clicked outside a modal dialog that does not close
+ *   on it, or outside any dialog that would close but has unsaved changes.
+ */
+export type AtDialogCloseRefusedReason = 'esc' | 'backdrop';
+/**
  * @category Overlays
  * @description A modal dialog component for displaying content that requires user interaction or attention. Features backdrop click handling, escape key support, and programmatic open/close control. Content is capped to the dialog less a 16px gutter on each side; a slotted `at-card` scrolls its body within that cap, so it needs no `max-h-*` or `overflow-y-auto` classes.
  *
  * @Event - atuiDialogChange: Emitted when dialog is opened/closed.
  * @Event - atuiDialogClose: Emitted once per close, carrying the reason the dialog closed.
+ * @Event - atuiDialogCloseRefused: Emitted when the dialog stays open on Escape or a backdrop click, carrying the reason.
  *
  * @slot - Display content within the dialog
  *
@@ -34,11 +44,18 @@ export declare class AtDialogComponent {
      */
     close_backdrop: boolean;
     /**
-     * Whether pressing Escape dismisses the dialog. Set to `false` alongside
-     * `close_backdrop={false}` for a flow that must confirm before closing, such
-     * as an unsaved-changes guard — the host then closes it via `closeDialog()`.
+     * Whether pressing Escape dismisses the dialog. For a form holding unsaved
+     * input, set `has_unsaved_changes` instead.
      */
     close_esc: boolean;
+    /**
+     * Set while the dialog holds input the user has not saved. Escape and a
+     * click outside then leave the dialog open and emit
+     * `atuiDialogCloseRefused`, where the host opens its discard confirm and
+     * closes the dialog via `closeDialog()` if the user discards. The close
+     * icon, Cancel and `closeDialog()` still close it.
+     */
+    has_unsaved_changes: boolean;
     /**
      * Data-id of an external element to use as the trigger. When provided, clicking the trigger will toggle the dialog.
      */
@@ -67,6 +84,18 @@ export declare class AtDialogComponent {
     atuiDialogClose: EventEmitter<{
         reason: AtDialogCloseReason;
     }>;
+    /**
+     * Emits when the user tries to dismiss the dialog with Escape or a click
+     * outside and it stays open, because of `has_unsaved_changes`, `close_esc`
+     * or `close_backdrop`. `event.detail.reason` names the path. A host guarding
+     * unsaved input opens its discard confirm here. Does not bubble, so an
+     * outer dialog never hears a nested dialog refuse.
+     */
+    atuiDialogCloseRefused: EventEmitter<{
+        reason: AtDialogCloseRefusedReason;
+    }>;
+    private get closesOnEsc();
+    private get closesOnBackdrop();
     private dialogId;
     private dialog;
     private dialogWrapper;
@@ -131,7 +160,7 @@ export declare class AtDialogComponent {
      * Escape is handled here rather than left to the browser so the close carries
      * a reason and can be suppressed. `preventDefault()` runs on both branches:
      * without it the browser would close the dialog itself, which would either
-     * bypass `close_esc={false}` or report the close as `'close'`.
+     * bypass a refused Escape or report the close as `'close'`.
      *
      * An Escape that arrives already `defaultPrevented` was spent by an inner
      * layer (an open menu, tooltip or nested dialog) dismissing itself.
@@ -140,7 +169,7 @@ export declare class AtDialogComponent {
     /**
      * The browser's own Escape handling surfaces as `cancel` and can reach the
      * dialog without a keydown this component sees. Suppress it too, so
-     * `close_esc={false}` holds however Escape arrives.
+     * a refused Escape holds however it arrives.
      */
     private handleCancel;
     offClickHandler(event: any): void;

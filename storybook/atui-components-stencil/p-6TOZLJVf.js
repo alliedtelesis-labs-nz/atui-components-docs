@@ -1,0 +1,1 @@
+function n(n,e){if(!(n instanceof Element))return!1;const t=n.closest("dialog[open]");return!!t&&t!==e&&!t.contains(e)}export{n as i}
