@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-C-DTFreU.js');
-var translation = require('./translation-DquycdGU.js');
+var translation = require('./translation-Uazd0eMw.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var readonlyFocus = require('./readonly-focus-DsZYE-LK.js');
 var slottedLabelId = require('./slotted-label-id-D9J5SVli.js');

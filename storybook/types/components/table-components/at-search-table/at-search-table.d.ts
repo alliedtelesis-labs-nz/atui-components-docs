@@ -187,6 +187,16 @@ export declare class AtSearchTable {
      */
     no_data_message?: string;
     /**
+     * Body line under `no_data_message`, for the next step: what to create, or where
+     * the records come from.
+     */
+    no_data_content?: string;
+    /**
+     * Title shown when a search or filter hides every row, in place of the translated
+     * "No results found", for example "No rules match these filters".
+     */
+    no_results_message?: string;
+    /**
      * Set when the host filters `table_data` itself, so an empty table shows the
      * no-results state rather than the first-use no-data state.
      */
@@ -275,6 +285,8 @@ export declare class AtSearchTable {
      * `componentDidRender` by a cycle.
      */
     get emptyState(): AtITableEmptyState;
+    private get hasClearableFilters();
+    private clearFilters;
     get isFilteredView(): boolean;
     /**
      * A consumer-supplied `search_info_tooltip` always wins. Otherwise the tooltip is
@@ -539,6 +551,7 @@ export declare class AtSearchTable {
      */
     handleMenuFilterChange(event: CustomEvent<AtIFilterGroup>): void;
     handleChipFilterChange(event: CustomEvent<AtIFilterGroup>): void;
+    private applyChipFilters;
     private applyInternalFilterTree;
     /** A copy of `group` without the listed conditions, leaving the source untouched. */
     private pruneConditions;

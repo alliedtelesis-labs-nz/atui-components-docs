@@ -1,7 +1,7 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BwlZezBZ.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 import { s as slottedLabelId } from './slotted-label-id-yAuyDwgx.js';
-import { g as getElementTranslations, f as fetchTranslations } from './translation-D3OPjq-F.js';
+import { g as getElementTranslations, f as fetchTranslations } from './translation-fYlenWag.js';
 import { a as agGridColumnId, r as resolveCellSearchText } from './ag-grid-column-id-CLcRs3DE.js';
 import { A as AvailableCells, a as AvailableHeaders } from './index-CXLyuXhr.js';
 import { at_checkbox_cell as AtCheckboxCellComponent } from './at-checkbox-cell.entry.js';
@@ -49127,15 +49127,14 @@ class AtTableComponentsConfigs {
 class AtTableEmptyStateOverlay {
     el;
     placeholder;
+    actionButton;
+    onAction;
     resizeObserver;
     onAttachedChange;
     init(params) {
         this.el = document.createElement('div');
-        this.el.className = 'w-full';
+        this.el.className = 'pointer-events-auto w-full';
         this.el.setAttribute('data-name', 'no-data-overlay');
-        this.placeholder = document.createElement('at-placeholder');
-        this.placeholder.size = 'md';
-        this.el.appendChild(this.placeholder);
         this.applyEmptyState(params);
         this.resizeObserver = new ResizeObserver(() => {
             const height = this.el.offsetHeight;
@@ -49158,8 +49157,43 @@ class AtTableEmptyStateOverlay {
         this.onAttachedChange(false);
     }
     applyEmptyState(emptyState) {
+        if (!this.placeholder || !!emptyState.action !== !!this.actionButton) {
+            this.replacePlaceholder(!!emptyState.action);
+        }
         this.placeholder.type = emptyState.type;
         this.placeholder.placeholder_title = emptyState.title;
+        this.placeholder.content = emptyState.content;
+        if (this.actionButton) {
+            this.actionButton.label = emptyState.action.label;
+        }
+        this.onAction = emptyState.action?.onClick;
+    }
+    /**
+     * at-placeholder renders without shadow DOM, so a child appended after it
+     * upgrades never reaches its `actions` slot. The button goes in before the
+     * placeholder is attached, and a change in whether there is an action
+     * swaps in a new placeholder.
+     */
+    replacePlaceholder(hasAction) {
+        const placeholder = document.createElement('at-placeholder');
+        placeholder.size = 'md';
+        this.actionButton = undefined;
+        if (hasAction) {
+            const button = document.createElement('at-button');
+            button.slot = 'actions';
+            button.type = 'secondaryOutline';
+            button.setAttribute('data-name', 'no-data-overlay-action');
+            button.addEventListener('atuiClick', () => this.onAction?.());
+            placeholder.appendChild(button);
+            this.actionButton = button;
+        }
+        if (this.placeholder) {
+            this.placeholder.replaceWith(placeholder);
+        }
+        else {
+            this.el.appendChild(placeholder);
+        }
+        this.placeholder = placeholder;
     }
 }
 
@@ -49234,9 +49268,9 @@ const AtTableComponent = class {
     /**
      * Empty state drawn in the grid body, under the column headers, whenever no rows are
      * displayed - including when a filter or search hides every row. Shows an
-     * `at-placeholder` of the given `type` and `title`. Read when the grid is created;
-     * later changes to `type` or `title` update the placeholder in place. Leave unset to
-     * keep AG Grid's own no-rows message.
+     * `at-placeholder` of the given `type` and `title`, with `content` as a body line and
+     * `action` as a button under it. Read when the grid is created; later changes update
+     * the placeholder in place. Leave unset to keep AG Grid's own no-rows message.
      */
     empty_state;
     /**
@@ -49273,7 +49307,10 @@ const AtTableComponent = class {
     attachedEmptyStateOverlays = 0;
     handleEmptyStateChange(newEmptyState, oldEmptyState) {
         const isUnchanged = newEmptyState?.type === oldEmptyState?.type &&
-            newEmptyState?.title === oldEmptyState?.title;
+            newEmptyState?.title === oldEmptyState?.title &&
+            newEmptyState?.content === oldEmptyState?.content &&
+            newEmptyState?.action?.label === oldEmptyState?.action?.label &&
+            newEmptyState?.action?.onClick === oldEmptyState?.action?.onClick;
         if (this.agGrid && this.tableCreated && !isUnchanged) {
             this.agGrid.setGridOption('noRowsOverlayComponentParams', this.emptyStateOverlayParams());
         }
@@ -49626,7 +49663,7 @@ const AtTableComponent = class {
         return this.agGrid;
     }
     render() {
-        return (h(Host, { key: '8064d2ce0fbcfb59d12b475e07c0baaa184dcefc', class: {
+        return (h(Host, { key: '183c22e515ce1427745854fab45b3441c10020db', class: {
                 'ag-theme-atui': true,
                 'ag-theme-atui--has-rows': this.hasDisplayedRows,
             }, style: this.emptyStateHeight

@@ -2712,9 +2712,17 @@ export namespace Components {
          */
         "label": string;
         /**
+          * Body line under `no_data_message`, for the next step: what to create, or where the records come from.
+         */
+        "no_data_content"?: string;
+        /**
           * Message shown in place of the rows when there is no data to display. Defaults to a translated "No Data" message.
          */
         "no_data_message"?: string;
+        /**
+          * Title shown when a search or filter hides every row, in place of the translated "No results found", for example "No rules match these filters".
+         */
+        "no_results_message"?: string;
         /**
           * Default page size of the table
           * @default 20
@@ -3547,7 +3555,7 @@ export namespace Components {
          */
         "createGrid": () => Promise<GridApi>;
         /**
-          * Empty state drawn in the grid body, under the column headers, whenever no rows are displayed - including when a filter or search hides every row. Shows an `at-placeholder` of the given `type` and `title`. Read when the grid is created; later changes to `type` or `title` update the placeholder in place. Leave unset to keep AG Grid's own no-rows message.
+          * Empty state drawn in the grid body, under the column headers, whenever no rows are displayed - including when a filter or search hides every row. Shows an `at-placeholder` of the given `type` and `title`, with `content` as a body line and `action` as a button under it. Read when the grid is created; later changes update the placeholder in place. Leave unset to keep AG Grid's own no-rows message.
          */
         "empty_state"?: AtITableEmptyState;
         /**
@@ -8906,9 +8914,17 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * Body line under `no_data_message`, for the next step: what to create, or where the records come from.
+         */
+        "no_data_content"?: string;
+        /**
           * Message shown in place of the rows when there is no data to display. Defaults to a translated "No Data" message.
          */
         "no_data_message"?: string;
+        /**
+          * Title shown when a search or filter hides every row, in place of the translated "No results found", for example "No rules match these filters".
+         */
+        "no_results_message"?: string;
         /**
           * Event emitted when CSV export is requested
          */
@@ -9738,7 +9754,7 @@ declare namespace LocalJSX {
          */
         "col_defs"?: ColDef[];
         /**
-          * Empty state drawn in the grid body, under the column headers, whenever no rows are displayed - including when a filter or search hides every row. Shows an `at-placeholder` of the given `type` and `title`. Read when the grid is created; later changes to `type` or `title` update the placeholder in place. Leave unset to keep AG Grid's own no-rows message.
+          * Empty state drawn in the grid body, under the column headers, whenever no rows are displayed - including when a filter or search hides every row. Shows an `at-placeholder` of the given `type` and `title`, with `content` as a body line and `action` as a button under it. Read when the grid is created; later changes update the placeholder in place. Leave unset to keep AG Grid's own no-rows message.
          */
         "empty_state"?: AtITableEmptyState;
         /**
@@ -10811,6 +10827,8 @@ declare namespace LocalJSX {
         "server_side_mode": boolean;
         "is_loading": boolean;
         "no_data_message": string;
+        "no_data_content": string;
+        "no_results_message": string;
         "is_filtered": boolean;
     }
     interface AtSelectAttributes {

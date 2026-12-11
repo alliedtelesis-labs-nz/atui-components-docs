@@ -74,9 +74,9 @@ export class AtTableComponent {
     /**
      * Empty state drawn in the grid body, under the column headers, whenever no rows are
      * displayed - including when a filter or search hides every row. Shows an
-     * `at-placeholder` of the given `type` and `title`. Read when the grid is created;
-     * later changes to `type` or `title` update the placeholder in place. Leave unset to
-     * keep AG Grid's own no-rows message.
+     * `at-placeholder` of the given `type` and `title`, with `content` as a body line and
+     * `action` as a button under it. Read when the grid is created; later changes update
+     * the placeholder in place. Leave unset to keep AG Grid's own no-rows message.
      */
     empty_state;
     /**
@@ -113,7 +113,10 @@ export class AtTableComponent {
     attachedEmptyStateOverlays = 0;
     handleEmptyStateChange(newEmptyState, oldEmptyState) {
         const isUnchanged = newEmptyState?.type === oldEmptyState?.type &&
-            newEmptyState?.title === oldEmptyState?.title;
+            newEmptyState?.title === oldEmptyState?.title &&
+            newEmptyState?.content === oldEmptyState?.content &&
+            newEmptyState?.action?.label === oldEmptyState?.action?.label &&
+            newEmptyState?.action?.onClick === oldEmptyState?.action?.onClick;
         if (this.agGrid && this.tableCreated && !isUnchanged) {
             this.agGrid.setGridOption('noRowsOverlayComponentParams', this.emptyStateOverlayParams());
         }
@@ -466,7 +469,7 @@ export class AtTableComponent {
         return this.agGrid;
     }
     render() {
-        return (h(Host, { key: '8064d2ce0fbcfb59d12b475e07c0baaa184dcefc', class: {
+        return (h(Host, { key: '183c22e515ce1427745854fab45b3441c10020db', class: {
                 'ag-theme-atui': true,
                 'ag-theme-atui--has-rows': this.hasDisplayedRows,
             }, style: this.emptyStateHeight
@@ -667,7 +670,7 @@ export class AtTableComponent {
                 "optional": true,
                 "docs": {
                     "tags": [],
-                    "text": "Empty state drawn in the grid body, under the column headers, whenever no rows are\ndisplayed - including when a filter or search hides every row. Shows an\n`at-placeholder` of the given `type` and `title`. Read when the grid is created;\nlater changes to `type` or `title` update the placeholder in place. Leave unset to\nkeep AG Grid's own no-rows message."
+                    "text": "Empty state drawn in the grid body, under the column headers, whenever no rows are\ndisplayed - including when a filter or search hides every row. Shows an\n`at-placeholder` of the given `type` and `title`, with `content` as a body line and\n`action` as a button under it. Read when the grid is created; later changes update\nthe placeholder in place. Leave unset to keep AG Grid's own no-rows message."
                 },
                 "getter": false,
                 "setter": false

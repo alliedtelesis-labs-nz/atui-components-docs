@@ -52,6 +52,7 @@
             "FILTER_DATA": "フィルター",
             "EXCLUDES_COLUMNS": "以下を除く: ",
             "NO_GLOBAL_SEARCH_COLUMNS": "表示中の列では検索ができません。",
+            "CLEAR_FILTERS": "フィルターをクリア",
             "SELECTION": {
                 "PAGE_SELECTED": "{count}件の{noun}を選択しました。",
                 "SELECTED": "{count}件の{noun}を選択しました。",

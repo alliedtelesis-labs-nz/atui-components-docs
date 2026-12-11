@@ -1,5 +1,5 @@
 import { r as registerInstance, a as getElement, h, H as Host } from './index-BwlZezBZ.js';
-import { g as getElementTranslations } from './translation-D3OPjq-F.js';
+import { g as getElementTranslations } from './translation-fYlenWag.js';
 
 const AtMenuCell = class {
     constructor(hostRef) {

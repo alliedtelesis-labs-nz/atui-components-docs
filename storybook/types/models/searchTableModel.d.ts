@@ -21,9 +21,15 @@ export interface AtITableColumnDef extends ColDef {
     };
     sortable?: boolean;
 }
+export interface AtITableEmptyStateAction {
+    label: string;
+    onClick: () => void;
+}
 export interface AtITableEmptyState {
     type: AtPlaceholderType;
     title?: string;
+    content?: string;
+    action?: AtITableEmptyStateAction;
 }
 export declare const defaultGridOptions: GridOptions;
 export interface ICellInfo {

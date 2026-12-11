@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, a as getElement, f as forceUpdate, h } from './index-BwlZezBZ.js';
-import { f as fetchTranslations, i as interpolate } from './translation-D3OPjq-F.js';
+import { f as fetchTranslations, i as interpolate } from './translation-fYlenWag.js';
 
 const atChipListCss = () => `at-chip-list at-badge [data-name=badge-label]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`;
 

@@ -52,6 +52,7 @@
             "FILTER_DATA": "Filter data",
             "EXCLUDES_COLUMNS": "Excludes: ",
             "NO_GLOBAL_SEARCH_COLUMNS": "Cannot search on the column(s) displayed",
+            "CLEAR_FILTERS": "Clear filters",
             "SELECTION": {
                 "PAGE_SELECTED": "{count} {noun} selected.",
                 "SELECTED": "{count} {noun} selected.",

@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-C-DTFreU.js');
-var translation = require('./translation-DquycdGU.js');
+var translation = require('./translation-Uazd0eMw.js');
 
 /**
  * utils.ts 12.4.1

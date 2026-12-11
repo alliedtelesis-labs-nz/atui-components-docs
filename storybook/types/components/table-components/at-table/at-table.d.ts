@@ -53,9 +53,9 @@ export declare class AtTableComponent {
     /**
      * Empty state drawn in the grid body, under the column headers, whenever no rows are
      * displayed - including when a filter or search hides every row. Shows an
-     * `at-placeholder` of the given `type` and `title`. Read when the grid is created;
-     * later changes to `type` or `title` update the placeholder in place. Leave unset to
-     * keep AG Grid's own no-rows message.
+     * `at-placeholder` of the given `type` and `title`, with `content` as a body line and
+     * `action` as a button under it. Read when the grid is created; later changes update
+     * the placeholder in place. Leave unset to keep AG Grid's own no-rows message.
      */
     empty_state?: AtITableEmptyState;
     /**
