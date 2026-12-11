@@ -515,6 +515,17 @@ export declare class AtSearchTable {
      * Selects the given rows by id, for restoring a selection the host kept.
      */
     setSelection(ids: string[]): Promise<void>;
+    /**
+     * Tells the table that its query changed outside it, such as a facet in the
+     * `filter-bar` slot. Goes back to page 1 and clears the selection as any query
+     * change does (honouring `keep_selection_on_query_change`). In `server_side_mode`
+     * it emits `atSearchParamsChange`; client-side it re-runs the external filter.
+     * Does nothing before the grid exists, as the first emit then carries the query.
+     *
+     * Not a refresh: to fetch fresh rows for the same query and keep the page, reload
+     * instead.
+     */
+    requery(): Promise<void>;
     private applySelection;
     /**
      * Expands the selection to every row matching the current filter, as the selection

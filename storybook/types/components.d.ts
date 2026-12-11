@@ -2739,6 +2739,10 @@ export namespace Components {
          */
         "page_size_options"?: AtISelectOption[];
         /**
+          * Tells the table that its query changed outside it, such as a facet in the `filter-bar` slot. Goes back to page 1 and clears the selection as any query change does (honouring `keep_selection_on_query_change`). In `server_side_mode` it emits `atSearchParamsChange`; client-side it re-runs the external filter. Does nothing before the grid exists, as the first emit then carries the query.  Not a refresh: to fetch fresh rows for the same query and keep the page, reload instead.
+         */
+        "requery": () => Promise<void>;
+        /**
           * Field on each row whose value uniquely identifies it. Required by `row_selection`: a page of rows is replaced wholesale as the user pages, so a selection outlives the rows it was made from only if each one can be named.
          */
         "row_id_field"?: string;

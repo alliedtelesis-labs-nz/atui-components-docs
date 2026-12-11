@@ -1313,6 +1313,21 @@ const AtSearchTable = class {
         this.applySelection(ids);
         this.emitSelectionChange();
     }
+    /**
+     * Tells the table that its query changed outside it, such as a facet in the
+     * `filter-bar` slot. Goes back to page 1 and clears the selection as any query
+     * change does (honouring `keep_selection_on_query_change`). In `server_side_mode`
+     * it emits `atSearchParamsChange`; client-side it re-runs the external filter.
+     * Does nothing before the grid exists, as the first emit then carries the query.
+     *
+     * Not a refresh: to fetch fresh rows for the same query and keep the page, reload
+     * instead.
+     */
+    async requery() {
+        if (!this.agGrid)
+            return;
+        this.updateActiveFilters();
+    }
     applySelection(ids) {
         const requested = ids ?? [];
         this.selectedIds = new Set(this.isSingleSelection ? requested.slice(0, 1) : requested);
@@ -1583,6 +1598,7 @@ const AtSearchTable = class {
             if (this.agGrid) {
                 this.setupExternalFilters();
                 this.agGrid.onFilterChanged();
+                this.agGrid.paginationGoToFirstPage();
             }
         }
     }
@@ -1679,8 +1695,8 @@ const AtSearchTable = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: 'bb952b3daf8720cb05d21781ad7d34c4c9300acc', class: this.server_side_mode && this.is_loading ? 'is-loading' : '' }, index.h("at-table-actions", { key: '6a694a54cd2d8da9522c255856e5fd1e86d64ce0', ag_grid: this.agGrid }, index.h("at-control-group", { key: '49565ae537b33e02585db64b9baf4f6f22c9af10', slot: "search" }, this.shouldShowTableFilters && (index.h("at-table-filter-menu", { key: 'b97615b225461757115baccde3563935b1c0fac5', ref: (el) => (this.filterMenuEl =
-                el), col_defs: this.col_defs, filters: this.selectedFilters, onAtChange: (event) => this.handleMenuFilterChange(event) })), index.h("at-search", { key: '8d94376ab1db7e95251a9cec66551360ada68382', class: "w-input-md", info_text: this.searchInfoTooltip, placeholder: this.translations.ATUI.TABLE.SEARCH_BY_KEYWORD, model: this.searchValue, onAtChange: (event) => this.handleSearchChange(event) })), index.h("div", { key: 'a831f2feaf895d55a0fd25e13b9315a98207dcc1', class: "contents", slot: "filter-bar" }, index.h("slot", { key: '9b350086b6799ccfc56f178b7ca512421baa41f7', name: "filter-bar" })), this.hasDisplayableFilters && (index.h("at-table-filters", { key: 'e69a83f4b7113bdb0e9e17f524e370dc20ee19f2', slot: "filters", filters: this.chipFilterTree(), onAtChange: (event) => this.handleChipFilterChange(event), onAtFilterClick: () => this.filterMenuEl?.openMenu() })), this.show_reload_button && (index.h("at-reload-button", { key: '5ad85bcc6e76061fe8e7fead3d663ca8ec0517d3', slot: "reload-button", has_updates: this.has_updates, onAtuiReload: (event) => {
+        return (index.h(index.Host, { key: 'b87ad8f2b9d362b6688055a0426bf47c844af268', class: this.server_side_mode && this.is_loading ? 'is-loading' : '' }, index.h("at-table-actions", { key: 'd39ac9a7c59a256a2b5c23ad0c87d18278dd6330', ag_grid: this.agGrid }, index.h("at-control-group", { key: '73ee33351c8160d9e5fe826c05de22e720f012d5', slot: "search" }, this.shouldShowTableFilters && (index.h("at-table-filter-menu", { key: '225e1ac5ec7079e64bb536516320c661110a946a', ref: (el) => (this.filterMenuEl =
+                el), col_defs: this.col_defs, filters: this.selectedFilters, onAtChange: (event) => this.handleMenuFilterChange(event) })), index.h("at-search", { key: 'a714b4050cd81499c53b746c3b1d8ca1222a4ca7', class: "w-input-md", info_text: this.searchInfoTooltip, placeholder: this.translations.ATUI.TABLE.SEARCH_BY_KEYWORD, model: this.searchValue, onAtChange: (event) => this.handleSearchChange(event) })), index.h("div", { key: '88cc6769180479130eebe08f3817f461a9dc2531', class: "contents", slot: "filter-bar" }, index.h("slot", { key: '0749b3284d51ce984e9acc40ce8fe2f9838b16f9', name: "filter-bar" })), this.hasDisplayableFilters && (index.h("at-table-filters", { key: '0953a8d943c21f87439506c71c86d6b166c8d513', slot: "filters", filters: this.chipFilterTree(), onAtChange: (event) => this.handleChipFilterChange(event), onAtFilterClick: () => this.filterMenuEl?.openMenu() })), this.show_reload_button && (index.h("at-reload-button", { key: '5c9e17854319ebbe35bdc7488df4e6e998b28b0e', slot: "reload-button", has_updates: this.has_updates, onAtuiReload: (event) => {
                 // at-reload-button's atuiReload otherwise
                 // bubbles straight through this non-shadow
                 // host (same name we re-emit below), so a
@@ -1689,10 +1705,10 @@ const AtSearchTable = class {
                 // this re-emit for one click.
                 event.stopPropagation();
                 this.atuiReload.emit();
-            } })), this.show_export_menu && (index.h("at-table-export-menu", { key: '7aed29fa3a8b47b70c1b403539ca10335081bf24', slot: "export-menu", show_csv: this.show_csv_export, show_pdf: this.show_pdf_export, onAtChange: (event) => this.handleExport(event) })), this.shouldShowColumnManager && (index.h("at-column-manager", { key: '3cb1df457b64d6ce70db9422c35b3a254a62f2f2', slot: "column-manager", col_defs: this.col_defs, onAtChange: (event) => this.handleColumnChange(event) })), index.h("div", { key: 'ddbc7e4673abe4cdabd5c2f825dfaaaad85b14c1', class: "contents", slot: "leading-actions" }, index.h("slot", { key: 'b2f38050f74dd24f186116985fc7900fc1502ab5', name: "leading-actions" })), index.h("div", { key: '71ad8dcecc371353c34b5720bd91da2d883c0579', class: "contents", slot: "actions" }, index.h("slot", { key: 'b4cc585c74ce02bd0697a27afbed6bf1fe74a5c2', name: "actions" }))), this.renderSelectionBar(), index.h("div", { key: 'bea991e166d80f7305d319c5e97b5238c91109b4', class: "relative" }, index.h("at-table", { key: 'a0e630060cc213fc3e710048a18efbf88e9e7cf1', ref: (el) => (this.tableEl = el), table_data: this.table_data, col_defs: this.gridColDefs, row_id_field: this.row_id_field, page_size: this.server_side_mode
+            } })), this.show_export_menu && (index.h("at-table-export-menu", { key: '2a4f0d1152c2825e1bfc3838b3b4e5feaaf89f09', slot: "export-menu", show_csv: this.show_csv_export, show_pdf: this.show_pdf_export, onAtChange: (event) => this.handleExport(event) })), this.shouldShowColumnManager && (index.h("at-column-manager", { key: 'de93311824af65cf03a694a54316e3aa207339d0', slot: "column-manager", col_defs: this.col_defs, onAtChange: (event) => this.handleColumnChange(event) })), index.h("div", { key: '8e5f1af765be74e73cbd3ac1267fad74c622a841', class: "contents", slot: "leading-actions" }, index.h("slot", { key: '4c1b4c6727ca226d34307114606466451c12d118', name: "leading-actions" })), index.h("div", { key: '3e7ef1f080b07b6540c308c5f4773dadf6cc724e', class: "contents", slot: "actions" }, index.h("slot", { key: '5c2512f7234d7a65cbd956a6ac53ade3a2a512bb', name: "actions" }))), this.renderSelectionBar(), index.h("div", { key: '5f273bde6b3efea75d846ebfd59778b83c2b36d6', class: "relative" }, index.h("at-table", { key: '3c06eb5f2bea9f3d396addc7f28f801d4326b8ab', ref: (el) => (this.tableEl = el), table_data: this.table_data, col_defs: this.gridColDefs, row_id_field: this.row_id_field, page_size: this.server_side_mode
                 ? this.pageSize
-                : this.page_size, use_custom_pagination: this.server_side_mode || this.use_custom_pagination, use_custom_sorting: this.server_side_mode, auto_size_columns: this.auto_size_columns, empty_state: this.emptyState, can_auto_init: false, onAtColumnVisibilityChange: (event) => this.syncColumnVisibility(event) }), this.server_side_mode && (index.h("div", { key: '86b6c05514cf6ac403d18876568c7c3864ee3b3b', "data-name": "loading-overlay", class: `loading-overlay bg-surface-foreground/80 absolute inset-0 z-10 items-center justify-center ${this.showLoadingOverlay ? 'is-visible' : ''}` }, index.h("div", { key: '8e0057daf76cf32f262a8b8c29dfcf2f3bfe5d60', class: "flex items-center" }, index.h("at-loading", { key: '43cbea2990481bba3ff43cc9ef89b9f9e6a9d860', class: "relative mr-8", size: "sm", "data-name": "placeholder-spinner" }), index.h("span", { key: '30551da0d4eaa45d86484f612e9882461e064264', class: "text-secondary text-sm font-medium", "data-name": "placeholder-title" }, this.translations?.ATUI?.TABLE
-            ?.LOADING_DATA))))), this.server_side_mode && (index.h("at-table-pagination", { key: '6886ca1fc773f1e83e4c0a8537949c7129aea6d9', current_page: this.currentPage, num_pages: this.totalPages, page_size: this.pageSize, page_size_options: this.page_size_options, onAtChange: (event) => this.handlePageChange(event), onAtPageSizeChange: (event) => this.handlePageSizeChange(event) }))));
+                : this.page_size, use_custom_pagination: this.server_side_mode || this.use_custom_pagination, use_custom_sorting: this.server_side_mode, auto_size_columns: this.auto_size_columns, empty_state: this.emptyState, can_auto_init: false, onAtColumnVisibilityChange: (event) => this.syncColumnVisibility(event) }), this.server_side_mode && (index.h("div", { key: 'ba685de531a2d0678a4ac05a5972a5912b54f476', "data-name": "loading-overlay", class: `loading-overlay bg-surface-foreground/80 absolute inset-0 z-10 items-center justify-center ${this.showLoadingOverlay ? 'is-visible' : ''}` }, index.h("div", { key: '5a61605bf4103fb46f1e64ad474372e83e18d6a1', class: "flex items-center" }, index.h("at-loading", { key: '04c8e4337c5c1aa3acaf9277433bdeb871a1207d', class: "relative mr-8", size: "sm", "data-name": "placeholder-spinner" }), index.h("span", { key: '7a0f1c79b7c11ec6eb2d1886eea646a81f8a3d0c', class: "text-secondary text-sm font-medium", "data-name": "placeholder-title" }, this.translations?.ATUI?.TABLE
+            ?.LOADING_DATA))))), this.server_side_mode && (index.h("at-table-pagination", { key: '878b6cc94c06da5ff0edccef92a6f1ced276927f', current_page: this.currentPage, num_pages: this.totalPages, page_size: this.pageSize, page_size_options: this.page_size_options, onAtChange: (event) => this.handlePageChange(event), onAtPageSizeChange: (event) => this.handlePageSizeChange(event) }))));
     }
     static get watchers() { return {
         "selectedFilters": [{
