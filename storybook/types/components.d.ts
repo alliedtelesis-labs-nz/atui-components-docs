@@ -3565,7 +3565,7 @@ export namespace Components {
          */
         "col_defs": ColDef[];
         /**
-          * Method used to initialize the table.
+          * Method used to initialize the table.  ag-grid loads the first time a table builds its grid. The returned promise rejects if that load fails or the table leaves the DOM before it finishes; a later call tries again.
           * @returns The [AG Grid API](https://www.ag-grid.com/javascript-data-grid/grid-api/)
          */
         "createGrid": () => Promise<GridApi>;

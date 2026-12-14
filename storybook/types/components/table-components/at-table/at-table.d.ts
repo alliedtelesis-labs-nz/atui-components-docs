@@ -169,6 +169,8 @@ export declare class AtTableComponent {
     componentDidLoad(): Promise<void>;
     componentDidUpdate(): Promise<void>;
     private initGrid;
+    /** A table removed while its grid loaded has nothing to report. */
+    private reportGridBuildFailure;
     private updateDisplayedRowsState;
     private emptyStateOverlayParams;
     /**
@@ -178,6 +180,10 @@ export declare class AtTableComponent {
     private syncEmptyStateOverlay;
     /**
      * Method used to initialize the table.
+     *
+     * ag-grid loads the first time a table builds its grid. The returned promise rejects
+     * if that load fails or the table leaves the DOM before it finishes; a later call
+     * tries again.
      *
      * @returns The [AG Grid API](https://www.ag-grid.com/javascript-data-grid/grid-api/)
      */

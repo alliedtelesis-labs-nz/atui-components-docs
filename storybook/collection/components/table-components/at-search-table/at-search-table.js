@@ -598,8 +598,22 @@ export class AtSearchTable {
             // guard. The second destroys the first's grid, and whichever promise
             // settles last wins the assignment - which can be the destroyed one,
             // handed on to every `getGridApi()` caller. One promise, one grid.
-            this.gridInitPromise ??= this.tableEl.createGrid();
-            const api = await this.gridInitPromise;
+            const pending = (this.gridInitPromise ??=
+                this.tableEl.createGrid());
+            let api;
+            try {
+                api = await pending;
+            }
+            catch (error) {
+                // A failed build is not kept, so the next update tries again.
+                if (this.gridInitPromise === pending) {
+                    this.gridInitPromise = undefined;
+                }
+                if (this.el.isConnected) {
+                    console.error('at-search-table could not build its grid', error);
+                }
+                return;
+            }
             if (this.tableCreated) {
                 return;
             }
@@ -1544,8 +1558,8 @@ export class AtSearchTable {
         }
     }
     render() {
-        return (h(Host, { key: 'b87ad8f2b9d362b6688055a0426bf47c844af268', class: this.server_side_mode && this.is_loading ? 'is-loading' : '' }, h("at-table-actions", { key: 'd39ac9a7c59a256a2b5c23ad0c87d18278dd6330', ag_grid: this.agGrid }, h("at-control-group", { key: '73ee33351c8160d9e5fe826c05de22e720f012d5', slot: "search" }, this.shouldShowTableFilters && (h("at-table-filter-menu", { key: '225e1ac5ec7079e64bb536516320c661110a946a', ref: (el) => (this.filterMenuEl =
-                el), col_defs: this.col_defs, filters: this.selectedFilters, onAtChange: (event) => this.handleMenuFilterChange(event) })), h("at-search", { key: 'a714b4050cd81499c53b746c3b1d8ca1222a4ca7', class: "w-input-md", info_text: this.searchInfoTooltip, placeholder: this.translations.ATUI.TABLE.SEARCH_BY_KEYWORD, model: this.searchValue, onAtChange: (event) => this.handleSearchChange(event) })), h("div", { key: '88cc6769180479130eebe08f3817f461a9dc2531', class: "contents", slot: "filter-bar" }, h("slot", { key: '0749b3284d51ce984e9acc40ce8fe2f9838b16f9', name: "filter-bar" })), this.hasDisplayableFilters && (h("at-table-filters", { key: '0953a8d943c21f87439506c71c86d6b166c8d513', slot: "filters", filters: this.chipFilterTree(), onAtChange: (event) => this.handleChipFilterChange(event), onAtFilterClick: () => this.filterMenuEl?.openMenu() })), this.show_reload_button && (h("at-reload-button", { key: '5c9e17854319ebbe35bdc7488df4e6e998b28b0e', slot: "reload-button", has_updates: this.has_updates, onAtuiReload: (event) => {
+        return (h(Host, { key: '296b9b6a16ec3dbca78dde89bad5b69348540342', class: this.server_side_mode && this.is_loading ? 'is-loading' : '' }, h("at-table-actions", { key: 'c804976ab1c499385d23e3e0e7a8359931d07abe', ag_grid: this.agGrid }, h("at-control-group", { key: '76bfcd53cdace51549ab4a15dafaf741a4ab98c8', slot: "search" }, this.shouldShowTableFilters && (h("at-table-filter-menu", { key: '8fff011c5d714ac34c467272884c8a92ebc2b2ff', ref: (el) => (this.filterMenuEl =
+                el), col_defs: this.col_defs, filters: this.selectedFilters, onAtChange: (event) => this.handleMenuFilterChange(event) })), h("at-search", { key: '735c5930029ad93bc663c033470c55ac0fd98da4', class: "w-input-md", info_text: this.searchInfoTooltip, placeholder: this.translations.ATUI.TABLE.SEARCH_BY_KEYWORD, model: this.searchValue, onAtChange: (event) => this.handleSearchChange(event) })), h("div", { key: '9480a2cb7537b0ab118400a645a9a103668021f7', class: "contents", slot: "filter-bar" }, h("slot", { key: '7cbb3d0f0744cb9b65f991423fd0a3bd638cf702', name: "filter-bar" })), this.hasDisplayableFilters && (h("at-table-filters", { key: 'e1a1278f2c77ec19273d368fc5151d1be92c1db5', slot: "filters", filters: this.chipFilterTree(), onAtChange: (event) => this.handleChipFilterChange(event), onAtFilterClick: () => this.filterMenuEl?.openMenu() })), this.show_reload_button && (h("at-reload-button", { key: 'd99a32e8975aa52b5a5e73adb49ec11a22b333f3', slot: "reload-button", has_updates: this.has_updates, onAtuiReload: (event) => {
                 // at-reload-button's atuiReload otherwise
                 // bubbles straight through this non-shadow
                 // host (same name we re-emit below), so a
@@ -1554,10 +1568,10 @@ export class AtSearchTable {
                 // this re-emit for one click.
                 event.stopPropagation();
                 this.atuiReload.emit();
-            } })), this.show_export_menu && (h("at-table-export-menu", { key: '2a4f0d1152c2825e1bfc3838b3b4e5feaaf89f09', slot: "export-menu", show_csv: this.show_csv_export, show_pdf: this.show_pdf_export, onAtChange: (event) => this.handleExport(event) })), this.shouldShowColumnManager && (h("at-column-manager", { key: 'de93311824af65cf03a694a54316e3aa207339d0', slot: "column-manager", col_defs: this.col_defs, onAtChange: (event) => this.handleColumnChange(event) })), h("div", { key: '8e5f1af765be74e73cbd3ac1267fad74c622a841', class: "contents", slot: "leading-actions" }, h("slot", { key: '4c1b4c6727ca226d34307114606466451c12d118', name: "leading-actions" })), h("div", { key: '3e7ef1f080b07b6540c308c5f4773dadf6cc724e', class: "contents", slot: "actions" }, h("slot", { key: '5c2512f7234d7a65cbd956a6ac53ade3a2a512bb', name: "actions" }))), this.renderSelectionBar(), h("div", { key: '5f273bde6b3efea75d846ebfd59778b83c2b36d6', class: "relative" }, h("at-table", { key: '3c06eb5f2bea9f3d396addc7f28f801d4326b8ab', ref: (el) => (this.tableEl = el), table_data: this.table_data, col_defs: this.gridColDefs, row_id_field: this.row_id_field, page_size: this.server_side_mode
+            } })), this.show_export_menu && (h("at-table-export-menu", { key: 'd9abda195a3b21236fee57cfa3f6df902490b9df', slot: "export-menu", show_csv: this.show_csv_export, show_pdf: this.show_pdf_export, onAtChange: (event) => this.handleExport(event) })), this.shouldShowColumnManager && (h("at-column-manager", { key: 'a70a136f87bad92b7cc50daf0b0bfbb507e5767c', slot: "column-manager", col_defs: this.col_defs, onAtChange: (event) => this.handleColumnChange(event) })), h("div", { key: '1857bb1933ab49a4ced71a149ceb95c984f2845d', class: "contents", slot: "leading-actions" }, h("slot", { key: '0e994a1fb6d29bf2e3ab4bac0721234b64defc8e', name: "leading-actions" })), h("div", { key: '5caa754426990e06e90d0b8bad56c08925bb0bca', class: "contents", slot: "actions" }, h("slot", { key: 'f7aead063ee171229ce3da758f18b3500164087d', name: "actions" }))), this.renderSelectionBar(), h("div", { key: '976f0e2e77c7c3dabc9aed12afe205fb9c77423a', class: "relative" }, h("at-table", { key: '807f0fda1b915975d61d3ce252f7bd2540b5b4de', ref: (el) => (this.tableEl = el), table_data: this.table_data, col_defs: this.gridColDefs, row_id_field: this.row_id_field, page_size: this.server_side_mode
                 ? this.pageSize
-                : this.page_size, use_custom_pagination: this.server_side_mode || this.use_custom_pagination, use_custom_sorting: this.server_side_mode, auto_size_columns: this.auto_size_columns, empty_state: this.emptyState, can_auto_init: false, onAtColumnVisibilityChange: (event) => this.syncColumnVisibility(event) }), this.server_side_mode && (h("div", { key: 'ba685de531a2d0678a4ac05a5972a5912b54f476', "data-name": "loading-overlay", class: `loading-overlay bg-surface-foreground/80 absolute inset-0 z-10 items-center justify-center ${this.showLoadingOverlay ? 'is-visible' : ''}` }, h("div", { key: '5a61605bf4103fb46f1e64ad474372e83e18d6a1', class: "flex items-center" }, h("at-loading", { key: '04c8e4337c5c1aa3acaf9277433bdeb871a1207d', class: "relative mr-8", size: "sm", "data-name": "placeholder-spinner" }), h("span", { key: '7a0f1c79b7c11ec6eb2d1886eea646a81f8a3d0c', class: "text-secondary text-sm font-medium", "data-name": "placeholder-title" }, this.translations?.ATUI?.TABLE
-            ?.LOADING_DATA))))), this.server_side_mode && (h("at-table-pagination", { key: '878b6cc94c06da5ff0edccef92a6f1ced276927f', current_page: this.currentPage, num_pages: this.totalPages, page_size: this.pageSize, page_size_options: this.page_size_options, onAtChange: (event) => this.handlePageChange(event), onAtPageSizeChange: (event) => this.handlePageSizeChange(event) }))));
+                : this.page_size, use_custom_pagination: this.server_side_mode || this.use_custom_pagination, use_custom_sorting: this.server_side_mode, auto_size_columns: this.auto_size_columns, empty_state: this.emptyState, can_auto_init: false, onAtColumnVisibilityChange: (event) => this.syncColumnVisibility(event) }), this.server_side_mode && (h("div", { key: '1c6646f684601aa5585867a2429ce5de433c348a', "data-name": "loading-overlay", class: `loading-overlay bg-surface-foreground/80 absolute inset-0 z-10 items-center justify-center ${this.showLoadingOverlay ? 'is-visible' : ''}` }, h("div", { key: 'a1be7699e61824cf5bcae15f4e3cc5916e4ccffe', class: "flex items-center" }, h("at-loading", { key: '301f643aac081e12ae0bab4e08a7730e6551684f', class: "relative mr-8", size: "sm", "data-name": "placeholder-spinner" }), h("span", { key: 'b75b678339a01fa9462fd8c1ed50421cadae17f2', class: "text-secondary text-sm font-medium", "data-name": "placeholder-title" }, this.translations?.ATUI?.TABLE
+            ?.LOADING_DATA))))), this.server_side_mode && (h("at-table-pagination", { key: '3feac649d76ede60e69292dbe923a7e717e97e0d', current_page: this.currentPage, num_pages: this.totalPages, page_size: this.pageSize, page_size_options: this.page_size_options, onAtChange: (event) => this.handlePageChange(event), onAtPageSizeChange: (event) => this.handlePageSizeChange(event) }))));
     }
     static get is() { return "at-search-table"; }
     static get originalStyleUrls() {

@@ -799,8 +799,20 @@ const AtTableComponent = class {
             return;
         }
         if (gridReadyForCreation) {
-            this.agGrid = await this.createGrid();
-            this.tableCreated = true;
+            try {
+                this.agGrid = await this.createGrid();
+                this.tableCreated = true;
+            }
+            catch (error) {
+                // The next update tries again, as createGrid() keeps no failed build.
+                this.reportGridBuildFailure(error);
+            }
+        }
+    }
+    /** A table removed while its grid loaded has nothing to report. */
+    reportGridBuildFailure(error) {
+        if (this.el.isConnected) {
+            console.error('at-table could not build its grid', error);
         }
     }
     updateDisplayedRowsState(api) {
@@ -837,6 +849,10 @@ const AtTableComponent = class {
     /**
      * Method used to initialize the table.
      *
+     * ag-grid loads the first time a table builds its grid. The returned promise rejects
+     * if that load fails or the table leaves the DOM before it finishes; a later call
+     * tries again.
+     *
      * @returns The [AG Grid API](https://www.ag-grid.com/javascript-data-grid/grid-api/)
      */
     async createGrid() {
@@ -844,10 +860,24 @@ const AtTableComponent = class {
         return this.pendingGrid;
     }
     async buildGrid() {
-        const [translations, { createGrid, iconOverrides, themeQuartz }] = await Promise.all([fetchTranslations(this.el), loadAgGrid()]);
-        // Calls that arrive during the load share this build. Past this point the build
-        // is synchronous, so it reads the latest props and a later call starts afresh.
-        this.pendingGrid = undefined;
+        let translations;
+        let agGridRuntime;
+        try {
+            [translations, agGridRuntime] = await Promise.all([
+                fetchTranslations(this.el),
+                loadAgGrid(),
+            ]);
+        }
+        finally {
+            // Calls that arrive during the load share this build. Once the load settles a
+            // later call starts afresh: past this point the build is synchronous, so it reads
+            // the latest props, and a load that failed is tried again rather than kept.
+            this.pendingGrid = undefined;
+        }
+        if (!this.el.isConnected) {
+            throw new Error('at-table was removed from the DOM before its grid was built');
+        }
+        const { createGrid, iconOverrides, themeQuartz } = agGridRuntime;
         if (this.agGrid) {
             this.agGrid.destroy();
         }
@@ -947,7 +977,7 @@ const AtTableComponent = class {
         return this.agGrid;
     }
     render() {
-        return (h(Host, { key: '65fc0cd2e5433576ed7caca6d79bf2903151b509', class: {
+        return (h(Host, { key: 'd77d02215a876cbdb9a688ab16331d71e861311f', class: {
                 'ag-theme-atui': true,
                 'ag-theme-atui--has-rows': this.hasDisplayedRows,
             }, style: this.emptyStateHeight
