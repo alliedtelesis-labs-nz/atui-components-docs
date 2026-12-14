@@ -2414,7 +2414,7 @@ export class AtSearchTable {
                         "IRowNode": {
                             "location": "import",
                             "path": "ag-grid-community",
-                            "id": "../node_modules/ag-grid-community/dist/types/main.d.ts::IRowNode",
+                            "id": "../node_modules/ag-grid-community/dist/types/src/main.d.ts::IRowNode",
                             "referenceLocation": "IRowNode"
                         },
                         "T": {
@@ -2447,7 +2447,7 @@ export class AtSearchTable {
                         "GridApi": {
                             "location": "import",
                             "path": "ag-grid-community",
-                            "id": "../node_modules/ag-grid-community/dist/types/main.d.ts::GridApi",
+                            "id": "../node_modules/ag-grid-community/dist/types/src/main.d.ts::GridApi",
                             "referenceLocation": "GridApi"
                         }
                     },

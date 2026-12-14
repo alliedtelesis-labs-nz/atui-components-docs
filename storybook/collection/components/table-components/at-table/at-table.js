@@ -6,6 +6,7 @@ import { AtTableComponentsConfigs } from "../at-table-components-configs";
 import { fetchTranslations } from "../../../utils/translation";
 import { AtTableEmptyStateOverlay, } from "./table-empty-state-overlay";
 const loadAgGrid = () => import('./ag-grid-runtime');
+const CHEVRON_DOWN_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 const PAGINATION_PAGE_SIZE_SELECTOR = [5, 10, 20, 50, 100];
 function paginationLocaleText(labels) {
     const pageSizeWithoutColon = labels.PAGE_SIZE.replace(/[:：]\s*$/, '');
@@ -385,10 +386,7 @@ export class AtTableComponent {
         return this.pendingGrid;
     }
     async buildGrid() {
-        const [translations, { createGrid, themeQuartz }] = await Promise.all([
-            fetchTranslations(this.el),
-            loadAgGrid(),
-        ]);
+        const [translations, { createGrid, iconOverrides, themeQuartz }] = await Promise.all([fetchTranslations(this.el), loadAgGrid()]);
         // Calls that arrive during the load share this build. Past this point the build
         // is synchronous, so it reads the latest props and a later call starts afresh.
         this.pendingGrid = undefined;
@@ -396,11 +394,18 @@ export class AtTableComponent {
             this.agGrid.destroy();
         }
         this.hasUserResizedColumn = false;
-        const agAtuiTheme = themeQuartz.withParams({
+        const agAtuiTheme = themeQuartz
+            .withPart(iconOverrides({
+            type: 'image',
+            mask: true,
+            icons: { 'small-down': { svg: CHEVRON_DOWN_ICON } },
+        }))
+            .withParams({
             browserColorScheme: 'inherit',
             fontFamily: TOKEN_FONT_FAMILY_BASE,
             fontSize: TOKEN_FONT_SIZE_BASE,
             accentColor: TOKEN_STATE_ACTIVE_BASE,
+            paginationPanelHeight: { ref: 'rowHeight' },
         });
         const gridOptions = {
             theme: agAtuiTheme,
@@ -457,6 +462,11 @@ export class AtTableComponent {
             gridOptions.paginationPageSize = this.page_size;
             gridOptions.paginationPageSizeSelector =
                 PAGINATION_PAGE_SIZE_SELECTOR;
+            gridOptions.paginationPanels = [
+                'pageSize',
+                'rowSummary',
+                { type: 'pageSummary', suppressPageInput: true },
+            ];
         }
         else {
             gridOptions.pagination = false;
@@ -479,7 +489,7 @@ export class AtTableComponent {
         return this.agGrid;
     }
     render() {
-        return (h(Host, { key: 'e94c0468841bdc8a326f78a0a37e056c5ce37c97', class: {
+        return (h(Host, { key: '65fc0cd2e5433576ed7caca6d79bf2903151b509', class: {
                 'ag-theme-atui': true,
                 'ag-theme-atui--has-rows': this.hasDisplayedRows,
             }, style: this.emptyStateHeight
@@ -528,7 +538,7 @@ export class AtTableComponent {
                         "ColDef": {
                             "location": "import",
                             "path": "ag-grid-community",
-                            "id": "../node_modules/ag-grid-community/dist/types/main.d.ts::ColDef",
+                            "id": "../node_modules/ag-grid-community/dist/types/src/main.d.ts::ColDef",
                             "referenceLocation": "ColDef"
                         }
                     }
@@ -695,7 +705,7 @@ export class AtTableComponent {
                         "GridApi": {
                             "location": "import",
                             "path": "ag-grid-community",
-                            "id": "../node_modules/ag-grid-community/dist/types/main.d.ts::GridApi",
+                            "id": "../node_modules/ag-grid-community/dist/types/src/main.d.ts::GridApi",
                             "referenceLocation": "GridApi"
                         }
                     }
@@ -768,7 +778,7 @@ export class AtTableComponent {
                         "GridApi": {
                             "location": "import",
                             "path": "ag-grid-community",
-                            "id": "../node_modules/ag-grid-community/dist/types/main.d.ts::GridApi",
+                            "id": "../node_modules/ag-grid-community/dist/types/src/main.d.ts::GridApi",
                             "referenceLocation": "GridApi"
                         }
                     }
@@ -789,7 +799,7 @@ export class AtTableComponent {
                         "GridApi": {
                             "location": "import",
                             "path": "ag-grid-community",
-                            "id": "../node_modules/ag-grid-community/dist/types/main.d.ts::GridApi",
+                            "id": "../node_modules/ag-grid-community/dist/types/src/main.d.ts::GridApi",
                             "referenceLocation": "GridApi"
                         }
                     },
@@ -815,7 +825,7 @@ export class AtTableComponent {
                         "GridApi": {
                             "location": "import",
                             "path": "ag-grid-community",
-                            "id": "../node_modules/ag-grid-community/dist/types/main.d.ts::GridApi",
+                            "id": "../node_modules/ag-grid-community/dist/types/src/main.d.ts::GridApi",
                             "referenceLocation": "GridApi"
                         }
                     },

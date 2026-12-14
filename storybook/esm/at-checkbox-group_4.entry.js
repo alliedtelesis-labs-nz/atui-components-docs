@@ -459,9 +459,10 @@ class AtTableEmptyStateOverlay {
     }
 }
 
-const atTableCss = () => `.ag-header-cell{height:48px}.ag-cell,.ag-header-cell{padding-left:13px !important;padding-right:13px !important}.ag-cell-wrapper,.ag-cell-value{min-width:0}.ag-cell:has(at-checkbox-cell),.ag-cell:has([data-name=selection-cell]),.ag-cell:has([data-name=selection-radio-cell]),.ag-header-cell:has(at-checkbox-header),.ag-header-cell:has([data-name=selection-header]){padding-left:6px !important;padding-right:6px !important}.ag-cell:has(at-checkbox-cell) at-checkbox,.ag-cell:has([data-name=selection-cell]) at-checkbox,.ag-header-cell:has(at-checkbox-header) at-checkbox,.ag-header-cell:has([data-name=selection-header]) at-checkbox{width:auto}.ag-cell-wrapper:has(at-checkbox-cell),.ag-cell-value:has(at-checkbox-cell),.ag-cell-wrapper:has([data-name=selection-cell]),.ag-cell-value:has([data-name=selection-cell]),.ag-cell-wrapper:has([data-name=selection-radio-cell]),.ag-cell-value:has([data-name=selection-radio-cell]){width:100%;min-width:0;overflow:visible}.ag-cell:has(at-checkbox-cell) at-checkbox-cell{justify-content:center}.ag-header-cell:has(at-checkbox-header) .ag-header-cell-comp-wrapper,.ag-header-cell:has(at-checkbox-header) .ag-header-cell-label{width:100%;justify-content:center}.ag-cell:has(at-chip-list-cell){height:100% !important;align-items:center !important}.ag-header-cell atui-checkbox[aria-checked],.ag-cell atui-checkbox[aria-checked],atui-menu atui-checkbox[aria-checked]{background-color:transparent}.ag-header-cell-text{font-size:var(--token-font-size-xs);font-weight:var(--token-font-weight-med)}.ag-header-cell.at-header-text-hidden .ag-header-cell-text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0}.ag-header-cell[col-id=colorStatusCell],.ag-cell[col-id=colorStatusCell]{padding-left:0 !important;padding-right:0 !important;width:var(--colorStatusColWidth) !important;border:none !important}.ag-theme-atui--has-rows .ag-layout-auto-height .ag-center-cols-container,.ag-theme-atui--has-rows .ag-layout-auto-height .ag-center-cols-viewport{min-height:unset !important}.ag-theme-atui:not(.ag-theme-atui--has-rows) .ag-layout-auto-height .ag-center-cols-container,.ag-theme-atui:not(.ag-theme-atui--has-rows) .ag-layout-auto-height .ag-center-cols-viewport{min-height:var(--at-table-empty-state-height, 150px)}.ag-row.atui-row-selected,.ag-row.atui-row-selected .ag-cell{background-color:var(--token-table-row-selected-background)}`;
+const atTableCss = () => `.ag-header-cell{height:48px}.ag-cell,.ag-header-cell{padding-left:13px !important;padding-right:13px !important}.ag-cell-wrapper,.ag-cell-value{min-width:0}.ag-cell:has(at-checkbox-cell),.ag-cell:has([data-name=selection-cell]),.ag-cell:has([data-name=selection-radio-cell]),.ag-header-cell:has(at-checkbox-header),.ag-header-cell:has([data-name=selection-header]){padding-left:6px !important;padding-right:6px !important}.ag-cell:has(at-checkbox-cell) at-checkbox,.ag-cell:has([data-name=selection-cell]) at-checkbox,.ag-header-cell:has(at-checkbox-header) at-checkbox,.ag-header-cell:has([data-name=selection-header]) at-checkbox{width:auto}.ag-cell-wrapper:has(at-checkbox-cell),.ag-cell-value:has(at-checkbox-cell),.ag-cell-wrapper:has([data-name=selection-cell]),.ag-cell-value:has([data-name=selection-cell]),.ag-cell-wrapper:has([data-name=selection-radio-cell]),.ag-cell-value:has([data-name=selection-radio-cell]){width:100%;min-width:0;overflow:visible}.ag-cell:has(at-checkbox-cell) at-checkbox-cell{justify-content:center}.ag-header-cell:has(at-checkbox-header) .ag-header-cell-comp-wrapper,.ag-header-cell:has(at-checkbox-header) .ag-header-cell-label{width:100%;justify-content:center}.ag-cell:has(at-chip-list-cell){height:100% !important;align-items:center !important}.ag-header-cell atui-checkbox[aria-checked],.ag-cell atui-checkbox[aria-checked],atui-menu atui-checkbox[aria-checked]{background-color:transparent}.ag-header-cell-text{font-size:var(--token-font-size-xs);font-weight:var(--token-font-weight-med)}.ag-header-cell.at-header-text-hidden .ag-header-cell-text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0}.ag-header-cell[col-id=colorStatusCell],.ag-cell[col-id=colorStatusCell]{padding-left:0 !important;padding-right:0 !important;width:var(--colorStatusColWidth) !important;border:none !important}.ag-theme-atui--has-rows .ag-layout-auto-height .ag-grid-scrolling-rows{min-height:unset !important}.ag-theme-atui:not(.ag-theme-atui--has-rows) .ag-layout-auto-height .ag-grid-scrolling-rows{min-height:var(--at-table-empty-state-height, 150px)}.ag-row.atui-row-selected,.ag-row.atui-row-selected .ag-cell{background-color:var(--token-table-row-selected-background)}`;
 
-const loadAgGrid = () => import('./ag-grid-runtime-BUC7vhsj.js');
+const loadAgGrid = () => import('./ag-grid-runtime-w4hVvwdZ.js');
+const CHEVRON_DOWN_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 const PAGINATION_PAGE_SIZE_SELECTOR = [5, 10, 20, 50, 100];
 function paginationLocaleText(labels) {
     const pageSizeWithoutColon = labels.PAGE_SIZE.replace(/[:：]\s*$/, '');
@@ -843,10 +844,7 @@ const AtTableComponent = class {
         return this.pendingGrid;
     }
     async buildGrid() {
-        const [translations, { createGrid, themeQuartz }] = await Promise.all([
-            fetchTranslations(this.el),
-            loadAgGrid(),
-        ]);
+        const [translations, { createGrid, iconOverrides, themeQuartz }] = await Promise.all([fetchTranslations(this.el), loadAgGrid()]);
         // Calls that arrive during the load share this build. Past this point the build
         // is synchronous, so it reads the latest props and a later call starts afresh.
         this.pendingGrid = undefined;
@@ -854,11 +852,18 @@ const AtTableComponent = class {
             this.agGrid.destroy();
         }
         this.hasUserResizedColumn = false;
-        const agAtuiTheme = themeQuartz.withParams({
+        const agAtuiTheme = themeQuartz
+            .withPart(iconOverrides({
+            type: 'image',
+            mask: true,
+            icons: { 'small-down': { svg: CHEVRON_DOWN_ICON } },
+        }))
+            .withParams({
             browserColorScheme: 'inherit',
             fontFamily: TOKEN_FONT_FAMILY_BASE,
             fontSize: TOKEN_FONT_SIZE_BASE,
             accentColor: TOKEN_STATE_ACTIVE_BASE,
+            paginationPanelHeight: { ref: 'rowHeight' },
         });
         const gridOptions = {
             theme: agAtuiTheme,
@@ -915,6 +920,11 @@ const AtTableComponent = class {
             gridOptions.paginationPageSize = this.page_size;
             gridOptions.paginationPageSizeSelector =
                 PAGINATION_PAGE_SIZE_SELECTOR;
+            gridOptions.paginationPanels = [
+                'pageSize',
+                'rowSummary',
+                { type: 'pageSummary', suppressPageInput: true },
+            ];
         }
         else {
             gridOptions.pagination = false;
@@ -937,7 +947,7 @@ const AtTableComponent = class {
         return this.agGrid;
     }
     render() {
-        return (h(Host, { key: 'e94c0468841bdc8a326f78a0a37e056c5ce37c97', class: {
+        return (h(Host, { key: '65fc0cd2e5433576ed7caca6d79bf2903151b509', class: {
                 'ag-theme-atui': true,
                 'ag-theme-atui--has-rows': this.hasDisplayedRows,
             }, style: this.emptyStateHeight

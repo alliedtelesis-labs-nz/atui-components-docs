@@ -86,13 +86,11 @@ atui-menu atui-checkbox[aria-checked] {
   border: none !important;
 }
 
-.ag-theme-atui--has-rows .ag-layout-auto-height .ag-center-cols-container,
-.ag-theme-atui--has-rows .ag-layout-auto-height .ag-center-cols-viewport {
+.ag-theme-atui--has-rows .ag-layout-auto-height .ag-grid-scrolling-rows {
   min-height: unset !important;
 }
 
-.ag-theme-atui:not(.ag-theme-atui--has-rows) .ag-layout-auto-height .ag-center-cols-container,
-.ag-theme-atui:not(.ag-theme-atui--has-rows) .ag-layout-auto-height .ag-center-cols-viewport {
+.ag-theme-atui:not(.ag-theme-atui--has-rows) .ag-layout-auto-height .ag-grid-scrolling-rows {
   min-height: var(--at-table-empty-state-height, 150px);
 }
 

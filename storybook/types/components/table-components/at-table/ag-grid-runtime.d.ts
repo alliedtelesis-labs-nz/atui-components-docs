@@ -1,1 +1,1 @@
-export { createGrid, themeQuartz } from 'ag-grid-community';
+export { createGrid, iconOverrides, themeQuartz } from 'ag-grid-community';
