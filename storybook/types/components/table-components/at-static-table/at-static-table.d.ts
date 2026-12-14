@@ -4,6 +4,7 @@ import { ColDef, GridApi } from 'ag-grid-community';
  * @description A static data table component for displaying read-only tabular data without interactive features. Ideal for simple data presentation and reports.
  */
 export declare class AtStaticTable {
+    el: HTMLAtStaticTableElement;
     /**
      * Data to go into the table
      */
@@ -41,5 +42,6 @@ export declare class AtStaticTable {
     private get managerColDefs();
     componentDidLoad(): Promise<void>;
     componentDidUpdate(): Promise<void>;
+    private initGrid;
     render(): any;
 }
