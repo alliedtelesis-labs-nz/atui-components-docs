@@ -26,7 +26,7 @@ import { AtChartTrendDeltaDirection } from "./components/at-chart-trend/at-chart
 import { AtChartSparklineMode as AtChartSparklineMode1, AtChartSparklineStatus as AtChartSparklineStatus1 } from "./components/at-chart-sparkline/at-chart-sparkline";
 import { AtCheckboxLayout, AtICheckboxOption } from "./components/at-checkbox-group/at-checkbox-group";
 import { AtBadgeSize as AtBadgeSize1 } from "./components/at-chip-list/at-chip-list";
-import { ColDef, GridApi, GridOptions, IRowNode } from "ag-grid-community";
+import { ColDef, GridApi, IRowNode } from "ag-grid-community";
 import { AtIColumnManagerChangeEvent } from "./components/table-components/at-column-manager/at-column-manager";
 import { AtControlGroupDirection } from "./components/at-control-group/at-control-group";
 import { AtIColumnDetails, AtIDateRangeStrings, AtIFilter, AtIFilterGroup, AtIPaginationParams, AtIPromptMessage, AtISearchTableParams, AtISelection, AtPromptResponseAnimation, AtPromptResponseScore, AtPromptUserRole, AtSelectionMode } from "./types";
@@ -88,7 +88,7 @@ export { AtChartTrendDeltaDirection } from "./components/at-chart-trend/at-chart
 export { AtChartSparklineMode as AtChartSparklineMode1, AtChartSparklineStatus as AtChartSparklineStatus1 } from "./components/at-chart-sparkline/at-chart-sparkline";
 export { AtCheckboxLayout, AtICheckboxOption } from "./components/at-checkbox-group/at-checkbox-group";
 export { AtBadgeSize as AtBadgeSize1 } from "./components/at-chip-list/at-chip-list";
-export { ColDef, GridApi, GridOptions, IRowNode } from "ag-grid-community";
+export { ColDef, GridApi, IRowNode } from "ag-grid-community";
 export { AtIColumnManagerChangeEvent } from "./components/table-components/at-column-manager/at-column-manager";
 export { AtControlGroupDirection } from "./components/at-control-group/at-control-group";
 export { AtIColumnDetails, AtIDateRangeStrings, AtIFilter, AtIFilterGroup, AtIPaginationParams, AtIPromptMessage, AtISearchTableParams, AtISelection, AtPromptResponseAnimation, AtPromptResponseScore, AtPromptUserRole, AtSelectionMode } from "./types";

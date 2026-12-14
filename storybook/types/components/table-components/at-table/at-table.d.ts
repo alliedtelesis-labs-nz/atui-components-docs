@@ -1,5 +1,5 @@
 import { EventEmitter } from '../../../stencil-public-runtime';
-import { ColDef, GridApi } from 'ag-grid-community';
+import type { ColDef, GridApi } from 'ag-grid-community';
 import { AtITableEmptyState } from '../../../models/searchTableModel';
 /**
  * @category Data Tables
@@ -91,6 +91,7 @@ export declare class AtTableComponent {
         [key: string]: string;
     };
     private agGrid;
+    private pendingGrid?;
     tableCreated: boolean;
     private hasDisplayedRows;
     private emptyStateHeight?;
@@ -181,6 +182,7 @@ export declare class AtTableComponent {
      * @returns The [AG Grid API](https://www.ag-grid.com/javascript-data-grid/grid-api/)
      */
     createGrid(): Promise<GridApi>;
+    private buildGrid;
     /**
      * Gets the AG Grid API instance
      *

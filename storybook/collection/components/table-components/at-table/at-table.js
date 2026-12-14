@@ -1,12 +1,11 @@
 import { h, Host, } from "@stencil/core";
-import { createGrid, } from "ag-grid-community";
 import { resolveCellSearchText } from "../utils/cell-search-text";
 import { AvailableCells } from "../../../types/table-cells";
-import { themeQuartz } from "ag-grid-community";
 import { TOKEN_FONT_FAMILY_BASE, TOKEN_FONT_SIZE_BASE, TOKEN_STATE_ACTIVE_BASE, } from "@alliedtelesis-labs-nz/atui-design-tokens/build/javascript/vista-manager/_tokens.js";
 import { AtTableComponentsConfigs } from "../at-table-components-configs";
 import { fetchTranslations } from "../../../utils/translation";
 import { AtTableEmptyStateOverlay, } from "./table-empty-state-overlay";
+const loadAgGrid = () => import('./ag-grid-runtime');
 const PAGINATION_PAGE_SIZE_SELECTOR = [5, 10, 20, 50, 100];
 function paginationLocaleText(labels) {
     const pageSizeWithoutColon = labels.PAGE_SIZE.replace(/[:：]\s*$/, '');
@@ -107,6 +106,7 @@ export class AtTableComponent {
     atGridReady;
     activeFilters = {};
     agGrid;
+    pendingGrid;
     tableCreated = false;
     hasDisplayedRows = false;
     emptyStateHeight;
@@ -381,6 +381,17 @@ export class AtTableComponent {
      * @returns The [AG Grid API](https://www.ag-grid.com/javascript-data-grid/grid-api/)
      */
     async createGrid() {
+        this.pendingGrid ??= this.buildGrid();
+        return this.pendingGrid;
+    }
+    async buildGrid() {
+        const [translations, { createGrid, themeQuartz }] = await Promise.all([
+            fetchTranslations(this.el),
+            loadAgGrid(),
+        ]);
+        // Calls that arrive during the load share this build. Past this point the build
+        // is synchronous, so it reads the latest props and a later call starts afresh.
+        this.pendingGrid = undefined;
         if (this.agGrid) {
             this.agGrid.destroy();
         }
@@ -450,7 +461,6 @@ export class AtTableComponent {
         else {
             gridOptions.pagination = false;
         }
-        const translations = await fetchTranslations(this.el);
         gridOptions.localeText = paginationLocaleText(translations.ATUI.TABLE.PAGINATION);
         const gridApi = createGrid(this.el, gridOptions);
         this.agGrid = gridApi;
@@ -469,7 +479,7 @@ export class AtTableComponent {
         return this.agGrid;
     }
     render() {
-        return (h(Host, { key: '183c22e515ce1427745854fab45b3441c10020db', class: {
+        return (h(Host, { key: 'e94c0468841bdc8a326f78a0a37e056c5ce37c97', class: {
                 'ag-theme-atui': true,
                 'ag-theme-atui--has-rows': this.hasDisplayedRows,
             }, style: this.emptyStateHeight
@@ -781,16 +791,6 @@ export class AtTableComponent {
                             "path": "ag-grid-community",
                             "id": "../node_modules/ag-grid-community/dist/types/main.d.ts::GridApi",
                             "referenceLocation": "GridApi"
-                        },
-                        "GridOptions": {
-                            "location": "import",
-                            "path": "ag-grid-community",
-                            "id": "../node_modules/ag-grid-community/dist/types/main.d.ts::GridOptions",
-                            "referenceLocation": "GridOptions"
-                        },
-                        "HTMLElement": {
-                            "location": "global",
-                            "id": "global::HTMLElement"
                         }
                     },
                     "return": "Promise<GridApi<any>>"
