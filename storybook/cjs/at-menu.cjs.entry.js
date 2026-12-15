@@ -286,8 +286,11 @@ const AtMenu = class {
         if (this.menuEl) {
             this.menuEl.addEventListener('toggle', (event) => {
                 const customEvent = event;
+                const wasOpen = this.isOpen;
                 this.isOpen = customEvent.newState === 'open';
-                this.atuiMenuStateChange.emit(this.isOpen);
+                if (this.isOpen !== wasOpen) {
+                    this.atuiMenuStateChange.emit(this.isOpen);
+                }
                 if (this.isOpen) {
                     requestAnimationFrame(() => this.updatePosition());
                 }
@@ -364,6 +367,7 @@ const AtMenu = class {
         });
     }
     disconnectedCallback() {
+        this.isOpen = false;
         this.cleanupFloatingUI();
         this.cleanupExternalTriggerListeners();
         this.clearSlottedTriggerAria();
@@ -398,7 +402,7 @@ const AtMenu = class {
         if (this.cleanupAutoUpdate) {
             this.cleanupAutoUpdate();
         }
-        if (this.triggerEl && this.menuEl) {
+        if (this.el.isConnected && this.triggerEl && this.menuEl) {
             const observer = new IntersectionObserver((entries) => {
                 if (!entries[0].isIntersecting && this.isOpen) {
                     this.mouseLeaveHandler();
@@ -496,14 +500,14 @@ const AtMenu = class {
         return `${position}-${align}`;
     }
     render() {
-        return (index.h(index.Host, { key: '76bf89d184b09efb800b1cd55d5e67009e4b42da', class: "relative", onBlur: (e) => {
+        return (index.h(index.Host, { key: '8985f729f4b1476e6bb075a7c70717988ccb35e1', class: "relative", onBlur: (e) => {
                 if (this.disabled || !this.isOpen || this.is_persistent)
                     return;
                 const related = e.relatedTarget;
                 if (!this.menuEl?.contains(related)) {
                     this.closeMenu();
                 }
-            } }, !this.trigger_id && (index.h("div", { key: '6b1ab83c03b25a68d73f4dd947e89d33e7e00069', "data-name": "menu-trigger", ref: (el) => (this.triggerEl = el), onMouseEnter: () => this.trigger === 'hover' && !this.disabled
+            } }, !this.trigger_id && (index.h("div", { key: 'a6a90412196ec98808e97c719621bb9f3fe3c4d0', "data-name": "menu-trigger", ref: (el) => (this.triggerEl = el), onMouseEnter: () => this.trigger === 'hover' && !this.disabled
                 ? this.mouseEnterHandler()
                 : null, onKeyDown: async (event) => {
                 switch (event.key) {
@@ -531,7 +535,7 @@ const AtMenu = class {
                         await this.openMenu();
                     }
                 }
-            }, class: this.disabled ? 'contents' : '' }, index.h("slot", { key: '88ec4adc7d4c198d5fc54a57daeb02181286ebab', name: "menu-trigger" }))), index.h("div", { key: '75f609044080f5cce142a84b4500f62cba6e111d', role: this.role, "data-position": this.position, "data-align": this.align, ref: (el) => (this.menuEl = el), "aria-hidden": `${this.isOpen ? 'false' : 'true'}`, popover: "manual", tabindex: -1, id: this.popoverId, onMouseEnter: () => this.trigger === 'hover' &&
+            }, class: this.disabled ? 'contents' : '' }, index.h("slot", { key: 'cd6ac329a70a5c7c1b3e2b2e152c18847053e1f8', name: "menu-trigger" }))), index.h("div", { key: 'd776fc4aa2dc9d99edc5b050877f87396919945b', role: this.role, "data-position": this.position, "data-align": this.align, ref: (el) => (this.menuEl = el), "aria-hidden": `${this.isOpen ? 'false' : 'true'}`, popover: "manual", tabindex: -1, id: this.popoverId, onMouseEnter: () => this.trigger === 'hover' &&
                 !this.disabled &&
                 this.mouseEnterHandler(), onMouseLeave: () => this.trigger === 'hover' &&
                 !this.disabled &&
@@ -543,7 +547,7 @@ const AtMenu = class {
                         await this.mouseLeaveHandler();
                     }
                 }
-            }, onClick: () => this.autoclose && this.mouseLeaveHandler(), class: `bg-menu border-muted rounded-menu w-max min-w-0 flex-none border p-4 shadow-lg transition-opacity duration-150 ${this.isOpen ? 'opacity-100' : 'opacity-0'}`, "data-name": "menu-content-wrapper" }, index.h("slot", { key: 'fe21d112461a121ccd683adf2d009f7ce07ccf09' }))));
+            }, onClick: () => this.autoclose && this.mouseLeaveHandler(), class: `bg-menu border-muted rounded-menu w-max min-w-0 flex-none border p-4 shadow-lg transition-opacity duration-150 ${this.isOpen ? 'opacity-100' : 'opacity-0'}`, "data-name": "menu-content-wrapper" }, index.h("slot", { key: '404f70ac527fbf85b3441a0e8c86825bf9483cc9' }))));
     }
     static get watchers() { return {
         "disabled": [{

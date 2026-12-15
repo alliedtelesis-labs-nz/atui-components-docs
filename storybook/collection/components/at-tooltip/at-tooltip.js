@@ -149,6 +149,7 @@ export class AtTooltip {
         clearTimeout(this.popoverListenerTimeout);
         this.listenedTooltipEl?.removeEventListener('toggle', this.handlePopoverToggle);
         this.listenedTooltipEl = undefined;
+        this.isOpen = false;
         this.cleanupFloatingUI();
         this.cleanupExternalTriggerListeners();
         this.clearSlottedTriggerDescription();
@@ -272,7 +273,7 @@ export class AtTooltip {
         if (this.cleanupAutoUpdate) {
             this.cleanupAutoUpdate();
         }
-        if (this.triggerEl && this.tooltipEl) {
+        if (this.el.isConnected && this.triggerEl && this.tooltipEl) {
             const observer = new IntersectionObserver((entries) => {
                 if (!entries[0].isIntersecting && this.isOpen) {
                     this.closeTooltip();
@@ -359,9 +360,9 @@ export class AtTooltip {
         return `${position}-${align}`;
     }
     render() {
-        return (h(Host, { key: 'c1dd03a34ebf7c0acf27d31268e2710f58d186de', class: "relative" }, !this.trigger_id && (h("div", { key: '2a205d50c403b693c23841841331d8aed1ad94ea', "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
+        return (h(Host, { key: 'cfe578e105d77d852b2ac98224234ddf91a7d6a1', class: "relative" }, !this.trigger_id && (h("div", { key: '5e1e0ce4e89cc86ba7ddfbe024ad17cc6c461de2', "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
                 ? this.showHandler()
-                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, h("slot", { key: '7366e7a447bfb6f7a06c69736457054fc41032f4', name: "tooltip-trigger" }))), h("div", { key: 'f81d6217d41064cd4b344af118ea41fc09da0ed8', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, h("slot", { key: '57d22060dc3505dc041467f8d0d51ed3d4d96621' }))));
+                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, h("slot", { key: '824d552c7f2ed7a3aaadf145427f1667532c0699', name: "tooltip-trigger" }))), h("div", { key: '75e292e1a81aefd3d3d894126521e3d51055ccf4', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, h("slot", { key: '6cf08b8754bbfeb8c12b975d6f965d396c24cc76' }))));
     }
     static get is() { return "at-tooltip"; }
     static get properties() {
