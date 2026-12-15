@@ -120,6 +120,7 @@ export declare class AtMenu {
     private cleanupExternalTriggerListeners;
     private mouseEnterHandler;
     private mouseLeaveHandler;
+    /** Follows the trigger on every animation frame, so it runs only while the menu is open. */
     private setupFloatingUI;
     private cleanupFloatingUI;
     private updateFloatingPosition;
