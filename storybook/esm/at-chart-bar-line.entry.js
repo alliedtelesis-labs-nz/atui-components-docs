@@ -3,7 +3,8 @@ import { f as adapters, C as Chart, L as LinearScale, B as BarController, b as C
 import { a as AtTimeDateUtil } from './at-time-date.util-Bfdzn_RG.js';
 import { A as AtChartColorPalette, r as readChartTextColors } from './chart-color-PVoy06gY.js';
 import { C as ChartDrawGate } from './chart-draw-gate-CqV46vp0.js';
-import { e as ensureLegendTooltipEl, s as setLegendTooltip, g as generateLegendLabels, L as LEGEND_ITEM_PADDING } from './chart-legend-BNvwc8jm.js';
+import { e as ensureLegendTooltipEl, s as setLegendTooltip, g as generateLegendLabels, L as LEGEND_ITEM_PADDING } from './chart-legend-AF8Nyarr.js';
+import './translation-DDkd7EAt.js';
 
 var dateFns = {};
 

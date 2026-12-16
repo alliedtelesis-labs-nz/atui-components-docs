@@ -2,7 +2,8 @@ import { r as registerInstance, c as createEvent, a as getElement, h, H as Host 
 import { C as Chart, D as DoughnutController, A as ArcElement, p as plugin_legend, a as plugin_tooltip, i as index, g as getChartColors, r as resolveSeriesColors } from './chart-color-DZR_knTu.js';
 import { A as AtChartColorPalette, r as readChartTextColors, a as readChartTypography } from './chart-color-PVoy06gY.js';
 import { C as ChartDrawGate } from './chart-draw-gate-CqV46vp0.js';
-import { L as LEGEND_ITEM_PADDING } from './chart-legend-BNvwc8jm.js';
+import { l as legendOverflowText, L as LEGEND_ITEM_PADDING } from './chart-legend-AF8Nyarr.js';
+import './translation-DDkd7EAt.js';
 
 const heightVariants = {
     xs: 'h-[70px]',
@@ -383,7 +384,7 @@ const AtChartBreakdown = class {
                 });
                 // "and N more" overflow indicator — no swatch, not clickable.
                 if (hasOverflow) {
-                    const overflowText = `and ${overflowCount} more`;
+                    const overflowText = legendOverflowText(chart, overflowCount);
                     // Guard: the overflow text may be wider than any data label,
                     // so check its width against the available column before drawing.
                     const overflowTextWidth = swatchSize +
@@ -770,7 +771,7 @@ const AtChartBreakdown = class {
         const typography = showSideText
             ? readChartTypography(this.el)
             : undefined;
-        return (h(Host, { key: 'ee67dc2cf4fea01adb14e861770b844d51393098', style: {
+        return (h(Host, { key: '0988f46bd4b9f7e089cfb93698cb1224078c5580', style: {
                 height: '100%',
                 width: '100%',
                 minHeight: '65px',
@@ -778,24 +779,24 @@ const AtChartBreakdown = class {
                 display: 'flex',
                 flexDirection: 'row',
                 alignItems: 'flex-start',
-            } }, h("canvas", { key: 'c6a094c7943b98a66db9d82af9edde10b43367aa', class: heightVariants[this.height], style: {
+            } }, h("canvas", { key: 'eda880c9b1a6e7538d5307a3ec93639e6264e278', class: heightVariants[this.height], style: {
                 aspectRatio: '1 / 1',
                 flexShrink: '0',
             }, ref: (el) => {
                 if (el) {
                     this.canvasEl = el;
                 }
-            } }), showSideText && (h("div", { key: '9b74bc7f123ff7b11010daf0b089cdb571a5b728', class: "flex flex-col justify-center ps-8", style: {
+            } }), showSideText && (h("div", { key: 'ab363ad28cee07a8d8dd2c8a6e5b504d33b791d1', class: "flex flex-col justify-center ps-8", style: {
                 position: 'absolute',
                 left: `${this.compactOffset}px`,
             }, ref: (el) => {
                 this.sideTextEl = el ?? undefined;
-            } }, this.center_value && (h("span", { key: 'b9eb185e9c6374f592dcf00bd3642fade3a96501', style: {
+            } }, this.center_value && (h("span", { key: 'fa2304c4a8b10a7f33285f537a3e9b0002b08541', style: {
                 fontSize: `${typography.valueRem}rem`,
                 fontWeight: String(typography.weightBold),
                 lineHeight: '1.1',
                 color: 'var(--chart-title)',
-            } }, this.center_value)), this.center_text && (h("span", { key: '8862087827ce6d6d2d9bc97bf72dc9a69a1fe44b', style: {
+            } }, this.center_value)), this.center_text && (h("span", { key: 'bc7fe6122b484b1fb19187e32b52597bfe67ae78', style: {
                 fontSize: `${typography.textRem}rem`,
                 fontWeight: String(typography.weightLight),
                 color: 'var(--chart-title)',

@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-BKYJP74Y.js');
-var translation = require('./translation-BGAsyBVM.js');
+var translation = require('./translation-BK2ckr2f.js');
 var filterTree_util = require('./filter-tree.util-CHoXLMFu.js');
 var agGridColumnId = require('./ag-grid-column-id-DxporS6H.js');
 require('./index-CmXMuEr6.js');

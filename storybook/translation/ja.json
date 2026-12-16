@@ -13,6 +13,9 @@
         "DISABLED": "無効",
         "SEARCH": "検索",
         "CLEAR_SEARCH": "検索をクリア",
+        "CHART": {
+            "LEGEND_OVERFLOW": "他{count}件"
+        },
         "CHIP_LIST": {
             "REMOVE_CHIP": "{chip} を削除",
             "CLEAR_ALL": "すべてのチップをクリア"

@@ -5,7 +5,7 @@ var describedBy = require('./described-by-DvQTua3Z.js');
 var slottedLabelId = require('./slotted-label-id-D9J5SVli.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var readonlyFocus = require('./readonly-focus-CbZ5X51l.js');
-var translation = require('./translation-BGAsyBVM.js');
+var translation = require('./translation-BK2ckr2f.js');
 var keyboardNavigation = require('./keyboard-navigation-DKLJuNMB.js');
 
 const AtButtonGroup = class {

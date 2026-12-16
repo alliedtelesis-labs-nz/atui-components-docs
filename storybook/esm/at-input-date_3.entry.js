@@ -1,6 +1,6 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-GTr05QJF.js';
 import { d as describedBy } from './described-by-DLgxW7DM.js';
-import { f as fetchTranslations, i as interpolate } from './translation-1Y2pbC-S.js';
+import { f as fetchTranslations, i as interpolate } from './translation-DDkd7EAt.js';
 import { T as TimeDatePresentationUtil } from './time-date-presentation.util-H5gcGi8Y.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 import { m as markPointerFocus, R as READONLY_FOCUS_CLASSES } from './readonly-focus-FmC_h8t4.js';

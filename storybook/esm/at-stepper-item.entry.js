@@ -1,5 +1,5 @@
 import { r as registerInstance, a as getElement, h, H as Host } from './index-GTr05QJF.js';
-import { f as fetchTranslations } from './translation-1Y2pbC-S.js';
+import { f as fetchTranslations } from './translation-DDkd7EAt.js';
 
 const dotVariants = {
     pending: 'bg-disabled-foreground/40 h-8 w-8',

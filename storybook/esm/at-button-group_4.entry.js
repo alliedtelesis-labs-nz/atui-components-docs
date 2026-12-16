@@ -3,7 +3,7 @@ import { d as describedBy } from './described-by-DLgxW7DM.js';
 import { s as slottedLabelId } from './slotted-label-id-yAuyDwgx.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 import { m as markPointerFocus, R as READONLY_FOCUS_CLASSES } from './readonly-focus-FmC_h8t4.js';
-import { f as fetchTranslations } from './translation-1Y2pbC-S.js';
+import { f as fetchTranslations } from './translation-DDkd7EAt.js';
 import { h as handleArrowNavigation, a as handleHomeEndNavigation } from './keyboard-navigation-CF3ljWUs.js';
 
 const AtButtonGroup = class {

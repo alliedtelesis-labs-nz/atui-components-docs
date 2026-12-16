@@ -22,6 +22,10 @@ export declare function generateLegendLabels(chart: Chart, textColor: string, is
  * trimmed. Resizing the widget reveals more items.
  */
 export declare function applyLegendOverflow(chart: Chart, labels: TruncatedLegendItem[], isSideLegend: boolean, textColor: string): TruncatedLegendItem[];
+/**
+ * In the language of the closest `[lang]` ancestor of the chart's canvas.
+ */
+export declare function legendOverflowText(chart: Chart, count: number): string;
 export declare function truncateLegendText(text: string, maxChars: number): string;
 export declare function getLegendLabelMaxChars(chart: Chart, isSideLegend: boolean): number;
 export declare function ensureLegendTooltipEl(canvasEl: HTMLCanvasElement | undefined, current: HTMLDivElement | null): HTMLDivElement;

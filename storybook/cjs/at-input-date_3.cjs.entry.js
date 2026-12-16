@@ -2,7 +2,7 @@
 
 var index = require('./index-BKYJP74Y.js');
 var describedBy = require('./described-by-DvQTua3Z.js');
-var translation = require('./translation-BGAsyBVM.js');
+var translation = require('./translation-BK2ckr2f.js');
 var timeDatePresentation_util = require('./time-date-presentation.util-CBDuvYdu.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var readonlyFocus = require('./readonly-focus-CbZ5X51l.js');

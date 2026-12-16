@@ -3,7 +3,8 @@
 var index = require('./index-BKYJP74Y.js');
 var chartColor$1 = require('./chart-color-DUMPQJxl.js');
 var chartColor = require('./chart-color-CbbmT7Il.js');
-var chartLegend = require('./chart-legend-ZRv8H6_T.js');
+var chartLegend = require('./chart-legend-CciVZLJa.js');
+require('./translation-BK2ckr2f.js');
 
 const heightVariants = {
     xs: 'h-[70px]',

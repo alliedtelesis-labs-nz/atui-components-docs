@@ -2,7 +2,7 @@
 
 var index = require('./index-BKYJP74Y.js');
 var describedBy = require('./described-by-DvQTua3Z.js');
-var translation = require('./translation-BGAsyBVM.js');
+var translation = require('./translation-BK2ckr2f.js');
 var classlist = require('./classlist-BPb95vgj.js');
 var slottedLabelId = require('./slotted-label-id-D9J5SVli.js');
 var prompt = require('./prompt-DoMXcdvl.js');

@@ -13,6 +13,9 @@
         "DISABLED": "Disabled",
         "SEARCH": "Search",
         "CLEAR_SEARCH": "Clear search",
+        "CHART": {
+            "LEGEND_OVERFLOW": "and {count} more"
+        },
         "CHIP_LIST": {
             "REMOVE_CHIP": "Remove {chip}",
             "CLEAR_ALL": "Clear all chips"

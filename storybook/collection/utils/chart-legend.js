@@ -1,5 +1,6 @@
 import { Chart } from "chart.js";
 import { readChartTextColors } from "../types/chart-color";
+import { getElementTranslations, interpolate } from "./translation";
 export const SIDE_LEGEND_CHAR_RATIO = 0.046;
 export const HORIZONTAL_LEGEND_CHAR_RATIO = 0.032;
 export const MIN_LEGEND_CHAR_COUNT = 8;
@@ -52,7 +53,7 @@ export function applyLegendOverflow(chart, labels, isSideLegend, textColor) {
     const withOverflow = (keep) => [
         ...labels.slice(0, keep),
         {
-            text: `and ${labels.length - keep} more`,
+            text: legendOverflowText(chart, labels.length - keep),
             isOverflow: true,
             fillStyle: 'transparent',
             strokeStyle: 'transparent',
@@ -77,7 +78,7 @@ export function applyLegendOverflow(chart, labels, isSideLegend, textColor) {
     ctx.save();
     ctx.font = `${fontSize}px ${fontFamily}`;
     const itemWidth = (text) => boxWidth + fontSize / 2 + ctx.measureText(text).width + padding;
-    const overflowWidth = itemWidth(`and ${labels.length} more`);
+    const overflowWidth = itemWidth(legendOverflowText(chart, labels.length));
     let line = 0;
     let keep = 0;
     for (let i = 0; i < labels.length; i++) {
@@ -89,6 +90,12 @@ export function applyLegendOverflow(chart, labels, isSideLegend, textColor) {
     const allFit = line + padding <= widthLimit;
     ctx.restore();
     return allFit ? labels : withOverflow(keep);
+}
+/**
+ * In the language of the closest `[lang]` ancestor of the chart's canvas.
+ */
+export function legendOverflowText(chart, count) {
+    return interpolate(getElementTranslations(chart.canvas).ATUI.CHART.LEGEND_OVERFLOW, { count });
 }
 export function truncateLegendText(text, maxChars) {
     return text.length > maxChars ? `${text.slice(0, maxChars - 1)}…` : text;

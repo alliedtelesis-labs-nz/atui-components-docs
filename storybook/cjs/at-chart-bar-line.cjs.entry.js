@@ -5,7 +5,8 @@ var chartColor = require('./chart-color-DUMPQJxl.js');
 var atTimeDate_util = require('./at-time-date.util-6Fmc04Ie.js');
 var chartColor$1 = require('./chart-color-CbbmT7Il.js');
 var chartDrawGate = require('./chart-draw-gate-DcjDmmL7.js');
-var chartLegend = require('./chart-legend-ZRv8H6_T.js');
+var chartLegend = require('./chart-legend-CciVZLJa.js');
+require('./translation-BK2ckr2f.js');
 
 var dateFns = {};
 
