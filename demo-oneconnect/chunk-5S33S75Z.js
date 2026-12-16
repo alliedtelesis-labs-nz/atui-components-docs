@@ -1,1 +1,0 @@
-import{Tb as e}from"./chunk-5OXDK5D2.js";async function i(r){try{return await r(),!0}catch(t){if(t instanceof e)return!1;throw t}}async function a(r,t){try{return await r()}catch(n){if(n instanceof e)return t;throw n}}var u=r=>`${r.value}`;export{i as a,a as b,u as c};
