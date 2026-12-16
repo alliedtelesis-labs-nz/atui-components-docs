@@ -40,7 +40,6 @@ export declare class AtListItem {
     connectedCallback(): void;
     private get inList();
     private handleKeyDown;
-    private showTitleWhenTruncated;
     get sizeClasses(): string;
     render(): any;
 }
