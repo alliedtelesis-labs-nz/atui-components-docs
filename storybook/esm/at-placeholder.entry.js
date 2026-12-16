@@ -1,4 +1,4 @@
-import { h, r as registerInstance, a as getElement, H as Host } from './index-GTr05QJF.js';
+import { h, r as registerInstance, a as getElement, H as Host } from './index-BiM8d9oy.js';
 
 const LINE_COLOR = 'var(--token-border-muted, currentColor)';
 const TOP_FACE_COLOR = 'var(--token-surface-foreground, transparent)';

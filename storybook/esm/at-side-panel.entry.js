@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-GTr05QJF.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BiM8d9oy.js';
 import { i as isInDialogStackedAbove } from './stacked-dialog-6TOZLJVf.js';
 import { g as getElementTranslations } from './translation-DDkd7EAt.js';
 

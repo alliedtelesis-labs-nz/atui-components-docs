@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-BKYJP74Y.js');
+var index = require('./index-Cy1TQDcq.js');
 var describedBy = require('./described-by-DvQTua3Z.js');
 var decimalPlaces_util = require('./decimal-places.util-C7a0coy_.js');
 var classlist = require('./classlist-BPb95vgj.js');

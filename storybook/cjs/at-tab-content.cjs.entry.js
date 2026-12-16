@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-BKYJP74Y.js');
+var index = require('./index-Cy1TQDcq.js');
 var tabsetIds = require('./tabset-ids-CiHsOlK0.js');
 
 const AtTabContent = class {

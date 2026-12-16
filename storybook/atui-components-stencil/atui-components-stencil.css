@@ -1112,8 +1112,8 @@
   --chart-device-status-3: var(--token-color-base-red-500);
   --chart-device-status-4: #dfdfdf;
   --chart-device-status-5: var(--token-color-base-blue-500);
-  --chart-onboarding-status-1: var(--token-color-base-green-600);
-  --chart-onboarding-status-2: var(--token-color-base-yellow-green-500);
+  --chart-onboarding-status-1: var(--token-color-base-yellow-green-500);
+  --chart-onboarding-status-2: var(--token-color-base-green-600);
   --chart-onboarding-status-3: var(--token-color-base-blue-500);
   --chart-onboarding-status-4: #fec514;
   --chart-onboarding-status-5: var(--token-color-base-red-500);
@@ -1471,8 +1471,8 @@
   --chart-device-status-3: var(--token-color-base-red-a200);
   --chart-device-status-4: #9e9e9e;
   --chart-device-status-5: var(--token-color-base-blue-300);
-  --chart-onboarding-status-1: var(--token-color-base-green-600);
-  --chart-onboarding-status-2: var(--token-color-base-yellow-green-500);
+  --chart-onboarding-status-1: var(--token-color-base-yellow-green-500);
+  --chart-onboarding-status-2: var(--token-color-base-green-600);
   --chart-onboarding-status-3: var(--token-color-base-blue-300);
   --chart-onboarding-status-4: var(--token-color-base-amber-a200);
   --chart-onboarding-status-5: var(--token-color-base-red-a200);
