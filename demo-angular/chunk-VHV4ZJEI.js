@@ -1062,6 +1062,9 @@ import{$ as Vo,$a as ce,A as og,Aa as ie,B as xs,Ba as Es,Bb as zt,Ca as St,Cb a
   --ag-selected-row-background-color: var(
         --token-table-row-selected-background
     );
+  --ag-value-change-value-highlight-background-color: var(
+        --token-state-active-background
+    );
   --ag-borders: none;
   --ag-borders-critical: solid 1px;
   --ag-border-color: var(--token-border-muted);
@@ -1420,6 +1423,9 @@ import{$ as Vo,$a as ce,A as og,Aa as ie,B as xs,Ba as Es,Bb as zt,Ca as St,Cb a
     );
   --ag-selected-row-background-color: var(
         --token-table-row-selected-background
+    );
+  --ag-value-change-value-highlight-background-color: var(
+        --token-state-active-background
     );
   --ag-borders: none;
   --ag-borders-critical: solid 1px;
