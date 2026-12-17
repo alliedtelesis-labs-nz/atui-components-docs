@@ -1,0 +1,1 @@
+import{a as u}from"./chunk-ZABFUJBU.js";import{M as e,V as s,uc as p,vc as d,xb as a,yc as g,z as o}from"./chunk-RL2KRFOO.js";function v(n,c=()=>!0){let f=e(d),i=()=>f.snapshot.firstChild?.url[0]?.path,r=s(i());return e(g).events.pipe(o(t=>t instanceof p),u()).subscribe(()=>r.set(i())),a(()=>{let t=r();return t!==void 0&&c(t)?t:typeof n=="string"?n:n()})}export{v as a};
