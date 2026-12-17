@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h } from './index-BsTzpZjK.js';
+import { r as registerInstance, c as createEvent, a as getElement, h } from './index-DHDhDLEd.js';
 import { t as tabPanelId, a as tabTriggerId } from './tabset-ids-FyCTN7Bo.js';
 
 const AtTabContent = class {

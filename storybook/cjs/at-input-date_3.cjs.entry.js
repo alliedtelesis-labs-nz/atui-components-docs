@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-JPCiLzf9.js');
+var index = require('./index-C2gKiVsd.js');
 var describedBy = require('./described-by-DvQTua3Z.js');
 var translation = require('./translation-BK2ckr2f.js');
 var timeDatePresentation_util = require('./time-date-presentation.util-CBDuvYdu.js');

@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-JPCiLzf9.js');
+var index = require('./index-C2gKiVsd.js');
 
 const AtCheckboxCellComponent = class {
     constructor(hostRef) {

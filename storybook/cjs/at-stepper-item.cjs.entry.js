@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-JPCiLzf9.js');
+var index = require('./index-C2gKiVsd.js');
 var translation = require('./translation-BK2ckr2f.js');
 
 const dotVariants = {

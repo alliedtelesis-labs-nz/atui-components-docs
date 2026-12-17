@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-BsTzpZjK.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DHDhDLEd.js';
 import { d as describedBy } from './described-by-DLgxW7DM.js';
 import { f as fetchTranslations, i as interpolate } from './translation-DDkd7EAt.js';
 import { T as TimeDatePresentationUtil } from './time-date-presentation.util-H5gcGi8Y.js';

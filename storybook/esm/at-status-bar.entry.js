@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-BsTzpZjK.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-DHDhDLEd.js';
 
 const LIGHT_TEXT = 'var(--token-color-base-slate-100)';
 const DARK_TEXT = 'var(--token-color-base-slate-900)';

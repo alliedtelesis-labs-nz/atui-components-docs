@@ -1062,6 +1062,9 @@
   --ag-selected-row-background-color: var(
         --token-table-row-selected-background
     );
+  --ag-value-change-value-highlight-background-color: var(
+        --token-state-active-background
+    );
   --ag-borders: none;
   --ag-borders-critical: solid 1px;
   --ag-border-color: var(--token-border-muted);
@@ -1420,6 +1423,9 @@
     );
   --ag-selected-row-background-color: var(
         --token-table-row-selected-background
+    );
+  --ag-value-change-value-highlight-background-color: var(
+        --token-state-active-background
     );
   --ag-borders: none;
   --ag-borders-critical: solid 1px;

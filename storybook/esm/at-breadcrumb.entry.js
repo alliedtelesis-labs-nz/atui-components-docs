@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, F as Fragment } from './index-BsTzpZjK.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, F as Fragment } from './index-DHDhDLEd.js';
 
 const AtBreadcrumbComponent = class {
     constructor(hostRef) {

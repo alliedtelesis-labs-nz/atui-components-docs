@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-JPCiLzf9.js');
+var index = require('./index-C2gKiVsd.js');
 var classlist = require('./classlist-BPb95vgj.js');
 
 const variantsConfig = {

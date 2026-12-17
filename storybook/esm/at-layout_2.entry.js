@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host, a as getElement } from './index-BsTzpZjK.js';
+import { r as registerInstance, h, H as Host, a as getElement } from './index-DHDhDLEd.js';
 import { c as classlist } from './classlist-COG8_R0C.js';
 import { t as tabPanelId, a as tabTriggerId } from './tabset-ids-FyCTN7Bo.js';
 
