@@ -2488,7 +2488,7 @@ const AtPromptMessage = class {
         }
         this.animationTargetContent = content;
         if (newSuffix !== '') {
-            this.pendingWords.push(...newSuffix.split(' ').filter((word) => word !== ''));
+            this.pendingWords.push(...(newSuffix.match(/\s*\S+|\s+/g) ?? []));
         }
         if (!this.isAnimating && this.pendingWords.length > 0) {
             this.isAnimating = true;
@@ -2501,9 +2501,7 @@ const AtPromptMessage = class {
             this.isAnimating = false;
             return;
         }
-        this.animatedContent = this.animatedContent
-            ? `${this.animatedContent} ${nextWord}`
-            : nextWord;
+        this.animatedContent += nextWord;
         if (this.pendingWords.length > 0) {
             const delay = Math.random() * 30 + 30;
             this.animationTimer = setTimeout(this.animateNextWord, delay);
@@ -2614,7 +2612,7 @@ const AtPromptMessage = class {
             role: this.role,
             loading: this.loading,
         });
-        return (h(Host, { key: '4e7e2393e9f3a2016d668cfe4e153ecb0eafb4ea', class: "flex w-full gap-8", "data-name": "message-container", "data-role": this.role }, h("div", { key: 'bb1271edabf86327b122e201ccb794e53456f471', class: "flex flex-1 flex-col" }, this.name && (h("span", { key: '0791b235b307e73607cfd4c49411c37602f06afb', class: "text-muted self-start text-sm", "data-name": "message-name" }, this.name)), h("div", { key: '6db2a2a9e087054c78468ba79147eb9efae7ba77', class: messageClasses }, this.renderContent()), this.renderActions())));
+        return (h(Host, { key: '5e8c1d056bf376d7ec085130583910648564f387', class: "flex w-full gap-8", "data-name": "message-container", "data-role": this.role }, h("div", { key: '1382e3b474a075dc23585cd9867e69681c78a342', class: "flex flex-1 flex-col" }, this.name && (h("span", { key: '7682dbe0b950323857bc462c229b2e932343621a', class: "text-muted self-start text-sm", "data-name": "message-name" }, this.name)), h("div", { key: '6baf76495642142f34d17497ee4e7ba4216fb66e', class: messageClasses }, this.renderContent()), this.renderActions())));
     }
     static get watchers() { return {
         "content": [{
