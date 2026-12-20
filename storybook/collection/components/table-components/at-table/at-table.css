@@ -95,6 +95,14 @@ atui-menu atui-checkbox[aria-checked] {
 }
 
 /**
+ * The empty state sits above the header and overlaps its 1px bottom border by under a
+ * pixel; clipping that pixel keeps the border visible while the placeholder stays opaque.
+ */
+.ag-theme-atui [data-name=no-data-overlay] {
+  clip-path: inset(1px 0 0);
+}
+
+/**
  * A selected row reads as selected without the checkbox having to be found again. The
  * background sits on the row and its cells: ag-grid paints pinned columns in their own
  * container, so colouring only `.ag-row` would leave the selection column unpainted.
