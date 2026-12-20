@@ -1,5 +1,5 @@
 import { r as registerInstance, f as forceUpdate, h, a as getElement, H as Host } from './index-DHDhDLEd.js';
-import { r as resolveTriggerTarget, f as findSlottedTrigger, e as addIdRef, g as removeIdRef, a as autoUpdate, c as computePosition, o as offset, b as flip, s as shift, d as size } from './slotted-trigger-target-DyWXV3xW.js';
+import { r as resolveTriggerTarget, f as findSlottedTrigger, e as addIdRef, g as removeIdRef, w as watchTriggerMove, a as autoUpdate, c as computePosition, o as offset, b as flip, s as shift, d as size } from './trigger-move-watch-kw8yAEFn.js';
 
 const ICON_REGISTERED_EVENT = 'atuiIconRegistered';
 const announcesRegistrations = Symbol.for('atuiAnnouncesIconRegistrations');
@@ -398,7 +398,16 @@ const AtTooltip = class {
                 }
             }, { threshold: 0 });
             observer.observe(this.triggerEl);
+            const triggerMove = watchTriggerMove(this.triggerEl, {
+                followsScroll: false,
+            });
             this.cleanupAutoUpdate = autoUpdate(this.triggerEl, this.tooltipEl, () => {
+                if (this.isOpen && triggerMove.hasMoved()) {
+                    // Floating UI schedules its next frame after this callback
+                    // returns; closing later lets the cleanup cancel that frame.
+                    queueMicrotask(() => this.closeTooltip());
+                    return;
+                }
                 if (this.isOpen) {
                     const placement = this.getFloatingUIPlacement();
                     const strategy = 'fixed';
@@ -449,6 +458,7 @@ const AtTooltip = class {
             this.cleanupAutoUpdate = () => {
                 originalCleanup();
                 observer.disconnect();
+                triggerMove.dispose();
             };
         }
     }
@@ -478,9 +488,9 @@ const AtTooltip = class {
         return `${position}-${align}`;
     }
     render() {
-        return (h(Host, { key: 'cfe578e105d77d852b2ac98224234ddf91a7d6a1', class: "relative" }, !this.trigger_id && (h("div", { key: '5e1e0ce4e89cc86ba7ddfbe024ad17cc6c461de2', "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
+        return (h(Host, { key: '3efc0e3add4ae3dc2bad944f1f37b62f84b40d1a', class: "relative" }, !this.trigger_id && (h("div", { key: '97b4d06bcb28b34a7459cc2da2d32f6bf510fa27', "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
                 ? this.showHandler()
-                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, h("slot", { key: '824d552c7f2ed7a3aaadf145427f1667532c0699', name: "tooltip-trigger" }))), h("div", { key: '75e292e1a81aefd3d3d894126521e3d51055ccf4', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, h("slot", { key: '6cf08b8754bbfeb8c12b975d6f965d396c24cc76' }))));
+                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, h("slot", { key: 'c3408cb4c8a431c37a326bb330a4187a8bc347c0', name: "tooltip-trigger" }))), h("div", { key: '71e3ee0152edf788d827057a1b631ff18677c3e6', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, h("slot", { key: 'a2522e2775ca853a7ad6f0a26201e28d309c305f' }))));
     }
     static get watchers() { return {
         "disabled": [{

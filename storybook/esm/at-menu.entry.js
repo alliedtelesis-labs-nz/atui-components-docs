@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DHDhDLEd.js';
-import { r as resolveTriggerTarget, f as findSlottedTrigger, a as autoUpdate, c as computePosition, o as offset, b as flip, s as shift, d as size } from './slotted-trigger-target-DyWXV3xW.js';
+import { r as resolveTriggerTarget, f as findSlottedTrigger, w as watchTriggerMove, a as autoUpdate, c as computePosition, o as offset, b as flip, s as shift, d as size } from './trigger-move-watch-kw8yAEFn.js';
 
 const AtMenu = class {
     constructor(hostRef) {
@@ -37,7 +37,7 @@ const AtMenu = class {
      */
     autoclose = true;
     /**
-     * Event type that triggers the menu open state. Click or Hover.
+     * Event type that triggers the menu open state. Click or Hover. A click menu follows its trigger on a scroll and closes when the page moves the trigger any other way. A hover menu closes whenever its trigger moves, including on a scroll.
      */
     trigger = 'click';
     /**
@@ -49,7 +49,7 @@ const AtMenu = class {
      */
     disabled = false;
     /**
-     * Keep the menu open while the user interacts with the rest of the page. A persistent menu ignores outside clicks, focus leaving and item clicks, and opens or closes only from its trigger or the open/close/toggle methods. It never takes focus when opened. Escape still closes it when focus is on the trigger or inside the panel.
+     * Keep the menu open while the user interacts with the rest of the page. A persistent menu ignores outside clicks, focus leaving and item clicks, and opens or closes only from its trigger or the open/close/toggle methods. It follows its trigger when the trigger moves, where other menus close. It never takes focus when opened. Escape still closes it when focus is on the trigger or inside the panel.
      */
     is_persistent = false;
     /**
@@ -410,7 +410,18 @@ const AtMenu = class {
                 }
             }, { threshold: 0 });
             observer.observe(this.triggerEl);
+            const triggerMove = watchTriggerMove(this.triggerEl, {
+                followsScroll: this.trigger === 'click',
+            });
             this.cleanupAutoUpdate = autoUpdate(this.triggerEl, this.menuEl, () => {
+                if (this.isOpen &&
+                    !this.is_persistent &&
+                    triggerMove.hasMoved()) {
+                    // Floating UI schedules its next frame after this callback
+                    // returns; closing later lets the cleanup cancel that frame.
+                    queueMicrotask(() => this.closeMenu());
+                    return;
+                }
                 if (this.isOpen) {
                     const placement = this.getFloatingUIPlacement();
                     const strategy = 'fixed';
@@ -471,6 +482,7 @@ const AtMenu = class {
             this.cleanupAutoUpdate = () => {
                 originalCleanup();
                 observer.disconnect();
+                triggerMove.dispose();
             };
         }
     }
@@ -501,14 +513,14 @@ const AtMenu = class {
         return `${position}-${align}`;
     }
     render() {
-        return (h(Host, { key: 'f9ab3557569048d9f239d3c3b5f61d1dbac619fc', class: "relative", onBlur: (e) => {
+        return (h(Host, { key: '9a0fbe5eb313b6bb34eda315aa4363a01693935a', class: "relative", onBlur: (e) => {
                 if (this.disabled || !this.isOpen || this.is_persistent)
                     return;
                 const related = e.relatedTarget;
                 if (!this.menuEl?.contains(related)) {
                     this.closeMenu();
                 }
-            } }, !this.trigger_id && (h("div", { key: 'f3afa911fee2df475b3f191752e71b5637b18782', "data-name": "menu-trigger", ref: (el) => (this.triggerEl = el), onMouseEnter: () => this.trigger === 'hover' && !this.disabled
+            } }, !this.trigger_id && (h("div", { key: '0fff2525d7745ffde1f97e73a4b4f3cbc50a0d84', "data-name": "menu-trigger", ref: (el) => (this.triggerEl = el), onMouseEnter: () => this.trigger === 'hover' && !this.disabled
                 ? this.mouseEnterHandler()
                 : null, onKeyDown: async (event) => {
                 switch (event.key) {
@@ -536,7 +548,7 @@ const AtMenu = class {
                         await this.openMenu();
                     }
                 }
-            }, class: this.disabled ? 'contents' : '' }, h("slot", { key: '72850b920a3ee66956d268ac8a4e171bba8b23bf', name: "menu-trigger" }))), h("div", { key: '8bb8b3c90fdae8ee7ff8f72135c66a782e608ffd', role: this.role, "data-position": this.position, "data-align": this.align, ref: (el) => (this.menuEl = el), "aria-hidden": `${this.isOpen ? 'false' : 'true'}`, popover: "manual", tabindex: -1, id: this.popoverId, onMouseEnter: () => this.trigger === 'hover' &&
+            }, class: this.disabled ? 'contents' : '' }, h("slot", { key: '096c0ea83a17bcce6e0722b58fefeb40500f2e76', name: "menu-trigger" }))), h("div", { key: '61f3d90d9752ef88de669063c4bbbc50aa41c70d', role: this.role, "data-position": this.position, "data-align": this.align, ref: (el) => (this.menuEl = el), "aria-hidden": `${this.isOpen ? 'false' : 'true'}`, popover: "manual", tabindex: -1, id: this.popoverId, onMouseEnter: () => this.trigger === 'hover' &&
                 !this.disabled &&
                 this.mouseEnterHandler(), onMouseLeave: () => this.trigger === 'hover' &&
                 !this.disabled &&
@@ -548,7 +560,7 @@ const AtMenu = class {
                         await this.mouseLeaveHandler();
                     }
                 }
-            }, onClick: () => this.autoclose && this.mouseLeaveHandler(), class: `bg-menu border-muted rounded-menu w-max min-w-0 flex-none border p-4 shadow-lg transition-opacity duration-150 ${this.isOpen ? 'opacity-100' : 'opacity-0'}`, "data-name": "menu-content-wrapper" }, h("slot", { key: '348255ac5508be0c0fe3a74fe118d7d6b6bf0987' }))));
+            }, onClick: () => this.autoclose && this.mouseLeaveHandler(), class: `bg-menu border-muted rounded-menu w-max min-w-0 flex-none border p-4 shadow-lg transition-opacity duration-150 ${this.isOpen ? 'opacity-100' : 'opacity-0'}`, "data-name": "menu-content-wrapper" }, h("slot", { key: '1f8144359bd7d0d6161e8ffd611c99e6dd5f138f' }))));
     }
     static get watchers() { return {
         "disabled": [{
