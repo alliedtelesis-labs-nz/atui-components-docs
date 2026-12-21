@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-C2gKiVsd.js');
-var triggerMoveWatch = require('./trigger-move-watch-DsJCLp_k.js');
+var slottedTriggerTarget = require('./slotted-trigger-target-em1lTJcf.js');
 
 const ICON_REGISTERED_EVENT = 'atuiIconRegistered';
 const announcesRegistrations = Symbol.for('atuiAnnouncesIconRegistrations');
@@ -239,18 +239,18 @@ const AtTooltip = class {
     syncSlottedTriggerDescription() {
         if (this.trigger_id)
             return;
-        const target = triggerMoveWatch.resolveTriggerTarget(triggerMoveWatch.findSlottedTrigger(this.el, 'tooltip-trigger'));
+        const target = slottedTriggerTarget.resolveTriggerTarget(slottedTriggerTarget.findSlottedTrigger(this.el, 'tooltip-trigger'));
         if (target === this.describedTriggerEl)
             return;
         this.clearSlottedTriggerDescription();
         if (target) {
-            triggerMoveWatch.addIdRef(target, 'aria-describedby', this.popoverId);
+            slottedTriggerTarget.addIdRef(target, 'aria-describedby', this.popoverId);
             this.describedTriggerEl = target;
         }
     }
     clearSlottedTriggerDescription() {
         if (this.describedTriggerEl) {
-            triggerMoveWatch.removeIdRef(this.describedTriggerEl, 'aria-describedby', this.popoverId);
+            slottedTriggerTarget.removeIdRef(this.describedTriggerEl, 'aria-describedby', this.popoverId);
             this.describedTriggerEl = undefined;
         }
     }
@@ -304,7 +304,7 @@ const AtTooltip = class {
     cleanupExternalTriggerListeners() {
         this.externalTriggerListeners.forEach(({ element, event, handler }) => {
             element.removeEventListener(event, handler);
-            triggerMoveWatch.removeIdRef(element, 'aria-describedby', this.popoverId);
+            slottedTriggerTarget.removeIdRef(element, 'aria-describedby', this.popoverId);
         });
         this.externalTriggerListeners = [];
     }
@@ -371,7 +371,7 @@ const AtTooltip = class {
                 event: 'focusout',
                 handler: hideHandler,
             });
-            triggerMoveWatch.addIdRef(el, 'aria-describedby', this.popoverId);
+            slottedTriggerTarget.addIdRef(el, 'aria-describedby', this.popoverId);
         });
     }
     async showHandler() {
@@ -418,34 +418,25 @@ const AtTooltip = class {
                 }
             }, { threshold: 0 });
             observer.observe(this.triggerEl);
-            const triggerMove = triggerMoveWatch.watchTriggerMove(this.triggerEl, {
-                followsScroll: false,
-            });
-            this.cleanupAutoUpdate = triggerMoveWatch.autoUpdate(this.triggerEl, this.tooltipEl, () => {
-                if (this.isOpen && triggerMove.hasMoved()) {
-                    // Floating UI schedules its next frame after this callback
-                    // returns; closing later lets the cleanup cancel that frame.
-                    queueMicrotask(() => this.closeTooltip());
-                    return;
-                }
+            this.cleanupAutoUpdate = slottedTriggerTarget.autoUpdate(this.triggerEl, this.tooltipEl, () => {
                 if (this.isOpen) {
                     const placement = this.getFloatingUIPlacement();
                     const strategy = 'fixed';
-                    triggerMoveWatch.computePosition(this.triggerEl, this.tooltipEl, {
+                    slottedTriggerTarget.computePosition(this.triggerEl, this.tooltipEl, {
                         placement,
                         strategy,
                         middleware: [
-                            triggerMoveWatch.offset(this.offset ?? 8),
-                            triggerMoveWatch.flip({
+                            slottedTriggerTarget.offset(this.offset ?? 8),
+                            slottedTriggerTarget.flip({
                                 fallbackStrategy: 'bestFit',
                                 padding: 8,
                             }),
-                            triggerMoveWatch.shift({
+                            slottedTriggerTarget.shift({
                                 padding: 8,
                                 mainAxis: true,
                                 crossAxis: true,
                             }),
-                            triggerMoveWatch.size({
+                            slottedTriggerTarget.size({
                                 apply: ({ availableWidth, availableHeight, elements, }) => {
                                     const userMax = parseInt((this.width || '200px').toString(), 10) || DEFAULT_TOOLTIP_MAX_WIDTH;
                                     Object.assign(elements.floating.style, {
@@ -478,7 +469,6 @@ const AtTooltip = class {
             this.cleanupAutoUpdate = () => {
                 originalCleanup();
                 observer.disconnect();
-                triggerMove.dispose();
             };
         }
     }
@@ -508,9 +498,9 @@ const AtTooltip = class {
         return `${position}-${align}`;
     }
     render() {
-        return (index.h(index.Host, { key: 'eaba67cd822d0ab07bd2ab0e6ecce81e16b60cdc', class: "relative" }, !this.trigger_id && (index.h("div", { key: '4ca86744594e65a8fec6a645f2648c80b04e86c8', "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
+        return (index.h(index.Host, { key: '6bddea2edb3061735e631599ad4cf76f49500dd1', class: "relative" }, !this.trigger_id && (index.h("div", { key: '3763a0996748d0751fc3520e02766059c7e9864e', "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
                 ? this.showHandler()
-                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, index.h("slot", { key: '6070813d9711c55d033cce7cd5433f0d3d3ffc57', name: "tooltip-trigger" }))), index.h("div", { key: '83ab6af924288a98a5560b9ca17317dd0d095aef', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, index.h("slot", { key: 'e106035ee900de2b71633b3a7b09f3dfd9138e79' }))));
+                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, index.h("slot", { key: '4d74477af9055391c0892a834174fa2a9a2d0efa', name: "tooltip-trigger" }))), index.h("div", { key: 'c2cb2195fbf1d4808963f7a853fbcb5d329d4784', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, index.h("slot", { key: 'b10321862e74dc2197ded77bc49d91e96bc349f1' }))));
     }
     static get watchers() { return {
         "trigger_id": [{

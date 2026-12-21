@@ -5,6 +5,7 @@ import { TOKEN_FONT_FAMILY_BASE, TOKEN_FONT_SIZE_BASE, TOKEN_STATE_ACTIVE_BASE, 
 import { AtTableComponentsConfigs } from "../at-table-components-configs";
 import { fetchTranslations } from "../../../utils/translation";
 import { AtTableEmptyStateOverlay, } from "./table-empty-state-overlay";
+import { closeMenusInMovedRows, readRowTops, } from "./close-menus-in-moved-rows";
 const loadAgGrid = () => import('./ag-grid-runtime');
 const CHEVRON_DOWN_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 const PAGINATION_PAGE_SIZE_SELECTOR = [5, 10, 20, 50, 100];
@@ -28,6 +29,8 @@ const HIDDEN_HEADER_TEXT_CLASS = 'at-header-text-hidden';
 /**
  * @category Data Tables
  * @description A comprehensive data table component with sorting, filtering, pagination, and selection capabilities. Features responsive design, customizable columns, and accessibility support.
+ *
+ * When an update moves a row (an insert above it, a sort, a filter), the table closes any at-menu open in that row.
  */
 export class AtTableComponent {
     /**
@@ -86,6 +89,7 @@ export class AtTableComponent {
     el;
     hasUserResizedColumn = false;
     resizeObserver;
+    rowTops = new Map();
     /**
      * Emits an event when a column's sorting state changes.
      * Used to perform sorting outside of agGrid, when use_custom_sorting is set.
@@ -424,6 +428,7 @@ export class AtTableComponent {
             this.agGrid.destroy();
         }
         this.hasUserResizedColumn = false;
+        this.rowTops = new Map();
         const agAtuiTheme = themeQuartz
             .withPart(iconOverrides({
             type: 'image',
@@ -454,6 +459,9 @@ export class AtTableComponent {
                 noRowsOverlayComponentParams: this.emptyStateOverlayParams(),
             }),
             onModelUpdated: (event) => {
+                const currentTops = readRowTops(event.api);
+                closeMenusInMovedRows(this.el, this.rowTops, currentTops);
+                this.rowTops = currentTops;
                 this.updateDisplayedRowsState(event.api);
                 this.syncEmptyStateOverlay(event.api);
             },
@@ -519,7 +527,7 @@ export class AtTableComponent {
         return this.agGrid;
     }
     render() {
-        return (h(Host, { key: 'd77d02215a876cbdb9a688ab16331d71e861311f', class: {
+        return (h(Host, { key: 'becaf47fbd8664e89b4117ea33f5b0496c276444', class: {
                 'ag-theme-atui': true,
                 'ag-theme-atui--has-rows': this.hasDisplayedRows,
             }, style: this.emptyStateHeight

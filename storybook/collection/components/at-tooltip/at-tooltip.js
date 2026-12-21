@@ -1,15 +1,12 @@
 import { h, Host, } from "@stencil/core";
 import { computePosition, flip, shift, offset, autoUpdate, size, } from "@floating-ui/dom";
 import { addIdRef, findSlottedTrigger, removeIdRef, resolveTriggerTarget, } from "../../utils/slotted-trigger-target";
-import { watchTriggerMove } from "../../utils/trigger-move-watch";
 const DEFAULT_TOOLTIP_MAX_WIDTH = 200;
 // Focus restored by a closing dialog or menu is not focus-visible, so it does not open the tooltip.
 const isKeyboardFocus = (event) => event.target?.matches?.(':focus-visible') ?? false;
 /**
  * @category Overlays
  * @description **A tooltip popover component that displays contextual information when hovering over or focusing on an element.**
- *
- * The tooltip closes when its trigger moves, including on a scroll, and follows only when the popover or dialog holding the trigger moves.
  *
  * @slot tooltip-trigger - Shows the tooltip when hovered (only used when trigger_id is not provided)
  * @slot default - Content to go inside the tooltip
@@ -301,16 +298,7 @@ export class AtTooltip {
                 }
             }, { threshold: 0 });
             observer.observe(this.triggerEl);
-            const triggerMove = watchTriggerMove(this.triggerEl, {
-                followsScroll: false,
-            });
             this.cleanupAutoUpdate = autoUpdate(this.triggerEl, this.tooltipEl, () => {
-                if (this.isOpen && triggerMove.hasMoved()) {
-                    // Floating UI schedules its next frame after this callback
-                    // returns; closing later lets the cleanup cancel that frame.
-                    queueMicrotask(() => this.closeTooltip());
-                    return;
-                }
                 if (this.isOpen) {
                     const placement = this.getFloatingUIPlacement();
                     const strategy = 'fixed';
@@ -361,7 +349,6 @@ export class AtTooltip {
             this.cleanupAutoUpdate = () => {
                 originalCleanup();
                 observer.disconnect();
-                triggerMove.dispose();
             };
         }
     }
@@ -391,9 +378,9 @@ export class AtTooltip {
         return `${position}-${align}`;
     }
     render() {
-        return (h(Host, { key: 'eaba67cd822d0ab07bd2ab0e6ecce81e16b60cdc', class: "relative" }, !this.trigger_id && (h("div", { key: '4ca86744594e65a8fec6a645f2648c80b04e86c8', "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
+        return (h(Host, { key: '6bddea2edb3061735e631599ad4cf76f49500dd1', class: "relative" }, !this.trigger_id && (h("div", { key: '3763a0996748d0751fc3520e02766059c7e9864e', "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
                 ? this.showHandler()
-                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, h("slot", { key: '6070813d9711c55d033cce7cd5433f0d3d3ffc57', name: "tooltip-trigger" }))), h("div", { key: '83ab6af924288a98a5560b9ca17317dd0d095aef', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, h("slot", { key: 'e106035ee900de2b71633b3a7b09f3dfd9138e79' }))));
+                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, h("slot", { key: '4d74477af9055391c0892a834174fa2a9a2d0efa', name: "tooltip-trigger" }))), h("div", { key: 'c2cb2195fbf1d4808963f7a853fbcb5d329d4784', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, h("slot", { key: 'b10321862e74dc2197ded77bc49d91e96bc349f1' }))));
     }
     static get is() { return "at-tooltip"; }
     static get properties() {

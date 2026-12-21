@@ -5,8 +5,6 @@ export type AtTooltipPopoverMode = 'auto' | 'manual';
  * @category Overlays
  * @description **A tooltip popover component that displays contextual information when hovering over or focusing on an element.**
  *
- * The tooltip closes when its trigger moves, including on a scroll, and follows only when the popover or dialog holding the trigger moves.
- *
  * @slot tooltip-trigger - Shows the tooltip when hovered (only used when trigger_id is not provided)
  * @slot default - Content to go inside the tooltip
  */

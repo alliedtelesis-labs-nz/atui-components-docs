@@ -4,6 +4,8 @@ import { AtITableEmptyState } from '../../../models/searchTableModel';
 /**
  * @category Data Tables
  * @description A comprehensive data table component with sorting, filtering, pagination, and selection capabilities. Features responsive design, customizable columns, and accessibility support.
+ *
+ * When an update moves a row (an insert above it, a sort, a filter), the table closes any at-menu open in that row.
  */
 export declare class AtTableComponent {
     /**
@@ -65,6 +67,7 @@ export declare class AtTableComponent {
     el: HTMLAtTableElement;
     private hasUserResizedColumn;
     private resizeObserver?;
+    private rowTops;
     /**
      * Emits an event when a column's sorting state changes.
      * Used to perform sorting outside of agGrid, when use_custom_sorting is set.

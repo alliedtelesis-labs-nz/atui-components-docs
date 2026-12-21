@@ -461,6 +461,33 @@ class AtTableEmptyStateOverlay {
     }
 }
 
+function readRowTops(api) {
+    const rowTops = new Map();
+    api.forEachNode((node) => {
+        if (node.id != null) {
+            rowTops.set(node.id, node.rowTop);
+        }
+    });
+    return rowTops;
+}
+function closeOpenMenusInRow(tableEl, rowId) {
+    tableEl
+        .querySelectorAll(`.ag-row[row-id="${CSS.escape(rowId)}"]`)
+        .forEach((rowEl) => {
+        rowEl.querySelectorAll(':popover-open').forEach((panel) => {
+            const menu = panel.parentElement?.closest('at-menu');
+            void menu?.closeMenu();
+        });
+    });
+}
+function closeMenusInMovedRows(tableEl, previousTops, currentTops) {
+    currentTops.forEach((top, rowId) => {
+        if (previousTops.has(rowId) && previousTops.get(rowId) !== top) {
+            closeOpenMenusInRow(tableEl, rowId);
+        }
+    });
+}
+
 const atTableCss = () => `.ag-header-cell{height:48px}.ag-cell,.ag-header-cell{padding-left:13px !important;padding-right:13px !important}.ag-cell-wrapper,.ag-cell-value{min-width:0}.ag-cell:has(at-checkbox-cell),.ag-cell:has([data-name=selection-cell]),.ag-cell:has([data-name=selection-radio-cell]),.ag-header-cell:has(at-checkbox-header),.ag-header-cell:has([data-name=selection-header]){padding-left:6px !important;padding-right:6px !important}.ag-cell:has(at-checkbox-cell) at-checkbox,.ag-cell:has([data-name=selection-cell]) at-checkbox,.ag-header-cell:has(at-checkbox-header) at-checkbox,.ag-header-cell:has([data-name=selection-header]) at-checkbox{width:auto}.ag-cell-wrapper:has(at-checkbox-cell),.ag-cell-value:has(at-checkbox-cell),.ag-cell-wrapper:has([data-name=selection-cell]),.ag-cell-value:has([data-name=selection-cell]),.ag-cell-wrapper:has([data-name=selection-radio-cell]),.ag-cell-value:has([data-name=selection-radio-cell]){width:100%;min-width:0;overflow:visible}.ag-cell:has(at-checkbox-cell) at-checkbox-cell{justify-content:center}.ag-header-cell:has(at-checkbox-header) .ag-header-cell-comp-wrapper,.ag-header-cell:has(at-checkbox-header) .ag-header-cell-label{width:100%;justify-content:center}.ag-cell:has(at-chip-list-cell){height:100% !important;align-items:center !important}.ag-header-cell atui-checkbox[aria-checked],.ag-cell atui-checkbox[aria-checked],atui-menu atui-checkbox[aria-checked]{background-color:transparent}.ag-header-cell-text{font-size:var(--token-font-size-xs);font-weight:var(--token-font-weight-med)}.ag-header-cell.at-header-text-hidden .ag-header-cell-text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0}.ag-header-cell[col-id=colorStatusCell],.ag-cell[col-id=colorStatusCell]{padding-left:0 !important;padding-right:0 !important;width:var(--colorStatusColWidth) !important;border:none !important}.ag-theme-atui--has-rows .ag-layout-auto-height .ag-grid-scrolling-rows{min-height:unset !important}.ag-theme-atui:not(.ag-theme-atui--has-rows) .ag-layout-auto-height .ag-grid-scrolling-rows{min-height:var(--at-table-empty-state-height, 150px)}.ag-theme-atui [data-name=no-data-overlay]{clip-path:inset(1px 0 0)}.ag-row.atui-row-selected,.ag-row.atui-row-selected .ag-cell{background-color:var(--token-table-row-selected-background)}`;
 
 const loadAgGrid = () => Promise.resolve().then(function () { return require('./ag-grid-runtime-DwHAJqEk.js'); });
@@ -546,6 +573,7 @@ const AtTableComponent = class {
     get el() { return index.getElement(this); }
     hasUserResizedColumn = false;
     resizeObserver;
+    rowTops = new Map();
     /**
      * Emits an event when a column's sorting state changes.
      * Used to perform sorting outside of agGrid, when use_custom_sorting is set.
@@ -884,6 +912,7 @@ const AtTableComponent = class {
             this.agGrid.destroy();
         }
         this.hasUserResizedColumn = false;
+        this.rowTops = new Map();
         const agAtuiTheme = themeQuartz
             .withPart(iconOverrides({
             type: 'image',
@@ -914,6 +943,9 @@ const AtTableComponent = class {
                 noRowsOverlayComponentParams: this.emptyStateOverlayParams(),
             }),
             onModelUpdated: (event) => {
+                const currentTops = readRowTops(event.api);
+                closeMenusInMovedRows(this.el, this.rowTops, currentTops);
+                this.rowTops = currentTops;
                 this.updateDisplayedRowsState(event.api);
                 this.syncEmptyStateOverlay(event.api);
             },
@@ -979,7 +1011,7 @@ const AtTableComponent = class {
         return this.agGrid;
     }
     render() {
-        return (index.h(index.Host, { key: 'd77d02215a876cbdb9a688ab16331d71e861311f', class: {
+        return (index.h(index.Host, { key: 'becaf47fbd8664e89b4117ea33f5b0496c276444', class: {
                 'ag-theme-atui': true,
                 'ag-theme-atui--has-rows': this.hasDisplayedRows,
             }, style: this.emptyStateHeight

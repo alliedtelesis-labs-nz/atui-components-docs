@@ -1845,7 +1845,7 @@ export namespace Components {
          */
         "getIsOpen": () => Promise<boolean>;
         /**
-          * Keep the menu open while the user interacts with the rest of the page. A persistent menu ignores outside clicks, focus leaving and item clicks, and opens or closes only from its trigger or the open/close/toggle methods. It follows its trigger when the trigger moves, where other menus close. It never takes focus when opened. Escape still closes it when focus is on the trigger or inside the panel.
+          * Keep the menu open while the user interacts with the rest of the page. A persistent menu ignores outside clicks, focus leaving and item clicks, and opens or closes only from its trigger or the open/close/toggle methods. It never takes focus when opened. Escape still closes it when focus is on the trigger or inside the panel.
           * @default false
          */
         "is_persistent": boolean;
@@ -1882,7 +1882,7 @@ export namespace Components {
          */
         "toggleMenu": () => Promise<void>;
         /**
-          * Event type that triggers the menu open state. Click or Hover. A click menu follows its trigger on a scroll and closes when the page moves the trigger any other way. A hover menu closes whenever its trigger moves, including on a scroll.
+          * Event type that triggers the menu open state. Click or Hover.
           * @default 'click'
          */
         "trigger": AtOpenOn;
@@ -3544,6 +3544,7 @@ export namespace Components {
     /**
      * @category Data Tables
      * @description A comprehensive data table component with sorting, filtering, pagination, and selection capabilities. Features responsive design, customizable columns, and accessibility support.
+     * When an update moves a row (an insert above it, a sort, a filter), the table closes any at-menu open in that row.
      */
     interface AtTable {
         /**
@@ -3994,7 +3995,6 @@ export namespace Components {
     /**
      * @category Overlays
      * @description **A tooltip popover component that displays contextual information when hovering over or focusing on an element.**
-     * The tooltip closes when its trigger moves, including on a scroll, and follows only when the popover or dialog holding the trigger moves.
      */
     interface AtTooltip {
         /**
@@ -5825,6 +5825,7 @@ declare global {
     /**
      * @category Data Tables
      * @description A comprehensive data table component with sorting, filtering, pagination, and selection capabilities. Features responsive design, customizable columns, and accessibility support.
+     * When an update moves a row (an insert above it, a sort, a filter), the table closes any at-menu open in that row.
      */
     interface HTMLAtTableElement extends Components.AtTable, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAtTableElementEventMap>(type: K, listener: (this: HTMLAtTableElement, ev: AtTableCustomEvent<HTMLAtTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6159,7 +6160,6 @@ declare global {
     /**
      * @category Overlays
      * @description **A tooltip popover component that displays contextual information when hovering over or focusing on an element.**
-     * The tooltip closes when its trigger moves, including on a scroll, and follows only when the popover or dialog holding the trigger moves.
      */
     interface HTMLAtTooltipElement extends Components.AtTooltip, HTMLStencilElement {
     }
@@ -8062,7 +8062,7 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
-          * Keep the menu open while the user interacts with the rest of the page. A persistent menu ignores outside clicks, focus leaving and item clicks, and opens or closes only from its trigger or the open/close/toggle methods. It follows its trigger when the trigger moves, where other menus close. It never takes focus when opened. Escape still closes it when focus is on the trigger or inside the panel.
+          * Keep the menu open while the user interacts with the rest of the page. A persistent menu ignores outside clicks, focus leaving and item clicks, and opens or closes only from its trigger or the open/close/toggle methods. It never takes focus when opened. Escape still closes it when focus is on the trigger or inside the panel.
           * @default false
          */
         "is_persistent"?: boolean;
@@ -8095,7 +8095,7 @@ declare namespace LocalJSX {
          */
         "role"?: AtAriaRole;
         /**
-          * Event type that triggers the menu open state. Click or Hover. A click menu follows its trigger on a scroll and closes when the page moves the trigger any other way. A hover menu closes whenever its trigger moves, including on a scroll.
+          * Event type that triggers the menu open state. Click or Hover.
           * @default 'click'
          */
         "trigger"?: AtOpenOn;
@@ -9780,6 +9780,7 @@ declare namespace LocalJSX {
     /**
      * @category Data Tables
      * @description A comprehensive data table component with sorting, filtering, pagination, and selection capabilities. Features responsive design, customizable columns, and accessibility support.
+     * When an update moves a row (an insert above it, a sort, a filter), the table closes any at-menu open in that row.
      */
     interface AtTable {
         /**
@@ -10271,7 +10272,6 @@ declare namespace LocalJSX {
     /**
      * @category Overlays
      * @description **A tooltip popover component that displays contextual information when hovering over or focusing on an element.**
-     * The tooltip closes when its trigger moves, including on a scroll, and follows only when the popover or dialog holding the trigger moves.
      */
     interface AtTooltip {
         /**
@@ -11713,6 +11713,7 @@ declare module "@stencil/core" {
             /**
              * @category Data Tables
              * @description A comprehensive data table component with sorting, filtering, pagination, and selection capabilities. Features responsive design, customizable columns, and accessibility support.
+             * When an update moves a row (an insert above it, a sort, a filter), the table closes any at-menu open in that row.
              */
             "at-table": LocalJSX.IntrinsicElements["at-table"] & JSXBase.HTMLAttributes<HTMLAtTableElement>;
             /**
@@ -11824,7 +11825,6 @@ declare module "@stencil/core" {
             /**
              * @category Overlays
              * @description **A tooltip popover component that displays contextual information when hovering over or focusing on an element.**
-             * The tooltip closes when its trigger moves, including on a scroll, and follows only when the popover or dialog holding the trigger moves.
              */
             "at-tooltip": LocalJSX.IntrinsicElements["at-tooltip"] & JSXBase.HTMLAttributes<HTMLAtTooltipElement>;
             /**
