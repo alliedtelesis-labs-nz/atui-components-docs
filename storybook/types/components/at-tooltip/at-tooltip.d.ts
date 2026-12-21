@@ -43,6 +43,7 @@ export declare class AtTooltip {
      * The popover type the tooltip opens as. With 'auto', any click outside the tooltip closes it, including a click on its own trigger. Use 'manual' for a tooltip that must stay open through a click on its trigger, e.g. one that changes to "Copied". A 'manual' tooltip doesn't close on Escape.
      */
     popover_mode: AtTooltipPopoverMode;
+    handleTriggerIdChange(): void;
     disabledChanged(newValue: boolean): Promise<void>;
     isOpen: boolean;
     el: HTMLElement;
@@ -71,9 +72,12 @@ export declare class AtTooltip {
     private describedTriggerEl?;
     private syncSlottedTriggerDescription;
     private clearSlottedTriggerDescription;
+    private hasLoaded;
+    private bindTriggers;
     componentDidLoad(): Promise<void>;
     connectedCallback(): void;
     disconnectedCallback(): void;
+    private clearPendingTimers;
     private externalTriggerListeners;
     private cleanupExternalTriggerListeners;
     private popoverListenerTimeout?;

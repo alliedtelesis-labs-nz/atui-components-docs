@@ -52,6 +52,19 @@ export class AtMenu {
     /**
      * Target an external element to use as the trigger. When provided, clicking an element wia matching data-menu attribute value will toggle the side panel.     */
     trigger_id;
+    handleTriggerIdChange() {
+        if (!this.hasLoaded)
+            return;
+        if (this.isOpen) {
+            this.closeMenu();
+        }
+        // The host binds the trigger's data attribute in the same pass, possibly
+        // after this prop.
+        queueMicrotask(() => {
+            if (this.el.isConnected)
+                this.bindTriggers();
+        });
+    }
     disabledChanged(newValue) {
         if (newValue && this.isOpen) {
             this.closeMenu();
@@ -179,29 +192,36 @@ export class AtMenu {
      */
     atuiMenuStateChange;
     timedOutCloser;
-    async componentDidLoad() {
-        this.popoverId = `atui-menu-${Math.random().toString(36).substr(2, 9)}`;
+    hasLoaded = false;
+    bindTriggers() {
+        this.cleanupExternalTriggerListeners();
         if (this.trigger_id) {
+            this.clearSlottedTriggerAria();
+            this.triggerEl = undefined;
             this.triggerEls = Array.from(document.querySelectorAll(`[data-menu="${this.trigger_id}"]`));
             if (this.triggerEls.length === 0) {
                 console.warn(`atui-menu: No elements found with data-menu="${this.trigger_id}"`);
                 return;
             }
+            this.setupExternalTriggerListeners();
         }
         else {
+            this.triggerEls = [];
             this.triggerEl = this.el.querySelector('[data-name="menu-trigger"]');
             this.syncSlottedTriggerAria();
         }
+    }
+    async componentDidLoad() {
+        this.popoverId = `atui-menu-${Math.random().toString(36).substr(2, 9)}`;
+        this.bindTriggers();
         setTimeout(() => this.setupPopoverEventListeners(), 0);
-        if (this.trigger_id && this.triggerEls.length) {
-            this.setupExternalTriggerListeners();
-        }
         if (this.trigger === 'click') {
             this.addOutsideListeners();
         }
         if (this.trigger === 'hover') {
             this.addFocusinListener();
         }
+        this.hasLoaded = true;
     }
     pointerDownInside = false;
     /**
@@ -380,6 +400,8 @@ export class AtMenu {
     cleanupExternalTriggerListeners() {
         this.externalTriggerListeners.forEach(({ element, event, handler }) => {
             element.removeEventListener(event, handler);
+            element.removeAttribute('aria-haspopup');
+            element.removeAttribute('aria-expanded');
         });
         this.externalTriggerListeners = [];
     }
@@ -510,14 +532,14 @@ export class AtMenu {
         return `${position}-${align}`;
     }
     render() {
-        return (h(Host, { key: '9a0fbe5eb313b6bb34eda315aa4363a01693935a', class: "relative", onBlur: (e) => {
+        return (h(Host, { key: '440018762130e4a80d538d4679e0168dff0fe89a', class: "relative", onBlur: (e) => {
                 if (this.disabled || !this.isOpen || this.is_persistent)
                     return;
                 const related = e.relatedTarget;
                 if (!this.menuEl?.contains(related)) {
                     this.closeMenu();
                 }
-            } }, !this.trigger_id && (h("div", { key: '0fff2525d7745ffde1f97e73a4b4f3cbc50a0d84', "data-name": "menu-trigger", ref: (el) => (this.triggerEl = el), onMouseEnter: () => this.trigger === 'hover' && !this.disabled
+            } }, !this.trigger_id && (h("div", { key: '7d63741e7e2dc24f8679aea45244827929f48704', "data-name": "menu-trigger", ref: (el) => (this.triggerEl = el), onMouseEnter: () => this.trigger === 'hover' && !this.disabled
                 ? this.mouseEnterHandler()
                 : null, onKeyDown: async (event) => {
                 switch (event.key) {
@@ -545,7 +567,7 @@ export class AtMenu {
                         await this.openMenu();
                     }
                 }
-            }, class: this.disabled ? 'contents' : '' }, h("slot", { key: '096c0ea83a17bcce6e0722b58fefeb40500f2e76', name: "menu-trigger" }))), h("div", { key: '61f3d90d9752ef88de669063c4bbbc50aa41c70d', role: this.role, "data-position": this.position, "data-align": this.align, ref: (el) => (this.menuEl = el), "aria-hidden": `${this.isOpen ? 'false' : 'true'}`, popover: "manual", tabindex: -1, id: this.popoverId, onMouseEnter: () => this.trigger === 'hover' &&
+            }, class: this.disabled ? 'contents' : '' }, h("slot", { key: 'e353cbe3764972520841175ad007f0c1aa48a1bc', name: "menu-trigger" }))), h("div", { key: '85ba70b1d2af23caae9fc32a29ef23c2e0a9b238', role: this.role, "data-position": this.position, "data-align": this.align, ref: (el) => (this.menuEl = el), "aria-hidden": `${this.isOpen ? 'false' : 'true'}`, popover: "manual", tabindex: -1, id: this.popoverId, onMouseEnter: () => this.trigger === 'hover' &&
                 !this.disabled &&
                 this.mouseEnterHandler(), onMouseLeave: () => this.trigger === 'hover' &&
                 !this.disabled &&
@@ -557,7 +579,7 @@ export class AtMenu {
                         await this.mouseLeaveHandler();
                     }
                 }
-            }, onClick: () => this.autoclose && this.mouseLeaveHandler(), class: `bg-menu border-muted rounded-menu w-max min-w-0 flex-none border p-4 shadow-lg transition-opacity duration-150 ${this.isOpen ? 'opacity-100' : 'opacity-0'}`, "data-name": "menu-content-wrapper" }, h("slot", { key: '1f8144359bd7d0d6161e8ffd611c99e6dd5f138f' }))));
+            }, onClick: () => this.autoclose && this.mouseLeaveHandler(), class: `bg-menu border-muted rounded-menu w-max min-w-0 flex-none border p-4 shadow-lg transition-opacity duration-150 ${this.isOpen ? 'opacity-100' : 'opacity-0'}`, "data-name": "menu-content-wrapper" }, h("slot", { key: 'ec49138807d20b93f3cbc986c4fcbe713a029e60' }))));
     }
     static get is() { return "at-menu"; }
     static get properties() {
@@ -924,6 +946,12 @@ export class AtMenu {
     static get elementRef() { return "el"; }
     static get watchers() {
         return [{
+                "propName": "trigger_id",
+                "methodName": "handleTriggerIdChange",
+                "handlerOptions": {
+                    "immediate": true
+                }
+            }, {
                 "propName": "disabled",
                 "methodName": "disabledChanged"
             }];

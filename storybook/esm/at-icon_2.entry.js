@@ -162,6 +162,20 @@ const AtTooltip = class {
      * The popover type the tooltip opens as. With 'auto', any click outside the tooltip closes it, including a click on its own trigger. Use 'manual' for a tooltip that must stay open through a click on its trigger, e.g. one that changes to "Copied". A 'manual' tooltip doesn't close on Escape.
      */
     popover_mode = 'auto';
+    handleTriggerIdChange() {
+        if (!this.hasLoaded)
+            return;
+        this.clearPendingTimers();
+        if (this.isOpen) {
+            this.closeTooltip();
+        }
+        // The host binds the trigger's data attribute in the same pass, possibly
+        // after this prop.
+        queueMicrotask(() => {
+            if (this.el.isConnected)
+                this.bindTriggers();
+        });
+    }
     async disabledChanged(newValue) {
         if (newValue && this.isOpen) {
             await this.closeTooltip();
@@ -238,30 +252,35 @@ const AtTooltip = class {
             this.describedTriggerEl = undefined;
         }
     }
-    async componentDidLoad() {
-        this.syncSlottedTriggerDescription();
+    hasLoaded = false;
+    bindTriggers() {
+        this.cleanupExternalTriggerListeners();
         if (this.trigger_id) {
+            this.clearSlottedTriggerDescription();
+            this.triggerEl = undefined;
             this.triggerEls = Array.from(document.querySelectorAll(`[data-tooltip="${this.trigger_id}"]`));
             if (this.triggerEls.length === 0) {
                 console.warn(`atui-tooltip: No elements found with data-tooltip="${this.trigger_id}"`);
                 return;
             }
-        }
-        else {
-            this.triggerEl = this.el.querySelector('[data-name="tooltip-trigger"]');
-        }
-        this.popoverListenerTimeout = setTimeout(() => this.setupPopoverEventListeners(), 0);
-        if (this.trigger_id && this.triggerEls.length) {
             this.setupExternalTriggerListeners();
         }
+        else {
+            this.triggerEls = [];
+            this.triggerEl = this.el.querySelector('[data-name="tooltip-trigger"]');
+            this.syncSlottedTriggerDescription();
+        }
+    }
+    async componentDidLoad() {
+        this.bindTriggers();
+        this.popoverListenerTimeout = setTimeout(() => this.setupPopoverEventListeners(), 0);
+        this.hasLoaded = true;
     }
     connectedCallback() {
         if (!this.tooltipEl)
             return;
         this.setupPopoverEventListeners();
-        if (this.trigger_id && this.triggerEls.length) {
-            this.setupExternalTriggerListeners();
-        }
+        this.bindTriggers();
     }
     disconnectedCallback() {
         clearTimeout(this.popoverListenerTimeout);
@@ -271,14 +290,13 @@ const AtTooltip = class {
         this.cleanupFloatingUI();
         this.cleanupExternalTriggerListeners();
         this.clearSlottedTriggerDescription();
-        if (this.showTimeout) {
-            clearTimeout(this.showTimeout);
-            this.showTimeout = undefined;
-        }
-        if (this.hideTimeout) {
-            clearTimeout(this.hideTimeout);
-            this.hideTimeout = undefined;
-        }
+        this.clearPendingTimers();
+    }
+    clearPendingTimers() {
+        clearTimeout(this.showTimeout);
+        this.showTimeout = undefined;
+        clearTimeout(this.hideTimeout);
+        this.hideTimeout = undefined;
     }
     externalTriggerListeners = [];
     cleanupExternalTriggerListeners() {
@@ -488,11 +506,14 @@ const AtTooltip = class {
         return `${position}-${align}`;
     }
     render() {
-        return (h(Host, { key: '3efc0e3add4ae3dc2bad944f1f37b62f84b40d1a', class: "relative" }, !this.trigger_id && (h("div", { key: '97b4d06bcb28b34a7459cc2da2d32f6bf510fa27', "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
+        return (h(Host, { key: 'eaba67cd822d0ab07bd2ab0e6ecce81e16b60cdc', class: "relative" }, !this.trigger_id && (h("div", { key: '4ca86744594e65a8fec6a645f2648c80b04e86c8', "data-name": "tooltip-trigger", ref: (el) => (this.triggerEl = el), class: this.disabled ? 'contents' : '', onMouseEnter: () => !this.disabled ? this.showHandler() : null, onMouseLeave: () => !this.disabled ? this.hideHandler() : null, onFocusin: (event) => !this.disabled && isKeyboardFocus(event)
                 ? this.showHandler()
-                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, h("slot", { key: 'c3408cb4c8a431c37a326bb330a4187a8bc347c0', name: "tooltip-trigger" }))), h("div", { key: '71e3ee0152edf788d827057a1b631ff18677c3e6', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, h("slot", { key: 'a2522e2775ca853a7ad6f0a26201e28d309c305f' }))));
+                : null, onFocusout: () => !this.disabled ? this.hideHandler() : null }, h("slot", { key: '6070813d9711c55d033cce7cd5433f0d3d3ffc57', name: "tooltip-trigger" }))), h("div", { key: '83ab6af924288a98a5560b9ca17317dd0d095aef', ref: (el) => (this.tooltipEl = el), "data-position": this.position, "data-align": this.align, popover: this.popover_mode, id: this.popoverId, class: "bg-surface-overlay/90 text-foreground-inv pointer-events-none w-fit rounded-md px-[6px] py-[2px] text-sm leading-tight break-words whitespace-normal opacity-0 shadow-md transition-opacity duration-200 ease-out", "data-name": "tooltip-content-wrapper" }, h("slot", { key: 'e106035ee900de2b71633b3a7b09f3dfd9138e79' }))));
     }
     static get watchers() { return {
+        "trigger_id": [{
+                "handleTriggerIdChange": 1
+            }],
         "disabled": [{
                 "disabledChanged": 0
             }]

@@ -60,6 +60,7 @@ export declare class AtMenu {
     /**
      * Target an external element to use as the trigger. When provided, clicking an element wia matching data-menu attribute value will toggle the side panel.     */
     trigger_id?: string;
+    handleTriggerIdChange(): void;
     disabledChanged(newValue: boolean): void;
     isOpen: boolean;
     triggerEl: HTMLElement;
@@ -97,6 +98,8 @@ export declare class AtMenu {
      */
     atuiMenuStateChange: EventEmitter<boolean>;
     private timedOutCloser;
+    private hasLoaded;
+    private bindTriggers;
     componentDidLoad(): Promise<void>;
     private pointerDownInside;
     /**
